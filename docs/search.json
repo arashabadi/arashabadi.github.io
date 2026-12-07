@@ -220,7 +220,7 @@
     "href": "comet/index.html#protocols",
     "title": "COMET image analysis",
     "section": "Protocols",
-    "text": "Protocols\n\n\n\nGoal\nProtocol\n\n\n\n\nOpen a COMET slide and inspect channels or overlays.\nQuPath on Cheaha\n\n\nCheck the export, subtract background when needed, and define usable tissue.\nImage preparation\n\n\nGenerate cell masks, measure markers, and review the outlines.\nCell segmentation\n\n\nMeasure how close two cell populations are.\nCell neighborhoods\n\n\nCompare where two signals occur across tissue.\nRegional signals\n\n\nSubmit a notebook to the Cheaha scheduler.\nSlurm jobs\n\n\n\n\nOptional pilot kit\nDownload the pilot kit and try it on one crop. The kit includes four Python notebooks, two setup files, and a Slurm job script.",
+    "text": "Protocols\n\n\n\nGoal\nProtocol\n\n\n\n\nInstall and run QuPath on Cheaha.\nQuPath on Cheaha\n\n\nCheck the export, subtract background when needed, and define usable tissue.\nImage preparation\n\n\nGenerate cell masks, measure markers, and review the outlines.\nCell segmentation\n\n\nMeasure how close two cell populations are.\nCell neighborhoods\n\n\nCompare where two signals occur across tissue.\nRegional signals\n\n\nSubmit a notebook to the Cheaha scheduler.\nSlurm jobs\n\n\n\n\nOptional pilot kit\nDownload the pilot kit and try it on one crop. The kit includes four Python notebooks, two setup files, and a Slurm job script.",
     "crumbs": [
       "COMET",
       "Overview"

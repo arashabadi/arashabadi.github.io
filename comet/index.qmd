@@ -8,21 +8,11 @@ aliases:
 
 Use QuPath to inspect the image, confirm the channels and pixel size, and review tissue or cell outlines. For a cell-level question, start from reviewed masks and cell labels. For a regional question, compare aligned marker signals within usable tissue.
 
-```{=html}
-<nav class="protocol-path" aria-label="COMET analysis choices">
-  <ol>
-    <li><a href="intake.html">Check image and tissue</a></li>
-    <li><a href="segmentation.html">Segment cells</a><br><a href="colocalization.html">Compare cell neighborhoods</a></li>
-    <li><a href="regional.html">Compare regional signals</a></li>
-  </ol>
-</nav>
-```
-
 ## Protocols
 
 | Goal | Protocol |
 |---|---|
-| Open a COMET slide and inspect channels or overlays. | [QuPath on Cheaha](qupath.qmd) |
+| Install and run QuPath on Cheaha. | [QuPath on Cheaha](qupath.qmd) |
 | Check the export, subtract background when needed, and define usable tissue. | [Image preparation](intake.qmd) |
 | Generate cell masks, measure markers, and review the outlines. | [Cell segmentation](segmentation.qmd) |
 | Measure how close two cell populations are. | [Cell neighborhoods](colocalization.qmd) |
