@@ -1,0 +1,444 @@
+/* Lab and COMET protocols */
+body.protocol-page {
+  --ink: #0d1117;
+  --ink-soft: #161b22;
+  --ink-raised: #21262d;
+  --text: #e6edf3;
+  --muted: #a4aeb9;
+  --line-dark: #30363d;
+  --cyan: #79b8ff;
+  --protocol-header-height: 5.25rem;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+.protocol-page .site-header.is-scrolled {
+  background: var(--ink);
+  border-color: var(--line-dark);
+}
+
+.protocol-page .site-header {
+  background: var(--ink);
+  border-bottom: 1px solid var(--line-dark);
+  height: var(--protocol-header-height);
+}
+
+body.protocol-page:not(.home-page):not(.connect-page) main.content {
+  padding: 6.5rem 0.75rem 4rem;
+  padding-top: 6.5rem !important;
+}
+
+body.protocol-page #title-block-header {
+  margin-bottom: 1.65rem;
+  padding-bottom: 1.25rem;
+}
+
+body.protocol-page:not(.home-page):not(.connect-page) #title-block-header .title {
+  font-family: var(--sans);
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.protocol-page #quarto-sidebar {
+  background: var(--ink);
+  border-right: 1px solid var(--line-dark);
+  color: var(--muted);
+  padding: 0.9rem 0.85rem 2rem;
+}
+
+.protocol-page .sidebar-menu-container {
+  margin-top: 0.85rem;
+}
+
+.protocol-page .sidebar-section.depth1 {
+  border-left: 1px solid var(--line-dark);
+  margin-left: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.protocol-page .quarto-secondary-nav {
+  background: var(--ink);
+  border-color: var(--line-dark);
+  color: var(--text);
+}
+
+.protocol-page .quarto-secondary-nav .btn {
+  color: inherit;
+}
+
+.protocol-page .quarto-secondary-nav-title {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.protocol-page .aa-Form {
+  background: var(--ink-soft);
+  border-color: var(--line-dark);
+}
+
+.protocol-page .aa-Input {
+  color: var(--text);
+}
+
+.protocol-page .aa-Input::placeholder,
+.protocol-page .aa-SubmitIcon {
+  color: var(--muted);
+}
+
+.protocol-page .sidebar-title {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+  padding-left: 0.6rem;
+}
+
+.protocol-page .sidebar-item-container {
+  margin: 0.08rem 0;
+}
+
+.protocol-page .sidebar-item-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  padding: 0.3rem 0.45rem;
+}
+
+.protocol-page .sidebar-item-text.active,
+.protocol-page .sidebar-item-text:hover,
+.protocol-page .sidebar-item-text:focus-visible {
+  background: var(--ink-raised);
+  border-radius: 5px;
+  color: var(--cyan);
+}
+
+.protocol-page .sidebar-item-section > .sidebar-item-container > .sidebar-item-text {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.protocol-page #quarto-margin-sidebar {
+  padding-top: 0.5rem;
+}
+
+.protocol-path {
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+  margin: 1rem 0 1.6rem;
+  padding: 0.8rem 0.9rem;
+}
+
+.protocol-path ol {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.protocol-path ol > li {
+  background: var(--ink-soft);
+  border-left: 2px solid var(--line-dark);
+  padding: 0.55rem 0.75rem;
+}
+
+.protocol-path ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1rem;
+}
+
+.protocol-path p {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+
+.path-arrow {
+  color: var(--muted);
+}
+
+.protocol-page main a:not(.site-wordmark, .site-menu a, .protocol-card a) {
+  color: var(--cyan);
+  text-underline-offset: 0.24em;
+}
+
+.protocol-page main a:hover,
+.protocol-page main a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.protocol-download {
+  background: var(--ink-raised);
+  border: 1px solid var(--line-dark);
+  border-radius: 5px;
+  display: inline-block;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+}
+
+.protocol-download:is(:hover, :focus-visible) {
+  border-color: var(--cyan);
+}
+
+.protocol-page .protocol-heading {
+  border-bottom: 1px solid var(--line-dark);
+  font-size: 1.25rem;
+  margin: 2rem 0 0.8rem;
+  padding: 0 0 0.55rem;
+}
+
+.protocol-card-grid,
+.protocol-flow {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.protocol-card,
+.protocol-flow > div,
+.protocol-demo {
+  background: var(--ink-soft);
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+  padding: 0.9rem 1.05rem;
+}
+
+.protocol-card {
+  position: relative;
+}
+
+.protocol-card:hover,
+.protocol-card:focus-within {
+  border-color: #607793;
+}
+
+.protocol-card .bi {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.protocol-card h3 {
+  font-size: 1.08rem;
+  margin: 0.22rem 0 0.3rem;
+}
+
+.protocol-card h3 a::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.protocol-card a.protocol-reference {
+  color: var(--cyan);
+  display: inline-block;
+  margin-top: 0.45rem;
+  position: relative;
+}
+
+.protocol-card p,
+.protocol-flow p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.protocol-flow {
+  margin: 1.2rem 0 1.8rem;
+}
+
+.protocol-flow strong {
+  color: var(--text);
+  display: block;
+}
+
+.protocol-demo {
+  margin: 1.2rem 0 1.8rem;
+}
+
+.protocol-demo legend {
+  float: none;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0;
+  padding: 0 0.38rem;
+  width: auto;
+}
+
+.protocol-demo label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.protocol-demo input {
+  accent-color: var(--cyan);
+  display: block;
+  margin: 0.3rem 0 0.6rem;
+  width: 100%;
+}
+
+.protocol-demo p:last-child {
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0;
+}
+
+.protocol-page div.sourceCode,
+.protocol-page pre.sourceCode,
+.protocol-page pre code {
+  background: var(--ink-soft);
+  color: var(--text);
+}
+
+.protocol-page div.sourceCode {
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+}
+
+.protocol-page .protocol-copy pre.sourceCode {
+  padding-top: 2.65rem;
+}
+
+.protocol-copy .code-copy-button {
+  background: var(--ink-raised);
+  border: 1px solid var(--line-dark);
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 0.81rem;
+  padding: 0.2rem 0.6rem;
+}
+
+.protocol-copy .code-copy-button:hover {
+  border-color: var(--muted);
+}
+
+.protocol-copy .code-copy-button .bi {
+  display: none;
+}
+
+.protocol-copy .code-copy-button::after {
+  content: "Copy";
+}
+
+.protocol-copy .code-copy-button-checked::after {
+  content: "Copied";
+}
+
+.protocol-page pre code.sourceCode span {
+  color: var(--text);
+}
+
+.protocol-page pre code.sourceCode .kw,
+.protocol-page pre code.sourceCode .cf {
+  color: #ff9d98;
+}
+
+.protocol-page pre code.sourceCode .st,
+.protocol-page pre code.sourceCode .ss {
+  color: #a5d6ff;
+}
+
+.protocol-page .quarto-title-block .description,
+.protocol-page #TOC a {
+  color: var(--muted);
+}
+
+.protocol-page #quarto-margin-sidebar {
+  top: var(--protocol-header-height) !important;
+  max-height: calc(100vh - var(--protocol-header-height)) !important;
+  overflow-y: auto;
+  padding-top: 1rem;
+}
+
+.protocol-page #TOC a.active {
+  border-color: var(--cyan);
+  color: var(--cyan) !important;
+}
+
+.protocol-page main section[id] {
+  scroll-margin-top: calc(var(--protocol-header-height) + 0.8rem);
+}
+
+.protocol-page :not(pre) > code:not(.sourceCode) {
+  background: var(--ink-raised);
+  border-radius: 3px;
+  color: #a5d6ff;
+  padding: 0.12em 0.25em;
+}
+
+.protocol-jump {
+  display: none;
+}
+
+.protocol-table {
+  margin-bottom: 1.15rem;
+}
+
+.protocol-page table {
+  --bs-table-border-color: var(--line-dark);
+}
+
+.protocol-page thead th {
+  background: var(--ink-soft);
+}
+
+@media (min-width: 992px) {
+  .protocol-page #quarto-sidebar {
+    top: var(--protocol-header-height) !important;
+    max-height: calc(100vh - var(--protocol-header-height)) !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body.protocol-page {
+    --protocol-header-height: 3.5rem;
+    padding-top: 6.5rem !important;
+  }
+
+  .protocol-page .site-header {
+    padding: 0.45rem 1rem;
+  }
+
+  .protocol-page #quarto-header {
+    top: var(--protocol-header-height);
+  }
+
+  .protocol-page #quarto-sidebar {
+    top: 6.5rem !important;
+    max-height: calc(100vh - 6.5rem) !important;
+    padding: 0.7rem;
+  }
+
+  .protocol-page #quarto-margin-sidebar {
+    display: none;
+  }
+
+  body.protocol-page:not(.home-page):not(.connect-page) #quarto-content > main#quarto-document-content {
+    grid-column: screen-start / screen-end;
+    max-width: 48rem;
+    padding: 1.25rem clamp(1rem, 5vw, 2.25rem) 3rem !important;
+  }
+
+  .protocol-page main section[id] {
+    scroll-margin-top: 7rem;
+  }
+
+  .protocol-jump {
+    border-bottom: 1px solid var(--line-dark);
+    display: block;
+    margin: 0 0 1.15rem;
+    padding: 0 0 0.65rem;
+  }
+
+  .protocol-jump summary {
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .protocol-jump ul {
+    margin: 0.55rem 0 0;
+  }
+}

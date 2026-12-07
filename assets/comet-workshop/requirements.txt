@@ -1,0 +1,14 @@
+cellpose==4.2.1.1
+tifffile>=2026.9.15
+zarr>=3.1
+imagecodecs
+numpy>=2.0
+scipy>=1.14
+scikit-image>=0.25
+shapely>=2.1
+pandas>=2.2
+matplotlib>=3.9
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=6
+psutil>=5.9

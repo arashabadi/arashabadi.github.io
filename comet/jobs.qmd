@@ -1,0 +1,27 @@
+---
+title: "Run notebooks with Slurm"
+breadcrumb-title: "Slurm jobs"
+---
+
+Submit a notebook when you want it to run as a batch job on Cheaha. Start with the Python environment, notebook, and settings for your analysis. The example uses the runner and files in the [COMET pilot kit](pilot.qmd).
+
+## Submit from a login shell
+
+Set `WORK` to your download folder. Pass the notebook file, your settings, and the Python interpreter from the environment you set up. This example reads a tissue crop on a CPU.
+
+~~~bash
+module load Miniforge3
+conda activate comet-workshop
+WORK="$HOME/comet-workshop"
+
+sbatch --chdir="$WORK" "$WORK/run-notebook.sbatch" \
+  "$WORK/01-tissue-and-crop.ipynb" "$WORK/settings.json" "$CONDA_PREFIX/bin/python"
+
+squeue --me
+~~~
+
+For CUDA segmentation, choose a GPU partition you can access, request a GPU with `--gres=gpu:1`, and set `use_gpu` to `true` in `settings.json`. [UAB Slurm guide](https://docs.rc.uab.edu/cheaha/slurm/slurm_tutorial/)
+
+## Check the result
+
+Open the Slurm log in `WORK`. It gives the path to the attempt folder inside `output_dir`. In that folder, `progress.json` reports the status and `executed.ipynb` preserves the notebook output, including errors. Compare outputs across runs using the input notebook and configuration snapshots saved there.

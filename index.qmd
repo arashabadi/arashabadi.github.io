@@ -169,6 +169,14 @@ body-classes: home-page
         <article class="project-row">
           <p class="project-kind">Education</p>
           <div class="project-copy">
+            <h3>Lab protocol</h3>
+            <p>Reproducible computing, single-cell analysis, and COMET imaging.</p>
+          </div>
+          <a class="project-link no-external" href="lab/index.html" target="_self">Open protocols</a>
+        </article>
+        <article class="project-row">
+          <p class="project-kind">Education</p>
+          <div class="project-copy">
             <h3>PATOQ Book</h3>
             <p>A Quarto-based learning resource that curates practical material across bioinformatics, data science, and machine learning.</p>
           </div>

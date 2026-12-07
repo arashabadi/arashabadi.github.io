@@ -4,12 +4,16 @@ project:
   render:
     - "*.qmd"
     - "posts/**/*.qmd"
+    - "comet/**/*.qmd"
+    - "lab/**/*.qmd"
   resources:
     - robots.txt
     - llms.txt
     - assets/arash-bagherabadi.vcf
     - assets/hero-cells.js
     - assets/data/spatial-demo.json
+    - assets/protocols/
+    - assets/comet-workshop/
     - assets/vendor/three.core.min.js
     - assets/vendor/three.module.min.js
     - assets/vendor/three.LICENSE.txt
@@ -35,6 +39,39 @@ website:
   description: "Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making."
   open-graph: true
   twitter-card: true
+  sidebar:
+    - id: protocols
+      title: "Lab protocol"
+      style: docked
+      collapse-level: 2
+      contents:
+        - text: "Lab overview"
+          href: lab/index.qmd
+        - section: "Computing"
+          contents:
+            - text: "Reproducibility"
+              href: lab/reproducible-computing.qmd
+            - lab/analysis-handoff.qmd
+        - text: "Single-cell analysis"
+          href: lab/single-cell.qmd
+        - section: "COMET"
+          contents:
+            - text: "Overview"
+              href: comet/index.qmd
+            - text: "QuPath setup"
+              href: comet/qupath.qmd
+            - text: "Image preparation"
+              href: comet/intake.qmd
+            - text: "Segmentation"
+              href: comet/segmentation.qmd
+            - text: "Neighborhoods"
+              href: comet/colocalization.qmd
+            - text: "Regional signals"
+              href: comet/regional.qmd
+            - text: "Slurm jobs"
+              href: comet/jobs.qmd
+            - text: "Pilot kit"
+              href: comet/pilot.qmd
 
 lang: en
 
@@ -42,6 +79,8 @@ format:
   html:
     theme: cosmo
     css: styles.css
+    filters:
+      - scripts/site-breadcrumbs.lua
     include-before-body: site-header.html
     include-after-body: site-after-body.html
     toc: false

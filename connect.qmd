@@ -1,5 +1,6 @@
 ---
 title: "Connect with Arash Bagherabadi"
+breadcrumb-title: "Connect"
 description: "Contact Arash Bagherabadi and find his email, ORCID, Google Scholar, GitHub, LinkedIn, X, and downloadable digital contact card."
 image: images/profile-professional.webp
 page-layout: full

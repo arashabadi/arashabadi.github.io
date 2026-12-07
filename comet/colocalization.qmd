@@ -1,0 +1,48 @@
+---
+title: "Cell neighborhoods and colocalization"
+description: "Read a neighborhood result and distinguish proximity from enrichment."
+---
+
+Do cells of population A tend to sit near cells of population B? Start by measuring proximity. Then ask whether it exceeds what you would expect in comparable tissue.
+
+```{=html}
+<div class="protocol-path" aria-label="How an eligible reference cell is counted">
+  <ol>
+    <li>Eligible reference cell</li>
+    <li>Distance to its closest target</li>
+    <li>Count it if the distance is within the radius</li>
+  </ol>
+</div>
+```
+
+```{=html}
+<fieldset class="protocol-demo" data-neighborhood>
+  <legend>Try a search radius</legend>
+  <p>Seven example neighbors are 8, 11, 17, 22, 25, 29, and 36 µm from one reference cell.</p>
+  <label for="demo-radius">Radius <output id="demo-radius-value" for="demo-radius">18 µm</output></label>
+  <input id="demo-radius" type="range" min="5" max="40" value="18" step="1" aria-describedby="demo-count">
+  <p id="demo-count" aria-live="polite">3 of 7 neighbors are within 18 µm.</p>
+</fieldset>
+<script src="../assets/protocols/neighborhood.js" defer></script>
+```
+
+## Define a neighborhood
+
+1. Confirm population labels and signal ownership in the original channels. Inspect representative masks and keep uncertain identities explicit.
+2. Define a reference population, a target population, and a meaningful distance in micrometers. Use actual tissue boundaries and exclusions to decide which reference cells have sufficient neighborhood coverage.
+3. For each specimen, count eligible reference cells with at least one target neighbor at that distance and divide by all eligible reference cells. This is a descriptive estimate of the cross-type nearest-neighbor distribution G(r). For multiple radii, state whether you keep a common set of eligible cells.
+
+## Read one result in Python
+
+For each specimen, use cell coordinates in µm. Here `reference` identifies eligible reference cells and `target` identifies target cells. Estimate the curve when you have both populations.
+
+~~~python
+nearest = cKDTree(xy[target]).query(xy[reference])[0]
+g = np.array([(nearest <= radius).mean() for radius in radii_um])
+~~~
+
+To run this calculation with a reviewed cell table, use `03-cell-neighborhoods.ipynb` from the [optional kit](pilot.qmd#choose-a-pilot-analysis). If you have registered anatomy, the notebook also reports distances to the assigned region’s border and center.
+
+## Decide what the result supports
+
+A common target population can be nearby even when there is no preferential association. To estimate enrichment, compare observed proximity with an explicit spatial reference that accounts for target density, tissue geometry, and spatial autocorrelation. Keep biological replicates separate and declare how you handle multiple radii and target populations. Use images and effect sizes to report spatial proximity. A claim about functional interaction requires separate evidence.

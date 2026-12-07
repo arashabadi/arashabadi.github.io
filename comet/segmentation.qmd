@@ -1,0 +1,35 @@
+---
+title: "Cell segmentation with Cellpose"
+description: "Choose segmentation channels, generate masks, and review cell boundaries in QuPath."
+---
+
+## Choose the segmentation channels
+
+Start with a nuclear stain and channels that show cell boundaries. Use a reviewed tissue mask. Reserve markers needed for your biological comparison for measurement after segmentation. If you combine several channels into one input plane, record the rule. The notebook takes their pixelwise maximum and rescales it within the tissue.
+
+~~~python
+plane = np.maximum.reduce(raw[[names.index(marker) for marker in group]])
+low, high = np.percentile(plane[tissue], [1, 99])
+plane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)
+~~~
+
+Choose a Cellpose model and record its version, channel groups, and parameters. Use the [Cellpose interface](https://cellpose.readthedocs.io/en/latest/gui.html) or run `02-segment-and-review.ipynb` from the [optional kit](pilot.qmd#choose-a-pilot-analysis). Measure markers from the original channel values.
+
+## Review the masks in QuPath
+
+1. Open the original slide. Choose **File → Import objects from file** and select the exported `cells.geojson` when using the notebook. [QuPath import command](https://qupath.readthedocs.io/en/stable/docs/reference/commands.html#import-objects-from-file)
+2. Check alignment at several landmarks. In dense and sparse tissue, look for missed cells, merged neighbors, split cells, and signal assigned to the wrong cell.
+3. When using patches, inspect the overlaps for duplicates or clipped masks. Keep stable cell IDs and the coordinates needed to map every cell back to the slide.
+
+## Scale up if needed
+
+The public [sp_segment](https://github.com/WEHI-SODA-Hub/sp_segment) workflow supports COMET, including overlapping patches, mask reconciliation, measurements, and QuPath-compatible export. Run its test profile in a compute allocation and record the workflow revision before using your slide.
+
+~~~bash
+nextflow run WEHI-SODA-Hub/sp_segment -profile test,apptainer \
+  --outdir "$HOME/sp_segment_test"
+~~~
+
+## Before quantification
+
+Save a mask review and the reasons for selecting an approach. To compare marker measurements across methods, keep track of the measurement compartment and check whether different boundaries change the result.

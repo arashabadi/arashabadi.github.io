@@ -1,0 +1,17 @@
+toc: true
+body-classes: protocol-page
+sidebar: protocols
+bread-crumbs: false
+toc-depth: 2
+code-copy: true
+code-overflow: wrap
+format:
+  html:
+    css:
+      - ../styles.css
+      - ../assets/protocols/protocols.css
+    grid:
+      sidebar-width: 230px
+      body-width: 720px
+      margin-width: 170px
+      gutter-width: 26px

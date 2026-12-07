@@ -7,6 +7,16 @@ title: "Projects"
 ## Educational Resources {.section-heading}
 
 ::: {.card .project-card}
+::: {.project-card-copy}
+### Lab protocol
+
+Reproducible computing, single-cell analysis, and COMET imaging.
+
+[Open protocols](lab/index.qmd)
+:::
+:::
+
+::: {.card .project-card}
 ::: {.project-card-media .project-card-media-contain}
 ![](images/project-patoq-book.webp){fig-alt="PATOQ book cover combining Persian heritage with bioinformatics and machine learning" loading="lazy" decoding="async"}
 :::

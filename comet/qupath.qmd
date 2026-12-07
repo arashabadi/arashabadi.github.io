@@ -1,0 +1,100 @@
+---
+title: "QuPath on Cheaha"
+code-copy: true
+---
+
+## Start HPC Desktop
+
+In Cheaha Open OnDemand, select **Interactive Apps → HPC Desktop**. Start a session and open its terminal. [UAB HPC Desktop guide](https://docs.rc.uab.edu/cheaha/open_ondemand/hpc_desktop/)
+
+## Install once with the UAB IT setup
+
+**December 7, 2026.** UAB IT recommended the HCC Conda package for the current stable QuPath (0.7.0). Cheaha’s built-in module reported 0.5.0. Verify with `QuPath --version`. [HCC QuPath package](https://anaconda.org/hcc/qupath) · [QuPath releases](https://github.com/qupath/qupath/releases/latest)
+
+```{=html}
+<div class="protocol-path" aria-label="QuPath installation and launch sequence">
+  <p><strong>Install once:</strong> <span>Miniforge</span><span class="path-arrow" aria-hidden="true">→</span><span>QuPath environment</span></p>
+  <p><strong>Each session:</strong> <span>HPC Desktop</span><span class="path-arrow" aria-hidden="true">→</span><span>QuPath icon</span></p>
+</div>
+```
+
+::: {.protocol-copy}
+~~~bash
+module load Miniforge3
+conda create -n QuPath
+conda activate QuPath
+conda install hcc::qupath
+QuPath
+~~~
+:::
+
+If activation asks for initialization, run `eval "$(conda shell.bash hook)"` and retry. If `QuPath` already exists, skip `conda create`.
+
+## Add a permanent QuPath icon
+
+After installing QuPath, copy and run this block once in the HPC Desktop terminal. It creates a launcher in `~/.local/bin` and a shortcut in the applications menu and Desktop folder.
+
+::: {.protocol-copy}
+~~~bash
+mkdir -p "$HOME/.local/bin" "${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+
+cat > "$HOME/.local/bin/qupath" <<'QUPATH'
+#!/usr/bin/env bash
+set -e
+
+if [[ -z "${SLURM_JOB_ID:-}" || -z "${DISPLAY:-}" ]]; then
+    echo "Start an allocated Cheaha HPC Desktop first." >&2
+    exit 1
+fi
+
+if ! type module >/dev/null 2>&1; then
+    for init in /etc/profile.d/lmod.sh /etc/profile.d/modules.sh \
+                /etc/profile.d/z00_lmod.sh /usr/share/lmod/lmod/init/bash; do
+        if [[ -r "$init" ]]; then
+            source "$init"
+            break
+        fi
+    done
+fi
+
+module load Miniforge3
+conda_bin="$(type -P conda)"
+conda_hook="$("$conda_bin" shell.bash hook)"
+eval "$conda_hook"
+conda activate QuPath
+exec "$CONDA_PREFIX/bin/QuPath" "$@"
+QUPATH
+
+chmod u+x "$HOME/.local/bin/qupath"
+menu="${XDG_DATA_HOME:-$HOME/.local/share}/applications/qupath.desktop"
+cat > "$menu" <<EOF
+[Desktop Entry]
+Type=Application
+Name=QuPath
+Exec="$HOME/.local/bin/qupath"
+Icon=applications-science
+Terminal=false
+Categories=Science;
+EOF
+
+desktop="$HOME/Desktop"
+if command -v xdg-user-dir >/dev/null 2>&1; then
+    desktop="$(xdg-user-dir DESKTOP)"
+fi
+if [[ -d "$desktop" && "$desktop" != "$HOME" ]]; then
+    install -m 755 "$menu" "$desktop/QuPath.desktop"
+fi
+~~~
+:::
+
+Open **QuPath** from the Desktop or applications menu in each HPC Desktop session. If XFCE prompts you, select **Allow Launching**. To see launch errors, run `"$HOME/.local/bin/qupath"` in the Desktop terminal.
+
+## Open the image and choose what to do next
+
+1. Add the OME-TIFF to a QuPath project. Confirm the image type, channel names, and physical pixel size.
+2. In **Brightness & Contrast**, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.
+3. If you import outlines, compare them with the image at several landmarks and inspect a few dense and sparse regions. [QuPath multiplex image workshop](https://qupath.github.io/workshop-intro/chapters/part3/how_do_i_handle_multichannel_images.html)
+
+Choose a [COMET protocol](index.qmd#protocols) for your next task.
+
+[napari viewer](https://napari.org/stable/getting_started/installation.html#install-python-package) · Untested on Cheaha

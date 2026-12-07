@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Download the notebook bundle and test it on one crop from your own COMET slide.">
+
+<title>COMET pilot kit – Arash Bagherabadi</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e38020ce6f1776a13ccfea354d7fcd0e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/protocols/protocols.css">
+<meta property="og:title" content="COMET pilot kit – Arash Bagherabadi">
+<meta property="og:description" content="Download the notebook bundle and test it on one crop from your own COMET slide.">
+<meta property="og:site_name" content="Arash Bagherabadi">
+<meta name="twitter:title" content="COMET pilot kit – Arash Bagherabadi">
+<meta name="twitter:description" content="Download the notebook bundle and test it on one crop from your own COMET slide.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar docked protocol-page quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <h1 class="quarto-secondary-nav-title no-breadcrumbs">COMET pilot kit</h1>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Lab protocol</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lab/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Computing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lab/reproducible-computing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reproducibility</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lab/analysis-handoff.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis handoff</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Single-cell analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">COMET</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comet/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comet/qupath.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">QuPath setup</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comet/intake.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Image preparation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comet/segmentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Segmentation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comet/colocalization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Neighborhoods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comet/regional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regional signals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comet/jobs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Slurm jobs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comet/pilot.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Pilot kit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#get-the-runnable-files" id="toc-get-the-runnable-files" class="nav-link active" data-scroll-target="#get-the-runnable-files">Download the kit</a></li>
+  <li><a href="#crop-the-image-and-inspect-the-tissue-mask" id="toc-crop-the-image-and-inspect-the-tissue-mask" class="nav-link" data-scroll-target="#crop-the-image-and-inspect-the-tissue-mask">Crop the image and inspect the tissue mask</a></li>
+  <li><a href="#choose-a-pilot-analysis" id="toc-choose-a-pilot-analysis" class="nav-link" data-scroll-target="#choose-a-pilot-analysis">Choose a pilot analysis</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://arashabadi.github.io/#person",
+      "name": "Arash Bagherabadi",
+      "alternateName": "Arash B. Abadi",
+      "url": "https://arashabadi.github.io/",
+      "image": "https://arashabadi.github.io/images/profile-professional.webp",
+      "jobTitle": "PhD Student",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Alabama at Birmingham",
+        "url": "https://www.uab.edu/"
+      },
+      "sameAs": [
+        "https://orcid.org/0000-0003-3036-5687",
+        "https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&hl=en",
+        "https://www.linkedin.com/in/arashbagherabadi",
+        "https://github.com/arashabadi",
+        "https://x.com/arash_b_abadi"
+      ],
+      "knowsAbout": [
+        "Spatial biology",
+        "Computational immunology",
+        "Single-cell bioinformatics",
+        "Machine learning",
+        "Agentic AI",
+        "Laboratory robotics",
+        "3D printing",
+        "Science education"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://arashabadi.github.io/#website",
+      "url": "https://arashabadi.github.io/",
+      "name": "Arash Bagherabadi",
+      "alternateName": "Small Worlds, Large Systems",
+      "description": "Spatial biology, computational immunology, scientific machine learning, laboratory robotics, and educational making.",
+      "inLanguage": "en",
+      "author": { "@id": "https://arashabadi.github.io/#person" }
+    }
+  ]
+}
+</script>
+<link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
+
+<header class="site-header" data-site-header="">
+  <a class="site-wordmark no-external" href="../index.html" target="_self" aria-label="Arash Bagherabadi home">Arash</a>
+  <div class="site-header-actions">
+    <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" title="Menu">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="site-menu-backdrop" data-menu-close=""></div>
+  <nav class="site-menu" id="site-menu" aria-label="Primary navigation" aria-hidden="true">
+    <button class="site-menu-close" type="button" data-menu-close="" aria-label="Close navigation" title="Close">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+    <div class="site-menu-links">
+      <a class="no-external" href="../index.html#about" target="_self">About</a>
+      <a class="no-external" href="../index.html#practice" target="_self">What I do</a>
+      <a class="no-external" href="../index.html#publications" target="_self">Publications</a>
+      <a class="no-external" href="../index.html#projects" target="_self">Projects</a>
+      <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
+      <a class="no-external" href="../blog.html" target="_self">Blog</a>
+      <a class="no-external" href="../connect.html" target="_self">Connect</a>
+    </div>
+    <div class="site-menu-social">
+      <a href="https://github.com/arashabadi" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/arashbagherabadi" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+      <a href="https://x.com/arash_b_abadi" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+    </div>
+  </nav>
+</header>
+<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../lab/index.html">Lab protocol</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../comet/index.html">COMET</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>Pilot kit</li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">COMET pilot kit</h1>
+</div>
+
+<div>
+  <div class="description">
+    Download the notebook bundle and test it on one crop from your own COMET slide.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="get-the-runnable-files" class="level2">
+<h2 data-anchor-id="get-the-runnable-files">Download the kit</h2>
+<p><a href="../assets/comet-workshop/comet-pilot-kit.zip" class="protocol-download" download="comet-pilot-kit.zip">Download the pilot kit (.zip)</a></p>
+<p>Extract the ZIP into a folder on Cheaha, such as <code>$HOME/comet-workshop</code>. Launch JupyterLab on Cheaha and open the notebooks from that folder so they find <code>settings.json</code>. Keep the OME-TIFF in its original location.</p>
+<section id="install-the-python-packages" class="level3">
+<h3 data-anchor-id="install-the-python-packages">Install the Python packages</h3>
+<p><strong><a href="../assets/comet-workshop/requirements.txt" download="requirements.txt">requirements.txt</a></strong> lists the packages the notebooks use, including <code>tifffile</code> for OME-TIFFs, Cellpose for segmentation, and <code>ipykernel</code> for Jupyter. <code>pip</code> reads this file to install them into the <code>comet-workshop</code> environment. Run the block once and change <code>WORK</code> if you used a different folder.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">WORK</span><span class="op">=</span><span class="st">"</span><span class="va">$HOME</span><span class="st">/comet-workshop"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load Miniforge3</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-n</span> comet-workshop python=3.12 pip</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate comet-workshop</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> <span class="st">"</span><span class="va">$WORK</span><span class="st">/requirements.txt"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> ipykernel install <span class="at">--user</span> <span class="at">--name</span> comet-workshop <span class="at">--display-name</span> <span class="st">"Python (COMET workshop)"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>In your Jupyter session, select <strong>Python (COMET workshop)</strong>. <a href="https://docs.rc.uab.edu/cheaha/open_ondemand/ood_jupyter_notebook/">Jupyter on Cheaha</a></p>
+</section>
+<section id="set-the-image-and-crop" class="level3">
+<h3 data-anchor-id="set-the-image-and-crop">Set the image and crop</h3>
+<p><strong><a href="../assets/comet-workshop/settings.json" download="settings.json">settings.json</a></strong> tells the notebooks which image and channels to read, which region to crop, and where to save the results. Edit these fields before opening the first notebook.</p>
+<div class="table-responsive protocol-table">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>image</code>, <code>series</code></td>
+<td>The absolute Cheaha path to your OME-TIFF. Leave <code>series</code> at <code>0</code> to read the first image series.</td>
+</tr>
+<tr class="even">
+<td><code>roi_xywh_px</code></td>
+<td>The crop’s top-left <code>x</code> and <code>y</code>, then its width and height, all in full-resolution pixels.</td>
+</tr>
+<tr class="odd">
+<td><code>read_channels</code>, <code>nuclear_channel</code></td>
+<td>The exact channel names from QuPath. Include the nuclear stain and every channel you plan to use in later steps.</td>
+</tr>
+<tr class="even">
+<td><code>tissue_geojson</code></td>
+<td>The path to your reviewed tissue outline, if you exported one. Leave <code>""</code> to use the notebook’s proposed mask.</td>
+</tr>
+<tr class="odd">
+<td><code>output_dir</code></td>
+<td>A folder for this image and crop. Relative paths start from the folder containing <code>settings.json</code>. Keep this value the same across notebooks that share the crop.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="download-the-notebooks" class="level3">
+<h3 data-anchor-id="download-the-notebooks">Download the notebooks</h3>
+<p>The ZIP includes all of these files. You can also download each one separately.</p>
+<div class="table-responsive protocol-table">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Download</th>
+<th>Input and output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../assets/comet-workshop/01-tissue-and-crop.ipynb" download="01-tissue-and-crop.ipynb"><code>01-tissue-and-crop.ipynb</code></a></td>
+<td>Reads the OME-TIFF and saves the crop and tissue mask in <code>crop.npz</code> and <code>crop.json</code>.</td>
+</tr>
+<tr class="even">
+<td><a href="../assets/comet-workshop/02-segment-and-review.ipynb" download="02-segment-and-review.ipynb"><code>02-segment-and-review.ipynb</code></a></td>
+<td>Uses the tissue crop. Saves cell measurements in <code>cells.csv</code> and QuPath outlines in <code>cells.geojson</code>.</td>
+</tr>
+<tr class="odd">
+<td><a href="../assets/comet-workshop/03-cell-neighborhoods.ipynb" download="03-cell-neighborhoods.ipynb"><code>03-cell-neighborhoods.ipynb</code></a></td>
+<td>Uses the reviewed <code>cells.csv</code> and your phenotype rules. Saves proximity by radius in <code>neighborhood.csv</code>.</td>
+</tr>
+<tr class="even">
+<td><a href="../assets/comet-workshop/04-regional-signals.ipynb" download="04-regional-signals.ipynb"><code>04-regional-signals.ipynb</code></a></td>
+<td>Uses the tissue crop. Compares two channels across tissue bins and saves <code>regional-summary.csv</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong><a href="../assets/comet-workshop/run-notebook.sbatch" download="run-notebook.sbatch">run-notebook.sbatch</a></strong> runs one notebook as a Slurm job with your <code>settings.json</code> and saves a log, progress file, and executed notebook. See <a href="../comet/jobs.html">Slurm jobs</a> for the submit command.</p>
+</section>
+</section>
+<section id="crop-the-image-and-inspect-the-tissue-mask" class="level2">
+<h2 data-anchor-id="crop-the-image-and-inspect-the-tissue-mask">Crop the image and inspect the tissue mask</h2>
+<ol type="1">
+<li>In <a href="../comet/qupath.html">QuPath</a>, confirm the channel names and record a region on your OME-TIFF. Use those names and pixel coordinates in <code>settings.json</code>. This kit reads a 128–1536 pixel crop from a planar, tiled OME-TIFF.</li>
+<li>In JupyterLab, open <strong><code>01-tissue-and-crop.ipynb</code></strong>. Select the <strong>Python (COMET workshop)</strong> kernel and choose <strong>Run → Run All Cells</strong>.</li>
+<li>Compare the nuclear image with the tissue mask in the notebook. Check dim tissue, blank areas, and bright artifacts. If needed, set <code>tissue_geojson</code> to a reviewed outline and rerun. Use <code>crop.npz</code> and <code>crop.json</code> from <code>output_dir</code> for the next notebook.</li>
+</ol>
+</section>
+<section id="choose-a-pilot-analysis" class="level2">
+<h2 data-anchor-id="choose-a-pilot-analysis">Choose a pilot analysis</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>What to open next</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Can I segment cells and measure markers?</td>
+<td>Set <code>segmentation_planes</code> and open <strong><code>02-segment-and-review.ipynb</code></strong>. Run all cells, then inspect <code>cells.geojson</code> over the original slide. <a href="../comet/segmentation.html">Cell segmentation protocol</a></td>
+</tr>
+<tr class="even">
+<td>How close are two cell populations?</td>
+<td>Start with <code>cells.csv</code> from the reviewed segmentation. Set <code>reference_gate</code>, <code>target_gate</code>, and <code>radii_um</code>, then run <strong><code>03-cell-neighborhoods.ipynb</code></strong>. <a href="../comet/colocalization.html">Cell neighborhoods protocol</a></td>
+</tr>
+<tr class="odd">
+<td>Do two marker signals occur in the same regions?</td>
+<td>Start with the reviewed tissue crop. Set <code>regional_channels</code> and run <strong><code>04-regional-signals.ipynb</code></strong>. <a href="../comet/regional.html">Regional signals protocol</a></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<footer class="site-footer">
+  <a class="site-footer-mark no-external" href="../index.html" target="_self">Arash</a>
+  <nav aria-label="Footer navigation">
+    <a class="no-external" href="../index.html#publications" target="_self">Publications</a>
+    <a class="no-external" href="../index.html#projects" target="_self">Projects</a>
+    <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
+    <a class="no-external" href="../blog.html" target="_self">Blog</a>
+    <a class="no-external" href="../connect.html" target="_self">Digital card</a>
+    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
+  </nav>
+  <p>© 2026 Arash Bagherabadi</p>
+</footer>
+
+<script>
+(function () {
+  const body = document.body;
+  const header = document.querySelector('[data-site-header]');
+  const menu = document.getElementById('site-menu');
+  const menuButton = document.querySelector('.site-menu-button');
+  const menuClosers = document.querySelectorAll('[data-menu-close]');
+
+  function setMenu(open) {
+    if (!menu || !menuButton) return;
+    body.classList.toggle('menu-open', open);
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    if (open) {
+      const firstLink = menu.querySelector('a');
+      window.setTimeout(function () { firstLink && firstLink.focus(); }, 150);
+    } else {
+      menuButton.focus({ preventScroll: true });
+    }
+  }
+
+  menuButton && menuButton.addEventListener('click', function () {
+    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
+  menuClosers.forEach(function (closer) {
+    closer.addEventListener('click', function () { setMenu(false); });
+  });
+  menu && menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setMenu(false); });
+  });
+
+  window.addEventListener('scroll', function () {
+    header && header.classList.toggle('is-scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      setMenu(false);
+      const dialog = document.getElementById('save-contact-dialog');
+      if (dialog && dialog.open) dialog.close();
+    }
+  });
+
+  const dialog = document.getElementById('save-contact-dialog');
+  if (dialog) {
+    let promptScrollY = window.scrollY;
+    dialog.querySelectorAll('[data-dialog-close]').forEach(function (button) {
+      button.addEventListener('click', function () { dialog.close(); });
+    });
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+      window.scrollTo(0, promptScrollY);
+    });
+
+    const mobileLike = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 900;
+    const forcePrompt = new URLSearchParams(window.location.search).get('prompt') === '1';
+    if (mobileLike && (forcePrompt || !window.sessionStorage.getItem('arash-contact-prompt-seen'))) {
+      if (!forcePrompt) window.sessionStorage.setItem('arash-contact-prompt-seen', 'true');
+      window.setTimeout(function () {
+        promptScrollY = window.scrollY;
+        dialog.showModal();
+        const saveAction = dialog.querySelector('.dark-action');
+        saveAction && saveAction.focus({ preventScroll: true });
+      }, 550);
+    }
+  }
+
+})();
+</script>
+<script type="module">
+  if (document.querySelector('[data-hero-cells]')) {
+    import('./assets/hero-cells.js?v=20260812-volume-3');
+  }
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/arashabadi\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
