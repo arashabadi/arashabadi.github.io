@@ -1,0 +1,2 @@
+sample,run_backsub,run_cellpose,tiff,nuclear_channel,membrane_channels
+slide01,false,true,/absolute/path/to/corrected_slide.ome.tiff,DAPI,BoundaryA:BoundaryB

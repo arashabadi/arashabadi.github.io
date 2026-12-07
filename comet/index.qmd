@@ -21,7 +21,7 @@ Use QuPath to inspect the image, confirm the channels and pixel size, and review
 
 ### Optional pilot kit
 
-[Download the pilot kit and try it on one crop](pilot.qmd). The kit includes four Python notebooks, two setup files, and a Slurm job script.
+[Download the pilot kit and try it on one crop](pilot.qmd). The kit includes four Python notebooks, setup files, and Cheaha job templates.
 
 ## Workflows and packages
 

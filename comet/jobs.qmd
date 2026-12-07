@@ -14,13 +14,13 @@ module load Miniforge3
 conda activate comet-workshop
 WORK="$HOME/comet-workshop"
 
-sbatch --chdir="$WORK" "$WORK/run-notebook.sbatch" \
+sbatch --partition=short --chdir="$WORK" "$WORK/run-notebook.sbatch" \
   "$WORK/01-tissue-and-crop.ipynb" "$WORK/settings.json" "$CONDA_PREFIX/bin/python"
 
 squeue --me
 ~~~
 
-For CUDA segmentation, choose a GPU partition you can access, request a GPU with `--gres=gpu:1`, and set `use_gpu` to `true` in `settings.json`. [UAB Slurm guide](https://docs.rc.uab.edu/cheaha/slurm/slurm_tutorial/)
+To run Cellpose, use the [region job template](segmentation.qmd#submit-a-region-job-on-cheaha) after preparing the crop. For tiled Nextflow processing, use the [whole-slide job template](segmentation.qmd#segment-a-whole-slide). [UAB Slurm guide](https://docs.rc.uab.edu/cheaha/slurm/slurm_tutorial/)
 
 ## Check the result
 

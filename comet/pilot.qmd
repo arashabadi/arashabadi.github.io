@@ -56,6 +56,8 @@ The ZIP includes all of these files. You can also download each one separately.
 
 **[run-notebook.sbatch](../assets/comet-workshop/run-notebook.sbatch){download="run-notebook.sbatch"}** runs one notebook as a Slurm job with your `settings.json` and saves a log, progress file, and executed notebook. See [Slurm jobs](jobs.qmd) for the submit command.
 
+The bundle also includes [`segment-roi.sbatch`](../assets/comet-workshop/segment-roi.sbatch){download="segment-roi.sbatch"} for Cellpose on a prepared crop. For whole slides, it includes [`segment-slide.sbatch`](../assets/comet-workshop/segment-slide.sbatch){download="segment-slide.sbatch"}, [`sp-segment-local.config`](../assets/comet-workshop/sp-segment-local.config){download="sp-segment-local.config"}, and [`sp-segment-samples.csv`](../assets/comet-workshop/sp-segment-samples.csv){download="sp-segment-samples.csv"}. [Segmentation job instructions](segmentation.qmd#submit-a-region-job-on-cheaha)
+
 ## Crop the image and inspect the tissue mask
 
 1. In [QuPath](qupath.qmd), confirm the channel names and record a region on your OME-TIFF. Use those names and pixel coordinates in `settings.json`. This kit reads a 128–1536 pixel crop from a planar, tiled OME-TIFF.

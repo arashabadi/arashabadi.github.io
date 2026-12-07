@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Check the metadata and background of a multiplex fluorescence image before analyzing it.">
+<meta name="description" content="Check channels and calibration, review background, and create a tissue crop before segmentation.">
 
-<title>Image intake and background correction – Arash Bagherabadi</title>
+<title>Image preparation for COMET – Arash Bagherabadi</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -107,11 +107,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
-<meta property="og:title" content="Image intake and background correction – Arash Bagherabadi">
-<meta property="og:description" content="Check the metadata and background of a multiplex fluorescence image before analyzing it.">
+<meta property="og:title" content="Image preparation for COMET – Arash Bagherabadi">
+<meta property="og:description" content="Check channels and calibration, review background, and create a tissue crop before segmentation.">
 <meta property="og:site_name" content="Arash Bagherabadi">
-<meta name="twitter:title" content="Image intake and background correction – Arash Bagherabadi">
-<meta name="twitter:description" content="Check the metadata and background of a multiplex fluorescence image before analyzing it.">
+<meta name="twitter:title" content="Image preparation for COMET – Arash Bagherabadi">
+<meta name="twitter:description" content="Check channels and calibration, review background, and create a tissue crop before segmentation.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -124,7 +124,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <h1 class="quarto-secondary-nav-title no-breadcrumbs">Image intake and background correction</h1>
+        <h1 class="quarto-secondary-nav-title no-breadcrumbs">Image preparation for COMET</h1>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -253,10 +253,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#identify-the-image-you-have" id="toc-identify-the-image-you-have" class="nav-link active" data-scroll-target="#identify-the-image-you-have">Identify the image you have</a></li>
-  <li><a href="#decide-whether-to-subtract-background" id="toc-decide-whether-to-subtract-background" class="nav-link" data-scroll-target="#decide-whether-to-subtract-background">Decide whether to subtract background</a></li>
-  <li><a href="#before-analysis" id="toc-before-analysis" class="nav-link" data-scroll-target="#before-analysis">Before analysis</a></li>
+  <li><a href="#prepare-the-image-for-segmentation" id="toc-prepare-the-image-for-segmentation" class="nav-link active" data-scroll-target="#prepare-the-image-for-segmentation">Prepare the image for segmentation</a></li>
+  <li><a href="#use-fiji-and-qupath-together" id="toc-use-fiji-and-qupath-together" class="nav-link" data-scroll-target="#use-fiji-and-qupath-together">Use Fiji and QuPath together</a></li>
   <li><a href="#define-usable-tissue" id="toc-define-usable-tissue" class="nav-link" data-scroll-target="#define-usable-tissue">Define usable tissue</a></li>
+  <li><a href="#prepare-a-cropped-region" id="toc-prepare-a-cropped-region" class="nav-link" data-scroll-target="#prepare-a-cropped-region">Prepare a cropped region</a></li>
   </ul>
 </nav>
     </div>
@@ -340,16 +340,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </nav>
 </header>
-<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../lab/index.html">Lab protocol</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../comet/index.html">COMET</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>Image intake and background correction</li></ol></nav>
+<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../lab/index.html">Lab protocol</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../comet/index.html">COMET</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>Image preparation for COMET</li></ol></nav>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Image intake and background correction</h1>
+<h1 class="title d-none d-lg-block">Image preparation for COMET</h1>
 </div>
 
 <div>
   <div class="description">
-    Check the metadata and background of a multiplex fluorescence image before analyzing it.
+    Check channels and calibration, review background, and create a tissue crop before segmentation.
   </div>
 </div>
 
@@ -366,44 +366,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="identify-the-image-you-have" class="level2">
-<h2 data-anchor-id="identify-the-image-you-have">Identify the image you have</h2>
-<p>Keep the original export read-only. Check whether it is raw, already background-corrected, or a display export. Use the analysis-grade OME-TIFF when available. Open it in <a href="../comet/qupath.html">QuPath</a> and record the channel names and order, image dimensions, and physical pixel size. Confirm that annotations and other derived files refer to the same image and coordinate system.</p>
-<div class="protocol-flow" aria-label="Image intake workflow">
-<div>
-<p><strong>Source image</strong></p>
-<p>Identify the export and preserve the original.</p>
-</div>
-<div>
-<p><strong>Metadata</strong></p>
-<p>Confirm channels and physical pixel size.</p>
-</div>
-<div>
-<p><strong>Background</strong></p>
-<p>Compare the same fields before and after correction.</p>
-</div>
-</div>
-</section>
-<section id="decide-whether-to-subtract-background" class="level2">
-<h2 data-anchor-id="decide-whether-to-subtract-background">Decide whether to subtract background</h2>
+<section id="prepare-the-image-for-segmentation" class="level2">
+<h2 data-anchor-id="prepare-the-image-for-segmentation">Prepare the image for segmentation</h2>
 <ol type="1">
-<li>Check the export history. If correction was already applied, inspect its outputs and parameters.</li>
-<li>For a raw COMET export, check the channel and metadata requirements for the <a href="https://github.com/WEHI-SODA-Hub/comet-background-subtraction">COMET background subtraction Nextflow workflow</a>. Save its output as a separate file.</li>
-<li>Compare representative tissue and background fields at the same display range. Check that unwanted fluorescence is reduced and that specific signal and localization remain credible. Review dim signal, saturated pixels, and visibly misregistered regions.</li>
-<li>If you intend to use the integrated background step in <a href="https://github.com/WEHI-SODA-Hub/sp_segment">sp_segment</a>, check that the proposed inputs and settings agree with the earlier correction history.</li>
+<li><strong>Open the analysis-grade OME-TIFF in <a href="../comet/qupath.html">QuPath</a>.</strong> Keep the original file and record the analysis file separately. Confirm the correct series, image width and height, pixel size in µm, and exact channel names. The region notebook reads a planar <code>CYX</code> OME-TIFF at native resolution. If a name was edited only in the viewer, use the name stored in OME metadata in the settings file.</li>
+<li><strong>Review registration.</strong> Toggle the nuclear and boundary channels at the same landmarks, in several areas of the image. Check for channel shifts, distorted tissue, saturation, and missing or duplicate channel names. If you correct registration or export at another resolution, save a new image and draw annotations on that version.</li>
+<li><strong>Decide if background subtraction is needed.</strong> Check the export history before running a correction. When using a raw COMET export with matching background acquisitions and metadata, use the <a href="https://github.com/WEHI-SODA-Hub/comet-background-subtraction">WEHI background subtraction workflow</a> or the integrated option in <a href="https://github.com/WEHI-SODA-Hub/sp_segment"><code>sp_segment</code></a>. Save the corrected image separately. Compare the same fields at the same display range, including blank slide, dim signal, and bright structures. Use the chosen image for segmentation and measurements. For an already-corrected TIFF, set <code>run_backsub=false</code> in the whole-slide sample sheet.</li>
 </ol>
+<p>Keep the OME-TIFF path, series, channel list, pixel size, and any correction settings with the run.</p>
 </section>
-<section id="before-analysis" class="level2">
-<h2 data-anchor-id="before-analysis">Before analysis</h2>
-<p>Record which file is the analysis input and how it was derived. If channel or pixel-size metadata are uncertain, resolve them before making intensity or distance comparisons.</p>
+<section id="use-fiji-and-qupath-together" class="level2">
+<h2 data-anchor-id="use-fiji-and-qupath-together">Use Fiji and QuPath together</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>QuPath</strong></td>
+<td>Browse the full slide, select regions in slide coordinates, outline tissue, and review the segmentation overlay.</td>
+</tr>
+<tr class="even">
+<td><strong>Fiji / ImageJ</strong></td>
+<td>Inspect individual channels, line profiles, and local background on a small region. Use Bio-Formats to open a microscopy file or export a derived OME-TIFF.</td>
+</tr>
+<tr class="odd">
+<td><strong>Python / Cellpose</strong></td>
+<td>Read the selected region and tissue mask, generate candidate cell masks, and measure the chosen marker channels.</td>
+</tr>
+</tbody>
+</table>
+<p>To inspect the same pixels in ImageJ, select a small annotation in QuPath and choose <strong>Extensions → ImageJ → Send region to ImageJ</strong>. QuPath opens its embedded ImageJ. Set downsample to <code>1</code> in pixel units for native resolution and use the untransformed channels for intensity work. In ImageJ, <strong>Image → Properties</strong> shows the pixel size and the crop origin. With this handoff, <strong>Plugins → Send ROI to QuPath</strong> returns the active ROI to the original slide using the recorded origin and scale. <a href="https://qupath.readthedocs.io/en/stable/docs/advanced/imagej.html">QuPath–ImageJ exchange</a></p>
+<p>In standalone Fiji, use <strong>Bio-Formats Importer</strong> for inspection and <strong>Bio-Formats Exporter</strong> if you need a derived OME-TIFF. Reopen the exported file in QuPath and verify channel names, axes, calibration, and alignment. A crop opened as a separate file has its own coordinate system. Use that file to review its masks, or carry its original origin and scaling when returning shapes to the parent slide. <a href="https://docs.openmicroscopy.org/bio-formats/latest/users/imagej/features.html">Bio-Formats in Fiji</a></p>
 </section>
 <section id="define-usable-tissue" class="level2">
 <h2 data-anchor-id="define-usable-tissue">Define usable tissue</h2>
-<p>In QuPath, outline the tissue and exclude holes, blank slide, and folds. Export the tissue annotations as GeoJSON in original-image coordinates. Use the outline to limit segmentation or regional measurements to the observed tissue.</p>
-<p>For a quick threshold-based mask, smooth the nuclear channel and threshold it. Here <code>sy</code> and <code>sx</code> are the pixel sizes in µm, and the Gaussian scale is 2 µm.</p>
+<p>Draw a tissue annotation on the analysis image. Exclude blank slide, folds, bright artifacts, and holes. Export only the tissue polygons as a GeoJSON FeatureCollection. Keep a rectangular crop annotation separate; it serves to pick the image region. QuPath exports geometry in full-resolution pixels measured from the image’s top-left corner. <a href="https://qupath.readthedocs.io/en/stable/docs/advanced/exporting_annotations.html">Exporting annotations</a></p>
+<p>The crop notebook can propose a tissue mask when you leave <code>tissue_geojson</code> empty. It smooths the nuclear channel at a 2 µm scale and thresholds it. Compare the proposal with the input before using it, especially in dim or sparsely populated tissue.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>smooth <span class="op">=</span> ndi.gaussian_filter(nuclear.astype(np.float32), sigma<span class="op">=</span>(<span class="dv">2</span> <span class="op">/</span> sy, <span class="dv">2</span> <span class="op">/</span> sx))</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>tissue <span class="op">=</span> smooth <span class="op">&gt;</span> threshold_otsu(smooth)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Compare the mask with the original image. Inspect dim tissue, blank slide, and bright debris. Use a reviewed outline when the threshold misses tissue or includes artifacts. The <a href="../comet/pilot.html#crop-the-image-and-inspect-the-tissue-mask">optional crop notebook</a> accepts either a QuPath outline or a threshold-based mask.</p>
+<p>Here <code>sy</code> and <code>sx</code> are pixel sizes in µm. If the proposal misses tissue or includes artifacts, provide a reviewed outline and rerun.</p>
+</section>
+<section id="prepare-a-cropped-region" class="level2">
+<h2 data-anchor-id="prepare-a-cropped-region">Prepare a cropped region</h2>
+<ol type="1">
+<li>In QuPath, choose a rectangle containing the cells you want to measure. Use <strong>Objects → Annotations → Specify annotation</strong> to set exact coordinates when needed. Write the top-left <code>x</code> and <code>y</code>, width, and height into <code>roi_xywh_px</code> in <a href="../assets/comet-workshop/settings.json" download="settings.json"><code>settings.json</code></a>. Use full-resolution pixels and a width and height of 128–1536 pixels. <a href="https://qupath.readthedocs.io/en/stable/docs/starting/annotating.html">Specifying an annotation</a></li>
+<li>Fill in <code>image</code>, <code>series</code>, <code>read_channels</code>, <code>nuclear_channel</code>, and <code>output_dir</code>. Include every channel needed for masking or quantification. Point <code>tissue_geojson</code> to the outline from the same image, or leave it empty to inspect a proposed mask. Use a separate output folder for each image and crop. <a href="../comet/pilot.html#set-the-image-and-crop">Settings field guide</a></li>
+<li>Install the <a href="../comet/pilot.html#install-the-python-packages">kit’s Python environment</a>. In a Cheaha JupyterLab allocation, open <a href="../assets/comet-workshop/01-tissue-and-crop.ipynb" download="01-tissue-and-crop.ipynb"><code>01-tissue-and-crop.ipynb</code></a> next to your settings. Select <strong>Python (COMET workshop)</strong> and choose <strong>Run → Run All Cells</strong>.</li>
+<li>Inspect the side-by-side image and mask. Keep <code>crop.npz</code> and <code>crop.json</code> together in <code>output_dir</code>. Once usable tissue looks right, <a href="../comet/segmentation.html#submit-a-region-job-on-cheaha">submit segmentation</a>.</li>
+</ol>
 
 
 </section>

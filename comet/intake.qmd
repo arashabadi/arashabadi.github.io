@@ -1,50 +1,44 @@
 ---
-title: "Image intake and background correction"
-description: "Check the metadata and background of a multiplex fluorescence image before analyzing it."
+title: "Image preparation for COMET"
+description: "Check channels and calibration, review background, and create a tissue crop before segmentation."
 ---
 
-## Identify the image you have
+## Prepare the image for segmentation
 
-Keep the original export read-only. Check whether it is raw, already background-corrected, or a display export. Use the analysis-grade OME-TIFF when available. Open it in [QuPath](qupath.qmd) and record the channel names and order, image dimensions, and physical pixel size. Confirm that annotations and other derived files refer to the same image and coordinate system.
+1. **Open the analysis-grade OME-TIFF in [QuPath](qupath.qmd).** Keep the original file and record the analysis file separately. Confirm the correct series, image width and height, pixel size in µm, and exact channel names. The region notebook reads a planar `CYX` OME-TIFF at native resolution. If a name was edited only in the viewer, use the name stored in OME metadata in the settings file.
+2. **Review registration.** Toggle the nuclear and boundary channels at the same landmarks, in several areas of the image. Check for channel shifts, distorted tissue, saturation, and missing or duplicate channel names. If you correct registration or export at another resolution, save a new image and draw annotations on that version.
+3. **Decide if background subtraction is needed.** Check the export history before running a correction. When using a raw COMET export with matching background acquisitions and metadata, use the [WEHI background subtraction workflow](https://github.com/WEHI-SODA-Hub/comet-background-subtraction) or the integrated option in [`sp_segment`](https://github.com/WEHI-SODA-Hub/sp_segment). Save the corrected image separately. Compare the same fields at the same display range, including blank slide, dim signal, and bright structures. Use the chosen image for segmentation and measurements. For an already-corrected TIFF, set `run_backsub=false` in the whole-slide sample sheet.
 
-::: {.protocol-flow aria-label="Image intake workflow"}
-::: {}
-**Source image**
+Keep the OME-TIFF path, series, channel list, pixel size, and any correction settings with the run.
 
-Identify the export and preserve the original.
-:::
-::: {}
-**Metadata**
+## Use Fiji and QuPath together
 
-Confirm channels and physical pixel size.
-:::
-::: {}
-**Background**
+| Tool | Use it for |
+|---|---|
+| **QuPath** | Browse the full slide, select regions in slide coordinates, outline tissue, and review the segmentation overlay. |
+| **Fiji / ImageJ** | Inspect individual channels, line profiles, and local background on a small region. Use Bio-Formats to open a microscopy file or export a derived OME-TIFF. |
+| **Python / Cellpose** | Read the selected region and tissue mask, generate candidate cell masks, and measure the chosen marker channels. |
 
-Compare the same fields before and after correction.
-:::
-:::
+To inspect the same pixels in ImageJ, select a small annotation in QuPath and choose **Extensions → ImageJ → Send region to ImageJ**. QuPath opens its embedded ImageJ. Set downsample to `1` in pixel units for native resolution and use the untransformed channels for intensity work. In ImageJ, **Image → Properties** shows the pixel size and the crop origin. With this handoff, **Plugins → Send ROI to QuPath** returns the active ROI to the original slide using the recorded origin and scale. [QuPath–ImageJ exchange](https://qupath.readthedocs.io/en/stable/docs/advanced/imagej.html)
 
-## Decide whether to subtract background
-
-1. Check the export history. If correction was already applied, inspect its outputs and parameters.
-2. For a raw COMET export, check the channel and metadata requirements for the [COMET background subtraction Nextflow workflow](https://github.com/WEHI-SODA-Hub/comet-background-subtraction). Save its output as a separate file.
-3. Compare representative tissue and background fields at the same display range. Check that unwanted fluorescence is reduced and that specific signal and localization remain credible. Review dim signal, saturated pixels, and visibly misregistered regions.
-4. If you intend to use the integrated background step in [sp_segment](https://github.com/WEHI-SODA-Hub/sp_segment), check that the proposed inputs and settings agree with the earlier correction history.
-
-## Before analysis
-
-Record which file is the analysis input and how it was derived. If channel or pixel-size metadata are uncertain, resolve them before making intensity or distance comparisons.
+In standalone Fiji, use **Bio-Formats Importer** for inspection and **Bio-Formats Exporter** if you need a derived OME-TIFF. Reopen the exported file in QuPath and verify channel names, axes, calibration, and alignment. A crop opened as a separate file has its own coordinate system. Use that file to review its masks, or carry its original origin and scaling when returning shapes to the parent slide. [Bio-Formats in Fiji](https://docs.openmicroscopy.org/bio-formats/latest/users/imagej/features.html)
 
 ## Define usable tissue
 
-In QuPath, outline the tissue and exclude holes, blank slide, and folds. Export the tissue annotations as GeoJSON in original-image coordinates. Use the outline to limit segmentation or regional measurements to the observed tissue.
+Draw a tissue annotation on the analysis image. Exclude blank slide, folds, bright artifacts, and holes. Export only the tissue polygons as a GeoJSON FeatureCollection. Keep a rectangular crop annotation separate; it serves to pick the image region. QuPath exports geometry in full-resolution pixels measured from the image’s top-left corner. [Exporting annotations](https://qupath.readthedocs.io/en/stable/docs/advanced/exporting_annotations.html)
 
-For a quick threshold-based mask, smooth the nuclear channel and threshold it. Here `sy` and `sx` are the pixel sizes in µm, and the Gaussian scale is 2 µm.
+The crop notebook can propose a tissue mask when you leave `tissue_geojson` empty. It smooths the nuclear channel at a 2 µm scale and thresholds it. Compare the proposal with the input before using it, especially in dim or sparsely populated tissue.
 
 ~~~python
 smooth = ndi.gaussian_filter(nuclear.astype(np.float32), sigma=(2 / sy, 2 / sx))
 tissue = smooth > threshold_otsu(smooth)
 ~~~
 
-Compare the mask with the original image. Inspect dim tissue, blank slide, and bright debris. Use a reviewed outline when the threshold misses tissue or includes artifacts. The [optional crop notebook](pilot.qmd#crop-the-image-and-inspect-the-tissue-mask) accepts either a QuPath outline or a threshold-based mask.
+Here `sy` and `sx` are pixel sizes in µm. If the proposal misses tissue or includes artifacts, provide a reviewed outline and rerun.
+
+## Prepare a cropped region
+
+1. In QuPath, choose a rectangle containing the cells you want to measure. Use **Objects → Annotations → Specify annotation** to set exact coordinates when needed. Write the top-left `x` and `y`, width, and height into `roi_xywh_px` in [`settings.json`](../assets/comet-workshop/settings.json){download="settings.json"}. Use full-resolution pixels and a width and height of 128–1536 pixels. [Specifying an annotation](https://qupath.readthedocs.io/en/stable/docs/starting/annotating.html)
+2. Fill in `image`, `series`, `read_channels`, `nuclear_channel`, and `output_dir`. Include every channel needed for masking or quantification. Point `tissue_geojson` to the outline from the same image, or leave it empty to inspect a proposed mask. Use a separate output folder for each image and crop. [Settings field guide](pilot.qmd#set-the-image-and-crop)
+3. Install the [kit’s Python environment](pilot.qmd#install-the-python-packages). In a Cheaha JupyterLab allocation, open [`01-tissue-and-crop.ipynb`](../assets/comet-workshop/01-tissue-and-crop.ipynb){download="01-tissue-and-crop.ipynb"} next to your settings. Select **Python (COMET workshop)** and choose **Run → Run All Cells**.
+4. Inspect the side-by-side image and mask. Keep `crop.npz` and `crop.json` together in `output_dir`. Once usable tissue looks right, [submit segmentation](segmentation.qmd#submit-a-region-job-on-cheaha).

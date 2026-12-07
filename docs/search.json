@@ -84,11 +84,44 @@
     "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\n\n\n\n\n\n\n\n\n\n\n  \n    \n      \n        \n\n        \n          B cells\n          CD4 T cells\n          CD8 T cells\n          Tregs\n          Macrophages\n          Dendritic cells\n        \n\n      \n\n      \n        ArashBagherabadi (Arash B. Abadi)\n        Computational Immunology. Spatial Biology\n        \n          \n            Connect\n            \n          \n          \n            About\n            \n          \n          \n            Publications\n            \n          \n          \n            Projects\n            \n          \n        \n      \n\n      \n      \n        \n      \n    \n  \n\n  \n    \n      \n        \n      \n\n      \n        Small Worlds, Large Systems\n        I am a PhD student at UAB studying immune biology with spatial and computational methods, especially where the work can inform vaccines and immunotherapy.\n      \n    \n  \n\n  \n    \n      \n        \n          What I do\n          I study, compute, build, and explore.\n        \n      \n\n      \n        \n          01\n          Study immune systems\n          Resident-memory B cells and iBALT in influenza, plus regulatory T-cell metabolism in cancer and obesity.\n        \n        \n          02\n          Compute across scales\n          Single-cell and spatial biology, including Xenium, supported by reproducible bioinformatics, machine learning, and agentic AI.\n        \n        \n          03\n          Build and communicate\n          Lab robotics, 3D printing, educational tools, scientific writing, and visual design.\n        \n        \n          04\n          Life beyond the lab\n          Running, time in nature, pickleball, miniature art, mathematics, and hands-on experiments.\n        \n      \n    \n  \n\n  \n    \n      \n        \n          Publications\n          Selected work.\n        \n        View all publications \n      \n\n      \n        \n          \n            Clinical Epigenetics · 2025\n            DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics\n          \n          \n        \n        \n          \n            Genes · 2022\n            Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis\n          \n          \n        \n      \n    \n  \n\n  \n    \n      \n        \n          Selected projects\n          Ideas made tangible.\n        \n        View all projects \n      \n\n      \n        \n          Education\n          \n            Lab protocol\n            Reproducible computing, single-cell analysis, and COMET imaging.\n          \n          Open protocols\n        \n        \n          Education\n          \n            PATOQ Book\n            A Quarto-based learning resource that curates practical material across bioinformatics, data science, and machine learning.\n          \n          Open book \n        \n        \n          Interactive app\n          \n            CellRank 2 Learning Lab\n            An interactive app for learning how neighborhood graphs become directional transitions, macrostates, and fate probabilities.\n          \n          Launch app \n        \n        \n          Interactive anatomy\n          \n            Mouse Lung Explorer\n            Explore a 3D mouse lung reference and position a section plane in the fast online preview. The full-resolution viewer adds detailed 2D sections and figure or movie exports. Measured anatomy and schematic airspaces are clearly distinguished.\n          \n          Explore interactive Lite \n        \n      \n    \n  \n\n  \n    \n      \n        Digital card\n        Contact, profiles, and a digital card.\n        \n          \n            Open contact card\n            \n          \n          \n            GitHub\n            \n          \n          \n            LinkedIn"
   },
   {
+    "objectID": "comet/segmentation.html",
+    "href": "comet/segmentation.html",
+    "title": "Cell segmentation with Cellpose",
+    "section": "",
+    "text": "Cellpose turns a nuclear stain and boundary stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use the whole-slide workflow for tiled processing and reconciliation of overlapping masks.",
+    "crumbs": [
+      "COMET",
+      "Segmentation"
+    ]
+  },
+  {
+    "objectID": "comet/segmentation.html#prepare-the-inputs",
+    "href": "comet/segmentation.html#prepare-the-inputs",
+    "title": "Cell segmentation with Cellpose",
+    "section": "Prepare the inputs",
+    "text": "Prepare the inputs\nComplete image preparation first. Verify the OME-TIFF series, exact channel names, pixel size, and background correction history. Check channel alignment and identify usable tissue in QuPath. Fiji and QuPath explains how to inspect or process a region in Fiji and keep the coordinates aligned.\nFor a selected region, follow prepare a cropped region. Run 01-tissue-and-crop.ipynb and review the tissue mask before submitting segmentation. It saves crop.npz (image pixels and tissue mask) and crop.json (image path, crop location, channels, and pixel size) in output_dir.",
+    "crumbs": [
+      "COMET",
+      "Segmentation"
+    ]
+  },
+  {
     "objectID": "comet/segmentation.html#choose-the-segmentation-channels",
     "href": "comet/segmentation.html#choose-the-segmentation-channels",
     "title": "Cell segmentation with Cellpose",
     "section": "Choose the segmentation channels",
-    "text": "Choose the segmentation channels\nStart with a nuclear stain and channels that show cell boundaries. Use a reviewed tissue mask. Reserve markers needed for your biological comparison for measurement after segmentation. If you combine several channels into one input plane, record the rule. The notebook takes their pixelwise maximum and rescales it within the tissue.\nplane = np.maximum.reduce(raw[[names.index(marker) for marker in group]])\nlow, high = np.percentile(plane[tissue], [1, 99])\nplane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)\nChoose a Cellpose model and record its version, channel groups, and parameters. Use the Cellpose interface or run 02-segment-and-review.ipynb from the optional kit. Measure markers from the original channel values.",
+    "text": "Choose the segmentation channels\nOpen the same settings.json used for the crop. Keep image, series, roi_xywh_px, read_channels, tissue_geojson, and output_dir matched to that crop. If you change the source image, channels read, crop, or tissue outline, create the crop again.\n\n\n\n\n\n\n\nSetting\nWhat to enter\n\n\n\n\nsegmentation_planes\nOne to three groups of exact channel names from read_channels. Use a nuclear stain in one group and boundary stains in another.\n\n\ncellpose_model\nStart with the kit’s cpsam_v2. Record the model and package version with the run.\n\n\nnuclear_expansion_um\nKeep 0 for direct segmentation. For expanded nuclei, use only the nuclear stain as input and choose a distance in µm in a separate run.\n\n\nuse_gpu, batch_size\nUse false for the CPU job and true for the GPU job. If GPU memory is tight, try batch size 2 or 1.\n\n\n\nFor example, [[\"DAPI\"], [\"BoundaryA\", \"BoundaryB\"]] creates two planes: DAPI and the maximum of the two boundary channels at each pixel. Replace the example names with those in your file. Keep markers you plan to compare out of the segmentation input and include them in read_channels for measurement.\nThe notebook scales each input plane between its 1st and 99th percentiles within tissue. It measures marker intensity from the source crop, using the values before this scaling.\nplane = np.maximum.reduce(raw[[names.index(marker) for marker in group]])\nlow, high = np.percentile(plane[tissue], [1, 99])\nplane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)",
+    "crumbs": [
+      "COMET",
+      "Segmentation"
+    ]
+  },
+  {
+    "objectID": "comet/segmentation.html#submit-a-region-job-on-cheaha",
+    "href": "comet/segmentation.html#submit-a-region-job-on-cheaha",
+    "title": "Cell segmentation with Cellpose",
+    "section": "Submit a region job on Cheaha",
+    "text": "Submit a region job on Cheaha\nDownload segment-roi.sbatch or download the complete kit. Keep the job script, 02-segment-and-review.ipynb, and run-notebook.sbatch together. Install the kit’s Python environment once.\nFrom a Cheaha login terminal, set WORK to the folder containing the extracted files. The job needs your settings.json and the Python executable from comet-workshop. It reads the two files produced by the crop notebook. Use the CPU command with \"use_gpu\": false.\nmodule load Miniforge3\nconda activate comet-workshop\nWORK=\"$HOME/comet-workshop\"\n\nsbatch --chdir=\"$WORK\" \"$WORK/segment-roi.sbatch\" \\\n  \"$WORK/settings.json\" \"$CONDA_PREFIX/bin/python\"\nFor CUDA segmentation, set \"use_gpu\": true and use the GPU command. This example requests one A100 on Cheaha. The notebook checks that PyTorch can execute a CUDA operation. Cheaha GPU documentation\nsbatch --partition=amperenodes --gres=gpu:1 --chdir=\"$WORK\" \\\n  \"$WORK/segment-roi.sbatch\" \"$WORK/settings.json\" \"$CONDA_PREFIX/bin/python\"\nCopy the job ID printed by sbatch. Use squeue --me to see queued and running jobs. Open comet-segment-&lt;job-id&gt;.log in WORK to see messages and the attempt folder. progress.json records status and executed.ipynb preserves the notebook output and any traceback. If the first run cannot download model weights, initialize the model in an allocation with network access or use an existing checkpoint path in cellpose_model. Slurm logs and status",
     "crumbs": [
       "COMET",
       "Segmentation"
@@ -99,29 +132,18 @@
     "href": "comet/segmentation.html#review-the-masks-in-qupath",
     "title": "Cell segmentation with Cellpose",
     "section": "Review the masks in QuPath",
-    "text": "Review the masks in QuPath\n\nOpen the original slide. Choose File → Import objects from file and select the exported cells.geojson when using the notebook. QuPath import command\nCheck alignment at several landmarks. In dense and sparse tissue, look for missed cells, merged neighbors, split cells, and signal assigned to the wrong cell.\nWhen using patches, inspect the overlaps for duplicates or clipped masks. Keep stable cell IDs and the coordinates needed to map every cell back to the slide.",
+    "text": "Review the masks in QuPath\n\n\n\n\n\n\n\nFile in output_dir\nUse\n\n\n\n\ncells.geojson\nCell outlines in the full-resolution coordinate system of the input image.\n\n\ncells.csv\nOne row per accepted mask with a centroid, area in µm², and mean intensity for each channel read.\n\n\nsegmentation.json\nModel, channels, package versions, and counts of predicted and accepted masks.\n\n\n\n\nOpen the same image series you used for the crop. Choose File → Import objects from file and select cells.geojson. QuPath import command\nCheck alignment at several landmarks. Compare the outlines with the nuclear and boundary channels in dense, sparse, dim, and bright tissue. Look for missed cells, merged neighbors, fragments, and background objects.\nCheck which cell owns the marker signal before assigning cell types. This run excludes masks that touch the crop edge or cross the tissue mask. Save the reviewed regions and decisions with the parameters so you can repeat the check.",
     "crumbs": [
       "COMET",
       "Segmentation"
     ]
   },
   {
-    "objectID": "comet/segmentation.html#scale-up-if-needed",
-    "href": "comet/segmentation.html#scale-up-if-needed",
+    "objectID": "comet/segmentation.html#segment-a-whole-slide",
+    "href": "comet/segmentation.html#segment-a-whole-slide",
     "title": "Cell segmentation with Cellpose",
-    "section": "Scale up if needed",
-    "text": "Scale up if needed\nThe public sp_segment workflow supports COMET, including overlapping patches, mask reconciliation, measurements, and QuPath-compatible export. Run its test profile in a compute allocation and record the workflow revision before using your slide.\nnextflow run WEHI-SODA-Hub/sp_segment -profile test,apptainer \\\n  --outdir \"$HOME/sp_segment_test\"",
-    "crumbs": [
-      "COMET",
-      "Segmentation"
-    ]
-  },
-  {
-    "objectID": "comet/segmentation.html#before-quantification",
-    "href": "comet/segmentation.html#before-quantification",
-    "title": "Cell segmentation with Cellpose",
-    "section": "Before quantification",
-    "text": "Before quantification\nSave a mask review and the reasons for selecting an approach. To compare marker measurements across methods, keep track of the measurement compartment and check whether different boundaries change the result.",
+    "section": "Segment a whole slide",
+    "text": "Segment a whole slide\nWEHI sp_segment splits the image into overlapping patches, runs Cellpose, and reconciles masks across the overlaps. It has its own input-channel and preprocessing settings. Review the resulting masks separately when moving between the region notebook and the whole-slide pipeline.\n\nPrepare the analysis-grade slide as described in image preparation. Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to sp_segment; use its documented input rules when applying tissue exclusions.\nDownload sp-segment-samples.csv. Edit the sample name, absolute TIFF path, and channel names. Leave run_backsub=false for an already-corrected TIFF. Set run_backsub=true for a supported raw COMET export if you want integrated background subtraction. Use run_cellpose=true to select Cellpose. Separate multiple boundary channel names with :. Samplesheet and pipeline parameters\nDownload segment-slide.sbatch and sp-segment-local.config. Place them with your samplesheet in one writable Cheaha run directory with enough space for containers, scratch files, and outputs. Use paths without spaces for the TIFF and run directory. On the login node, check java -version, nextflow -version, and apptainer --version before submitting. The template runs tasks within one A100 allocation. For larger runs, size the allocation and Nextflow limits together, or use a site-specific Slurm executor profile. Cheaha compute partitions\n\nSet RUN to your run directory. The template takes one pixel size. Confirm that the X and Y pixel sizes match and replace PIXEL_SIZE_UM with that value. Supply the pipeline revision you want to run. Use the same revision, run directory, and inputs to resume an interrupted run. Use a new run directory for different images or settings.\nRUN=\"/absolute/path/to/slide-run\"\nPIXEL_SIZE_UM=0.30\nREVISION=main\n\nsbatch --chdir=\"$RUN\" \"$RUN/segment-slide.sbatch\" \\\n  \"$RUN/sp-segment-samples.csv\" \"$PIXEL_SIZE_UM\" \"$REVISION\"\nFor repeated runs, record the commit printed by Nextflow and use it in REVISION. Check the Slurm log, .nextflow.log, and the execution report in results/pipeline_info/. Inspect the label TIFF and import the cell measurement GeoJSON into QuPath. Decompress it first if the pipeline writes .geojson.gz. Review overlaps as well as dense and sparse tissue. Whole-slide outputs",
     "crumbs": [
       "COMET",
       "Segmentation"
@@ -165,7 +187,7 @@
     "href": "comet/qupath.html#open-the-image-and-choose-what-to-do-next",
     "title": "QuPath on Cheaha",
     "section": "Open the image and choose what to do next",
-    "text": "Open the image and choose what to do next\n\nAdd the OME-TIFF to a QuPath project. Confirm the image type, channel names, and physical pixel size.\nIn Brightness & Contrast, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.\nIf you import outlines, compare them with the image at several landmarks and inspect a few dense and sparse regions. QuPath multiplex image workshop\n\nChoose a COMET protocol for your next task.\nnapari viewer · Untested on Cheaha",
+    "text": "Open the image and choose what to do next\n\nAdd the OME-TIFF to a QuPath project. Confirm the image type, channel names, and physical pixel size.\nIn Brightness & Contrast, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.\nIf you import outlines, compare them with the image at several landmarks and inspect a few dense and sparse regions. QuPath multiplex image workshop\n\nSee how to send a region from QuPath to ImageJ or work in Fiji. Choose a COMET protocol for your next task.\nnapari viewer · Untested on Cheaha",
     "crumbs": [
       "COMET",
       "QuPath setup"
@@ -187,7 +209,7 @@
     "href": "comet/jobs.html#submit-from-a-login-shell",
     "title": "Run notebooks with Slurm",
     "section": "Submit from a login shell",
-    "text": "Submit from a login shell\nSet WORK to your download folder. Pass the notebook file, your settings, and the Python interpreter from the environment you set up. This example reads a tissue crop on a CPU.\nmodule load Miniforge3\nconda activate comet-workshop\nWORK=\"$HOME/comet-workshop\"\n\nsbatch --chdir=\"$WORK\" \"$WORK/run-notebook.sbatch\" \\\n  \"$WORK/01-tissue-and-crop.ipynb\" \"$WORK/settings.json\" \"$CONDA_PREFIX/bin/python\"\n\nsqueue --me\nFor CUDA segmentation, choose a GPU partition you can access, request a GPU with --gres=gpu:1, and set use_gpu to true in settings.json. UAB Slurm guide",
+    "text": "Submit from a login shell\nSet WORK to your download folder. Pass the notebook file, your settings, and the Python interpreter from the environment you set up. This example reads a tissue crop on a CPU.\nmodule load Miniforge3\nconda activate comet-workshop\nWORK=\"$HOME/comet-workshop\"\n\nsbatch --partition=short --chdir=\"$WORK\" \"$WORK/run-notebook.sbatch\" \\\n  \"$WORK/01-tissue-and-crop.ipynb\" \"$WORK/settings.json\" \"$CONDA_PREFIX/bin/python\"\n\nsqueue --me\nTo run Cellpose, use the region job template after preparing the crop. For tiled Nextflow processing, use the whole-slide job template. UAB Slurm guide",
     "crumbs": [
       "COMET",
       "Slurm jobs"
@@ -220,7 +242,7 @@
     "href": "comet/index.html#protocols",
     "title": "COMET image analysis",
     "section": "Protocols",
-    "text": "Protocols\n\n\n\nGoal\nProtocol\n\n\n\n\nInstall and run QuPath on Cheaha.\nQuPath on Cheaha\n\n\nCheck the export, subtract background when needed, and define usable tissue.\nImage preparation\n\n\nGenerate cell masks, measure markers, and review the outlines.\nCell segmentation\n\n\nMeasure how close two cell populations are.\nCell neighborhoods\n\n\nCompare where two signals occur across tissue.\nRegional signals\n\n\nSubmit a notebook to the Cheaha scheduler.\nSlurm jobs\n\n\n\n\nOptional pilot kit\nDownload the pilot kit and try it on one crop. The kit includes four Python notebooks, two setup files, and a Slurm job script.",
+    "text": "Protocols\n\n\n\nGoal\nProtocol\n\n\n\n\nInstall and run QuPath on Cheaha.\nQuPath on Cheaha\n\n\nCheck the export, subtract background when needed, and define usable tissue.\nImage preparation\n\n\nGenerate cell masks, measure markers, and review the outlines.\nCell segmentation\n\n\nMeasure how close two cell populations are.\nCell neighborhoods\n\n\nCompare where two signals occur across tissue.\nRegional signals\n\n\nSubmit a notebook to the Cheaha scheduler.\nSlurm jobs\n\n\n\n\nOptional pilot kit\nDownload the pilot kit and try it on one crop. The kit includes four Python notebooks, setup files, and Cheaha job templates.",
     "crumbs": [
       "COMET",
       "Overview"
@@ -289,33 +311,22 @@
     ]
   },
   {
-    "objectID": "comet/intake.html#identify-the-image-you-have",
-    "href": "comet/intake.html#identify-the-image-you-have",
-    "title": "Image intake and background correction",
-    "section": "Identify the image you have",
-    "text": "Identify the image you have\nKeep the original export read-only. Check whether it is raw, already background-corrected, or a display export. Use the analysis-grade OME-TIFF when available. Open it in QuPath and record the channel names and order, image dimensions, and physical pixel size. Confirm that annotations and other derived files refer to the same image and coordinate system.\n\n\nSource image\nIdentify the export and preserve the original.\n\n\nMetadata\nConfirm channels and physical pixel size.\n\n\nBackground\nCompare the same fields before and after correction.",
+    "objectID": "comet/intake.html#prepare-the-image-for-segmentation",
+    "href": "comet/intake.html#prepare-the-image-for-segmentation",
+    "title": "Image preparation for COMET",
+    "section": "Prepare the image for segmentation",
+    "text": "Prepare the image for segmentation\n\nOpen the analysis-grade OME-TIFF in QuPath. Keep the original file and record the analysis file separately. Confirm the correct series, image width and height, pixel size in µm, and exact channel names. The region notebook reads a planar CYX OME-TIFF at native resolution. If a name was edited only in the viewer, use the name stored in OME metadata in the settings file.\nReview registration. Toggle the nuclear and boundary channels at the same landmarks, in several areas of the image. Check for channel shifts, distorted tissue, saturation, and missing or duplicate channel names. If you correct registration or export at another resolution, save a new image and draw annotations on that version.\nDecide if background subtraction is needed. Check the export history before running a correction. When using a raw COMET export with matching background acquisitions and metadata, use the WEHI background subtraction workflow or the integrated option in sp_segment. Save the corrected image separately. Compare the same fields at the same display range, including blank slide, dim signal, and bright structures. Use the chosen image for segmentation and measurements. For an already-corrected TIFF, set run_backsub=false in the whole-slide sample sheet.\n\nKeep the OME-TIFF path, series, channel list, pixel size, and any correction settings with the run.",
     "crumbs": [
       "COMET",
       "Image preparation"
     ]
   },
   {
-    "objectID": "comet/intake.html#decide-whether-to-subtract-background",
-    "href": "comet/intake.html#decide-whether-to-subtract-background",
-    "title": "Image intake and background correction",
-    "section": "Decide whether to subtract background",
-    "text": "Decide whether to subtract background\n\nCheck the export history. If correction was already applied, inspect its outputs and parameters.\nFor a raw COMET export, check the channel and metadata requirements for the COMET background subtraction Nextflow workflow. Save its output as a separate file.\nCompare representative tissue and background fields at the same display range. Check that unwanted fluorescence is reduced and that specific signal and localization remain credible. Review dim signal, saturated pixels, and visibly misregistered regions.\nIf you intend to use the integrated background step in sp_segment, check that the proposed inputs and settings agree with the earlier correction history.",
-    "crumbs": [
-      "COMET",
-      "Image preparation"
-    ]
-  },
-  {
-    "objectID": "comet/intake.html#before-analysis",
-    "href": "comet/intake.html#before-analysis",
-    "title": "Image intake and background correction",
-    "section": "Before analysis",
-    "text": "Before analysis\nRecord which file is the analysis input and how it was derived. If channel or pixel-size metadata are uncertain, resolve them before making intensity or distance comparisons.",
+    "objectID": "comet/intake.html#use-fiji-and-qupath-together",
+    "href": "comet/intake.html#use-fiji-and-qupath-together",
+    "title": "Image preparation for COMET",
+    "section": "Use Fiji and QuPath together",
+    "text": "Use Fiji and QuPath together\n\n\n\n\n\n\n\nTool\nUse it for\n\n\n\n\nQuPath\nBrowse the full slide, select regions in slide coordinates, outline tissue, and review the segmentation overlay.\n\n\nFiji / ImageJ\nInspect individual channels, line profiles, and local background on a small region. Use Bio-Formats to open a microscopy file or export a derived OME-TIFF.\n\n\nPython / Cellpose\nRead the selected region and tissue mask, generate candidate cell masks, and measure the chosen marker channels.\n\n\n\nTo inspect the same pixels in ImageJ, select a small annotation in QuPath and choose Extensions → ImageJ → Send region to ImageJ. QuPath opens its embedded ImageJ. Set downsample to 1 in pixel units for native resolution and use the untransformed channels for intensity work. In ImageJ, Image → Properties shows the pixel size and the crop origin. With this handoff, Plugins → Send ROI to QuPath returns the active ROI to the original slide using the recorded origin and scale. QuPath–ImageJ exchange\nIn standalone Fiji, use Bio-Formats Importer for inspection and Bio-Formats Exporter if you need a derived OME-TIFF. Reopen the exported file in QuPath and verify channel names, axes, calibration, and alignment. A crop opened as a separate file has its own coordinate system. Use that file to review its masks, or carry its original origin and scaling when returning shapes to the parent slide. Bio-Formats in Fiji",
     "crumbs": [
       "COMET",
       "Image preparation"
@@ -324,9 +335,20 @@
   {
     "objectID": "comet/intake.html#define-usable-tissue",
     "href": "comet/intake.html#define-usable-tissue",
-    "title": "Image intake and background correction",
+    "title": "Image preparation for COMET",
     "section": "Define usable tissue",
-    "text": "Define usable tissue\nIn QuPath, outline the tissue and exclude holes, blank slide, and folds. Export the tissue annotations as GeoJSON in original-image coordinates. Use the outline to limit segmentation or regional measurements to the observed tissue.\nFor a quick threshold-based mask, smooth the nuclear channel and threshold it. Here sy and sx are the pixel sizes in µm, and the Gaussian scale is 2 µm.\nsmooth = ndi.gaussian_filter(nuclear.astype(np.float32), sigma=(2 / sy, 2 / sx))\ntissue = smooth &gt; threshold_otsu(smooth)\nCompare the mask with the original image. Inspect dim tissue, blank slide, and bright debris. Use a reviewed outline when the threshold misses tissue or includes artifacts. The optional crop notebook accepts either a QuPath outline or a threshold-based mask.",
+    "text": "Define usable tissue\nDraw a tissue annotation on the analysis image. Exclude blank slide, folds, bright artifacts, and holes. Export only the tissue polygons as a GeoJSON FeatureCollection. Keep a rectangular crop annotation separate; it serves to pick the image region. QuPath exports geometry in full-resolution pixels measured from the image’s top-left corner. Exporting annotations\nThe crop notebook can propose a tissue mask when you leave tissue_geojson empty. It smooths the nuclear channel at a 2 µm scale and thresholds it. Compare the proposal with the input before using it, especially in dim or sparsely populated tissue.\nsmooth = ndi.gaussian_filter(nuclear.astype(np.float32), sigma=(2 / sy, 2 / sx))\ntissue = smooth &gt; threshold_otsu(smooth)\nHere sy and sx are pixel sizes in µm. If the proposal misses tissue or includes artifacts, provide a reviewed outline and rerun.",
+    "crumbs": [
+      "COMET",
+      "Image preparation"
+    ]
+  },
+  {
+    "objectID": "comet/intake.html#prepare-a-cropped-region",
+    "href": "comet/intake.html#prepare-a-cropped-region",
+    "title": "Image preparation for COMET",
+    "section": "Prepare a cropped region",
+    "text": "Prepare a cropped region\n\nIn QuPath, choose a rectangle containing the cells you want to measure. Use Objects → Annotations → Specify annotation to set exact coordinates when needed. Write the top-left x and y, width, and height into roi_xywh_px in settings.json. Use full-resolution pixels and a width and height of 128–1536 pixels. Specifying an annotation\nFill in image, series, read_channels, nuclear_channel, and output_dir. Include every channel needed for masking or quantification. Point tissue_geojson to the outline from the same image, or leave it empty to inspect a proposed mask. Use a separate output folder for each image and crop. Settings field guide\nInstall the kit’s Python environment. In a Cheaha JupyterLab allocation, open 01-tissue-and-crop.ipynb next to your settings. Select Python (COMET workshop) and choose Run → Run All Cells.\nInspect the side-by-side image and mask. Keep crop.npz and crop.json together in output_dir. Once usable tissue looks right, submit segmentation.",
     "crumbs": [
       "COMET",
       "Image preparation"
@@ -337,7 +359,7 @@
     "href": "comet/pilot.html#get-the-runnable-files",
     "title": "COMET pilot kit",
     "section": "Download the kit",
-    "text": "Download the kit\nDownload the pilot kit (.zip)\nExtract the ZIP into a folder on Cheaha, such as $HOME/comet-workshop. Launch JupyterLab on Cheaha and open the notebooks from that folder so they find settings.json. Keep the OME-TIFF in its original location.\n\nInstall the Python packages\nrequirements.txt lists the packages the notebooks use, including tifffile for OME-TIFFs, Cellpose for segmentation, and ipykernel for Jupyter. pip reads this file to install them into the comet-workshop environment. Run the block once and change WORK if you used a different folder.\nWORK=\"$HOME/comet-workshop\"\nmodule load Miniforge3\nconda create -n comet-workshop python=3.12 pip\nconda activate comet-workshop\npython -m pip install -r \"$WORK/requirements.txt\"\npython -m ipykernel install --user --name comet-workshop --display-name \"Python (COMET workshop)\"\nIn your Jupyter session, select Python (COMET workshop). Jupyter on Cheaha\n\n\nSet the image and crop\nsettings.json tells the notebooks which image and channels to read, which region to crop, and where to save the results. Edit these fields before opening the first notebook.\n\n\n\n\n\n\n\n\nField\nWhat to enter\n\n\n\n\nimage, series\nThe absolute Cheaha path to your OME-TIFF. Leave series at 0 to read the first image series.\n\n\nroi_xywh_px\nThe crop’s top-left x and y, then its width and height, all in full-resolution pixels.\n\n\nread_channels, nuclear_channel\nThe exact channel names from QuPath. Include the nuclear stain and every channel you plan to use in later steps.\n\n\ntissue_geojson\nThe path to your reviewed tissue outline, if you exported one. Leave \"\" to use the notebook’s proposed mask.\n\n\noutput_dir\nA folder for this image and crop. Relative paths start from the folder containing settings.json. Keep this value the same across notebooks that share the crop.\n\n\n\n\n\n\nDownload the notebooks\nThe ZIP includes all of these files. You can also download each one separately.\n\n\n\n\nDownload\nInput and output\n\n\n\n\n01-tissue-and-crop.ipynb\nReads the OME-TIFF and saves the crop and tissue mask in crop.npz and crop.json.\n\n\n02-segment-and-review.ipynb\nUses the tissue crop. Saves cell measurements in cells.csv and QuPath outlines in cells.geojson.\n\n\n03-cell-neighborhoods.ipynb\nUses the reviewed cells.csv and your phenotype rules. Saves proximity by radius in neighborhood.csv.\n\n\n04-regional-signals.ipynb\nUses the tissue crop. Compares two channels across tissue bins and saves regional-summary.csv.\n\n\n\n\nrun-notebook.sbatch runs one notebook as a Slurm job with your settings.json and saves a log, progress file, and executed notebook. See Slurm jobs for the submit command.",
+    "text": "Download the kit\nDownload the pilot kit (.zip)\nExtract the ZIP into a folder on Cheaha, such as $HOME/comet-workshop. Launch JupyterLab on Cheaha and open the notebooks from that folder so they find settings.json. Keep the OME-TIFF in its original location.\n\nInstall the Python packages\nrequirements.txt lists the packages the notebooks use, including tifffile for OME-TIFFs, Cellpose for segmentation, and ipykernel for Jupyter. pip reads this file to install them into the comet-workshop environment. Run the block once and change WORK if you used a different folder.\nWORK=\"$HOME/comet-workshop\"\nmodule load Miniforge3\nconda create -n comet-workshop python=3.12 pip\nconda activate comet-workshop\npython -m pip install -r \"$WORK/requirements.txt\"\npython -m ipykernel install --user --name comet-workshop --display-name \"Python (COMET workshop)\"\nIn your Jupyter session, select Python (COMET workshop). Jupyter on Cheaha\n\n\nSet the image and crop\nsettings.json tells the notebooks which image and channels to read, which region to crop, and where to save the results. Edit these fields before opening the first notebook.\n\n\n\n\n\n\n\n\nField\nWhat to enter\n\n\n\n\nimage, series\nThe absolute Cheaha path to your OME-TIFF. Leave series at 0 to read the first image series.\n\n\nroi_xywh_px\nThe crop’s top-left x and y, then its width and height, all in full-resolution pixels.\n\n\nread_channels, nuclear_channel\nThe exact channel names from QuPath. Include the nuclear stain and every channel you plan to use in later steps.\n\n\ntissue_geojson\nThe path to your reviewed tissue outline, if you exported one. Leave \"\" to use the notebook’s proposed mask.\n\n\noutput_dir\nA folder for this image and crop. Relative paths start from the folder containing settings.json. Keep this value the same across notebooks that share the crop.\n\n\n\n\n\n\nDownload the notebooks\nThe ZIP includes all of these files. You can also download each one separately.\n\n\n\n\nDownload\nInput and output\n\n\n\n\n01-tissue-and-crop.ipynb\nReads the OME-TIFF and saves the crop and tissue mask in crop.npz and crop.json.\n\n\n02-segment-and-review.ipynb\nUses the tissue crop. Saves cell measurements in cells.csv and QuPath outlines in cells.geojson.\n\n\n03-cell-neighborhoods.ipynb\nUses the reviewed cells.csv and your phenotype rules. Saves proximity by radius in neighborhood.csv.\n\n\n04-regional-signals.ipynb\nUses the tissue crop. Compares two channels across tissue bins and saves regional-summary.csv.\n\n\n\n\nrun-notebook.sbatch runs one notebook as a Slurm job with your settings.json and saves a log, progress file, and executed notebook. See Slurm jobs for the submit command.\nThe bundle also includes segment-roi.sbatch for Cellpose on a prepared crop. For whole slides, it includes segment-slide.sbatch, sp-segment-local.config, and sp-segment-samples.csv. Segmentation job instructions",
     "crumbs": [
       "COMET",
       "Pilot kit"

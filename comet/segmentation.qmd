@@ -1,11 +1,30 @@
 ---
 title: "Cell segmentation with Cellpose"
-description: "Choose segmentation channels, generate masks, and review cell boundaries in QuPath."
+description: "Prepare a COMET image, submit Cellpose on Cheaha, and inspect cell masks in QuPath."
 ---
+
+Cellpose turns a nuclear stain and boundary stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use [the whole-slide workflow](#segment-a-whole-slide) for tiled processing and reconciliation of overlapping masks.
+
+## Prepare the inputs
+
+Complete [image preparation](intake.qmd#prepare-the-image-for-segmentation) first. Verify the OME-TIFF series, exact channel names, pixel size, and background correction history. Check channel alignment and identify usable tissue in QuPath. [Fiji and QuPath](intake.qmd#use-fiji-and-qupath-together) explains how to inspect or process a region in Fiji and keep the coordinates aligned.
+
+For a **selected region**, follow [prepare a cropped region](intake.qmd#prepare-a-cropped-region). Run [`01-tissue-and-crop.ipynb`](../assets/comet-workshop/01-tissue-and-crop.ipynb){download="01-tissue-and-crop.ipynb"} and review the tissue mask before submitting segmentation. It saves `crop.npz` (image pixels and tissue mask) and `crop.json` (image path, crop location, channels, and pixel size) in `output_dir`.
 
 ## Choose the segmentation channels
 
-Start with a nuclear stain and channels that show cell boundaries. Use a reviewed tissue mask. Reserve markers needed for your biological comparison for measurement after segmentation. If you combine several channels into one input plane, record the rule. The notebook takes their pixelwise maximum and rescales it within the tissue.
+Open the same `settings.json` used for the crop. Keep `image`, `series`, `roi_xywh_px`, `read_channels`, `tissue_geojson`, and `output_dir` matched to that crop. If you change the source image, channels read, crop, or tissue outline, create the crop again.
+
+| Setting | What to enter |
+|---|---|
+| `segmentation_planes` | One to three groups of exact channel names from `read_channels`. Use a nuclear stain in one group and boundary stains in another. |
+| `cellpose_model` | Start with the kit’s `cpsam_v2`. Record the model and package version with the run. |
+| `nuclear_expansion_um` | Keep `0` for direct segmentation. For expanded nuclei, use only the nuclear stain as input and choose a distance in µm in a separate run. |
+| `use_gpu`, `batch_size` | Use `false` for the CPU job and `true` for the GPU job. If GPU memory is tight, try batch size `2` or `1`. |
+
+For example, `[["DAPI"], ["BoundaryA", "BoundaryB"]]` creates two planes: DAPI and the maximum of the two boundary channels at each pixel. Replace the example names with those in your file. Keep markers you plan to compare out of the segmentation input and include them in `read_channels` for measurement.
+
+The notebook scales each input plane between its 1st and 99th percentiles within tissue. It measures marker intensity from the source crop, using the values before this scaling.
 
 ~~~python
 plane = np.maximum.reduce(raw[[names.index(marker) for marker in group]])
@@ -13,23 +32,59 @@ low, high = np.percentile(plane[tissue], [1, 99])
 plane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)
 ~~~
 
-Choose a Cellpose model and record its version, channel groups, and parameters. Use the [Cellpose interface](https://cellpose.readthedocs.io/en/latest/gui.html) or run `02-segment-and-review.ipynb` from the [optional kit](pilot.qmd#choose-a-pilot-analysis). Measure markers from the original channel values.
+## Submit a region job on Cheaha
+
+[Download `segment-roi.sbatch`](../assets/comet-workshop/segment-roi.sbatch){.protocol-download download="segment-roi.sbatch"} or [download the complete kit](../assets/comet-workshop/comet-pilot-kit.zip){download="comet-pilot-kit.zip"}. Keep the job script, [`02-segment-and-review.ipynb`](../assets/comet-workshop/02-segment-and-review.ipynb){download="02-segment-and-review.ipynb"}, and [`run-notebook.sbatch`](../assets/comet-workshop/run-notebook.sbatch){download="run-notebook.sbatch"} together. [Install the kit’s Python environment](pilot.qmd#install-the-python-packages) once.
+
+From a Cheaha login terminal, set `WORK` to the folder containing the extracted files. The job needs your `settings.json` and the Python executable from `comet-workshop`. It reads the two files produced by the crop notebook. Use the CPU command with `"use_gpu": false`.
+
+~~~bash
+module load Miniforge3
+conda activate comet-workshop
+WORK="$HOME/comet-workshop"
+
+sbatch --chdir="$WORK" "$WORK/segment-roi.sbatch" \
+  "$WORK/settings.json" "$CONDA_PREFIX/bin/python"
+~~~
+
+For CUDA segmentation, set `"use_gpu": true` and use the GPU command. This example requests one A100 on Cheaha. The notebook checks that PyTorch can execute a CUDA operation. [Cheaha GPU documentation](https://docs.rc.uab.edu/cheaha/slurm/gpu/)
+
+~~~bash
+sbatch --partition=amperenodes --gres=gpu:1 --chdir="$WORK" \
+  "$WORK/segment-roi.sbatch" "$WORK/settings.json" "$CONDA_PREFIX/bin/python"
+~~~
+
+Copy the job ID printed by `sbatch`. Use `squeue --me` to see queued and running jobs. Open `comet-segment-<job-id>.log` in `WORK` to see messages and the attempt folder. `progress.json` records status and `executed.ipynb` preserves the notebook output and any traceback. If the first run cannot download model weights, initialize the model in an allocation with network access or use an existing checkpoint path in `cellpose_model`. [Slurm logs and status](jobs.qmd#check-the-result)
 
 ## Review the masks in QuPath
 
-1. Open the original slide. Choose **File → Import objects from file** and select the exported `cells.geojson` when using the notebook. [QuPath import command](https://qupath.readthedocs.io/en/stable/docs/reference/commands.html#import-objects-from-file)
-2. Check alignment at several landmarks. In dense and sparse tissue, look for missed cells, merged neighbors, split cells, and signal assigned to the wrong cell.
-3. When using patches, inspect the overlaps for duplicates or clipped masks. Keep stable cell IDs and the coordinates needed to map every cell back to the slide.
+| File in `output_dir` | Use |
+|---|---|
+| `cells.geojson` | Cell outlines in the full-resolution coordinate system of the input image. |
+| `cells.csv` | One row per accepted mask with a centroid, area in µm², and mean intensity for each channel read. |
+| `segmentation.json` | Model, channels, package versions, and counts of predicted and accepted masks. |
 
-## Scale up if needed
+1. Open the same image series you used for the crop. Choose **File → Import objects from file** and select `cells.geojson`. [QuPath import command](https://qupath.readthedocs.io/en/stable/docs/reference/commands.html#import-objects-from-file)
+2. Check alignment at several landmarks. Compare the outlines with the nuclear and boundary channels in dense, sparse, dim, and bright tissue. Look for missed cells, merged neighbors, fragments, and background objects.
+3. Check which cell owns the marker signal before assigning cell types. This run excludes masks that touch the crop edge or cross the tissue mask. Save the reviewed regions and decisions with the parameters so you can repeat the check.
 
-The public [sp_segment](https://github.com/WEHI-SODA-Hub/sp_segment) workflow supports COMET, including overlapping patches, mask reconciliation, measurements, and QuPath-compatible export. Run its test profile in a compute allocation and record the workflow revision before using your slide.
+## Segment a whole slide
+
+[WEHI `sp_segment`](https://github.com/WEHI-SODA-Hub/sp_segment) splits the image into overlapping patches, runs Cellpose, and reconciles masks across the overlaps. It has its own input-channel and preprocessing settings. Review the resulting masks separately when moving between the region notebook and the whole-slide pipeline.
+
+1. Prepare the analysis-grade slide as described in [image preparation](intake.qmd#prepare-the-image-for-segmentation). Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to `sp_segment`; use its documented input rules when applying tissue exclusions.
+2. Download [`sp-segment-samples.csv`](../assets/comet-workshop/sp-segment-samples.csv){download="sp-segment-samples.csv"}. Edit the sample name, absolute TIFF path, and channel names. Leave `run_backsub=false` for an already-corrected TIFF. Set `run_backsub=true` for a supported raw COMET export if you want integrated background subtraction. Use `run_cellpose=true` to select Cellpose. Separate multiple boundary channel names with `:`. [Samplesheet and pipeline parameters](https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/usage.md)
+3. Download [`segment-slide.sbatch`](../assets/comet-workshop/segment-slide.sbatch){download="segment-slide.sbatch"} and [`sp-segment-local.config`](../assets/comet-workshop/sp-segment-local.config){download="sp-segment-local.config"}. Place them with your samplesheet in one writable Cheaha run directory with enough space for containers, scratch files, and outputs. Use paths without spaces for the TIFF and run directory. On the login node, check `java -version`, `nextflow -version`, and `apptainer --version` before submitting. The template runs tasks within one A100 allocation. For larger runs, size the allocation and Nextflow limits together, or use a site-specific Slurm executor profile. [Cheaha compute partitions](https://docs.rc.uab.edu/cheaha/hardware/)
+
+Set `RUN` to your run directory. The template takes one pixel size. Confirm that the X and Y pixel sizes match and replace `PIXEL_SIZE_UM` with that value. Supply the pipeline revision you want to run. Use the same revision, run directory, and inputs to resume an interrupted run. Use a new run directory for different images or settings.
 
 ~~~bash
-nextflow run WEHI-SODA-Hub/sp_segment -profile test,apptainer \
-  --outdir "$HOME/sp_segment_test"
+RUN="/absolute/path/to/slide-run"
+PIXEL_SIZE_UM=0.30
+REVISION=main
+
+sbatch --chdir="$RUN" "$RUN/segment-slide.sbatch" \
+  "$RUN/sp-segment-samples.csv" "$PIXEL_SIZE_UM" "$REVISION"
 ~~~
 
-## Before quantification
-
-Save a mask review and the reasons for selecting an approach. To compare marker measurements across methods, keep track of the measurement compartment and check whether different boundaries change the result.
+For repeated runs, record the commit printed by Nextflow and use it in `REVISION`. Check the Slurm log, `.nextflow.log`, and the execution report in `results/pipeline_info/`. Inspect the label TIFF and import the cell measurement GeoJSON into QuPath. Decompress it first if the pipeline writes `.geojson.gz`. Review overlaps as well as dense and sparse tissue. [Whole-slide outputs](https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/output.md)
