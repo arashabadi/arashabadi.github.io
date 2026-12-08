@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Download the notebook bundle and test it on one crop from your own COMET slide.">
 
 <title>COMET pilot kit – Arash Bagherabadi</title>
 <style>
@@ -19,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -72,10 +108,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
 <meta property="og:title" content="COMET pilot kit – Arash Bagherabadi">
-<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta property="og:description" content="Download the notebook bundle and test it on one crop from your own COMET slide.">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta name="twitter:title" content="COMET pilot kit – Arash Bagherabadi">
-<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta name="twitter:description" content="Download the notebook bundle and test it on one crop from your own COMET slide.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -212,8 +248,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#get-the-runnable-files" id="toc-get-the-runnable-files" class="nav-link active" data-scroll-target="#get-the-runnable-files">Download the kit</a></li>
+  <li><a href="#crop-the-image-and-inspect-the-tissue-mask" id="toc-crop-the-image-and-inspect-the-tissue-mask" class="nav-link" data-scroll-target="#crop-the-image-and-inspect-the-tissue-mask">Crop the image and inspect the tissue mask</a></li>
+  <li><a href="#choose-a-pilot-analysis" id="toc-choose-a-pilot-analysis" class="nav-link" data-scroll-target="#choose-a-pilot-analysis">Choose a pilot analysis</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -302,6 +346,11 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title d-none d-lg-block">COMET pilot kit</h1>
 </div>
 
+<div>
+  <div class="description">
+    Download the notebook bundle and test it on one crop from your own COMET slide.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -316,9 +365,131 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Work in progress</p>
+<section id="get-the-runnable-files" class="level2">
+<h2 data-anchor-id="get-the-runnable-files">Download the kit</h2>
+<p><a href="../assets/comet-workshop/comet-pilot-kit.zip" class="protocol-download" download="comet-pilot-kit.zip">Download the pilot kit (.zip)</a></p>
+<p>Extract the ZIP into a folder on Cheaha, such as <code>$HOME/comet-workshop</code>. Launch JupyterLab on Cheaha and open the notebooks from that folder so they find <code>settings.json</code>. Keep the OME-TIFF in its original location.</p>
+<section id="install-the-python-packages" class="level3">
+<h3 data-anchor-id="install-the-python-packages">Install the Python packages</h3>
+<p><strong><a href="../assets/comet-workshop/requirements.txt" download="requirements.txt">requirements.txt</a></strong> lists the packages the notebooks use, including <code>tifffile</code> for OME-TIFFs, Cellpose for segmentation, and <code>ipykernel</code> for Jupyter. <code>pip</code> reads this file to install them into the <code>comet-workshop</code> environment. Run the block once and change <code>WORK</code> if you used a different folder.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">WORK</span><span class="op">=</span><span class="st">"</span><span class="va">$HOME</span><span class="st">/comet-workshop"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load Miniforge3</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-n</span> comet-workshop python=3.12 pip</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate comet-workshop</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> <span class="st">"</span><span class="va">$WORK</span><span class="st">/requirements.txt"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> ipykernel install <span class="at">--user</span> <span class="at">--name</span> comet-workshop <span class="at">--display-name</span> <span class="st">"Python (COMET workshop)"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>In your Jupyter session, select <strong>Python (COMET workshop)</strong>. <a href="https://docs.rc.uab.edu/cheaha/open_ondemand/ood_jupyter_notebook/">Jupyter on Cheaha</a></p>
+</section>
+<section id="set-the-image-and-crop" class="level3">
+<h3 data-anchor-id="set-the-image-and-crop">Set the image and crop</h3>
+<p><strong><a href="../assets/comet-workshop/settings.json" download="settings.json">settings.json</a></strong> tells the notebooks which image and channels to read, which region to crop, and where to save the results. Edit these fields before opening the first notebook.</p>
+<div class="table-responsive protocol-table">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>image</code>, <code>series</code></td>
+<td>The absolute Cheaha path to your OME-TIFF. Leave <code>series</code> at <code>0</code> to read the first image series.</td>
+</tr>
+<tr class="even">
+<td><code>roi_xywh_px</code></td>
+<td>The crop’s top-left <code>x</code> and <code>y</code>, then its width and height, all in full-resolution pixels.</td>
+</tr>
+<tr class="odd">
+<td><code>read_channels</code>, <code>nuclear_channel</code></td>
+<td>The exact channel names from QuPath. Include the nuclear stain and every channel you plan to use in later steps.</td>
+</tr>
+<tr class="even">
+<td><code>tissue_geojson</code></td>
+<td>The path to your reviewed tissue outline, if you exported one. Leave <code>""</code> to use the notebook’s proposed mask.</td>
+</tr>
+<tr class="odd">
+<td><code>output_dir</code></td>
+<td>A folder for this image and crop. Relative paths start from the folder containing <code>settings.json</code>. Keep this value the same across notebooks that share the crop.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="download-the-notebooks" class="level3">
+<h3 data-anchor-id="download-the-notebooks">Download the notebooks</h3>
+<p>The ZIP includes all of these files. You can also download each one separately.</p>
+<div class="table-responsive protocol-table">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Download</th>
+<th>Input and output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../assets/comet-workshop/01-tissue-and-crop.ipynb" download="01-tissue-and-crop.ipynb"><code>01-tissue-and-crop.ipynb</code></a></td>
+<td>Reads the OME-TIFF and saves the crop and tissue mask in <code>crop.npz</code> and <code>crop.json</code>.</td>
+</tr>
+<tr class="even">
+<td><a href="../assets/comet-workshop/02-segment-and-review.ipynb" download="02-segment-and-review.ipynb"><code>02-segment-and-review.ipynb</code></a></td>
+<td>Uses the tissue crop. Saves cell measurements in <code>cells.csv</code> and QuPath outlines in <code>cells.geojson</code>.</td>
+</tr>
+<tr class="odd">
+<td><a href="../assets/comet-workshop/03-cell-neighborhoods.ipynb" download="03-cell-neighborhoods.ipynb"><code>03-cell-neighborhoods.ipynb</code></a></td>
+<td>Uses the reviewed <code>cells.csv</code> and your phenotype rules. Saves proximity by radius in <code>neighborhood.csv</code>.</td>
+</tr>
+<tr class="even">
+<td><a href="../assets/comet-workshop/04-regional-signals.ipynb" download="04-regional-signals.ipynb"><code>04-regional-signals.ipynb</code></a></td>
+<td>Uses the tissue crop. Compares two channels across tissue bins and saves <code>regional-summary.csv</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong><a href="../assets/comet-workshop/run-notebook.sbatch" download="run-notebook.sbatch">run-notebook.sbatch</a></strong> runs one notebook as a Slurm job with your <code>settings.json</code> and saves a log, progress file, and executed notebook. See <a href="../comet/jobs.html">Slurm jobs</a> for the submit command.</p>
+<p>The bundle also includes <a href="../assets/comet-workshop/segment-roi.sbatch" download="segment-roi.sbatch"><code>segment-roi.sbatch</code></a> for Cellpose on a prepared crop. For whole slides, it includes <a href="../assets/comet-workshop/segment-slide.sbatch" download="segment-slide.sbatch"><code>segment-slide.sbatch</code></a>, <a href="../assets/comet-workshop/sp-segment-local.config" download="sp-segment-local.config"><code>sp-segment-local.config</code></a>, and <a href="../assets/comet-workshop/sp-segment-samples.csv" download="sp-segment-samples.csv"><code>sp-segment-samples.csv</code></a>. <a href="../comet/segmentation.html#submit-a-region-job-on-cheaha">Segmentation job instructions</a></p>
+</section>
+</section>
+<section id="crop-the-image-and-inspect-the-tissue-mask" class="level2">
+<h2 data-anchor-id="crop-the-image-and-inspect-the-tissue-mask">Crop the image and inspect the tissue mask</h2>
+<ol type="1">
+<li>In <a href="../comet/qupath.html">QuPath</a>, confirm the channel names and record a region on your OME-TIFF. Use those names and pixel coordinates in <code>settings.json</code>. This kit reads a 128–1536 pixel crop from a planar, tiled OME-TIFF.</li>
+<li>In JupyterLab, open <strong><code>01-tissue-and-crop.ipynb</code></strong>. Select the <strong>Python (COMET workshop)</strong> kernel and choose <strong>Run → Run All Cells</strong>.</li>
+<li>Compare the nuclear image with the tissue mask in the notebook. Check dim tissue, blank areas, and bright artifacts. If needed, set <code>tissue_geojson</code> to a reviewed outline and rerun. Use <code>crop.npz</code> and <code>crop.json</code> from <code>output_dir</code> for the next notebook.</li>
+</ol>
+</section>
+<section id="choose-a-pilot-analysis" class="level2">
+<h2 data-anchor-id="choose-a-pilot-analysis">Choose a pilot analysis</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>What to open next</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Can I segment cells and measure markers?</td>
+<td>Set <code>segmentation_planes</code> and open <strong><code>02-segment-and-review.ipynb</code></strong>. Run all cells, then inspect <code>cells.geojson</code> over the original slide. <a href="../comet/segmentation.html">Cell segmentation protocol</a></td>
+</tr>
+<tr class="even">
+<td>How close are two cell populations?</td>
+<td>Start with <code>cells.csv</code> from the reviewed segmentation. Set <code>reference_gate</code>, <code>target_gate</code>, and <code>radii_um</code>, then run <strong><code>03-cell-neighborhoods.ipynb</code></strong>. <a href="../comet/colocalization.html">Cell neighborhoods protocol</a></td>
+</tr>
+<tr class="odd">
+<td>Do two marker signals occur in the same regions?</td>
+<td>Start with the reviewed tissue crop. Set <code>regional_channels</code> and run <strong><code>04-regional-signals.ipynb</code></strong>. <a href="../comet/regional.html">Regional signals protocol</a></td>
+</tr>
+</tbody>
+</table>
 
 
+</section>
 
 </main> <!-- /main -->
 <footer class="site-footer">

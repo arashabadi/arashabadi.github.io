@@ -1,5 +1,60 @@
 ---
 title: "Single-cell analysis"
+description: "A Python and Scanpy walkthrough from RNA count matrices to interpretable cell populations."
 ---
 
-Work in progress
+Use this protocol to explore a single-cell RNA-seq count matrix and identify candidate cell populations. The walkthrough uses the public 10x PBMC teaching dataset. Prepare a count matrix and per-cell sample metadata for your own analysis. [Public PBMC teaching dataset](https://scanpy.scverse.org/en/stable/api/generated/scanpy.datasets.pbmc3k.html)
+
+## 1. Set up Scanpy
+
+Create a separate Python environment and install Scanpy with its clustering dependencies. If you are using a notebook, select that environment’s kernel. [Scanpy installation](https://scanpy.scverse.org/en/stable/installation.html)
+
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'scanpy[leiden]'
+~~~
+
+## 2. Read counts and inspect quality
+
+~~~python
+import scanpy as sc
+
+adata = sc.datasets.pbmc3k()
+adata.var_names_make_unique()
+adata.var["mt"] = adata.var_names.str.startswith("MT-")
+sc.pp.calculate_qc_metrics(
+    adata, qc_vars=["mt"], percent_top=None, log1p=False, inplace=True
+)
+sc.pl.violin(adata, ["n_genes_by_counts", "total_counts", "pct_counts_mt"])
+~~~
+
+Inspect the number of detected genes, total counts, and mitochondrial fraction. In a multi-sample study, inspect them by sample and flag possible doublets before interpreting clusters. The uppercase mitochondrial prefix here applies to this human gene-symbol example.
+
+## 3. Build a cell map
+
+These filters match the teaching example. Choose cutoffs for your own assay after reviewing the distributions. Keep raw counts before normalizing. [Scanpy PBMC walkthrough](https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html)
+
+~~~python
+keep = (
+    adata.obs["n_genes_by_counts"].between(200, 2500, inclusive="left")
+    & (adata.obs["pct_counts_mt"] < 5)
+)
+adata = adata[keep].copy()
+adata.layers["counts"] = adata.X.copy()
+
+sc.pp.normalize_total(adata, target_sum=10_000)
+sc.pp.log1p(adata)
+sc.pp.highly_variable_genes(adata, n_top_genes=2_000)
+sc.pp.pca(adata, n_comps=30, mask_var="highly_variable", random_state=0)
+sc.pp.neighbors(adata, n_neighbors=15, n_pcs=25, random_state=0)
+sc.tl.umap(adata, random_state=0)
+sc.tl.leiden(adata, flavor="igraph", n_iterations=2, random_state=0)
+sc.pl.umap(adata, color=["leiden", "MS4A1", "NKG7", "LST1"])
+~~~
+
+## 4. Review before naming a population
+
+Use multiple markers, inspect conflicting signals, and check whether a cluster is dominated by one sample or by QC metrics. Keep uncertain labels provisional. For condition comparisons, use the independent biological samples as replicates and retain raw counts for appropriate sample-level analysis.
+
+Save the annotated object, the QC decisions and an environment record when you hand off the analysis. [Run record and handoff](analysis-handoff.qmd)

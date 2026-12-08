@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Compare multiplex fluorescence fields without relying on single-cell masks.">
 
 <title>Regional marker analysis – Arash Bagherabadi</title>
 <style>
@@ -72,10 +73,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
 <meta property="og:title" content="Regional marker analysis – Arash Bagherabadi">
-<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta property="og:description" content="Compare multiplex fluorescence fields without relying on single-cell masks.">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta name="twitter:title" content="Regional marker analysis – Arash Bagherabadi">
-<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta name="twitter:description" content="Compare multiplex fluorescence fields without relying on single-cell masks.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -212,8 +213,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#choose-what-to-measure" id="toc-choose-what-to-measure" class="nav-link active" data-scroll-target="#choose-what-to-measure">Choose what to measure</a></li>
+  <li><a href="#compare-across-scales" id="toc-compare-across-scales" class="nav-link" data-scroll-target="#compare-across-scales">Compare across scales</a></li>
+  <li><a href="#interpret-the-result" id="toc-interpret-the-result" class="nav-link" data-scroll-target="#interpret-the-result">Interpret the result</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -302,6 +311,11 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title d-none d-lg-block">Regional marker analysis</h1>
 </div>
 
+<div>
+  <div class="description">
+    Compare multiplex fluorescence fields without relying on single-cell masks.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -316,9 +330,26 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Work in progress</p>
+<section id="choose-what-to-measure" class="level2">
+<h2 data-anchor-id="choose-what-to-measure">Choose what to measure</h2>
+<p>Ask whether two signals tend to occupy the same regions or appear near each other. Specify the channels, physical scale, valid tissue, and statistic before comparing samples. Examples include the fraction of tissue positive in both channels and the correlation between regional intensities.</p>
+</section>
+<section id="compare-across-scales" class="level2">
+<h2 data-anchor-id="compare-across-scales">Compare across scales</h2>
+<ol type="1">
+<li>Verify channel alignment and inspect the background. Draw or import valid-tissue regions and mask holes, blank areas, and artifacts.</li>
+<li>Bin the registered channels on the same physical grid. Record how partial bins are handled and how intensities or marker-positive areas are summarized.</li>
+<li>Repeat with a coarser grid and with shifts in grid origin. Compare effects per specimen and show observed coverage. For a formal test, use a spatial reference model that respects tissue support, edges, and spatial dependence.</li>
+<li>Inspect representative areas in QuPath to see which visible structures produce the association.</li>
+</ol>
+<p>For the Python implementation, open <code>04-regional-signals.ipynb</code> from the <a href="../comet/pilot.html#choose-a-pilot-analysis">optional kit</a>. Set the two <code>regional_channels</code> and the scales in <code>bin_sizes_um</code>. The notebook writes one table of correlations across grid sizes and origins.</p>
+</section>
+<section id="interpret-the-result" class="level2">
+<h2 data-anchor-id="interpret-the-result">Interpret the result</h2>
+<p>A bin can contain signals from several cells. Use regional results for statements about signal patterns at the analyzed scale. For cell identity and neighborhood distances, continue to <a href="../comet/colocalization.html">cell neighborhoods</a>.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <footer class="site-footer">

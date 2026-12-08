@@ -95,6 +95,6 @@ Open **QuPath** from the Desktop or applications menu in each HPC Desktop sessio
 2. In **Brightness & Contrast**, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.
 3. If you import outlines, compare them with the image at several landmarks and inspect a few dense and sparse regions. [QuPath multiplex image workshop](https://qupath.github.io/workshop-intro/chapters/part3/how_do_i_handle_multichannel_images.html)
 
-For masks and overlays, see [Cell segmentation on Cheaha](segmentation.qmd).
+See [how to send a region from QuPath to ImageJ or work in Fiji](intake.qmd#use-fiji-and-qupath-together). Choose a [COMET protocol](index.qmd#protocols) for your next task.
 
 [napari viewer](https://napari.org/stable/getting_started/installation.html#install-python-package) · Untested on Cheaha

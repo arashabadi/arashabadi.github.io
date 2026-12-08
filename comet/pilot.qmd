@@ -1,8 +1,73 @@
 ---
 title: "COMET pilot kit"
 breadcrumb-title: "Pilot kit"
+description: "Download the notebook bundle and test it on one crop from your own COMET slide."
 aliases:
   - vignette.html
 ---
 
-Work in progress
+## Download the kit {#get-the-runnable-files}
+
+[Download the pilot kit (.zip)](../assets/comet-workshop/comet-pilot-kit.zip){.protocol-download download="comet-pilot-kit.zip"}
+
+Extract the ZIP into a folder on Cheaha, such as `$HOME/comet-workshop`. Launch JupyterLab on Cheaha and open the notebooks from that folder so they find `settings.json`. Keep the OME-TIFF in its original location.
+
+### Install the Python packages
+
+**[requirements.txt](../assets/comet-workshop/requirements.txt){download="requirements.txt"}** lists the packages the notebooks use, including `tifffile` for OME-TIFFs, Cellpose for segmentation, and `ipykernel` for Jupyter. `pip` reads this file to install them into the `comet-workshop` environment. Run the block once and change `WORK` if you used a different folder.
+
+~~~bash
+WORK="$HOME/comet-workshop"
+module load Miniforge3
+conda create -n comet-workshop python=3.12 pip
+conda activate comet-workshop
+python -m pip install -r "$WORK/requirements.txt"
+python -m ipykernel install --user --name comet-workshop --display-name "Python (COMET workshop)"
+~~~
+
+In your Jupyter session, select **Python (COMET workshop)**. [Jupyter on Cheaha](https://docs.rc.uab.edu/cheaha/open_ondemand/ood_jupyter_notebook/)
+
+### Set the image and crop
+
+**[settings.json](../assets/comet-workshop/settings.json){download="settings.json"}** tells the notebooks which image and channels to read, which region to crop, and where to save the results. Edit these fields before opening the first notebook.
+
+::: {.table-responsive .protocol-table}
+| Field | What to enter |
+|---|---|
+| `image`, `series` | The absolute Cheaha path to your OME-TIFF. Leave `series` at `0` to read the first image series. |
+| `roi_xywh_px` | The crop’s top-left `x` and `y`, then its width and height, all in full-resolution pixels. |
+| `read_channels`, `nuclear_channel` | The exact channel names from QuPath. Include the nuclear stain and every channel you plan to use in later steps. |
+| `tissue_geojson` | The path to your reviewed tissue outline, if you exported one. Leave `""` to use the notebook’s proposed mask. |
+| `output_dir` | A folder for this image and crop. Relative paths start from the folder containing `settings.json`. Keep this value the same across notebooks that share the crop. |
+:::
+
+### Download the notebooks
+
+The ZIP includes all of these files. You can also download each one separately.
+
+::: {.table-responsive .protocol-table}
+| Download | Input and output |
+|---|---|
+| [`01-tissue-and-crop.ipynb`](../assets/comet-workshop/01-tissue-and-crop.ipynb){download="01-tissue-and-crop.ipynb"} | Reads the OME-TIFF and saves the crop and tissue mask in `crop.npz` and `crop.json`. |
+| [`02-segment-and-review.ipynb`](../assets/comet-workshop/02-segment-and-review.ipynb){download="02-segment-and-review.ipynb"} | Uses the tissue crop. Saves cell measurements in `cells.csv` and QuPath outlines in `cells.geojson`. |
+| [`03-cell-neighborhoods.ipynb`](../assets/comet-workshop/03-cell-neighborhoods.ipynb){download="03-cell-neighborhoods.ipynb"} | Uses the reviewed `cells.csv` and your phenotype rules. Saves proximity by radius in `neighborhood.csv`. |
+| [`04-regional-signals.ipynb`](../assets/comet-workshop/04-regional-signals.ipynb){download="04-regional-signals.ipynb"} | Uses the tissue crop. Compares two channels across tissue bins and saves `regional-summary.csv`. |
+:::
+
+**[run-notebook.sbatch](../assets/comet-workshop/run-notebook.sbatch){download="run-notebook.sbatch"}** runs one notebook as a Slurm job with your `settings.json` and saves a log, progress file, and executed notebook. See [Slurm jobs](jobs.qmd) for the submit command.
+
+The bundle also includes [`segment-roi.sbatch`](../assets/comet-workshop/segment-roi.sbatch){download="segment-roi.sbatch"} for Cellpose on a prepared crop. For whole slides, it includes [`segment-slide.sbatch`](../assets/comet-workshop/segment-slide.sbatch){download="segment-slide.sbatch"}, [`sp-segment-local.config`](../assets/comet-workshop/sp-segment-local.config){download="sp-segment-local.config"}, and [`sp-segment-samples.csv`](../assets/comet-workshop/sp-segment-samples.csv){download="sp-segment-samples.csv"}. [Segmentation job instructions](segmentation.qmd#submit-a-region-job-on-cheaha)
+
+## Crop the image and inspect the tissue mask
+
+1. In [QuPath](qupath.qmd), confirm the channel names and record a region on your OME-TIFF. Use those names and pixel coordinates in `settings.json`. This kit reads a 128–1536 pixel crop from a planar, tiled OME-TIFF.
+2. In JupyterLab, open **`01-tissue-and-crop.ipynb`**. Select the **Python (COMET workshop)** kernel and choose **Run → Run All Cells**.
+3. Compare the nuclear image with the tissue mask in the notebook. Check dim tissue, blank areas, and bright artifacts. If needed, set `tissue_geojson` to a reviewed outline and rerun. Use `crop.npz` and `crop.json` from `output_dir` for the next notebook.
+
+## Choose a pilot analysis
+
+| Question | What to open next |
+|---|---|
+| Can I segment cells and measure markers? | Set `segmentation_planes` and open **`02-segment-and-review.ipynb`**. Run all cells, then inspect `cells.geojson` over the original slide. [Cell segmentation protocol](segmentation.qmd) |
+| How close are two cell populations? | Start with `cells.csv` from the reviewed segmentation. Set `reference_gate`, `target_gate`, and `radii_um`, then run **`03-cell-neighborhoods.ipynb`**. [Cell neighborhoods protocol](colocalization.qmd) |
+| Do two marker signals occur in the same regions? | Start with the reviewed tissue crop. Set `regional_channels` and run **`04-regional-signals.ipynb`**. [Regional signals protocol](regional.qmd) |

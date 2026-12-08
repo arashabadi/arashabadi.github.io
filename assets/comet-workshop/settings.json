@@ -2,30 +2,19 @@
   "image": "/absolute/path/to/your_image.ome.tif",
   "series": 0,
   "output_dir": "output/pilot",
-  "roi_xywh_px": [
-    0,
-    0,
-    768,
-    768
-  ],
-  "read_channels": [
-    "Nuclear stain",
-    "Boundary stain",
-    "Marker A",
-    "Marker B"
-  ],
+  "roi_xywh_px": [0, 0, 768, 768],
+  "read_channels": ["Nuclear stain", "Boundary stain", "Marker A", "Marker B"],
   "nuclear_channel": "Nuclear stain",
   "tissue_geojson": "",
-  "segmentation_planes": [
-    [
-      "Nuclear stain"
-    ],
-    [
-      "Boundary stain"
-    ]
-  ],
+  "segmentation_planes": [["Nuclear stain"], ["Boundary stain"]],
   "cellpose_model": "cpsam_v2",
   "nuclear_expansion_um": 0,
   "use_gpu": false,
-  "batch_size": 4
+  "batch_size": 4,
+  "reference_gate": {"positive": {}, "negative": {}},
+  "target_gate": {"positive": {}, "negative": {}},
+  "radii_um": [10, 20, 30],
+  "anatomy_geojson": "",
+  "regional_channels": ["Marker A", "Marker B"],
+  "bin_sizes_um": [8, 16, 32]
 }

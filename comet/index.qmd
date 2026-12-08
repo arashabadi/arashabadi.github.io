@@ -6,16 +6,47 @@ aliases:
   - tools.html
 ---
 
-## Ready to use
+Use QuPath to inspect the image, confirm the channels and pixel size, and review tissue or cell outlines. For a cell-level question, start from reviewed masks and cell labels. For a regional question, compare aligned marker signals within usable tissue.
 
-- [QuPath on Cheaha](qupath.qmd)
-- [Cell segmentation on Cheaha](segmentation.qmd)
+## Protocols
 
-## Work in progress
+| Goal | Protocol |
+|---|---|
+| Install and run QuPath on Cheaha. | [QuPath on Cheaha](qupath.qmd) |
+| Check the export, subtract background when needed, and define usable tissue. | [Image preparation](intake.qmd) |
+| Generate cell masks, measure markers, and review the outlines. | [Cell segmentation](segmentation.qmd) |
+| Measure how close two cell populations are. | [Cell neighborhoods](colocalization.qmd) |
+| Compare where two signals occur across tissue. | [Regional signals](regional.qmd) |
+| Submit a notebook to the Cheaha scheduler. | [Slurm jobs](jobs.qmd) |
 
-- [Image preparation for COMET](intake.qmd)
-- [Cell neighborhoods and colocalization](colocalization.qmd)
-- [Regional marker analysis](regional.qmd)
-- [Run notebooks with Slurm](jobs.qmd)
-- [COMET pilot kit](pilot.qmd)
-- Workflows and packages
+### Optional pilot kit
+
+[Download the pilot kit and try it on one crop](pilot.qmd). The kit includes four Python notebooks, setup files, and Cheaha job templates.
+
+## Workflows and packages
+
+Checked December 2026.
+
+### COMET image processing
+
+::: {.table-responsive .protocol-table}
+| Tool | Use it for | What to check |
+|---|---|---|
+| [COMET background subtraction](https://github.com/WEHI-SODA-Hub/comet-background-subtraction) | Standalone Nextflow background correction on HPC | Verify the required raw export and background channels. |
+| [sp_segment](https://github.com/WEHI-SODA-Hub/sp_segment) | COMET segmentation and measurements. Cellpose uses overlapping patches with Sopa reconciliation. | Check channel mixing, patch boundaries, and the QuPath overlay. |
+| [nf-core/mcmicro 2.0.0](https://nf-co.re/mcmicro/2.0.0/) | A modular Nextflow route for multiplex registration, segmentation, and quantification. | Test how your COMET export maps to the documented input. Skip stages already performed when the workflow allows it. |
+| [nf-core/sopa 1.0.2](https://nf-co.re/sopa/1.0.2/) | A November 2026 Nextflow release for segmentation and SpatialData-compatible outputs. | Confirm the image or reader configuration for COMET. Use the output when you want Python interoperability. |
+| [MARQO](https://www.nature.com/articles/s41551-025-01475-9) | GUI-guided whole-slide registration, segmentation, and phenotyping. The paper includes COMET data. | Check whether the available reader and input preparation fit your export. |
+:::
+
+### After image processing
+
+::: {.table-responsive .protocol-table}
+| Tool | Use it for |
+|---|---|
+| [Spatialproteomics](https://www.nature.com/articles/s41592-026-03155-1) | A 2026 Python toolbox for working with multiplex images, masks, measurements, and phenotypes together. |
+| [Squidpy](https://squidpy.scverse.org/en/stable/api/squidpy.gr.spatial_neighbors_radius.html) | Build cell graphs from a labeled coordinate table. For enrichment, check what the null preserves and whether it matches the anatomy and sampling. |
+| [spatiomic](https://spatiomic.org/latest/tutorials/spatial.html) | Study univariate and bivariate spatial patterns in multiplex images, including regional signals. |
+:::
+
+[December 2026 teaching protocol](https://en.bio-protocol.org/en/bpdetail?id=5890&pos=b&type=0) · Colab segmentation and quantification on public t-CyCIF data.

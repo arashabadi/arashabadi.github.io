@@ -72,8 +72,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
 <meta property="og:title" content="COMET image analysis – Arash Bagherabadi">
+<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta name="twitter:title" content="COMET image analysis – Arash Bagherabadi">
+<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -215,8 +217,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#ready-to-use" id="toc-ready-to-use" class="nav-link active" data-scroll-target="#ready-to-use">Ready to use</a></li>
-  <li><a href="#work-in-progress" id="toc-work-in-progress" class="nav-link" data-scroll-target="#work-in-progress">Work in progress</a></li>
+  <li><a href="#protocols" id="toc-protocols" class="nav-link active" data-scroll-target="#protocols">Protocols</a></li>
+  <li><a href="#workflows-and-packages" id="toc-workflows-and-packages" class="nav-link" data-scroll-target="#workflows-and-packages">Workflows and packages</a></li>
   </ul>
 </nav>
     </div>
@@ -321,25 +323,122 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="ready-to-use" class="level2">
-<h2 data-anchor-id="ready-to-use">Ready to use</h2>
-<ul>
-<li><a href="../comet/qupath.html">QuPath on Cheaha</a></li>
-<li><a href="../comet/segmentation.html">Cell segmentation on Cheaha</a></li>
-</ul>
+<p>Use QuPath to inspect the image, confirm the channels and pixel size, and review tissue or cell outlines. For a cell-level question, start from reviewed masks and cell labels. For a regional question, compare aligned marker signals within usable tissue.</p>
+<section id="protocols" class="level2">
+<h2 data-anchor-id="protocols">Protocols</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Install and run QuPath on Cheaha.</td>
+<td><a href="../comet/qupath.html">QuPath on Cheaha</a></td>
+</tr>
+<tr class="even">
+<td>Check the export, subtract background when needed, and define usable tissue.</td>
+<td><a href="../comet/intake.html">Image preparation</a></td>
+</tr>
+<tr class="odd">
+<td>Generate cell masks, measure markers, and review the outlines.</td>
+<td><a href="../comet/segmentation.html">Cell segmentation</a></td>
+</tr>
+<tr class="even">
+<td>Measure how close two cell populations are.</td>
+<td><a href="../comet/colocalization.html">Cell neighborhoods</a></td>
+</tr>
+<tr class="odd">
+<td>Compare where two signals occur across tissue.</td>
+<td><a href="../comet/regional.html">Regional signals</a></td>
+</tr>
+<tr class="even">
+<td>Submit a notebook to the Cheaha scheduler.</td>
+<td><a href="../comet/jobs.html">Slurm jobs</a></td>
+</tr>
+</tbody>
+</table>
+<section id="optional-pilot-kit" class="level3">
+<h3 data-anchor-id="optional-pilot-kit">Optional pilot kit</h3>
+<p><a href="../comet/pilot.html">Download the pilot kit and try it on one crop</a>. The kit includes four Python notebooks, setup files, and Cheaha job templates.</p>
 </section>
-<section id="work-in-progress" class="level2">
-<h2 data-anchor-id="work-in-progress">Work in progress</h2>
-<ul>
-<li><a href="../comet/intake.html">Image preparation for COMET</a></li>
-<li><a href="../comet/colocalization.html">Cell neighborhoods and colocalization</a></li>
-<li><a href="../comet/regional.html">Regional marker analysis</a></li>
-<li><a href="../comet/jobs.html">Run notebooks with Slurm</a></li>
-<li><a href="../comet/pilot.html">COMET pilot kit</a></li>
-<li>Workflows and packages</li>
-</ul>
+</section>
+<section id="workflows-and-packages" class="level2">
+<h2 data-anchor-id="workflows-and-packages">Workflows and packages</h2>
+<p>Checked December 2026.</p>
+<section id="comet-image-processing" class="level3">
+<h3 data-anchor-id="comet-image-processing">COMET image processing</h3>
+<div class="table-responsive protocol-table">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Use it for</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/WEHI-SODA-Hub/comet-background-subtraction">COMET background subtraction</a></td>
+<td>Standalone Nextflow background correction on HPC</td>
+<td>Verify the required raw export and background channels.</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/WEHI-SODA-Hub/sp_segment">sp_segment</a></td>
+<td>COMET segmentation and measurements. Cellpose uses overlapping patches with Sopa reconciliation.</td>
+<td>Check channel mixing, patch boundaries, and the QuPath overlay.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://nf-co.re/mcmicro/2.0.0/">nf-core/mcmicro 2.0.0</a></td>
+<td>A modular Nextflow route for multiplex registration, segmentation, and quantification.</td>
+<td>Test how your COMET export maps to the documented input. Skip stages already performed when the workflow allows it.</td>
+</tr>
+<tr class="even">
+<td><a href="https://nf-co.re/sopa/1.0.2/">nf-core/sopa 1.0.2</a></td>
+<td>A November 2026 Nextflow release for segmentation and SpatialData-compatible outputs.</td>
+<td>Confirm the image or reader configuration for COMET. Use the output when you want Python interoperability.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.nature.com/articles/s41551-025-01475-9">MARQO</a></td>
+<td>GUI-guided whole-slide registration, segmentation, and phenotyping. The paper includes COMET data.</td>
+<td>Check whether the available reader and input preparation fit your export.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="after-image-processing" class="level3">
+<h3 data-anchor-id="after-image-processing">After image processing</h3>
+<div class="table-responsive protocol-table">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.nature.com/articles/s41592-026-03155-1">Spatialproteomics</a></td>
+<td>A 2026 Python toolbox for working with multiplex images, masks, measurements, and phenotypes together.</td>
+</tr>
+<tr class="even">
+<td><a href="https://squidpy.scverse.org/en/stable/api/squidpy.gr.spatial_neighbors_radius.html">Squidpy</a></td>
+<td>Build cell graphs from a labeled coordinate table. For enrichment, check what the null preserves and whether it matches the anatomy and sampling.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://spatiomic.org/latest/tutorials/spatial.html">spatiomic</a></td>
+<td>Study univariate and bivariate spatial patterns in multiplex images, including regional signals.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="https://en.bio-protocol.org/en/bpdetail?id=5890&amp;pos=b&amp;type=0">December 2026 teaching protocol</a> · Colab segmentation and quantification on public t-CyCIF data.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

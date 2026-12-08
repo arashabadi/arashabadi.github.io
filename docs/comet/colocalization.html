@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Read a neighborhood result and distinguish proximity from enrichment.">
 
 <title>Cell neighborhoods and colocalization – Arash Bagherabadi</title>
 <style>
@@ -19,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -72,10 +108,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
 <meta property="og:title" content="Cell neighborhoods and colocalization – Arash Bagherabadi">
-<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta property="og:description" content="Read a neighborhood result and distinguish proximity from enrichment.">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta name="twitter:title" content="Cell neighborhoods and colocalization – Arash Bagherabadi">
-<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta name="twitter:description" content="Read a neighborhood result and distinguish proximity from enrichment.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -212,8 +248,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#define-a-neighborhood" id="toc-define-a-neighborhood" class="nav-link active" data-scroll-target="#define-a-neighborhood">Define a neighborhood</a></li>
+  <li><a href="#read-one-result-in-python" id="toc-read-one-result-in-python" class="nav-link" data-scroll-target="#read-one-result-in-python">Read one result in Python</a></li>
+  <li><a href="#decide-what-the-result-supports" id="toc-decide-what-the-result-supports" class="nav-link" data-scroll-target="#decide-what-the-result-supports">Decide what the result supports</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -302,6 +346,11 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title d-none d-lg-block">Cell neighborhoods and colocalization</h1>
 </div>
 
+<div>
+  <div class="description">
+    Read a neighborhood result and distinguish proximity from enrichment.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -316,9 +365,43 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Work in progress</p>
+<p>Do cells of population A tend to sit near cells of population B? Start by measuring proximity. Then ask whether it exceeds what you would expect in comparable tissue.</p>
+<div class="protocol-path" aria-label="How an eligible reference cell is counted">
+  <ol>
+    <li>Eligible reference cell</li>
+    <li>Distance to its closest target</li>
+    <li>Count it if the distance is within the radius</li>
+  </ol>
+</div>
+<fieldset class="protocol-demo" data-neighborhood="">
+  <legend>Try a search radius</legend>
+  <p>Seven example neighbors are 8, 11, 17, 22, 25, 29, and 36 µm from one reference cell.</p>
+  <label for="demo-radius">Radius <output id="demo-radius-value" for="demo-radius">18 µm</output></label>
+  <input id="demo-radius" type="range" min="5" max="40" value="18" step="1" aria-describedby="demo-count">
+  <p id="demo-count" aria-live="polite">3 of 7 neighbors are within 18 µm.</p>
+</fieldset>
+<script src="../assets/protocols/neighborhood.js" defer=""></script>
+<section id="define-a-neighborhood" class="level2">
+<h2 data-anchor-id="define-a-neighborhood">Define a neighborhood</h2>
+<ol type="1">
+<li>Confirm population labels and signal ownership in the original channels. Inspect representative masks and keep uncertain identities explicit.</li>
+<li>Define a reference population, a target population, and a meaningful distance in micrometers. Use actual tissue boundaries and exclusions to decide which reference cells have sufficient neighborhood coverage.</li>
+<li>For each specimen, count eligible reference cells with at least one target neighbor at that distance and divide by all eligible reference cells. This is a descriptive estimate of the cross-type nearest-neighbor distribution G(r). For multiple radii, state whether you keep a common set of eligible cells.</li>
+</ol>
+</section>
+<section id="read-one-result-in-python" class="level2">
+<h2 data-anchor-id="read-one-result-in-python">Read one result in Python</h2>
+<p>For each specimen, use cell coordinates in µm. Here <code>reference</code> identifies eligible reference cells and <code>target</code> identifies target cells. Estimate the curve when you have both populations.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>nearest <span class="op">=</span> cKDTree(xy[target]).query(xy[reference])[<span class="dv">0</span>]</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> np.array([(nearest <span class="op">&lt;=</span> radius).mean() <span class="cf">for</span> radius <span class="kw">in</span> radii_um])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>To run this calculation with a reviewed cell table, use <code>03-cell-neighborhoods.ipynb</code> from the <a href="../comet/pilot.html#choose-a-pilot-analysis">optional kit</a>. If you have registered anatomy, the notebook also reports distances to the assigned region’s border and center.</p>
+</section>
+<section id="decide-what-the-result-supports" class="level2">
+<h2 data-anchor-id="decide-what-the-result-supports">Decide what the result supports</h2>
+<p>A common target population can be nearby even when there is no preferential association. To estimate enrichment, compare observed proximity with an explicit spatial reference that accounts for target density, tissue geometry, and spatial autocorrelation. Keep biological replicates separate and declare how you handle multiple radii and target populations. Use images and effect sizes to report spatial proximity. A claim about functional interaction requires separate evidence.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <footer class="site-footer">
