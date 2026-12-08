@@ -6,7 +6,6 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A Python and Scanpy walkthrough from RNA count matrices to interpretable cell populations.">
 
 <title>Single-cell analysis – Arash Bagherabadi</title>
 <style>
@@ -20,41 +19,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -108,10 +72,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
 <meta property="og:title" content="Single-cell analysis – Arash Bagherabadi">
-<meta property="og:description" content="A Python and Scanpy walkthrough from RNA count matrices to interpretable cell populations.">
+<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta name="twitter:title" content="Single-cell analysis – Arash Bagherabadi">
-<meta name="twitter:description" content="A Python and Scanpy walkthrough from RNA count matrices to interpretable cell populations.">
+<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -248,17 +212,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul class="collapse">
-  <li><a href="#set-up-scanpy" id="toc-set-up-scanpy" class="nav-link active" data-scroll-target="#set-up-scanpy">1. Set up Scanpy</a></li>
-  <li><a href="#read-counts-and-inspect-quality" id="toc-read-counts-and-inspect-quality" class="nav-link" data-scroll-target="#read-counts-and-inspect-quality">2. Read counts and inspect quality</a></li>
-  <li><a href="#build-a-cell-map" id="toc-build-a-cell-map" class="nav-link" data-scroll-target="#build-a-cell-map">3. Build a cell map</a></li>
-  <li><a href="#review-before-naming-a-population" id="toc-review-before-naming-a-population" class="nav-link" data-scroll-target="#review-before-naming-a-population">4. Review before naming a population</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -347,11 +302,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 class="title d-none d-lg-block">Single-cell analysis</h1>
 </div>
 
-<div>
-  <div class="description">
-    A Python and Scanpy walkthrough from RNA count matrices to interpretable cell populations.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -366,53 +316,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Use this protocol to explore a single-cell RNA-seq count matrix and identify candidate cell populations. The walkthrough uses the public 10x PBMC teaching dataset. Prepare a count matrix and per-cell sample metadata for your own analysis. <a href="https://scanpy.scverse.org/en/stable/api/generated/scanpy.datasets.pbmc3k.html">Public PBMC teaching dataset</a></p>
-<section id="set-up-scanpy" class="level2">
-<h2 data-anchor-id="set-up-scanpy">1. Set up Scanpy</h2>
-<p>Create a separate Python environment and install Scanpy with its clustering dependencies. If you are using a notebook, select that environment’s kernel. <a href="https://scanpy.scverse.org/en/stable/installation.html">Scanpy installation</a></p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="st">'scanpy[leiden]'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="read-counts-and-inspect-quality" class="level2">
-<h2 data-anchor-id="read-counts-and-inspect-quality">2. Read counts and inspect quality</h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scanpy <span class="im">as</span> sc</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>adata <span class="op">=</span> sc.datasets.pbmc3k()</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>adata.var_names_make_unique()</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>adata.var[<span class="st">"mt"</span>] <span class="op">=</span> adata.var_names.<span class="bu">str</span>.startswith(<span class="st">"MT-"</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>sc.pp.calculate_qc_metrics(</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    adata, qc_vars<span class="op">=</span>[<span class="st">"mt"</span>], percent_top<span class="op">=</span><span class="va">None</span>, log1p<span class="op">=</span><span class="va">False</span>, inplace<span class="op">=</span><span class="va">True</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>sc.pl.violin(adata, [<span class="st">"n_genes_by_counts"</span>, <span class="st">"total_counts"</span>, <span class="st">"pct_counts_mt"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Inspect the number of detected genes, total counts, and mitochondrial fraction. In a multi-sample study, inspect them by sample and flag possible doublets before interpreting clusters. The uppercase mitochondrial prefix here applies to this human gene-symbol example.</p>
-</section>
-<section id="build-a-cell-map" class="level2">
-<h2 data-anchor-id="build-a-cell-map">3. Build a cell map</h2>
-<p>These filters match the teaching example. Choose cutoffs for your own assay after reviewing the distributions. Keep raw counts before normalizing. <a href="https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html">Scanpy PBMC walkthrough</a></p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>keep <span class="op">=</span> (</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    adata.obs[<span class="st">"n_genes_by_counts"</span>].between(<span class="dv">200</span>, <span class="dv">2500</span>, inclusive<span class="op">=</span><span class="st">"left"</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> (adata.obs[<span class="st">"pct_counts_mt"</span>] <span class="op">&lt;</span> <span class="dv">5</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>adata <span class="op">=</span> adata[keep].copy()</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>adata.layers[<span class="st">"counts"</span>] <span class="op">=</span> adata.X.copy()</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>sc.pp.normalize_total(adata, target_sum<span class="op">=</span><span class="dv">10_000</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>sc.pp.log1p(adata)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>sc.pp.highly_variable_genes(adata, n_top_genes<span class="op">=</span><span class="dv">2_000</span>)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>sc.pp.pca(adata, n_comps<span class="op">=</span><span class="dv">30</span>, mask_var<span class="op">=</span><span class="st">"highly_variable"</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>sc.pp.neighbors(adata, n_neighbors<span class="op">=</span><span class="dv">15</span>, n_pcs<span class="op">=</span><span class="dv">25</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>sc.tl.umap(adata, random_state<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>sc.tl.leiden(adata, flavor<span class="op">=</span><span class="st">"igraph"</span>, n_iterations<span class="op">=</span><span class="dv">2</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>sc.pl.umap(adata, color<span class="op">=</span>[<span class="st">"leiden"</span>, <span class="st">"MS4A1"</span>, <span class="st">"NKG7"</span>, <span class="st">"LST1"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="review-before-naming-a-population" class="level2">
-<h2 data-anchor-id="review-before-naming-a-population">4. Review before naming a population</h2>
-<p>Use multiple markers, inspect conflicting signals, and check whether a cluster is dominated by one sample or by QC metrics. Keep uncertain labels provisional. For condition comparisons, use the independent biological samples as replicates and retain raw counts for appropriate sample-level analysis.</p>
-<p>Save the annotated object, the QC decisions and an environment record when you hand off the analysis. <a href="../lab/analysis-handoff.html">Run record and handoff</a></p>
+<p>Work in progress</p>
 
 
-</section>
 
 </main> <!-- /main -->
 <footer class="site-footer">

@@ -370,8 +370,58 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Cellpose turns a nuclear stain and boundary stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use <a href="#segment-a-whole-slide">the whole-slide workflow</a> for tiled processing and reconciliation of overlapping masks.</p>
 <section id="prepare-the-inputs" class="level2">
 <h2 data-anchor-id="prepare-the-inputs">Prepare the inputs</h2>
-<p>Complete <a href="../comet/intake.html#prepare-the-image-for-segmentation">image preparation</a> first. Verify the OME-TIFF series, exact channel names, pixel size, and background correction history. Check channel alignment and identify usable tissue in QuPath. <a href="../comet/intake.html#use-fiji-and-qupath-together">Fiji and QuPath</a> explains how to inspect or process a region in Fiji and keep the coordinates aligned.</p>
-<p>For a <strong>selected region</strong>, follow <a href="../comet/intake.html#prepare-a-cropped-region">prepare a cropped region</a>. Run <a href="../assets/comet-workshop/01-tissue-and-crop.ipynb" download="01-tissue-and-crop.ipynb"><code>01-tissue-and-crop.ipynb</code></a> and review the tissue mask before submitting segmentation. It saves <code>crop.npz</code> (image pixels and tissue mask) and <code>crop.json</code> (image path, crop location, channels, and pixel size) in <code>output_dir</code>.</p>
+<ol type="1">
+<li>Open the analysis-grade OME-TIFF in <a href="../comet/qupath.html">QuPath</a>. Check the image series, exact channel names, pixel size, channel alignment, and background correction history. Use the same image and series for tissue annotations, segmentation, and mask review.</li>
+<li>Identify usable tissue. Exclude blank slide, folds, and debris. For the region notebook, export only the tissue polygons as a GeoJSON FeatureCollection. QuPath uses full-resolution coordinates from the image’s top-left corner. <a href="https://qupath.readthedocs.io/en/stable/docs/advanced/exporting_annotations.html">QuPath annotation export</a></li>
+<li>For a whole slide, continue to <a href="#segment-a-whole-slide">Segment a whole slide</a>. For a selected region, set up the notebook below.</li>
+</ol>
+<section id="set-up-the-region-notebook" class="level3">
+<h3 data-anchor-id="set-up-the-region-notebook">Set up the region notebook</h3>
+<p><a href="../assets/comet-workshop/comet-segmentation-kit.zip" class="protocol-download" download="comet-segmentation-kit.zip">Download the segmentation kit (.zip)</a></p>
+<p>Extract the files into a folder on Cheaha such as <code>$HOME/comet-workshop</code>. The ZIP contains the notebooks and job templates, plus the Python dependency list and example settings.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">WORK</span><span class="op">=</span><span class="st">"</span><span class="va">$HOME</span><span class="st">/comet-workshop"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load Miniforge3</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-n</span> comet-workshop python=3.12 pip</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate comet-workshop</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> <span class="st">"</span><span class="va">$WORK</span><span class="st">/requirements.txt"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> ipykernel install <span class="at">--user</span> <span class="at">--name</span> comet-workshop <span class="at">--display-name</span> <span class="st">"Python (COMET workshop)"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Edit <a href="../assets/comet-workshop/settings.json" download="settings.json"><code>settings.json</code></a> before opening the crop notebook.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>image</code>, <code>series</code></td>
+<td>Absolute path to the planar OME-TIFF (<code>CYX</code>) and its zero-based series index.</td>
+</tr>
+<tr class="even">
+<td><code>roi_xywh_px</code></td>
+<td>Top-left <code>x</code>, <code>y</code>, width, and height in full-resolution pixels. Use 128–1536 pixels per side.</td>
+</tr>
+<tr class="odd">
+<td><code>read_channels</code>, <code>nuclear_channel</code></td>
+<td>Exact OME channel names, including the nuclear stain and channels you will segment or measure.</td>
+</tr>
+<tr class="even">
+<td><code>tissue_geojson</code></td>
+<td>Path to the tissue polygons from the same image. Leave blank to review an automatic mask.</td>
+</tr>
+<tr class="odd">
+<td><code>output_dir</code></td>
+<td>Output folder for this image and region. Keep it the same for the crop and segmentation.</td>
+</tr>
+</tbody>
+</table>
+<p>Open <a href="../assets/comet-workshop/01-tissue-and-crop.ipynb" download="01-tissue-and-crop.ipynb"><code>01-tissue-and-crop.ipynb</code></a> in an allocated Cheaha JupyterLab session. Select <strong>Python (COMET workshop)</strong> and choose <strong>Run → Run All Cells</strong>. Compare the crop with the tissue mask shown in the notebook. The segmentation job reads <code>crop.npz</code> and <code>crop.json</code> from <code>output_dir</code>.</p>
+</section>
 </section>
 <section id="choose-the-segmentation-channels" class="level2">
 <h2 data-anchor-id="choose-the-segmentation-channels">Choose the segmentation channels</h2>
@@ -408,24 +458,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>For example, <code>[["DAPI"], ["BoundaryA", "BoundaryB"]]</code> creates two planes: DAPI and the maximum of the two boundary channels at each pixel. Replace the example names with those in your file. Keep markers you plan to compare out of the segmentation input and include them in <code>read_channels</code> for measurement.</p>
 <p>The notebook scales each input plane between its 1st and 99th percentiles within tissue. It measures marker intensity from the source crop, using the values before this scaling.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>plane <span class="op">=</span> np.maximum.<span class="bu">reduce</span>(raw[[names.index(marker) <span class="cf">for</span> marker <span class="kw">in</span> group]])</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>low, high <span class="op">=</span> np.percentile(plane[tissue], [<span class="dv">1</span>, <span class="dv">99</span>])</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>plane <span class="op">=</span> np.where(tissue, np.clip((plane <span class="op">-</span> low) <span class="op">/</span> (high <span class="op">-</span> low), <span class="dv">0</span>, <span class="dv">1</span>), <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>plane <span class="op">=</span> np.maximum.<span class="bu">reduce</span>(raw[[names.index(marker) <span class="cf">for</span> marker <span class="kw">in</span> group]])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>low, high <span class="op">=</span> np.percentile(plane[tissue], [<span class="dv">1</span>, <span class="dv">99</span>])</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>plane <span class="op">=</span> np.where(tissue, np.clip((plane <span class="op">-</span> low) <span class="op">/</span> (high <span class="op">-</span> low), <span class="dv">0</span>, <span class="dv">1</span>), <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="submit-a-region-job-on-cheaha" class="level2">
 <h2 data-anchor-id="submit-a-region-job-on-cheaha">Submit a region job on Cheaha</h2>
-<p><a href="../assets/comet-workshop/segment-roi.sbatch" class="protocol-download" download="segment-roi.sbatch">Download <code>segment-roi.sbatch</code></a> or <a href="../assets/comet-workshop/comet-pilot-kit.zip" download="comet-pilot-kit.zip">download the complete kit</a>. Keep the job script, <a href="../assets/comet-workshop/02-segment-and-review.ipynb" download="02-segment-and-review.ipynb"><code>02-segment-and-review.ipynb</code></a>, and <a href="../assets/comet-workshop/run-notebook.sbatch" download="run-notebook.sbatch"><code>run-notebook.sbatch</code></a> together. <a href="../comet/pilot.html#install-the-python-packages">Install the kit’s Python environment</a> once.</p>
+<p><a href="../assets/comet-workshop/segment-roi.sbatch" class="protocol-download" download="segment-roi.sbatch">Download <code>segment-roi.sbatch</code></a>. Keep the job script, <a href="../assets/comet-workshop/02-segment-and-review.ipynb" download="02-segment-and-review.ipynb"><code>02-segment-and-review.ipynb</code></a>, and <a href="../assets/comet-workshop/run-notebook.sbatch" download="run-notebook.sbatch"><code>run-notebook.sbatch</code></a> together.</p>
 <p>From a Cheaha login terminal, set <code>WORK</code> to the folder containing the extracted files. The job needs your <code>settings.json</code> and the Python executable from <code>comet-workshop</code>. It reads the two files produced by the crop notebook. Use the CPU command with <code>"use_gpu": false</code>.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load Miniforge3</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate comet-workshop</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">WORK</span><span class="op">=</span><span class="st">"</span><span class="va">$HOME</span><span class="st">/comet-workshop"</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--chdir</span><span class="op">=</span><span class="st">"</span><span class="va">$WORK</span><span class="st">"</span> <span class="st">"</span><span class="va">$WORK</span><span class="st">/segment-roi.sbatch"</span> <span class="dt">\</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"</span><span class="va">$WORK</span><span class="st">/settings.json"</span> <span class="st">"</span><span class="va">$CONDA_PREFIX</span><span class="st">/bin/python"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load Miniforge3</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate comet-workshop</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="va">WORK</span><span class="op">=</span><span class="st">"</span><span class="va">$HOME</span><span class="st">/comet-workshop"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--chdir</span><span class="op">=</span><span class="st">"</span><span class="va">$WORK</span><span class="st">"</span> <span class="st">"</span><span class="va">$WORK</span><span class="st">/segment-roi.sbatch"</span> <span class="dt">\</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"</span><span class="va">$WORK</span><span class="st">/settings.json"</span> <span class="st">"</span><span class="va">$CONDA_PREFIX</span><span class="st">/bin/python"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>For CUDA segmentation, set <code>"use_gpu": true</code> and use the GPU command. This example requests one A100 on Cheaha. The notebook checks that PyTorch can execute a CUDA operation. <a href="https://docs.rc.uab.edu/cheaha/slurm/gpu/">Cheaha GPU documentation</a></p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>amperenodes <span class="at">--gres</span><span class="op">=</span>gpu:1 <span class="at">--chdir</span><span class="op">=</span><span class="st">"</span><span class="va">$WORK</span><span class="st">"</span> <span class="dt">\</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"</span><span class="va">$WORK</span><span class="st">/segment-roi.sbatch"</span> <span class="st">"</span><span class="va">$WORK</span><span class="st">/settings.json"</span> <span class="st">"</span><span class="va">$CONDA_PREFIX</span><span class="st">/bin/python"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Copy the job ID printed by <code>sbatch</code>. Use <code>squeue --me</code> to see queued and running jobs. Open <code>comet-segment-&lt;job-id&gt;.log</code> in <code>WORK</code> to see messages and the attempt folder. <code>progress.json</code> records status and <code>executed.ipynb</code> preserves the notebook output and any traceback. If the first run cannot download model weights, initialize the model in an allocation with network access or use an existing checkpoint path in <code>cellpose_model</code>. <a href="../comet/jobs.html#check-the-result">Slurm logs and status</a></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>amperenodes <span class="at">--gres</span><span class="op">=</span>gpu:1 <span class="at">--chdir</span><span class="op">=</span><span class="st">"</span><span class="va">$WORK</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"</span><span class="va">$WORK</span><span class="st">/segment-roi.sbatch"</span> <span class="st">"</span><span class="va">$WORK</span><span class="st">/settings.json"</span> <span class="st">"</span><span class="va">$CONDA_PREFIX</span><span class="st">/bin/python"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Copy the job ID printed by <code>sbatch</code>. Use <code>squeue --me</code> to see queued and running jobs. Open <code>comet-segment-&lt;job-id&gt;.log</code> in <code>WORK</code> to see messages and the attempt folder. <code>progress.json</code> records status and <code>executed.ipynb</code> preserves the notebook output and any traceback. If the first run cannot download model weights, initialize the model in an allocation with network access or use an existing checkpoint path in <code>cellpose_model</code>. <a href="https://docs.rc.uab.edu/cheaha/slurm/slurm_tutorial/">Cheaha Slurm guide</a></p>
 </section>
 <section id="review-the-masks-in-qupath" class="level2">
 <h2 data-anchor-id="review-the-masks-in-qupath">Review the masks in QuPath</h2>
@@ -465,17 +515,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-anchor-id="segment-a-whole-slide">Segment a whole slide</h2>
 <p><a href="https://github.com/WEHI-SODA-Hub/sp_segment">WEHI <code>sp_segment</code></a> splits the image into overlapping patches, runs Cellpose, and reconciles masks across the overlaps. It has its own input-channel and preprocessing settings. Review the resulting masks separately when moving between the region notebook and the whole-slide pipeline.</p>
 <ol type="1">
-<li>Prepare the analysis-grade slide as described in <a href="../comet/intake.html#prepare-the-image-for-segmentation">image preparation</a>. Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to <code>sp_segment</code>; use its documented input rules when applying tissue exclusions.</li>
+<li>Prepare the analysis-grade slide as described in <a href="#prepare-the-inputs">Prepare the inputs</a>. Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to <code>sp_segment</code>; use its documented input rules when applying tissue exclusions.</li>
 <li>Download <a href="../assets/comet-workshop/sp-segment-samples.csv" download="sp-segment-samples.csv"><code>sp-segment-samples.csv</code></a>. Edit the sample name, absolute TIFF path, and channel names. Leave <code>run_backsub=false</code> for an already-corrected TIFF. Set <code>run_backsub=true</code> for a supported raw COMET export if you want integrated background subtraction. Use <code>run_cellpose=true</code> to select Cellpose. Separate multiple boundary channel names with <code>:</code>. <a href="https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/usage.md">Samplesheet and pipeline parameters</a></li>
 <li>Download <a href="../assets/comet-workshop/segment-slide.sbatch" download="segment-slide.sbatch"><code>segment-slide.sbatch</code></a> and <a href="../assets/comet-workshop/sp-segment-local.config" download="sp-segment-local.config"><code>sp-segment-local.config</code></a>. Place them with your samplesheet in one writable Cheaha run directory with enough space for containers, scratch files, and outputs. Use paths without spaces for the TIFF and run directory. On the login node, check <code>java -version</code>, <code>nextflow -version</code>, and <code>apptainer --version</code> before submitting. The template runs tasks within one A100 allocation. For larger runs, size the allocation and Nextflow limits together, or use a site-specific Slurm executor profile. <a href="https://docs.rc.uab.edu/cheaha/hardware/">Cheaha compute partitions</a></li>
 </ol>
 <p>Set <code>RUN</code> to your run directory. The template takes one pixel size. Confirm that the X and Y pixel sizes match and replace <code>PIXEL_SIZE_UM</code> with that value. Supply the pipeline revision you want to run. Use the same revision, run directory, and inputs to resume an interrupted run. Use a new run directory for different images or settings.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">RUN</span><span class="op">=</span><span class="st">"/absolute/path/to/slide-run"</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">PIXEL_SIZE_UM</span><span class="op">=</span>0.30</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">REVISION</span><span class="op">=</span>main</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--chdir</span><span class="op">=</span><span class="st">"</span><span class="va">$RUN</span><span class="st">"</span> <span class="st">"</span><span class="va">$RUN</span><span class="st">/segment-slide.sbatch"</span> <span class="dt">\</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"</span><span class="va">$RUN</span><span class="st">/sp-segment-samples.csv"</span> <span class="st">"</span><span class="va">$PIXEL_SIZE_UM</span><span class="st">"</span> <span class="st">"</span><span class="va">$REVISION</span><span class="st">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">RUN</span><span class="op">=</span><span class="st">"/absolute/path/to/slide-run"</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">PIXEL_SIZE_UM</span><span class="op">=</span>0.30</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">REVISION</span><span class="op">=</span>main</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--chdir</span><span class="op">=</span><span class="st">"</span><span class="va">$RUN</span><span class="st">"</span> <span class="st">"</span><span class="va">$RUN</span><span class="st">/segment-slide.sbatch"</span> <span class="dt">\</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"</span><span class="va">$RUN</span><span class="st">/sp-segment-samples.csv"</span> <span class="st">"</span><span class="va">$PIXEL_SIZE_UM</span><span class="st">"</span> <span class="st">"</span><span class="va">$REVISION</span><span class="st">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>For repeated runs, record the commit printed by Nextflow and use it in <code>REVISION</code>. Check the Slurm log, <code>.nextflow.log</code>, and the execution report in <code>results/pipeline_info/</code>. Inspect the label TIFF and import the cell measurement GeoJSON into QuPath. Decompress it first if the pipeline writes <code>.geojson.gz</code>. Review overlaps as well as dense and sparse tissue. <a href="https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/output.md">Whole-slide outputs</a></p>
 
 

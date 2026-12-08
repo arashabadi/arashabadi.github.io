@@ -1,34 +1,5 @@
 ---
 title: "Reproducible computing"
-description: "Organize an analysis so a collaborator can repeat it on another machine."
 ---
 
-::: {.protocol-flow aria-label="Reproducible computing workflow"}
-::: {}
-**Question and inputs**
-
-Identify the biological unit and source files.
-:::
-::: {}
-**Code and environment**
-
-Record the revision, package versions and settings.
-:::
-::: {}
-**Small test**
-
-Check one known output before scaling up.
-:::
-:::
-
-## Set up the project
-
-1. Write down the biological question and the unit you sampled, such as a donor, an animal, or an independent culture. Agree on an identifier for each specimen, image, and run. Use a manifest to map identifiers back to source files in the approved storage location.
-2. Keep code, settings, input references, intermediate artifacts, and final results in distinct folders. Track code, settings, and environment files with Git. Keep credentials, private inputs, and large outputs outside public repositories.
-3. Save the Python environment or dependency file. When using Jupyter, check that the active kernel comes from that environment.
-
-## Verify before scaling up
-
-Run a small representative input in the intended environment. Check an expected dimension, count or figure and note how you checked it. Use an appropriate compute session for large files or GPU jobs. Keep the command, software versions, job status, and output location together.
-
-If you are reviewing completed results, ask for the run record and use the exported tables in Python. Use the [analysis handoff checklist](analysis-handoff.qmd) when sharing a completed run.
+Work in progress

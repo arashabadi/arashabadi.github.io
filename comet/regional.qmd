@@ -1,21 +1,5 @@
 ---
 title: "Regional marker analysis"
-description: "Compare multiplex fluorescence fields without relying on single-cell masks."
 ---
 
-## Choose what to measure
-
-Ask whether two signals tend to occupy the same regions or appear near each other. Specify the channels, physical scale, valid tissue, and statistic before comparing samples. Examples include the fraction of tissue positive in both channels and the correlation between regional intensities.
-
-## Compare across scales
-
-1. Verify channel alignment and inspect the background. Draw or import valid-tissue regions and mask holes, blank areas, and artifacts.
-2. Bin the registered channels on the same physical grid. Record how partial bins are handled and how intensities or marker-positive areas are summarized.
-3. Repeat with a coarser grid and with shifts in grid origin. Compare effects per specimen and show observed coverage. For a formal test, use a spatial reference model that respects tissue support, edges, and spatial dependence.
-4. Inspect representative areas in QuPath to see which visible structures produce the association.
-
-For the Python implementation, open `04-regional-signals.ipynb` from the [optional kit](pilot.qmd#choose-a-pilot-analysis). Set the two `regional_channels` and the scales in `bin_sizes_um`. The notebook writes one table of correlations across grid sizes and origins.
-
-## Interpret the result
-
-A bin can contain signals from several cells. Use regional results for statements about signal patterns at the analyzed scale. For cell identity and neighborhood distances, continue to [cell neighborhoods](colocalization.qmd).
+Work in progress

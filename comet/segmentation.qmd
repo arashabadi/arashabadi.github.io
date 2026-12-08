@@ -7,9 +7,36 @@ Cellpose turns a nuclear stain and boundary stains into one mask per candidate c
 
 ## Prepare the inputs
 
-Complete [image preparation](intake.qmd#prepare-the-image-for-segmentation) first. Verify the OME-TIFF series, exact channel names, pixel size, and background correction history. Check channel alignment and identify usable tissue in QuPath. [Fiji and QuPath](intake.qmd#use-fiji-and-qupath-together) explains how to inspect or process a region in Fiji and keep the coordinates aligned.
+1. Open the analysis-grade OME-TIFF in [QuPath](qupath.qmd). Check the image series, exact channel names, pixel size, channel alignment, and background correction history. Use the same image and series for tissue annotations, segmentation, and mask review.
+2. Identify usable tissue. Exclude blank slide, folds, and debris. For the region notebook, export only the tissue polygons as a GeoJSON FeatureCollection. QuPath uses full-resolution coordinates from the image’s top-left corner. [QuPath annotation export](https://qupath.readthedocs.io/en/stable/docs/advanced/exporting_annotations.html)
+3. For a whole slide, continue to [Segment a whole slide](#segment-a-whole-slide). For a selected region, set up the notebook below.
 
-For a **selected region**, follow [prepare a cropped region](intake.qmd#prepare-a-cropped-region). Run [`01-tissue-and-crop.ipynb`](../assets/comet-workshop/01-tissue-and-crop.ipynb){download="01-tissue-and-crop.ipynb"} and review the tissue mask before submitting segmentation. It saves `crop.npz` (image pixels and tissue mask) and `crop.json` (image path, crop location, channels, and pixel size) in `output_dir`.
+### Set up the region notebook
+
+[Download the segmentation kit (.zip)](../assets/comet-workshop/comet-segmentation-kit.zip){.protocol-download download="comet-segmentation-kit.zip"}
+
+Extract the files into a folder on Cheaha such as `$HOME/comet-workshop`. The ZIP contains the notebooks and job templates, plus the Python dependency list and example settings.
+
+~~~bash
+WORK="$HOME/comet-workshop"
+module load Miniforge3
+conda create -n comet-workshop python=3.12 pip
+conda activate comet-workshop
+python -m pip install -r "$WORK/requirements.txt"
+python -m ipykernel install --user --name comet-workshop --display-name "Python (COMET workshop)"
+~~~
+
+Edit [`settings.json`](../assets/comet-workshop/settings.json){download="settings.json"} before opening the crop notebook.
+
+| Setting | What to enter |
+|---|---|
+| `image`, `series` | Absolute path to the planar OME-TIFF (`CYX`) and its zero-based series index. |
+| `roi_xywh_px` | Top-left `x`, `y`, width, and height in full-resolution pixels. Use 128–1536 pixels per side. |
+| `read_channels`, `nuclear_channel` | Exact OME channel names, including the nuclear stain and channels you will segment or measure. |
+| `tissue_geojson` | Path to the tissue polygons from the same image. Leave blank to review an automatic mask. |
+| `output_dir` | Output folder for this image and region. Keep it the same for the crop and segmentation. |
+
+Open [`01-tissue-and-crop.ipynb`](../assets/comet-workshop/01-tissue-and-crop.ipynb){download="01-tissue-and-crop.ipynb"} in an allocated Cheaha JupyterLab session. Select **Python (COMET workshop)** and choose **Run → Run All Cells**. Compare the crop with the tissue mask shown in the notebook. The segmentation job reads `crop.npz` and `crop.json` from `output_dir`.
 
 ## Choose the segmentation channels
 
@@ -34,7 +61,7 @@ plane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)
 
 ## Submit a region job on Cheaha
 
-[Download `segment-roi.sbatch`](../assets/comet-workshop/segment-roi.sbatch){.protocol-download download="segment-roi.sbatch"} or [download the complete kit](../assets/comet-workshop/comet-pilot-kit.zip){download="comet-pilot-kit.zip"}. Keep the job script, [`02-segment-and-review.ipynb`](../assets/comet-workshop/02-segment-and-review.ipynb){download="02-segment-and-review.ipynb"}, and [`run-notebook.sbatch`](../assets/comet-workshop/run-notebook.sbatch){download="run-notebook.sbatch"} together. [Install the kit’s Python environment](pilot.qmd#install-the-python-packages) once.
+[Download `segment-roi.sbatch`](../assets/comet-workshop/segment-roi.sbatch){.protocol-download download="segment-roi.sbatch"}. Keep the job script, [`02-segment-and-review.ipynb`](../assets/comet-workshop/02-segment-and-review.ipynb){download="02-segment-and-review.ipynb"}, and [`run-notebook.sbatch`](../assets/comet-workshop/run-notebook.sbatch){download="run-notebook.sbatch"} together.
 
 From a Cheaha login terminal, set `WORK` to the folder containing the extracted files. The job needs your `settings.json` and the Python executable from `comet-workshop`. It reads the two files produced by the crop notebook. Use the CPU command with `"use_gpu": false`.
 
@@ -54,7 +81,7 @@ sbatch --partition=amperenodes --gres=gpu:1 --chdir="$WORK" \
   "$WORK/segment-roi.sbatch" "$WORK/settings.json" "$CONDA_PREFIX/bin/python"
 ~~~
 
-Copy the job ID printed by `sbatch`. Use `squeue --me` to see queued and running jobs. Open `comet-segment-<job-id>.log` in `WORK` to see messages and the attempt folder. `progress.json` records status and `executed.ipynb` preserves the notebook output and any traceback. If the first run cannot download model weights, initialize the model in an allocation with network access or use an existing checkpoint path in `cellpose_model`. [Slurm logs and status](jobs.qmd#check-the-result)
+Copy the job ID printed by `sbatch`. Use `squeue --me` to see queued and running jobs. Open `comet-segment-<job-id>.log` in `WORK` to see messages and the attempt folder. `progress.json` records status and `executed.ipynb` preserves the notebook output and any traceback. If the first run cannot download model weights, initialize the model in an allocation with network access or use an existing checkpoint path in `cellpose_model`. [Cheaha Slurm guide](https://docs.rc.uab.edu/cheaha/slurm/slurm_tutorial/)
 
 ## Review the masks in QuPath
 
@@ -72,7 +99,7 @@ Copy the job ID printed by `sbatch`. Use `squeue --me` to see queued and running
 
 [WEHI `sp_segment`](https://github.com/WEHI-SODA-Hub/sp_segment) splits the image into overlapping patches, runs Cellpose, and reconciles masks across the overlaps. It has its own input-channel and preprocessing settings. Review the resulting masks separately when moving between the region notebook and the whole-slide pipeline.
 
-1. Prepare the analysis-grade slide as described in [image preparation](intake.qmd#prepare-the-image-for-segmentation). Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to `sp_segment`; use its documented input rules when applying tissue exclusions.
+1. Prepare the analysis-grade slide as described in [Prepare the inputs](#prepare-the-inputs). Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to `sp_segment`; use its documented input rules when applying tissue exclusions.
 2. Download [`sp-segment-samples.csv`](../assets/comet-workshop/sp-segment-samples.csv){download="sp-segment-samples.csv"}. Edit the sample name, absolute TIFF path, and channel names. Leave `run_backsub=false` for an already-corrected TIFF. Set `run_backsub=true` for a supported raw COMET export if you want integrated background subtraction. Use `run_cellpose=true` to select Cellpose. Separate multiple boundary channel names with `:`. [Samplesheet and pipeline parameters](https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/usage.md)
 3. Download [`segment-slide.sbatch`](../assets/comet-workshop/segment-slide.sbatch){download="segment-slide.sbatch"} and [`sp-segment-local.config`](../assets/comet-workshop/sp-segment-local.config){download="sp-segment-local.config"}. Place them with your samplesheet in one writable Cheaha run directory with enough space for containers, scratch files, and outputs. Use paths without spaces for the TIFF and run directory. On the login node, check `java -version`, `nextflow -version`, and `apptainer --version` before submitting. The template runs tasks within one A100 allocation. For larger runs, size the allocation and Nextflow limits together, or use a site-specific Slurm executor profile. [Cheaha compute partitions](https://docs.rc.uab.edu/cheaha/hardware/)
 

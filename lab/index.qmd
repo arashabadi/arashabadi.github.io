@@ -4,36 +4,12 @@ body-classes: "protocol-page protocol-hub"
 toc: false
 ---
 
-## Computing foundations {.protocol-heading}
+## Protocols
 
-::: {.protocol-card-grid}
-::: {.protocol-card}
-<i class="bi bi-folder2-open" aria-hidden="true"></i>
+- [COMET image analysis](../comet/index.qmd)
 
-### [Reproducible computing](reproducible-computing.qmd)
+## Work in progress
 
-Project layout, environments, and handoff.
-:::
-:::
-
-## Analysis workflows {.protocol-heading}
-
-::: {.protocol-card-grid}
-::: {.protocol-card}
-<i class="bi bi-diagram-3" aria-hidden="true"></i>
-
-### [Single-cell analysis](single-cell.qmd)
-
-QC and clustering in Scanpy.
-
-[Single-cell project layout on GitHub](https://github.com/arashabadi/playground/tree/main/singlecell#readme){.protocol-reference}
-:::
-
-::: {.protocol-card}
-<i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
-
-### [COMET image analysis](../comet/index.qmd)
-
-QuPath, segmentation, and spatial analysis.
-:::
-:::
+- [Reproducible computing](reproducible-computing.qmd)
+- [Analysis handoff](analysis-handoff.qmd)
+- [Single-cell analysis](single-cell.qmd)
