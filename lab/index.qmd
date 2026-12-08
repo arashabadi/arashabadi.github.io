@@ -1,15 +1,29 @@
 ---
-title: "Lab protocol"
+title: "Lab protocols"
+breadcrumb-title: "Lab protocols"
 body-classes: "protocol-page protocol-hub"
-toc: false
 ---
 
-## Protocols
+Methods for setting up reproducible analyses, working with single-cell RNA-seq, and processing multiplex tissue images.
 
-- [COMET image analysis](../comet/index.qmd)
+## Computing
 
-## Work in progress
+Use these guides to organize a project so you or a collaborator can rerun it and check the results.
 
-- [Reproducible computing](reproducible-computing.qmd)
-- [Analysis handoff](analysis-handoff.qmd)
-- [Single-cell analysis](single-cell.qmd)
+- [Reproducible computing](reproducible-computing.qmd) — Organize inputs, code, and environments. Verify a small run before scaling up.
+- [Analysis handoff](analysis-handoff.qmd) — Use the run-record template to share settings, logs, QC decisions, and outputs.
+
+## Single-cell analysis
+
+Start with a count matrix and explore cell populations with Python and Scanpy.
+
+- [Single-cell overview](single-cell.qmd) — Choose a protocol and identify the inputs you need.
+- [RNA-seq QC and clustering with Scanpy](single-cell-scanpy.qmd) — Follow the walkthrough using public human PBMC data.
+
+## COMET image analysis
+
+Start here for multiplex fluorescence slides on Cheaha.
+
+- [COMET overview](../comet/index.qmd) — Find the protocols in workflow order.
+- [QuPath on Cheaha](../comet/qupath.qmd) — Install QuPath, inspect a slide, and create a desktop shortcut.
+- [Cell segmentation on Cheaha](../comet/segmentation.qmd) — Prepare an image, run Cellpose, and review masks in QuPath.

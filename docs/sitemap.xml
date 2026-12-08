@@ -2,70 +2,74 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://arashabadi.github.io/publications.html</loc>
-    <lastmod>2026-08-10T22:22:09.657Z</lastmod>
+    <lastmod>2026-12-08T19:53:45.129Z</lastmod>
   </url>
   <url>
     <loc>https://arashabadi.github.io/lab/single-cell.html</loc>
-    <lastmod>2026-12-08T18:08:52.607Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/lab/index.html</loc>
-    <lastmod>2026-12-08T18:08:52.607Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/index.html</loc>
-    <lastmod>2026-12-07T22:13:39.693Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/comet/segmentation.html</loc>
-    <lastmod>2026-12-08T19:45:17.367Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/comet/qupath.html</loc>
-    <lastmod>2026-12-08T19:45:17.368Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/comet/jobs.html</loc>
-    <lastmod>2026-12-08T18:08:52.607Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/comet/index.html</loc>
-    <lastmod>2026-12-08T19:45:17.372Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/blog.html</loc>
-    <lastmod>2026-12-07T22:25:25.314Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/comet/colocalization.html</loc>
-    <lastmod>2026-12-08T18:08:52.606Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/comet/intake.html</loc>
-    <lastmod>2026-12-08T18:08:52.606Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/comet/pilot.html</loc>
-    <lastmod>2026-12-08T18:08:52.607Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/comet/regional.html</loc>
-    <lastmod>2026-12-08T18:08:52.606Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/connect.html</loc>
-    <lastmod>2026-12-07T22:25:25.333Z</lastmod>
-  </url>
-  <url>
-    <loc>https://arashabadi.github.io/lab/analysis-handoff.html</loc>
-    <lastmod>2026-12-08T18:08:52.607Z</lastmod>
+    <lastmod>2026-12-08T19:54:14.031Z</lastmod>
   </url>
   <url>
     <loc>https://arashabadi.github.io/lab/reproducible-computing.html</loc>
-    <lastmod>2026-12-08T18:08:52.607Z</lastmod>
+    <lastmod>2026-12-08T19:53:45.219Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/lab/analysis-handoff.html</loc>
+    <lastmod>2026-12-08T19:53:45.230Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/connect.html</loc>
+    <lastmod>2026-12-08T19:53:45.128Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/comet/regional.html</loc>
+    <lastmod>2026-12-08T19:53:45.167Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/comet/pilot.html</loc>
+    <lastmod>2026-12-08T19:53:45.167Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/comet/intake.html</loc>
+    <lastmod>2026-12-08T19:53:45.166Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/comet/colocalization.html</loc>
+    <lastmod>2026-12-08T19:53:45.166Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/blog.html</loc>
+    <lastmod>2026-12-08T19:53:45.127Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/comet/index.html</loc>
+    <lastmod>2026-12-08T19:54:14.036Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/comet/jobs.html</loc>
+    <lastmod>2026-12-08T19:53:45.167Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/comet/qupath.html</loc>
+    <lastmod>2026-12-08T19:53:45.167Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/comet/segmentation.html</loc>
+    <lastmod>2026-12-08T19:53:45.167Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/index.html</loc>
+    <lastmod>2026-12-08T19:53:45.128Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/lab/index.html</loc>
+    <lastmod>2026-12-08T19:54:14.029Z</lastmod>
+  </url>
+  <url>
+    <loc>https://arashabadi.github.io/lab/single-cell-scanpy.html</loc>
+    <lastmod>2026-12-08T19:54:14.034Z</lastmod>
   </url>
   <url>
     <loc>https://arashabadi.github.io/projects.html</loc>
-    <lastmod>2026-12-07T22:13:39.693Z</lastmod>
+    <lastmod>2026-12-08T19:53:45.128Z</lastmod>
   </url>
 </urlset>

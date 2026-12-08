@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Record inputs, software, job status, and QC so another lab member can verify the result.">
 
 <title>Analysis handoff – Arash Bagherabadi</title>
 <style>
@@ -72,10 +73,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
 <meta property="og:title" content="Analysis handoff – Arash Bagherabadi">
-<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta property="og:description" content="Record inputs, software, job status, and QC so another lab member can verify the result.">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta name="twitter:title" content="Analysis handoff – Arash Bagherabadi">
-<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta name="twitter:description" content="Record inputs, software, job status, and QC so another lab member can verify the result.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -142,21 +143,38 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Single-cell analysis</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">COMET</span></a>
+ <span class="menu-text">Single-cell analysis</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Single-cell overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../lab/single-cell-scanpy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq QC and clustering</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">COMET</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a>
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../comet/index.html" class="sidebar-item-text sidebar-link">
@@ -212,8 +230,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
 
+  <ul class="collapse">
+  <li><a href="#what-to-hand-off" id="toc-what-to-hand-off" class="nav-link active" data-scroll-target="#what-to-hand-off">What to hand off</a></li>
+  <li><a href="#copy-a-run-record" id="toc-copy-a-run-record" class="nav-link" data-scroll-target="#copy-a-run-record">Copy a run record</a></li>
+  <li><a href="#verify-the-handoff" id="toc-verify-the-handoff" class="nav-link" data-scroll-target="#verify-the-handoff">Verify the handoff</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -302,6 +328,11 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title d-none d-lg-block">Analysis handoff</h1>
 </div>
 
+<div>
+  <div class="description">
+    Record inputs, software, job status, and QC so another lab member can verify the result.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -316,9 +347,59 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Work in progress</p>
+<div class="protocol-flow" aria-label="Analysis handoff workflow">
+<div>
+<p><strong>Inputs</strong></p>
+<p>Identify files and biological units.</p>
+</div>
+<div>
+<p><strong>Execution</strong></p>
+<p>Record the command and environment.</p>
+</div>
+<div>
+<p><strong>Results</strong></p>
+<p>Connect the figure to its inputs and QC.</p>
+</div>
+</div>
+<section id="what-to-hand-off" class="level2">
+<h2 data-anchor-id="what-to-hand-off">What to hand off</h2>
+<ol type="1">
+<li><strong>Inputs.</strong> The manifest and approved storage location, stable specimen IDs, and the smallest example needed to verify the workflow.</li>
+<li><strong>Execution.</strong> The commit, environment file, settings, exact invocation, and job IDs. Point to the executed notebook and the log.</li>
+<li><strong>Results.</strong> The QC decision, report or figure source, and output location. Explain any exclusions, unresolved inputs, or comparisons with insufficient support.</li>
+</ol>
+</section>
+<section id="copy-a-run-record" class="level2">
+<h2 data-anchor-id="copy-a-run-record">Copy a run record</h2>
+<pre class="text"><code>run_id:
+operator:
+run_date:
+biological_unit:
+input_manifest:
+code_commit:
+environment_manifest:
+parameter_file:
+command:
+slurm_job_ids: []
+job_status:
+executed_notebook:
+output_directory:
+qc_decision:
+unresolved_items: []
+figure_sources: []</code></pre>
+</section>
+<section id="verify-the-handoff" class="level2">
+<h2 data-anchor-id="verify-the-handoff">Verify the handoff</h2>
+<ul>
+<li>Open the summary and trace one reported value to its input table and settings.</li>
+<li>Confirm actual completion from the scheduler and expected output files. If a job failed, retain the error and partial outputs so the next person can diagnose or resume it.</li>
+<li>Reproduce a small check on the receiving machine or compute node before repeating a full run.</li>
+<li>For a manuscript figure, check that the sample count uses the biological unit, that exclusions are documented, and that the figure’s data and code agree.</li>
+<li>For public tutorials, use shareable examples and check the exported files, metadata, captions, and thumbnails as well as the source text.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <footer class="site-footer">

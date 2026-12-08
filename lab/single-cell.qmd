@@ -1,5 +1,15 @@
 ---
 title: "Single-cell analysis"
+description: "Choose a protocol for exploring single-cell RNA-seq data with Python and Scanpy."
 ---
 
-Work in progress
+Start with a gene-by-cell count matrix and sample metadata. Record which cells came from each specimen so you can inspect quality by sample and use the correct biological replicates in downstream comparisons.
+
+## Protocols
+
+- [RNA-seq QC and clustering with Scanpy](single-cell-scanpy.qmd) — Load public PBMC counts, inspect per-cell metrics, cluster cells, and review marker expression.
+
+## Before and after the analysis
+
+- [Reproducible computing](reproducible-computing.qmd) — Save the Python environment and record the input files.
+- [Analysis handoff](analysis-handoff.qmd) — Share the annotated object, QC decisions, and a run record.

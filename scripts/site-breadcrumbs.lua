@@ -23,6 +23,9 @@ function Meta(meta)
   if page:match('^comet/') and page ~= 'comet/index.qmd' then
     parent('COMET', '/comet/index.html')
   end
+  if page == 'lab/single-cell-scanpy.qmd' then
+    parent('Single-cell analysis', '/lab/single-cell.html')
+  end
   if page:match('^posts/') then
     parent('Blog', '/blog.html')
   end

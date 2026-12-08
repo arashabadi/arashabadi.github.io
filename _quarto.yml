@@ -52,8 +52,12 @@ website:
             - text: "Reproducibility"
               href: lab/reproducible-computing.qmd
             - lab/analysis-handoff.qmd
-        - text: "Single-cell analysis"
-          href: lab/single-cell.qmd
+        - section: "Single-cell analysis"
+          contents:
+            - text: "Single-cell overview"
+              href: lab/single-cell.qmd
+            - text: "RNA-seq QC and clustering"
+              href: lab/single-cell-scanpy.qmd
         - section: "COMET"
           contents:
             - text: "Overview"

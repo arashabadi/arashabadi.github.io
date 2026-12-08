@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Choose a protocol for exploring single-cell RNA-seq data with Python and Scanpy.">
 
 <title>Single-cell analysis – Arash Bagherabadi</title>
 <style>
@@ -72,10 +73,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
 <meta property="og:title" content="Single-cell analysis – Arash Bagherabadi">
-<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta property="og:description" content="Choose a protocol for exploring single-cell RNA-seq data with Python and Scanpy.">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta name="twitter:title" content="Single-cell analysis – Arash Bagherabadi">
-<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta name="twitter:description" content="Choose a protocol for exploring single-cell RNA-seq data with Python and Scanpy.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -142,21 +143,38 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Single-cell analysis</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">COMET</span></a>
+ <span class="menu-text">Single-cell analysis</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Single-cell overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../lab/single-cell-scanpy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq QC and clustering</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">COMET</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a>
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../comet/index.html" class="sidebar-item-text sidebar-link">
@@ -212,8 +230,15 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
 
+  <ul class="collapse">
+  <li><a href="#protocols" id="toc-protocols" class="nav-link active" data-scroll-target="#protocols">Protocols</a></li>
+  <li><a href="#before-and-after-the-analysis" id="toc-before-and-after-the-analysis" class="nav-link" data-scroll-target="#before-and-after-the-analysis">Before and after the analysis</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -302,6 +327,11 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title d-none d-lg-block">Single-cell analysis</h1>
 </div>
 
+<div>
+  <div class="description">
+    Choose a protocol for exploring single-cell RNA-seq data with Python and Scanpy.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -316,9 +346,22 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Work in progress</p>
+<p>Start with a gene-by-cell count matrix and sample metadata. Record which cells came from each specimen so you can inspect quality by sample and use the correct biological replicates in downstream comparisons.</p>
+<section id="protocols" class="level2">
+<h2 data-anchor-id="protocols">Protocols</h2>
+<ul>
+<li><a href="../lab/single-cell-scanpy.html">RNA-seq QC and clustering with Scanpy</a> — Load public PBMC counts, inspect per-cell metrics, cluster cells, and review marker expression.</li>
+</ul>
+</section>
+<section id="before-and-after-the-analysis" class="level2">
+<h2 data-anchor-id="before-and-after-the-analysis">Before and after the analysis</h2>
+<ul>
+<li><a href="../lab/reproducible-computing.html">Reproducible computing</a> — Save the Python environment and record the input files.</li>
+<li><a href="../lab/analysis-handoff.html">Analysis handoff</a> — Share the annotated object, QC decisions, and a run record.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <footer class="site-footer">

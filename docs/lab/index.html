@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lab protocol – Arash Bagherabadi</title>
+<title>Lab protocols – Arash Bagherabadi</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -71,13 +71,15 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
-<meta property="og:title" content="Lab protocol – Arash Bagherabadi">
+<meta property="og:title" content="Lab protocols – Arash Bagherabadi">
+<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
 <meta property="og:site_name" content="Arash Bagherabadi">
-<meta name="twitter:title" content="Lab protocol – Arash Bagherabadi">
+<meta name="twitter:title" content="Lab protocols – Arash Bagherabadi">
+<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-sidebar docked protocol-page protocol-hub fullcontent quarto-light">
+<body class="nav-sidebar docked protocol-page protocol-hub quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -86,7 +88,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <h1 class="quarto-secondary-nav-title no-breadcrumbs">Lab protocol</h1>
+        <h1 class="quarto-secondary-nav-title no-breadcrumbs">Lab protocols</h1>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -140,21 +142,38 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Single-cell analysis</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">COMET</span></a>
+ <span class="menu-text">Single-cell analysis</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Single-cell overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../lab/single-cell-scanpy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq QC and clustering</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">COMET</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a>
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../comet/index.html" class="sidebar-item-text sidebar-link">
@@ -210,7 +229,17 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+
+  <ul class="collapse">
+  <li><a href="#computing" id="toc-computing" class="nav-link active" data-scroll-target="#computing">Computing</a></li>
+  <li><a href="#single-cell-analysis" id="toc-single-cell-analysis" class="nav-link" data-scroll-target="#single-cell-analysis">Single-cell analysis</a></li>
+  <li><a href="#comet-image-analysis" id="toc-comet-image-analysis" class="nav-link" data-scroll-target="#comet-image-analysis">COMET image analysis</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 <script type="application/ld+json">
@@ -291,11 +320,11 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </nav>
 </header>
-<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>Lab protocol</li></ol></nav>
+<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>Lab protocols</li></ol></nav>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Lab protocol</h1>
+<h1 class="title d-none d-lg-block">Lab protocols</h1>
 </div>
 
 
@@ -312,18 +341,30 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="protocols" class="level2">
-<h2 data-anchor-id="protocols">Protocols</h2>
+<p>Methods for setting up reproducible analyses, working with single-cell RNA-seq, and processing multiplex tissue images.</p>
+<section id="computing" class="level2">
+<h2 data-anchor-id="computing">Computing</h2>
+<p>Use these guides to organize a project so you or a collaborator can rerun it and check the results.</p>
 <ul>
-<li><a href="../comet/index.html">COMET image analysis</a></li>
+<li><a href="../lab/reproducible-computing.html">Reproducible computing</a> — Organize inputs, code, and environments. Verify a small run before scaling up.</li>
+<li><a href="../lab/analysis-handoff.html">Analysis handoff</a> — Use the run-record template to share settings, logs, QC decisions, and outputs.</li>
 </ul>
 </section>
-<section id="work-in-progress" class="level2">
-<h2 data-anchor-id="work-in-progress">Work in progress</h2>
+<section id="single-cell-analysis" class="level2">
+<h2 data-anchor-id="single-cell-analysis">Single-cell analysis</h2>
+<p>Start with a count matrix and explore cell populations with Python and Scanpy.</p>
 <ul>
-<li><a href="../lab/reproducible-computing.html">Reproducible computing</a></li>
-<li><a href="../lab/analysis-handoff.html">Analysis handoff</a></li>
-<li><a href="../lab/single-cell.html">Single-cell analysis</a></li>
+<li><a href="../lab/single-cell.html">Single-cell overview</a> — Choose a protocol and identify the inputs you need.</li>
+<li><a href="../lab/single-cell-scanpy.html">RNA-seq QC and clustering with Scanpy</a> — Follow the walkthrough using public human PBMC data.</li>
+</ul>
+</section>
+<section id="comet-image-analysis" class="level2">
+<h2 data-anchor-id="comet-image-analysis">COMET image analysis</h2>
+<p>Start here for multiplex fluorescence slides on Cheaha.</p>
+<ul>
+<li><a href="../comet/index.html">COMET overview</a> — Find the protocols in workflow order.</li>
+<li><a href="../comet/qupath.html">QuPath on Cheaha</a> — Install QuPath, inspect a slide, and create a desktop shortcut.</li>
+<li><a href="../comet/segmentation.html">Cell segmentation on Cheaha</a> — Prepare an image, run Cellpose, and review masks in QuPath.</li>
 </ul>
 
 

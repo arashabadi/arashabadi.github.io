@@ -1,5 +1,57 @@
 ---
 title: "Analysis handoff"
+description: "Record inputs, software, job status, and QC so another lab member can verify the result."
 ---
 
-Work in progress
+::: {.protocol-flow aria-label="Analysis handoff workflow"}
+::: {}
+**Inputs**
+
+Identify files and biological units.
+:::
+::: {}
+**Execution**
+
+Record the command and environment.
+:::
+::: {}
+**Results**
+
+Connect the figure to its inputs and QC.
+:::
+:::
+
+## What to hand off
+
+1. **Inputs.** The manifest and approved storage location, stable specimen IDs, and the smallest example needed to verify the workflow.
+2. **Execution.** The commit, environment file, settings, exact invocation, and job IDs. Point to the executed notebook and the log.
+3. **Results.** The QC decision, report or figure source, and output location. Explain any exclusions, unresolved inputs, or comparisons with insufficient support.
+
+## Copy a run record
+
+```text
+run_id:
+operator:
+run_date:
+biological_unit:
+input_manifest:
+code_commit:
+environment_manifest:
+parameter_file:
+command:
+slurm_job_ids: []
+job_status:
+executed_notebook:
+output_directory:
+qc_decision:
+unresolved_items: []
+figure_sources: []
+```
+
+## Verify the handoff
+
+- Open the summary and trace one reported value to its input table and settings.
+- Confirm actual completion from the scheduler and expected output files. If a job failed, retain the error and partial outputs so the next person can diagnose or resume it.
+- Reproduce a small check on the receiving machine or compute node before repeating a full run.
+- For a manuscript figure, check that the sample count uses the biological unit, that exclusions are documented, and that the figure’s data and code agree.
+- For public tutorials, use shareable examples and check the exported files, metadata, captions, and thumbnails as well as the source text.

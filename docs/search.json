@@ -11,37 +11,256 @@
     "href": "lab/single-cell.html",
     "title": "Single-cell analysis",
     "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›Single-cell analysis\n\n\n\n\nWork in progress",
+    "text": "Start with a gene-by-cell count matrix and sample metadata. Record which cells came from each specimen so you can inspect quality by sample and use the correct biological replicates in downstream comparisons.",
     "crumbs": [
-      "Single-cell analysis"
+      "Single-cell analysis",
+      "Single-cell overview"
     ]
   },
   {
-    "objectID": "lab/index.html#protocols",
-    "href": "lab/index.html#protocols",
-    "title": "Lab protocol",
+    "objectID": "lab/single-cell.html#protocols",
+    "href": "lab/single-cell.html#protocols",
+    "title": "Single-cell analysis",
     "section": "Protocols",
-    "text": "Protocols\n\nCOMET image analysis",
+    "text": "Protocols\n\nRNA-seq QC and clustering with Scanpy — Load public PBMC counts, inspect per-cell metrics, cluster cells, and review marker expression.",
     "crumbs": [
-      "Lab overview"
+      "Single-cell analysis",
+      "Single-cell overview"
     ]
   },
   {
-    "objectID": "lab/index.html#work-in-progress",
-    "href": "lab/index.html#work-in-progress",
-    "title": "Lab protocol",
-    "section": "Work in progress",
-    "text": "Work in progress\n\nReproducible computing\nAnalysis handoff\nSingle-cell analysis",
+    "objectID": "lab/single-cell.html#before-and-after-the-analysis",
+    "href": "lab/single-cell.html#before-and-after-the-analysis",
+    "title": "Single-cell analysis",
+    "section": "Before and after the analysis",
+    "text": "Before and after the analysis\n\nReproducible computing — Save the Python environment and record the input files.\nAnalysis handoff — Share the annotated object, QC decisions, and a run record.",
     "crumbs": [
-      "Lab overview"
+      "Single-cell analysis",
+      "Single-cell overview"
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Arash Bagherabadi",
+    "objectID": "lab/reproducible-computing.html#set-up-the-project",
+    "href": "lab/reproducible-computing.html#set-up-the-project",
+    "title": "Reproducible computing",
+    "section": "Set up the project",
+    "text": "Set up the project\n\nWrite down the biological question and the unit you sampled, such as a donor, an animal, or an independent culture. Agree on an identifier for each specimen, image, and run. Use a manifest to map identifiers back to source files in the approved storage location.\nKeep code, settings, input references, intermediate artifacts, and final results in distinct folders. Track code, settings, and environment files with Git. Keep credentials, private inputs, and large outputs outside public repositories.\nSave the Python environment or dependency file. When using Jupyter, check that the active kernel comes from that environment.",
+    "crumbs": [
+      "Computing",
+      "Reproducibility"
+    ]
+  },
+  {
+    "objectID": "lab/reproducible-computing.html#verify-before-scaling-up",
+    "href": "lab/reproducible-computing.html#verify-before-scaling-up",
+    "title": "Reproducible computing",
+    "section": "Verify before scaling up",
+    "text": "Verify before scaling up\nRun a small representative input in the intended environment. Check an expected dimension, count or figure and note how you checked it. Use an appropriate compute session for large files or GPU jobs. Keep the command, software versions, job status, and output location together.\nIf you are reviewing completed results, ask for the run record and use the exported tables in Python. Use the analysis handoff checklist when sharing a completed run.",
+    "crumbs": [
+      "Computing",
+      "Reproducibility"
+    ]
+  },
+  {
+    "objectID": "lab/analysis-handoff.html#what-to-hand-off",
+    "href": "lab/analysis-handoff.html#what-to-hand-off",
+    "title": "Analysis handoff",
+    "section": "What to hand off",
+    "text": "What to hand off\n\nInputs. The manifest and approved storage location, stable specimen IDs, and the smallest example needed to verify the workflow.\nExecution. The commit, environment file, settings, exact invocation, and job IDs. Point to the executed notebook and the log.\nResults. The QC decision, report or figure source, and output location. Explain any exclusions, unresolved inputs, or comparisons with insufficient support.",
+    "crumbs": [
+      "Computing",
+      "Analysis handoff"
+    ]
+  },
+  {
+    "objectID": "lab/analysis-handoff.html#copy-a-run-record",
+    "href": "lab/analysis-handoff.html#copy-a-run-record",
+    "title": "Analysis handoff",
+    "section": "Copy a run record",
+    "text": "Copy a run record\nrun_id:\noperator:\nrun_date:\nbiological_unit:\ninput_manifest:\ncode_commit:\nenvironment_manifest:\nparameter_file:\ncommand:\nslurm_job_ids: []\njob_status:\nexecuted_notebook:\noutput_directory:\nqc_decision:\nunresolved_items: []\nfigure_sources: []",
+    "crumbs": [
+      "Computing",
+      "Analysis handoff"
+    ]
+  },
+  {
+    "objectID": "lab/analysis-handoff.html#verify-the-handoff",
+    "href": "lab/analysis-handoff.html#verify-the-handoff",
+    "title": "Analysis handoff",
+    "section": "Verify the handoff",
+    "text": "Verify the handoff\n\nOpen the summary and trace one reported value to its input table and settings.\nConfirm actual completion from the scheduler and expected output files. If a job failed, retain the error and partial outputs so the next person can diagnose or resume it.\nReproduce a small check on the receiving machine or compute node before repeating a full run.\nFor a manuscript figure, check that the sample count uses the biological unit, that exclusions are documented, and that the figure’s data and code agree.\nFor public tutorials, use shareable examples and check the exported files, metadata, captions, and thumbnails as well as the source text.",
+    "crumbs": [
+      "Computing",
+      "Analysis handoff"
+    ]
+  },
+  {
+    "objectID": "connect.html",
+    "href": "connect.html",
+    "title": "Connect with Arash Bagherabadi",
     "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\n\n\n\n\n\n\n\n\n\n\n  \n    \n      \n        \n\n        \n          B cells\n          CD4 T cells\n          CD8 T cells\n          Tregs\n          Macrophages\n          Dendritic cells\n        \n\n      \n\n      \n        ArashBagherabadi (Arash B. Abadi)\n        Computational Immunology. Spatial Biology\n        \n          \n            Connect\n            \n          \n          \n            About\n            \n          \n          \n            Publications\n            \n          \n          \n            Projects\n            \n          \n        \n      \n\n      \n      \n        \n      \n    \n  \n\n  \n    \n      \n        \n      \n\n      \n        Small Worlds, Large Systems\n        I am a PhD student at UAB studying immune biology with spatial and computational methods, especially where the work can inform vaccines and immunotherapy.\n      \n    \n  \n\n  \n    \n      \n        \n          What I do\n          I study, compute, build, and explore.\n        \n      \n\n      \n        \n          01\n          Study immune systems\n          Resident-memory B cells and iBALT in influenza, plus regulatory T-cell metabolism in cancer and obesity.\n        \n        \n          02\n          Compute across scales\n          Single-cell and spatial biology, including Xenium, supported by reproducible bioinformatics, machine learning, and agentic AI.\n        \n        \n          03\n          Build and communicate\n          Lab robotics, 3D printing, educational tools, scientific writing, and visual design.\n        \n        \n          04\n          Life beyond the lab\n          Running, time in nature, pickleball, miniature art, mathematics, and hands-on experiments.\n        \n      \n    \n  \n\n  \n    \n      \n        \n          Publications\n          Selected work.\n        \n        View all publications \n      \n\n      \n        \n          \n            Clinical Epigenetics · 2025\n            DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics\n          \n          \n        \n        \n          \n            Genes · 2022\n            Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis\n          \n          \n        \n      \n    \n  \n\n  \n    \n      \n        \n          Selected projects\n          Ideas made tangible.\n        \n        View all projects \n      \n\n      \n        \n          Education\n          \n            Lab protocol\n            Reproducible computing, single-cell analysis, and COMET imaging.\n          \n          Open protocols\n        \n        \n          Education\n          \n            PATOQ Book\n            A Quarto-based learning resource that curates practical material across bioinformatics, data science, and machine learning.\n          \n          Open book \n        \n        \n          Interactive app\n          \n            CellRank 2 Learning Lab\n            An interactive app for learning how neighborhood graphs become directional transitions, macrostates, and fate probabilities.\n          \n          Launch app \n        \n        \n          Interactive anatomy\n          \n            Mouse Lung Explorer\n            Explore a 3D mouse lung reference and position a section plane in the fast online preview. The full-resolution viewer adds detailed 2D sections and figure or movie exports. Measured anatomy and schematic airspaces are clearly distinguished.\n          \n          Explore interactive Lite \n        \n      \n    \n  \n\n  \n    \n      \n        Digital card\n        Contact, profiles, and a digital card.\n        \n          \n            Open contact card\n            \n          \n          \n            GitHub\n            \n          \n          \n            LinkedIn"
+    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Connect\n\n\n\n\n\n\n\n\n  \n    \n    Digital contact card\n    Arash Bagherabadi (Arash B. Abadi)\n    Spatial Biology · Immunology · Computation\n    PhD student at the University of Alabama at Birmingham\n\n    \n      \n        \n        Save to contacts\n      \n      \n        \n        Email\n      \n      \n        Explore my work\n        \n      \n    \n\n    \n      \n        UAB email\n        abaghera@uab.edu\n        \n      \n      \n        Personal email\n        arash.bagherabadi@gmail.com\n        \n      \n      \n        LinkedIn\n        arashbagherabadi\n        \n      \n      \n        Google Scholar\n        Arash Bagherabadi\n        \n      \n      \n        ORCID\n        0000-0003-3036-5687\n        \n      \n      \n        GitHub\n        arashabadi\n        \n      \n      \n        X\n        @arash_b_abadi\n        \n      \n    \n  \n\n  \n    \n      \n    \n    \n    Contact card\n    Save Arash to your contacts?\n    The contact file includes this website and Telegram. No phone number is included.\n    \n      \n      Save contact\n    \n    Not now"
+  },
+  {
+    "objectID": "comet/regional.html",
+    "href": "comet/regional.html",
+    "title": "Regional marker analysis",
+    "section": "",
+    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Regional marker analysis\n\n\n\n\nWork in progress",
+    "crumbs": [
+      "COMET",
+      "Regional signals"
+    ]
+  },
+  {
+    "objectID": "comet/pilot.html",
+    "href": "comet/pilot.html",
+    "title": "COMET pilot kit",
+    "section": "",
+    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Pilot kit\n\n\n\n\nWork in progress",
+    "crumbs": [
+      "COMET",
+      "Pilot kit"
+    ]
+  },
+  {
+    "objectID": "comet/intake.html",
+    "href": "comet/intake.html",
+    "title": "Image preparation for COMET",
+    "section": "",
+    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Image preparation for COMET\n\n\n\n\nWork in progress",
+    "crumbs": [
+      "COMET",
+      "Image preparation"
+    ]
+  },
+  {
+    "objectID": "comet/colocalization.html",
+    "href": "comet/colocalization.html",
+    "title": "Cell neighborhoods and colocalization",
+    "section": "",
+    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Cell neighborhoods and colocalization\n\n\n\n\nWork in progress",
+    "crumbs": [
+      "COMET",
+      "Neighborhoods"
+    ]
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Small Worlds, Large Systems",
+    "section": "",
+    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Blog\n\n\n\n\n\n  \n\n\n\n  Exploring living systems, computational systems, and things we build.\n  \n     RSS\n     LinkedIn\n     X\n     PATOQ Book\n  \n\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "comet/index.html",
+    "href": "comet/index.html",
+    "title": "COMET image analysis",
+    "section": "",
+    "text": "Use this guide to go from a COMET OME-TIFF to cell masks you can inspect in QuPath. The protocols follow the order you would use them on your first slide.",
+    "crumbs": [
+      "COMET",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "comet/index.html#open-and-inspect-the-slide",
+    "href": "comet/index.html#open-and-inspect-the-slide",
+    "title": "COMET image analysis",
+    "section": "Open and inspect the slide",
+    "text": "Open and inspect the slide\nInstall QuPath in Cheaha’s HPC Desktop and create a shortcut for future sessions. Check the slide’s channel names and pixel size before choosing how to segment it.\n\nQuPath on Cheaha\nCreate the desktop shortcut",
+    "crumbs": [
+      "COMET",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "comet/index.html#segment-cells-and-review-the-masks",
+    "href": "comet/index.html#segment-cells-and-review-the-masks",
+    "title": "COMET image analysis",
+    "section": "Segment cells and review the masks",
+    "text": "Segment cells and review the masks\nStart by preparing the OME-TIFF and selecting the stains Cellpose will use to find boundaries. Use the region notebook for a selected area or the WEHI sp_segment workflow for a whole slide. Inspect the resulting masks in QuPath before interpreting cell measurements.\n\n\n\n\nTask\nInstructions\n\n\n\n\nPrepare the image and choose the inputs\nPrepare the inputs\n\n\nSegment one region\nSet up the region notebook and download the kit\n\n\nSegment a whole slide\nRun the whole-slide job with Nextflow\n\n\nReview the output\nReview the masks in QuPath",
+    "crumbs": [
+      "COMET",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "comet/index.html#compare-cellpose-workflows",
+    "href": "comet/index.html#compare-cellpose-workflows",
+    "title": "COMET image analysis",
+    "section": "Compare Cellpose workflows",
+    "text": "Compare Cellpose workflows\nModel weights can stay fixed while channel grouping, intensity scaling, and handling of tile boundaries change the masks. Use the comparison to see which choices differ between workflows, then try those rules on the same example in the interactive demo.\n\nWorkflow comparison\nInteractive demo",
+    "crumbs": [
+      "COMET",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "comet/index.html#work-in-progress",
+    "href": "comet/index.html#work-in-progress",
+    "title": "COMET image analysis",
+    "section": "Work in progress",
+    "text": "Work in progress\n\nImage preparation for COMET\nRun notebooks with Slurm\nCOMET pilot kit\nCell neighborhoods and colocalization\nRegional marker analysis\nWorkflows and packages",
+    "crumbs": [
+      "COMET",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "comet/jobs.html",
+    "href": "comet/jobs.html",
+    "title": "Run notebooks with Slurm",
+    "section": "",
+    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Slurm jobs\n\n\n\n\nWork in progress",
+    "crumbs": [
+      "COMET",
+      "Slurm jobs"
+    ]
+  },
+  {
+    "objectID": "comet/qupath.html#start-hpc-desktop",
+    "href": "comet/qupath.html#start-hpc-desktop",
+    "title": "QuPath on Cheaha",
+    "section": "Start HPC Desktop",
+    "text": "Start HPC Desktop\nIn Cheaha Open OnDemand, select Interactive Apps → HPC Desktop. Start a session and open its terminal. UAB HPC Desktop guide",
+    "crumbs": [
+      "COMET",
+      "QuPath setup"
+    ]
+  },
+  {
+    "objectID": "comet/qupath.html#install-once-with-the-uab-it-setup",
+    "href": "comet/qupath.html#install-once-with-the-uab-it-setup",
+    "title": "QuPath on Cheaha",
+    "section": "Install once with the UAB IT setup",
+    "text": "Install once with the UAB IT setup\nDecember 7, 2026. UAB IT recommended the HCC Conda package for the current stable QuPath (0.7.0). Cheaha’s built-in module reported 0.5.0. Verify with QuPath --version. HCC QuPath package · QuPath releases\n\n  Install once: Miniforge→QuPath environment\n  Each session: HPC Desktop→QuPath icon\n\n\nmodule load Miniforge3\nconda create -n QuPath\nconda activate QuPath\nconda install hcc::qupath\nQuPath\n\nIf activation asks for initialization, run eval \"$(conda shell.bash hook)\" and retry. If QuPath already exists, skip conda create.",
+    "crumbs": [
+      "COMET",
+      "QuPath setup"
+    ]
+  },
+  {
+    "objectID": "comet/qupath.html#add-a-permanent-qupath-icon",
+    "href": "comet/qupath.html#add-a-permanent-qupath-icon",
+    "title": "QuPath on Cheaha",
+    "section": "Add a permanent QuPath icon",
+    "text": "Add a permanent QuPath icon\nAfter installing QuPath, copy and run this block once in the HPC Desktop terminal. It creates a launcher in ~/.local/bin and a shortcut in the applications menu and Desktop folder.\n\nmkdir -p \"$HOME/.local/bin\" \"${XDG_DATA_HOME:-$HOME/.local/share}/applications\"\n\ncat &gt; \"$HOME/.local/bin/qupath\" &lt;&lt;'QUPATH'\n#!/usr/bin/env bash\nset -e\n\nif [[ -z \"${SLURM_JOB_ID:-}\" || -z \"${DISPLAY:-}\" ]]; then\n    echo \"Start an allocated Cheaha HPC Desktop first.\" &gt;&2\n    exit 1\nfi\n\nif ! type module &gt;/dev/null 2&gt;&1; then\n    for init in /etc/profile.d/lmod.sh /etc/profile.d/modules.sh \\\n                /etc/profile.d/z00_lmod.sh /usr/share/lmod/lmod/init/bash; do\n        if [[ -r \"$init\" ]]; then\n            source \"$init\"\n            break\n        fi\n    done\nfi\n\nmodule load Miniforge3\nconda_bin=\"$(type -P conda)\"\nconda_hook=\"$(\"$conda_bin\" shell.bash hook)\"\neval \"$conda_hook\"\nconda activate QuPath\nexec \"$CONDA_PREFIX/bin/QuPath\" \"$@\"\nQUPATH\n\nchmod u+x \"$HOME/.local/bin/qupath\"\nmenu=\"${XDG_DATA_HOME:-$HOME/.local/share}/applications/qupath.desktop\"\ncat &gt; \"$menu\" &lt;&lt;EOF\n[Desktop Entry]\nType=Application\nName=QuPath\nExec=\"$HOME/.local/bin/qupath\"\nIcon=applications-science\nTerminal=false\nCategories=Science;\nEOF\n\ndesktop=\"$HOME/Desktop\"\nif command -v xdg-user-dir &gt;/dev/null 2&gt;&1; then\n    desktop=\"$(xdg-user-dir DESKTOP)\"\nfi\nif [[ -d \"$desktop\" && \"$desktop\" != \"$HOME\" ]]; then\n    install -m 755 \"$menu\" \"$desktop/QuPath.desktop\"\nfi\n\nOpen QuPath from the Desktop or applications menu in each HPC Desktop session. If XFCE prompts you, select Allow Launching. To see launch errors, run \"$HOME/.local/bin/qupath\" in the Desktop terminal.\n\n\n\nExample Cheaha HPC Desktop with the QuPath shortcut below Home. Open it after starting your remote Desktop session.",
+    "crumbs": [
+      "COMET",
+      "QuPath setup"
+    ]
+  },
+  {
+    "objectID": "comet/qupath.html#open-the-image-and-choose-what-to-do-next",
+    "href": "comet/qupath.html#open-the-image-and-choose-what-to-do-next",
+    "title": "QuPath on Cheaha",
+    "section": "Open the image and choose what to do next",
+    "text": "Open the image and choose what to do next\n\nAdd the OME-TIFF to a QuPath project. Confirm the image type, channel names, and physical pixel size.\nIn Brightness & Contrast, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.\nIf you import outlines, compare them with the image at several landmarks and inspect a few dense and sparse regions. QuPath multiplex image workshop\n\nFor masks and overlays, see Cell segmentation on Cheaha.\nnapari viewer · Untested on Cheaha",
+    "crumbs": [
+      "COMET",
+      "QuPath setup"
+    ]
   },
   {
     "objectID": "comet/segmentation.html",
@@ -121,171 +340,105 @@
     ]
   },
   {
-    "objectID": "comet/qupath.html#start-hpc-desktop",
-    "href": "comet/qupath.html#start-hpc-desktop",
-    "title": "QuPath on Cheaha",
-    "section": "Start HPC Desktop",
-    "text": "Start HPC Desktop\nIn Cheaha Open OnDemand, select Interactive Apps → HPC Desktop. Start a session and open its terminal. UAB HPC Desktop guide",
-    "crumbs": [
-      "COMET",
-      "QuPath setup"
-    ]
-  },
-  {
-    "objectID": "comet/qupath.html#install-once-with-the-uab-it-setup",
-    "href": "comet/qupath.html#install-once-with-the-uab-it-setup",
-    "title": "QuPath on Cheaha",
-    "section": "Install once with the UAB IT setup",
-    "text": "Install once with the UAB IT setup\nDecember 7, 2026. UAB IT recommended the HCC Conda package for the current stable QuPath (0.7.0). Cheaha’s built-in module reported 0.5.0. Verify with QuPath --version. HCC QuPath package · QuPath releases\n\n  Install once: Miniforge→QuPath environment\n  Each session: HPC Desktop→QuPath icon\n\n\nmodule load Miniforge3\nconda create -n QuPath\nconda activate QuPath\nconda install hcc::qupath\nQuPath\n\nIf activation asks for initialization, run eval \"$(conda shell.bash hook)\" and retry. If QuPath already exists, skip conda create.",
-    "crumbs": [
-      "COMET",
-      "QuPath setup"
-    ]
-  },
-  {
-    "objectID": "comet/qupath.html#add-a-permanent-qupath-icon",
-    "href": "comet/qupath.html#add-a-permanent-qupath-icon",
-    "title": "QuPath on Cheaha",
-    "section": "Add a permanent QuPath icon",
-    "text": "Add a permanent QuPath icon\nAfter installing QuPath, copy and run this block once in the HPC Desktop terminal. It creates a launcher in ~/.local/bin and a shortcut in the applications menu and Desktop folder.\n\nmkdir -p \"$HOME/.local/bin\" \"${XDG_DATA_HOME:-$HOME/.local/share}/applications\"\n\ncat &gt; \"$HOME/.local/bin/qupath\" &lt;&lt;'QUPATH'\n#!/usr/bin/env bash\nset -e\n\nif [[ -z \"${SLURM_JOB_ID:-}\" || -z \"${DISPLAY:-}\" ]]; then\n    echo \"Start an allocated Cheaha HPC Desktop first.\" &gt;&2\n    exit 1\nfi\n\nif ! type module &gt;/dev/null 2&gt;&1; then\n    for init in /etc/profile.d/lmod.sh /etc/profile.d/modules.sh \\\n                /etc/profile.d/z00_lmod.sh /usr/share/lmod/lmod/init/bash; do\n        if [[ -r \"$init\" ]]; then\n            source \"$init\"\n            break\n        fi\n    done\nfi\n\nmodule load Miniforge3\nconda_bin=\"$(type -P conda)\"\nconda_hook=\"$(\"$conda_bin\" shell.bash hook)\"\neval \"$conda_hook\"\nconda activate QuPath\nexec \"$CONDA_PREFIX/bin/QuPath\" \"$@\"\nQUPATH\n\nchmod u+x \"$HOME/.local/bin/qupath\"\nmenu=\"${XDG_DATA_HOME:-$HOME/.local/share}/applications/qupath.desktop\"\ncat &gt; \"$menu\" &lt;&lt;EOF\n[Desktop Entry]\nType=Application\nName=QuPath\nExec=\"$HOME/.local/bin/qupath\"\nIcon=applications-science\nTerminal=false\nCategories=Science;\nEOF\n\ndesktop=\"$HOME/Desktop\"\nif command -v xdg-user-dir &gt;/dev/null 2&gt;&1; then\n    desktop=\"$(xdg-user-dir DESKTOP)\"\nfi\nif [[ -d \"$desktop\" && \"$desktop\" != \"$HOME\" ]]; then\n    install -m 755 \"$menu\" \"$desktop/QuPath.desktop\"\nfi\n\nOpen QuPath from the Desktop or applications menu in each HPC Desktop session. If XFCE prompts you, select Allow Launching. To see launch errors, run \"$HOME/.local/bin/qupath\" in the Desktop terminal.\n\n\n\nExample Cheaha HPC Desktop with the QuPath shortcut below Home. Open it after starting your remote Desktop session.",
-    "crumbs": [
-      "COMET",
-      "QuPath setup"
-    ]
-  },
-  {
-    "objectID": "comet/qupath.html#open-the-image-and-choose-what-to-do-next",
-    "href": "comet/qupath.html#open-the-image-and-choose-what-to-do-next",
-    "title": "QuPath on Cheaha",
-    "section": "Open the image and choose what to do next",
-    "text": "Open the image and choose what to do next\n\nAdd the OME-TIFF to a QuPath project. Confirm the image type, channel names, and physical pixel size.\nIn Brightness & Contrast, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.\nIf you import outlines, compare them with the image at several landmarks and inspect a few dense and sparse regions. QuPath multiplex image workshop\n\nFor masks and overlays, see Cell segmentation on Cheaha.\nnapari viewer · Untested on Cheaha",
-    "crumbs": [
-      "COMET",
-      "QuPath setup"
-    ]
-  },
-  {
-    "objectID": "comet/jobs.html",
-    "href": "comet/jobs.html",
-    "title": "Run notebooks with Slurm",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Arash Bagherabadi",
     "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Slurm jobs\n\n\n\n\nWork in progress",
+    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\n\n\n\n\n\n\n\n\n\n\n  \n    \n      \n        \n\n        \n          B cells\n          CD4 T cells\n          CD8 T cells\n          Tregs\n          Macrophages\n          Dendritic cells\n        \n\n      \n\n      \n        ArashBagherabadi (Arash B. Abadi)\n        Computational Immunology. Spatial Biology\n        \n          \n            Connect\n            \n          \n          \n            About\n            \n          \n          \n            Publications\n            \n          \n          \n            Projects\n            \n          \n        \n      \n\n      \n      \n        \n      \n    \n  \n\n  \n    \n      \n        \n      \n\n      \n        Small Worlds, Large Systems\n        I am a PhD student at UAB studying immune biology with spatial and computational methods, especially where the work can inform vaccines and immunotherapy.\n      \n    \n  \n\n  \n    \n      \n        \n          What I do\n          I study, compute, build, and explore.\n        \n      \n\n      \n        \n          01\n          Study immune systems\n          Resident-memory B cells and iBALT in influenza, plus regulatory T-cell metabolism in cancer and obesity.\n        \n        \n          02\n          Compute across scales\n          Single-cell and spatial biology, including Xenium, supported by reproducible bioinformatics, machine learning, and agentic AI.\n        \n        \n          03\n          Build and communicate\n          Lab robotics, 3D printing, educational tools, scientific writing, and visual design.\n        \n        \n          04\n          Life beyond the lab\n          Running, time in nature, pickleball, miniature art, mathematics, and hands-on experiments.\n        \n      \n    \n  \n\n  \n    \n      \n        \n          Publications\n          Selected work.\n        \n        View all publications \n      \n\n      \n        \n          \n            Clinical Epigenetics · 2025\n            DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics\n          \n          \n        \n        \n          \n            Genes · 2022\n            Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis\n          \n          \n        \n      \n    \n  \n\n  \n    \n      \n        \n          Selected projects\n          Ideas made tangible.\n        \n        View all projects \n      \n\n      \n        \n          Education\n          \n            Lab protocol\n            Reproducible computing, single-cell analysis, and COMET imaging.\n          \n          Open protocols\n        \n        \n          Education\n          \n            PATOQ Book\n            A Quarto-based learning resource that curates practical material across bioinformatics, data science, and machine learning.\n          \n          Open book \n        \n        \n          Interactive app\n          \n            CellRank 2 Learning Lab\n            An interactive app for learning how neighborhood graphs become directional transitions, macrostates, and fate probabilities.\n          \n          Launch app \n        \n        \n          Interactive anatomy\n          \n            Mouse Lung Explorer\n            Explore a 3D mouse lung reference and position a section plane in the fast online preview. The full-resolution viewer adds detailed 2D sections and figure or movie exports. Measured anatomy and schematic airspaces are clearly distinguished.\n          \n          Explore interactive Lite \n        \n      \n    \n  \n\n  \n    \n      \n        Digital card\n        Contact, profiles, and a digital card.\n        \n          \n            Open contact card\n            \n          \n          \n            GitHub\n            \n          \n          \n            LinkedIn"
+  },
+  {
+    "objectID": "lab/index.html",
+    "href": "lab/index.html",
+    "title": "Lab protocols",
+    "section": "",
+    "text": "Methods for setting up reproducible analyses, working with single-cell RNA-seq, and processing multiplex tissue images.",
     "crumbs": [
-      "COMET",
-      "Slurm jobs"
+      "Lab overview"
     ]
   },
   {
-    "objectID": "comet/index.html",
-    "href": "comet/index.html",
-    "title": "COMET image analysis",
-    "section": "",
-    "text": "Open and inspect COMET slides in QuPath, then generate and review cell masks on Cheaha. Choose the guide that matches what you need to do.",
+    "objectID": "lab/index.html#computing",
+    "href": "lab/index.html#computing",
+    "title": "Lab protocols",
+    "section": "Computing",
+    "text": "Computing\nUse these guides to organize a project so you or a collaborator can rerun it and check the results.\n\nReproducible computing — Organize inputs, code, and environments. Verify a small run before scaling up.\nAnalysis handoff — Use the run-record template to share settings, logs, QC decisions, and outputs.",
     "crumbs": [
-      "COMET",
-      "Overview"
+      "Lab overview"
     ]
   },
   {
-    "objectID": "comet/index.html#ready-to-use",
-    "href": "comet/index.html#ready-to-use",
-    "title": "COMET image analysis",
-    "section": "Ready to use",
-    "text": "Ready to use\n\nOpen and inspect a slide\nInstall QuPath in Cheaha’s remote HPC Desktop. Open your OME-TIFF, check channel names and pixel size, and create a desktop shortcut for future sessions. QuPath on Cheaha · Desktop shortcut and screenshot\n\n\nSegment a region or a whole slide\nPrepare the OME-TIFF and choose which stains Cellpose uses to find boundaries. For one region, use the downloadable notebook and Slurm template. For a whole slide, follow the Nextflow job instructions for WEHI’s sp_segment. Review the resulting masks in QuPath before interpreting cell measurements. Cell segmentation on Cheaha · Download the segmentation kit · Whole-slide job\n\n\nCompare Cellpose workflows\nSee how the same Cellpose model can produce different masks when channel grouping, intensity scaling, or tile boundaries change. The interactive demo lets you vary the amount of blank background and move a cell across a tile boundary. Workflow comparison · Interactive demo",
+    "objectID": "lab/index.html#single-cell-analysis",
+    "href": "lab/index.html#single-cell-analysis",
+    "title": "Lab protocols",
+    "section": "Single-cell analysis",
+    "text": "Single-cell analysis\nStart with a count matrix and explore cell populations with Python and Scanpy.\n\nSingle-cell overview — Choose a protocol and identify the inputs you need.\nRNA-seq QC and clustering with Scanpy — Follow the walkthrough using public human PBMC data.",
     "crumbs": [
-      "COMET",
-      "Overview"
+      "Lab overview"
     ]
   },
   {
-    "objectID": "comet/index.html#work-in-progress",
-    "href": "comet/index.html#work-in-progress",
-    "title": "COMET image analysis",
-    "section": "Work in progress",
-    "text": "Work in progress\n\nImage preparation for COMET\nCell neighborhoods and colocalization\nRegional marker analysis\nRun notebooks with Slurm\nCOMET pilot kit\nWorkflows and packages",
+    "objectID": "lab/index.html#comet-image-analysis",
+    "href": "lab/index.html#comet-image-analysis",
+    "title": "Lab protocols",
+    "section": "COMET image analysis",
+    "text": "COMET image analysis\nStart here for multiplex fluorescence slides on Cheaha.\n\nCOMET overview — Find the protocols in workflow order.\nQuPath on Cheaha — Install QuPath, inspect a slide, and create a desktop shortcut.\nCell segmentation on Cheaha — Prepare an image, run Cellpose, and review masks in QuPath.",
     "crumbs": [
-      "COMET",
-      "Overview"
+      "Lab overview"
     ]
   },
   {
-    "objectID": "blog.html",
-    "href": "blog.html",
-    "title": "Small Worlds, Large Systems",
+    "objectID": "lab/single-cell-scanpy.html",
+    "href": "lab/single-cell-scanpy.html",
+    "title": "RNA-seq QC and clustering with Scanpy",
     "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Blog\n\n\n\n\n\n  \n\n\n\n  Exploring living systems, computational systems, and things we build.\n  \n     RSS\n     LinkedIn\n     X\n     PATOQ Book\n  \n\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "comet/colocalization.html",
-    "href": "comet/colocalization.html",
-    "title": "Cell neighborhoods and colocalization",
-    "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Cell neighborhoods and colocalization\n\n\n\n\nWork in progress",
+    "text": "Use this protocol to explore a single-cell RNA-seq count matrix and identify candidate cell populations. The walkthrough uses the public 10x PBMC teaching dataset. Prepare a count matrix and per-cell sample metadata for your own analysis. Public PBMC teaching dataset",
     "crumbs": [
-      "COMET",
-      "Neighborhoods"
+      "Single-cell analysis",
+      "RNA-seq QC and clustering"
     ]
   },
   {
-    "objectID": "comet/intake.html",
-    "href": "comet/intake.html",
-    "title": "Image preparation for COMET",
-    "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Image preparation for COMET\n\n\n\n\nWork in progress",
+    "objectID": "lab/single-cell-scanpy.html#set-up-scanpy",
+    "href": "lab/single-cell-scanpy.html#set-up-scanpy",
+    "title": "RNA-seq QC and clustering with Scanpy",
+    "section": "1. Set up Scanpy",
+    "text": "1. Set up Scanpy\nCreate a separate Python environment and install Scanpy with its clustering dependencies. If you are using a notebook, select that environment’s kernel. Scanpy installation\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install 'scanpy[leiden]'",
     "crumbs": [
-      "COMET",
-      "Image preparation"
+      "Single-cell analysis",
+      "RNA-seq QC and clustering"
     ]
   },
   {
-    "objectID": "comet/pilot.html",
-    "href": "comet/pilot.html",
-    "title": "COMET pilot kit",
-    "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Pilot kit\n\n\n\n\nWork in progress",
+    "objectID": "lab/single-cell-scanpy.html#read-counts-and-inspect-quality",
+    "href": "lab/single-cell-scanpy.html#read-counts-and-inspect-quality",
+    "title": "RNA-seq QC and clustering with Scanpy",
+    "section": "2. Read counts and inspect quality",
+    "text": "2. Read counts and inspect quality\nimport scanpy as sc\n\nadata = sc.datasets.pbmc3k()\nadata.var_names_make_unique()\nadata.var[\"mt\"] = adata.var_names.str.startswith(\"MT-\")\nsc.pp.calculate_qc_metrics(\n    adata, qc_vars=[\"mt\"], percent_top=None, log1p=False, inplace=True\n)\nsc.pl.violin(adata, [\"n_genes_by_counts\", \"total_counts\", \"pct_counts_mt\"])\nInspect the number of detected genes, total counts, and mitochondrial fraction. In a multi-sample study, inspect them by sample and flag possible doublets before interpreting clusters. The uppercase mitochondrial prefix here applies to this human gene-symbol example.",
     "crumbs": [
-      "COMET",
-      "Pilot kit"
+      "Single-cell analysis",
+      "RNA-seq QC and clustering"
     ]
   },
   {
-    "objectID": "comet/regional.html",
-    "href": "comet/regional.html",
-    "title": "Regional marker analysis",
-    "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Regional marker analysis\n\n\n\n\nWork in progress",
+    "objectID": "lab/single-cell-scanpy.html#build-a-cell-map",
+    "href": "lab/single-cell-scanpy.html#build-a-cell-map",
+    "title": "RNA-seq QC and clustering with Scanpy",
+    "section": "3. Build a cell map",
+    "text": "3. Build a cell map\nThese filters match the teaching example. Choose cutoffs for your own assay after reviewing the distributions. Keep raw counts before normalizing. Scanpy PBMC walkthrough\nkeep = (\n    adata.obs[\"n_genes_by_counts\"].between(200, 2500, inclusive=\"left\")\n    & (adata.obs[\"pct_counts_mt\"] &lt; 5)\n)\nadata = adata[keep].copy()\nadata.layers[\"counts\"] = adata.X.copy()\n\nsc.pp.normalize_total(adata, target_sum=10_000)\nsc.pp.log1p(adata)\nsc.pp.highly_variable_genes(adata, n_top_genes=2_000)\nsc.pp.pca(adata, n_comps=30, mask_var=\"highly_variable\", random_state=0)\nsc.pp.neighbors(adata, n_neighbors=15, n_pcs=25, random_state=0)\nsc.tl.umap(adata, random_state=0)\nsc.tl.leiden(adata, flavor=\"igraph\", n_iterations=2, random_state=0)\nsc.pl.umap(adata, color=[\"leiden\", \"MS4A1\", \"NKG7\", \"LST1\"])",
     "crumbs": [
-      "COMET",
-      "Regional signals"
+      "Single-cell analysis",
+      "RNA-seq QC and clustering"
     ]
   },
   {
-    "objectID": "connect.html",
-    "href": "connect.html",
-    "title": "Connect with Arash Bagherabadi",
-    "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Connect\n\n\n\n\n\n\n\n\n  \n    \n    Digital contact card\n    Arash Bagherabadi (Arash B. Abadi)\n    Spatial Biology · Immunology · Computation\n    PhD student at the University of Alabama at Birmingham\n\n    \n      \n        \n        Save to contacts\n      \n      \n        \n        Email\n      \n      \n        Explore my work\n        \n      \n    \n\n    \n      \n        UAB email\n        abaghera@uab.edu\n        \n      \n      \n        Personal email\n        arash.bagherabadi@gmail.com\n        \n      \n      \n        LinkedIn\n        arashbagherabadi\n        \n      \n      \n        Google Scholar\n        Arash Bagherabadi\n        \n      \n      \n        ORCID\n        0000-0003-3036-5687\n        \n      \n      \n        GitHub\n        arashabadi\n        \n      \n      \n        X\n        @arash_b_abadi\n        \n      \n    \n  \n\n  \n    \n      \n    \n    \n    Contact card\n    Save Arash to your contacts?\n    The contact file includes this website and Telegram. No phone number is included.\n    \n      \n      Save contact\n    \n    Not now"
-  },
-  {
-    "objectID": "lab/analysis-handoff.html",
-    "href": "lab/analysis-handoff.html",
-    "title": "Analysis handoff",
-    "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›Analysis handoff\n\n\n\n\nWork in progress",
+    "objectID": "lab/single-cell-scanpy.html#review-before-naming-a-population",
+    "href": "lab/single-cell-scanpy.html#review-before-naming-a-population",
+    "title": "RNA-seq QC and clustering with Scanpy",
+    "section": "4. Review before naming a population",
+    "text": "4. Review before naming a population\nUse multiple markers, inspect conflicting signals, and check whether a cluster is dominated by one sample or by QC metrics. Keep uncertain labels provisional. For condition comparisons, use the independent biological samples as replicates and retain raw counts for appropriate sample-level analysis.\nSave the annotated object, the QC decisions and an environment record when you hand off the analysis. Run record and handoff",
     "crumbs": [
-      "Computing",
-      "Analysis handoff"
-    ]
-  },
-  {
-    "objectID": "lab/reproducible-computing.html",
-    "href": "lab/reproducible-computing.html",
-    "title": "Reproducible computing",
-    "section": "",
-    "text": "Arash\n  \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›Reproducible computing\n\n\n\n\nWork in progress",
-    "crumbs": [
-      "Computing",
-      "Reproducibility"
+      "Single-cell analysis",
+      "RNA-seq QC and clustering"
     ]
   },
   {

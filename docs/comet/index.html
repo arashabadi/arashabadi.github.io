@@ -142,21 +142,38 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Single-cell analysis</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">COMET</span></a>
+ <span class="menu-text">Single-cell analysis</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Single-cell overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../lab/single-cell-scanpy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq QC and clustering</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">COMET</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a>
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../comet/index.html" class="sidebar-item-text sidebar-link active">
@@ -217,7 +234,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#ready-to-use" id="toc-ready-to-use" class="nav-link active" data-scroll-target="#ready-to-use">Ready to use</a></li>
+  <li><a href="#open-and-inspect-the-slide" id="toc-open-and-inspect-the-slide" class="nav-link active" data-scroll-target="#open-and-inspect-the-slide">Open and inspect the slide</a></li>
+  <li><a href="#segment-cells-and-review-the-masks" id="toc-segment-cells-and-review-the-masks" class="nav-link" data-scroll-target="#segment-cells-and-review-the-masks">Segment cells and review the masks</a></li>
+  <li><a href="#compare-cellpose-workflows" id="toc-compare-cellpose-workflows" class="nav-link" data-scroll-target="#compare-cellpose-workflows">Compare Cellpose workflows</a></li>
   <li><a href="#work-in-progress" id="toc-work-in-progress" class="nav-link" data-scroll-target="#work-in-progress">Work in progress</a></li>
   </ul>
 </nav>
@@ -323,30 +342,63 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Open and inspect COMET slides in QuPath, then generate and review cell masks on Cheaha. Choose the guide that matches what you need to do.</p>
-<section id="ready-to-use" class="level2">
-<h2 data-anchor-id="ready-to-use">Ready to use</h2>
-<section id="open-and-inspect-a-slide" class="level3">
-<h3 data-anchor-id="open-and-inspect-a-slide">Open and inspect a slide</h3>
-<p>Install QuPath in Cheaha’s remote HPC Desktop. Open your OME-TIFF, check channel names and pixel size, and create a desktop shortcut for future sessions. <a href="../comet/qupath.html">QuPath on Cheaha</a> · <a href="../comet/qupath.html#add-a-permanent-qupath-icon">Desktop shortcut and screenshot</a></p>
+<p>Use this guide to go from a COMET OME-TIFF to cell masks you can inspect in QuPath. The protocols follow the order you would use them on your first slide.</p>
+<section id="open-and-inspect-the-slide" class="level2">
+<h2 data-anchor-id="open-and-inspect-the-slide">Open and inspect the slide</h2>
+<p>Install QuPath in Cheaha’s HPC Desktop and create a shortcut for future sessions. Check the slide’s channel names and pixel size before choosing how to segment it.</p>
+<ul>
+<li><a href="../comet/qupath.html">QuPath on Cheaha</a></li>
+<li><a href="../comet/qupath.html#add-a-permanent-qupath-icon">Create the desktop shortcut</a></li>
+</ul>
 </section>
-<section id="segment-a-region-or-a-whole-slide" class="level3">
-<h3 data-anchor-id="segment-a-region-or-a-whole-slide">Segment a region or a whole slide</h3>
-<p>Prepare the OME-TIFF and choose which stains Cellpose uses to find boundaries. For one region, use the downloadable notebook and Slurm template. For a whole slide, follow the Nextflow job instructions for WEHI’s <code>sp_segment</code>. Review the resulting masks in QuPath before interpreting cell measurements. <a href="../comet/segmentation.html">Cell segmentation on Cheaha</a> · <a href="../comet/segmentation.html#set-up-the-region-notebook">Download the segmentation kit</a> · <a href="../comet/segmentation.html#segment-a-whole-slide">Whole-slide job</a></p>
+<section id="segment-cells-and-review-the-masks" class="level2">
+<h2 data-anchor-id="segment-cells-and-review-the-masks">Segment cells and review the masks</h2>
+<p>Start by preparing the OME-TIFF and selecting the stains Cellpose will use to find boundaries. Use the region notebook for a selected area or the WEHI <code>sp_segment</code> workflow for a whole slide. Inspect the resulting masks in QuPath before interpreting cell measurements.</p>
+<div class="table-responsive protocol-table">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prepare the image and choose the inputs</td>
+<td><a href="../comet/segmentation.html#prepare-the-inputs">Prepare the inputs</a></td>
+</tr>
+<tr class="even">
+<td>Segment one region</td>
+<td><a href="../comet/segmentation.html#set-up-the-region-notebook">Set up the region notebook and download the kit</a></td>
+</tr>
+<tr class="odd">
+<td>Segment a whole slide</td>
+<td><a href="../comet/segmentation.html#segment-a-whole-slide">Run the whole-slide job with Nextflow</a></td>
+</tr>
+<tr class="even">
+<td>Review the output</td>
+<td><a href="../comet/segmentation.html#review-the-masks-in-qupath">Review the masks in QuPath</a></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="compare-cellpose-workflows" class="level3">
-<h3 data-anchor-id="compare-cellpose-workflows">Compare Cellpose workflows</h3>
-<p>See how the same Cellpose model can produce different masks when channel grouping, intensity scaling, or tile boundaries change. The interactive demo lets you vary the amount of blank background and move a cell across a tile boundary. <a href="../comet/segmentation.html#compare-workflows-with-the-same-cellpose-model">Workflow comparison</a> · <a href="../comet/segmentation.html#explore-what-changes">Interactive demo</a></p>
-</section>
+<section id="compare-cellpose-workflows" class="level2">
+<h2 data-anchor-id="compare-cellpose-workflows">Compare Cellpose workflows</h2>
+<p>Model weights can stay fixed while channel grouping, intensity scaling, and handling of tile boundaries change the masks. Use the comparison to see which choices differ between workflows, then try those rules on the same example in the interactive demo.</p>
+<ul>
+<li><a href="../comet/segmentation.html#compare-workflows-with-the-same-cellpose-model">Workflow comparison</a></li>
+<li><a href="../comet/segmentation.html#explore-what-changes">Interactive demo</a></li>
+</ul>
 </section>
 <section id="work-in-progress" class="level2">
 <h2 data-anchor-id="work-in-progress">Work in progress</h2>
 <ul>
 <li><a href="../comet/intake.html">Image preparation for COMET</a></li>
-<li><a href="../comet/colocalization.html">Cell neighborhoods and colocalization</a></li>
-<li><a href="../comet/regional.html">Regional marker analysis</a></li>
 <li><a href="../comet/jobs.html">Run notebooks with Slurm</a></li>
 <li><a href="../comet/pilot.html">COMET pilot kit</a></li>
+<li><a href="../comet/colocalization.html">Cell neighborhoods and colocalization</a></li>
+<li><a href="../comet/regional.html">Regional marker analysis</a></li>
 <li>Workflows and packages</li>
 </ul>
 

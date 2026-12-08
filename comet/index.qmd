@@ -6,27 +6,40 @@ aliases:
   - tools.html
 ---
 
-Open and inspect COMET slides in QuPath, then generate and review cell masks on Cheaha. Choose the guide that matches what you need to do.
+Use this guide to go from a COMET OME-TIFF to cell masks you can inspect in QuPath. The protocols follow the order you would use them on your first slide.
 
-## Ready to use
+## Open and inspect the slide
 
-### Open and inspect a slide
+Install QuPath in Cheaha’s HPC Desktop and create a shortcut for future sessions. Check the slide’s channel names and pixel size before choosing how to segment it.
 
-Install QuPath in Cheaha’s remote HPC Desktop. Open your OME-TIFF, check channel names and pixel size, and create a desktop shortcut for future sessions. [QuPath on Cheaha](qupath.qmd) · [Desktop shortcut and screenshot](qupath.qmd#add-a-permanent-qupath-icon)
+- [QuPath on Cheaha](qupath.qmd)
+- [Create the desktop shortcut](qupath.qmd#add-a-permanent-qupath-icon)
 
-### Segment a region or a whole slide
+## Segment cells and review the masks
 
-Prepare the OME-TIFF and choose which stains Cellpose uses to find boundaries. For one region, use the downloadable notebook and Slurm template. For a whole slide, follow the Nextflow job instructions for WEHI’s `sp_segment`. Review the resulting masks in QuPath before interpreting cell measurements. [Cell segmentation on Cheaha](segmentation.qmd) · [Download the segmentation kit](segmentation.qmd#set-up-the-region-notebook) · [Whole-slide job](segmentation.qmd#segment-a-whole-slide)
+Start by preparing the OME-TIFF and selecting the stains Cellpose will use to find boundaries. Use the region notebook for a selected area or the WEHI `sp_segment` workflow for a whole slide. Inspect the resulting masks in QuPath before interpreting cell measurements.
 
-### Compare Cellpose workflows
+::: {.table-responsive .protocol-table}
+| Task | Instructions |
+|---|---|
+| Prepare the image and choose the inputs | [Prepare the inputs](segmentation.qmd#prepare-the-inputs) |
+| Segment one region | [Set up the region notebook and download the kit](segmentation.qmd#set-up-the-region-notebook) |
+| Segment a whole slide | [Run the whole-slide job with Nextflow](segmentation.qmd#segment-a-whole-slide) |
+| Review the output | [Review the masks in QuPath](segmentation.qmd#review-the-masks-in-qupath) |
+:::
 
-See how the same Cellpose model can produce different masks when channel grouping, intensity scaling, or tile boundaries change. The interactive demo lets you vary the amount of blank background and move a cell across a tile boundary. [Workflow comparison](segmentation.qmd#compare-workflows-with-the-same-cellpose-model) · [Interactive demo](segmentation.qmd#explore-what-changes)
+## Compare Cellpose workflows
+
+Model weights can stay fixed while channel grouping, intensity scaling, and handling of tile boundaries change the masks. Use the comparison to see which choices differ between workflows, then try those rules on the same example in the interactive demo.
+
+- [Workflow comparison](segmentation.qmd#compare-workflows-with-the-same-cellpose-model)
+- [Interactive demo](segmentation.qmd#explore-what-changes)
 
 ## Work in progress
 
 - [Image preparation for COMET](intake.qmd)
-- [Cell neighborhoods and colocalization](colocalization.qmd)
-- [Regional marker analysis](regional.qmd)
 - [Run notebooks with Slurm](jobs.qmd)
 - [COMET pilot kit](pilot.qmd)
+- [Cell neighborhoods and colocalization](colocalization.qmd)
+- [Regional marker analysis](regional.qmd)
 - Workflows and packages
