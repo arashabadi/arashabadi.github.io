@@ -31,7 +31,6 @@ project:
     - images/project-cellrank-learning-lab.jpg
     - images/project-patoq-book.webp
     - images/project-codefest-embedding-mafia.webp
-    - "!/.protocol-drafts/**"
 
 website:
   title: "Arash Bagherabadi"
