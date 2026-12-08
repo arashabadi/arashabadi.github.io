@@ -72,8 +72,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../assets/protocols/protocols.css">
 <meta property="og:title" content="COMET image analysis – Arash Bagherabadi">
+<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta name="twitter:title" content="COMET image analysis – Arash Bagherabadi">
+<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -321,12 +323,21 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>Open and inspect COMET slides in QuPath, then generate and review cell masks on Cheaha. Choose the guide that matches what you need to do.</p>
 <section id="ready-to-use" class="level2">
 <h2 data-anchor-id="ready-to-use">Ready to use</h2>
-<ul>
-<li><a href="../comet/qupath.html">QuPath on Cheaha</a></li>
-<li><a href="../comet/segmentation.html">Cell segmentation on Cheaha</a></li>
-</ul>
+<section id="open-and-inspect-a-slide" class="level3">
+<h3 data-anchor-id="open-and-inspect-a-slide">Open and inspect a slide</h3>
+<p>Install QuPath in Cheaha’s remote HPC Desktop. Open your OME-TIFF, check channel names and pixel size, and create a desktop shortcut for future sessions. <a href="../comet/qupath.html">QuPath on Cheaha</a> · <a href="../comet/qupath.html#add-a-permanent-qupath-icon">Desktop shortcut and screenshot</a></p>
+</section>
+<section id="segment-a-region-or-a-whole-slide" class="level3">
+<h3 data-anchor-id="segment-a-region-or-a-whole-slide">Segment a region or a whole slide</h3>
+<p>Prepare the OME-TIFF and choose which stains Cellpose uses to find boundaries. For one region, use the downloadable notebook and Slurm template. For a whole slide, follow the Nextflow job instructions for WEHI’s <code>sp_segment</code>. Review the resulting masks in QuPath before interpreting cell measurements. <a href="../comet/segmentation.html">Cell segmentation on Cheaha</a> · <a href="../comet/segmentation.html#set-up-the-region-notebook">Download the segmentation kit</a> · <a href="../comet/segmentation.html#segment-a-whole-slide">Whole-slide job</a></p>
+</section>
+<section id="compare-cellpose-workflows" class="level3">
+<h3 data-anchor-id="compare-cellpose-workflows">Compare Cellpose workflows</h3>
+<p>See how the same Cellpose model can produce different masks when channel grouping, intensity scaling, or tile boundaries change. The interactive demo lets you vary the amount of blank background and move a cell across a tile boundary. <a href="../comet/segmentation.html#compare-workflows-with-the-same-cellpose-model">Workflow comparison</a> · <a href="../comet/segmentation.html#explore-what-changes">Interactive demo</a></p>
+</section>
 </section>
 <section id="work-in-progress" class="level2">
 <h2 data-anchor-id="work-in-progress">Work in progress</h2>

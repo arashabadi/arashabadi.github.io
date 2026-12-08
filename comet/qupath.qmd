@@ -89,6 +89,8 @@ fi
 
 Open **QuPath** from the Desktop or applications menu in each HPC Desktop session. If XFCE prompts you, select **Allow Launching**. To see launch errors, run `"$HOME/.local/bin/qupath"` in the Desktop terminal.
 
+![Example Cheaha HPC Desktop with the QuPath shortcut below Home. Open it after starting your remote Desktop session.](../assets/protocols/qupath-hpc-desktop.png){width=560 fig-alt="Cheaha’s remote desktop with Trash, File System, Home, and the QuPath shortcut in the left column."}
+
 ## Open the image and choose what to do next
 
 1. Add the OME-TIFF to a QuPath project. Confirm the image type, channel names, and physical pixel size.

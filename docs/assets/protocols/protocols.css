@@ -442,3 +442,53 @@ body.protocol-page:not(.home-page):not(.connect-page) #title-block-header .title
     margin: 0.55rem 0 0;
   }
 }
+
+.segmentation-demo {
+  display: grid;
+  gap: 1rem;
+}
+
+.segmentation-demo fieldset {
+  margin: 0;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+}
+
+.segmentation-demo select {
+  width: 100%;
+  margin: 0.25rem 0 0.8rem;
+  padding: 0.35rem;
+  color: var(--text);
+  background: var(--ink);
+  border: 1px solid var(--line-dark);
+  border-radius: 4px;
+}
+
+.segmentation-demo canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-dark);
+  border-radius: 4px;
+  margin: 0.7rem 0;
+}
+
+.segmentation-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.55rem;
+  margin: 0.7rem 0;
+}
+
+.segmentation-comparison > div {
+  background: var(--ink);
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.segmentation-comparison dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

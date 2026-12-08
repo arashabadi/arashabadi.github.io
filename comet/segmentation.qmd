@@ -59,6 +59,62 @@ low, high = np.percentile(plane[tissue], [1, 99])
 plane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)
 ~~~
 
+## Compare workflows with the same Cellpose model
+
+**Image preparation** establishes what image and coordinates you will analyze. Check alignment, pixel size, channel names, whether background correction has already been applied, and which tissue is usable. **Model preprocessing** turns that prepared image into the pixel arrays Cellpose receives. It can combine channels, change the intensity scale, or resample pixels. After Cellpose predicts masks, **postprocessing** decides which masks to keep, how to handle overlaps, and which pixels contribute to each measurement. Preparing the same slide still leaves choices at all three stages. [Prepare the inputs](#prepare-the-inputs)
+
+| Workflow | Input and preprocessing | Masks at boundaries |
+|---|---|---|
+| Cellpose GUI or CLI on a prepared image | Supply the desired channel planes and choose the checkpoint and normalization settings. Cellpose applies percentiles to the input image by default. | Review a single image or crop directly. Cellpose's internal inference tiles operate on network predictions within the image. |
+| Region notebook on this site | Group channels by pixelwise maximum. Estimate the 1st and 99th percentiles within tissue, clip to 0–1, and zero pixels outside tissue before running Cellpose with normalization disabled. | Reject masks touching the crop boundary or crossing the tissue mask. Measure from the analysis-grade intensities before model normalization. |
+| Independent tiles with core and halo | Read each tile plus a margin for model context. Construct channel planes and normalize within the input tile. | Assign each detection to its core based on its centroid and optionally exclude a strip near seams from analysis. Keep tile-local masks and IDs. |
+| WEHI `sp_segment` with Cellpose | Choose a nuclear channel and combine selected membrane channels. On the reviewed upstream configuration, Sopa uses 3,000 px patches with 250 px overlap and per-patch percentile normalization. Gaussian smoothing and CLAHE are off. | Resolve overlapping patch masks with Sopa. Optional nuclear and whole-cell masks can then be matched for compartment measurements. |
+
+Both tiling workflows give the model surrounding pixels. **Cellpose internal tile overlap** combines model predictions within one invocation. **Workflow patch overlap** gives separate invocations shared pixels so their already-labelled objects can be assigned or reconciled. [Cellpose API](https://cellpose.readthedocs.io/en/latest/api.html) · [Cellpose CLI](https://cellpose.readthedocs.io/en/latest/cli.html) · [WEHI configuration](https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/nextflow.config) · [WEHI usage](https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/usage.md)
+
+### Explore what changes
+
+The diagrams use invented pixels and shapes to illustrate the rules. They run in your browser without Cellpose inference or microscopy data.
+
+```{=html}
+<div class="protocol-demo segmentation-demo" data-segmentation-demo>
+  <fieldset>
+    <legend>Which pixels set the intensity scale?</legend>
+    <label for="seg-blank">Blank pixels in the patch <output id="seg-blank-value" for="seg-blank">60%</output></label>
+    <input id="seg-blank" type="range" min="0" max="90" step="10" value="60">
+    <dl class="segmentation-comparison">
+      <div><dt>Tissue pixels only</dt><dd data-tissue-scale></dd></div>
+      <div><dt>Whole patch</dt><dd data-patch-scale></dd></div>
+    </dl>
+    <p data-scale-result aria-live="polite"></p>
+  </fieldset>
+  <fieldset>
+    <legend>What happens to a cell near a tile boundary?</legend>
+    <label for="seg-rule">Boundary rule</label>
+    <select id="seg-rule">
+      <option value="roi">Single crop with edge exclusion</option>
+      <option value="core">Core ownership with a seam guard</option>
+      <option value="resolve">Overlapping patches with a match</option>
+    </select>
+    <label for="seg-position">Cell center relative to the boundary <output id="seg-position-value" for="seg-position">+6 px</output></label>
+    <input id="seg-position" type="range" min="-50" max="50" value="6">
+    <canvas width="560" height="186" aria-hidden="true"></canvas>
+    <p data-mask-result aria-live="polite"></p>
+  </fieldset>
+  <noscript><p>JavaScript is needed for the interactive controls. The comparison table above explains each rule.</p></noscript>
+</div>
+<script src="../assets/protocols/segmentation-demo.js" defer></script>
+```
+
+### Match settings before comparing masks
+
+- **Checkpoint and version.** Use the same Cellpose release and the same checkpoint file, verified by SHA-256. Also record the pipeline revision.
+- **Inputs.** Use the same corrected image, pixel spacing, channel planes, tissue support and normalization policy. A maximum across all boundary stains collapses information that separate planes can preserve.
+- **Inference settings.** Start by matching `flow_threshold` and `cellprob_threshold`. The flow threshold filters masks by flow consistency. The cell-probability threshold controls which pixels participate in forming masks. Record diameter or resampling and check the minimum-area units and stage. Cellpose `min_size` uses pixels. Additional physical-area rules use µm². The reviewed WEHI configuration sets a pipeline minimum area of 200 px².
+- **Output rules.** Review matching fields in QuPath, including areas on tile seams. Count missed, merged, and split cells and compare marker intensity using the same compartment. Keep seam and interior-tissue results separate so an edge policy cannot hide a change in coverage.
+
+Another execution pattern is **distributed Cellpose**. Its Big Data workflow processes overlapping Zarr blocks and stitches them, with optional foreground-mask skipping. Its documentation targets larger-than-memory 3D data. [Cellpose Big Data guide](https://cellpose.readthedocs.io/en/latest/distributed.html)
+
 ## Submit a region job on Cheaha
 
 [Download `segment-roi.sbatch`](../assets/comet-workshop/segment-roi.sbatch){.protocol-download download="segment-roi.sbatch"}. Keep the job script, [`02-segment-and-review.ipynb`](../assets/comet-workshop/02-segment-and-review.ipynb){download="02-segment-and-review.ipynb"}, and [`run-notebook.sbatch`](../assets/comet-workshop/run-notebook.sbatch){download="run-notebook.sbatch"} together.

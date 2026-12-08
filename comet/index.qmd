@@ -6,10 +6,21 @@ aliases:
   - tools.html
 ---
 
+Open and inspect COMET slides in QuPath, then generate and review cell masks on Cheaha. Choose the guide that matches what you need to do.
+
 ## Ready to use
 
-- [QuPath on Cheaha](qupath.qmd)
-- [Cell segmentation on Cheaha](segmentation.qmd)
+### Open and inspect a slide
+
+Install QuPath in Cheaha’s remote HPC Desktop. Open your OME-TIFF, check channel names and pixel size, and create a desktop shortcut for future sessions. [QuPath on Cheaha](qupath.qmd) · [Desktop shortcut and screenshot](qupath.qmd#add-a-permanent-qupath-icon)
+
+### Segment a region or a whole slide
+
+Prepare the OME-TIFF and choose which stains Cellpose uses to find boundaries. For one region, use the downloadable notebook and Slurm template. For a whole slide, follow the Nextflow job instructions for WEHI’s `sp_segment`. Review the resulting masks in QuPath before interpreting cell measurements. [Cell segmentation on Cheaha](segmentation.qmd) · [Download the segmentation kit](segmentation.qmd#set-up-the-region-notebook) · [Whole-slide job](segmentation.qmd#segment-a-whole-slide)
+
+### Compare Cellpose workflows
+
+See how the same Cellpose model can produce different masks when channel grouping, intensity scaling, or tile boundaries change. The interactive demo lets you vary the amount of blank background and move a cell across a tile boundary. [Workflow comparison](segmentation.qmd#compare-workflows-with-the-same-cellpose-model) · [Interactive demo](segmentation.qmd#explore-what-changes)
 
 ## Work in progress
 
