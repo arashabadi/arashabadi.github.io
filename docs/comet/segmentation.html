@@ -255,6 +255,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#prepare-the-inputs" id="toc-prepare-the-inputs" class="nav-link active" data-scroll-target="#prepare-the-inputs">Prepare the inputs</a></li>
   <li><a href="#choose-the-segmentation-channels" id="toc-choose-the-segmentation-channels" class="nav-link" data-scroll-target="#choose-the-segmentation-channels">Choose the segmentation channels</a></li>
+  <li><a href="#compare-workflows-with-the-same-cellpose-model" id="toc-compare-workflows-with-the-same-cellpose-model" class="nav-link" data-scroll-target="#compare-workflows-with-the-same-cellpose-model">Compare workflows with the same Cellpose model</a></li>
   <li><a href="#submit-a-region-job-on-cheaha" id="toc-submit-a-region-job-on-cheaha" class="nav-link" data-scroll-target="#submit-a-region-job-on-cheaha">Submit a region job on Cheaha</a></li>
   <li><a href="#review-the-masks-in-qupath" id="toc-review-the-masks-in-qupath" class="nav-link" data-scroll-target="#review-the-masks-in-qupath">Review the masks in QuPath</a></li>
   <li><a href="#segment-a-whole-slide" id="toc-segment-a-whole-slide" class="nav-link" data-scroll-target="#segment-a-whole-slide">Segment a whole slide</a></li>
@@ -411,6 +412,88 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>plane <span class="op">=</span> np.maximum.<span class="bu">reduce</span>(raw[[names.index(marker) <span class="cf">for</span> marker <span class="kw">in</span> group]])</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>low, high <span class="op">=</span> np.percentile(plane[tissue], [<span class="dv">1</span>, <span class="dv">99</span>])</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>plane <span class="op">=</span> np.where(tissue, np.clip((plane <span class="op">-</span> low) <span class="op">/</span> (high <span class="op">-</span> low), <span class="dv">0</span>, <span class="dv">1</span>), <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="compare-workflows-with-the-same-cellpose-model" class="level2">
+<h2 data-anchor-id="compare-workflows-with-the-same-cellpose-model">Compare workflows with the same Cellpose model</h2>
+<p><strong>Image preparation</strong> establishes what image and coordinates you will analyze. Check alignment, pixel size, channel names, whether background correction has already been applied, and which tissue is usable. <strong>Model preprocessing</strong> turns that prepared image into the pixel arrays Cellpose receives. It can combine channels, change the intensity scale, or resample pixels. After Cellpose predicts masks, <strong>postprocessing</strong> decides which masks to keep, how to handle overlaps, and which pixels contribute to each measurement. Preparing the same slide still leaves choices at all three stages. <a href="../comet/intake.html">Image preparation</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Workflow</th>
+<th>Input and preprocessing</th>
+<th>Masks at boundaries</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cellpose GUI or CLI on a prepared image</td>
+<td>Supply the desired channel planes and choose the checkpoint and normalization settings. Cellpose applies percentiles to the input image by default.</td>
+<td>Review a single image or crop directly. Cellpose’s internal inference tiles operate on network predictions within the image.</td>
+</tr>
+<tr class="even">
+<td>Region notebook on this site</td>
+<td>Group channels by pixelwise maximum. Estimate the 1st and 99th percentiles within tissue, clip to 0–1, and zero pixels outside tissue before running Cellpose with normalization disabled.</td>
+<td>Reject masks touching the crop boundary or crossing the tissue mask. Measure from the analysis-grade intensities before model normalization.</td>
+</tr>
+<tr class="odd">
+<td>Independent tiles with core and halo</td>
+<td>Read each tile plus a margin for model context. Construct channel planes and normalize within the input tile.</td>
+<td>Assign each detection to its core based on its centroid and optionally exclude a strip near seams from analysis. Keep tile-local masks and IDs.</td>
+</tr>
+<tr class="even">
+<td>WEHI <code>sp_segment</code> with Cellpose</td>
+<td>Choose a nuclear channel and combine selected membrane channels. On the reviewed upstream configuration, Sopa uses 3,000 px patches with 250 px overlap and per-patch percentile normalization. Gaussian smoothing and CLAHE are off.</td>
+<td>Resolve overlapping patch masks with Sopa. Optional nuclear and whole-cell masks can then be matched for compartment measurements.</td>
+</tr>
+</tbody>
+</table>
+<p>Both tiling workflows give the model surrounding pixels. <strong>Cellpose internal tile overlap</strong> combines model predictions within one invocation. <strong>Workflow patch overlap</strong> gives separate invocations shared pixels so their already-labelled objects can be assigned or reconciled. <a href="https://cellpose.readthedocs.io/en/latest/api.html">Cellpose API</a> · <a href="https://cellpose.readthedocs.io/en/latest/cli.html">Cellpose CLI</a> · <a href="https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/nextflow.config">WEHI configuration</a> · <a href="https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/usage.md">WEHI usage</a></p>
+<section id="explore-what-changes" class="level3">
+<h3 data-anchor-id="explore-what-changes">Explore what changes</h3>
+<p>The diagrams use invented pixels and shapes to illustrate the rules. They run in your browser without Cellpose inference or microscopy data.</p>
+<div class="protocol-demo segmentation-demo" data-segmentation-demo="">
+  <fieldset>
+    <legend>Which pixels set the intensity scale?</legend>
+    <label for="seg-blank">Blank pixels in the patch <output id="seg-blank-value" for="seg-blank">60%</output></label>
+    <input id="seg-blank" type="range" min="0" max="90" step="10" value="60">
+    <dl class="segmentation-comparison">
+      <div><dt>Tissue pixels only</dt><dd data-tissue-scale=""></dd></div>
+      <div><dt>Whole patch</dt><dd data-patch-scale=""></dd></div>
+    </dl>
+    <p data-scale-result="" aria-live="polite"></p>
+  </fieldset>
+  <fieldset>
+    <legend>What happens to a cell near a tile boundary?</legend>
+    <label for="seg-rule">Boundary rule</label>
+    <select id="seg-rule">
+      <option value="roi">Single crop with edge exclusion</option>
+      <option value="core">Core ownership with a seam guard</option>
+      <option value="resolve">Overlapping patches with a match</option>
+    </select>
+    <label for="seg-position">Cell center relative to the boundary <output id="seg-position-value" for="seg-position">+6 px</output></label>
+    <input id="seg-position" type="range" min="-50" max="50" value="6">
+    <canvas width="560" height="186" aria-hidden="true"></canvas>
+    <p data-mask-result="" aria-live="polite"></p>
+  </fieldset>
+  <noscript><p>JavaScript is needed for the interactive controls. The comparison table above explains each rule.</p></noscript>
+</div>
+<script src="../assets/protocols/segmentation-demo.js" defer=""></script>
+</section>
+<section id="match-settings-before-comparing-masks" class="level3">
+<h3 data-anchor-id="match-settings-before-comparing-masks">Match settings before comparing masks</h3>
+<ul>
+<li><strong>Checkpoint and version.</strong> Use the same Cellpose release and the same checkpoint file, verified by SHA-256. Also record the pipeline revision.</li>
+<li><strong>Inputs.</strong> Use the same corrected image, pixel spacing, channel planes, tissue support and normalization policy. A maximum across all boundary stains collapses information that separate planes can preserve.</li>
+<li><strong>Inference settings.</strong> Start by matching <code>flow_threshold</code> and <code>cellprob_threshold</code>. The flow threshold filters masks by flow consistency. The cell-probability threshold controls which pixels participate in forming masks. Record diameter or resampling and check the minimum-area units and stage. Cellpose <code>min_size</code> uses pixels. Additional physical-area rules use µm². The reviewed WEHI configuration sets a pipeline minimum area of 200 px².</li>
+<li><strong>Output rules.</strong> Review matching fields in QuPath, including areas on tile seams. Count missed, merged, and split cells and compare marker intensity using the same compartment. Keep seam and interior-tissue results separate so an edge policy cannot hide a change in coverage.</li>
+</ul>
+<p>Another execution pattern is <strong>distributed Cellpose</strong>. Its Big Data workflow processes overlapping Zarr blocks and stitches them, with optional foreground-mask skipping. Its documentation targets larger-than-memory 3D data. <a href="https://cellpose.readthedocs.io/en/latest/distributed.html">Cellpose Big Data guide</a></p>
+</section>
 </section>
 <section id="submit-a-region-job-on-cheaha" class="level2">
 <h2 data-anchor-id="submit-a-region-job-on-cheaha">Submit a region job on Cheaha</h2>
