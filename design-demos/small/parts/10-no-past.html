@@ -1,0 +1,19 @@
+<style>:root{--on:#17382d}.view canvas{width:100%;image-rendering:pixelated;cursor:crosshair}.time{width:100%;max-width:25rem;display:grid;gap:.5rem}input[type=range]{width:100%;height:2.4rem;accent-color:var(--ac);margin:0}</style>
+<main><div class="say"><h1>A small world with no past.</h1><p id="msg" aria-live="polite"></p><label class="time"><span id="t">Frame 0</span><input id="s" type="range" min="0" max="32" value="0"></label>
+<div class="row"><button class="main" id="play">Let it run</button><button id="back">One frame earlier</button></div></div>
+<div class="view"><canvas id="c" width="448" height="448" aria-label="A house and a tree drawn in small squares"></canvas></div></main>
+<script>
+const $=q=>document.getElementById(q),N=64,Q=7,x=$('c').getContext('2d'),say=t=>$('msg').textContent=t;
+const art=['......#........','.....###.......','....#####...##.','...#######.####','..#########.###','...#.###.#..##.','...#######..#..','...##...##..#..','...##.#.##..#..','...##.#.##..#..','.##############','###############'];
+let first=new Uint8Array(N*N),F=[],t=0,timer=0;art.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')first[(j+26)*N+i+24]=1}));
+const next=a=>{const b=new Uint8Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++)b[j*N+i]=a[j*N+(i+1)%N]^a[j*N+(i+63)%N]^a[(j+1)%N*N+i]^a[(j+63)%N*N+i];return b};
+const all=()=>{F=[first];for(let k=0;k<32;k++)F.push(next(F[k]))},lit=()=>F[t].reduce((a,b)=>a+b,0);
+function draw(){x.fillStyle='#123026';x.fillRect(0,0,448,448);x.fillStyle=t?'#eaf2e4':'#ffb52e';const a=F[t];for(let k=0;k<N*N;k++)if(a[k])x.fillRect(k%N*Q+.5,(k/N|0)*Q+.5,Q-1,Q-1);$('t').textContent='Frame '+t;$('s').value=t}
+const words=()=>say(t===0?'Each square looks at its four neighbours and lights up if an odd number of them are lit. Tap the picture to change it.':t===16?'Frame 16. The rule has built four copies of the scene. Nobody told it to.':t===32?'Frame 32. Everything is dark. Every scene on this board ends here, so the end tells you nothing about the start.':`${lit()} squares are lit. Always an even number.`);
+const go=k=>{t=k;draw();words()},stop=()=>{clearInterval(timer);timer=0;$('play').textContent=t>=32?'Start again':'Let it run'};
+$('play').onclick=()=>{if(timer)return stop();if(t>=32)t=0;$('play').textContent='Pause';timer=setInterval(()=>{go(t+1);if(t===16||t===32)stop()},140)};
+$('s').oninput=e=>{stop();go(+e.target.value);stop()};
+$('back').onclick=()=>{stop();if(t>0)return go(t-1);const n=lit();say(n%2?`There is no earlier frame. This rule only ever makes an even number of lit squares, and here there are ${n}. Someone made this.`:`${n} squares, an even number. This one might have had a past. Tap a square and it cannot.`);$('c').animate([{transform:'none'},{transform:'translateX(-9px)'},{transform:'none'}],{duration:220})};
+$('c').onclick=e=>{const r=$('c').getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/r.width*N),j=Math.floor((e.clientY-r.top)/r.height*N);stop();first=F[t].slice();first[j*N+i]^=1;t=0;all();draw();const n=lit();say(n%2?`${n} squares. No earlier frame can exist. This one is yours.`:`${n} squares. An earlier frame is not ruled out.`)};
+all();draw();words();
+</script>

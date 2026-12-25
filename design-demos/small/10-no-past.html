@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No past | Arash Bagherabadi</title>
+<style>:root{--bg:#17382d;--ink:#eaf2e4;--ac:#ffb52e;--mut:#93b3a2}*{box-sizing:border-box}html{background:var(--bg);color:var(--ink);font:400 1.05rem/1.45 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}a{color:inherit}h1,p{margin:0}
+header,footer{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;align-items:baseline;padding:1.1rem 4vw}header b{font-size:1.2rem;letter-spacing:-.01em}header nav,footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+header a,footer a{text-underline-offset:.25em;text-decoration-thickness:1px}footer{font-size:.95rem;color:var(--mut)}footer a{padding:.35rem .1rem;text-decoration:none}footer a[aria-current]{color:var(--ink);font-weight:700}footer a:hover{text-decoration:underline}
+h1{font-size:clamp(2.1rem,4.6vw,4.4rem);line-height:1;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+button{font-family:inherit;font-size:1.05rem;font-weight:600;line-height:1;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:0;padding:.85rem 1.1rem;cursor:pointer;touch-action:manipulation}button:hover{background:var(--ink);color:var(--bg)}button.main{background:var(--ac);border-color:var(--ac);color:var(--on,#fff)}button.main:hover{filter:brightness(1.12)}button[disabled]{opacity:.35;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}:focus-visible{outline:3px solid var(--ac);outline-offset:3px}canvas{display:block;touch-action:manipulation}
+main{display:grid;grid-template-columns:minmax(17rem,1fr) minmax(0,1.5fr);gap:4vw;align-items:center;padding:0 4vw}.say{display:grid;gap:1.4rem;justify-items:start}.say p{max-width:32ch;font-size:1.25rem;line-height:1.4;min-height:4.2em}.view{justify-self:center;width:min(100%,72dvh)}
+@media(max-width:800px){header{padding:.9rem 1.1rem}header span{display:none}header nav{gap:.2rem .9rem;font-size:.95rem}main{grid-template-columns:1fr;gap:1rem;align-content:start;padding:.3rem 1.1rem}.view{order:-1;width:min(100%,46dvh)}.say{gap:.9rem}.say p{font-size:1.08rem;min-height:4.2em}footer{padding:.8rem 1.1rem}footer nav{margin:0;gap:.1rem .9rem}footer>span{display:none}}</style></head><body>
+<header><b>Arash Bagherabadi</b><span>Computational Immunology. Spatial Biology.</span><nav aria-label="Site"><a href="https://arashabadi.github.io/publications.html">Publications</a><a href="https://arashabadi.github.io/projects.html">Projects</a><a href="https://arashabadi.github.io/connect.html">Contact</a></nav></header>
+<style>:root{--on:#17382d}.view canvas{width:100%;image-rendering:pixelated;cursor:crosshair}.time{width:100%;max-width:25rem;display:grid;gap:.5rem}input[type=range]{width:100%;height:2.4rem;accent-color:var(--ac);margin:0}</style>
+<main><div class="say"><h1>A small world with no past.</h1><p id="msg" aria-live="polite"></p><label class="time"><span id="t">Frame 0</span><input id="s" type="range" min="0" max="32" value="0"></label>
+<div class="row"><button class="main" id="play">Let it run</button><button id="back">One frame earlier</button></div></div>
+<div class="view"><canvas id="c" width="448" height="448" aria-label="A house and a tree drawn in small squares"></canvas></div></main>
+<script>
+const $=q=>document.getElementById(q),N=64,Q=7,x=$('c').getContext('2d'),say=t=>$('msg').textContent=t;
+const art=['......#........','.....###.......','....#####...##.','...#######.####','..#########.###','...#.###.#..##.','...#######..#..','...##...##..#..','...##.#.##..#..','...##.#.##..#..','.##############','###############'];
+let first=new Uint8Array(N*N),F=[],t=0,timer=0;art.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')first[(j+26)*N+i+24]=1}));
+const next=a=>{const b=new Uint8Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++)b[j*N+i]=a[j*N+(i+1)%N]^a[j*N+(i+63)%N]^a[(j+1)%N*N+i]^a[(j+63)%N*N+i];return b};
+const all=()=>{F=[first];for(let k=0;k<32;k++)F.push(next(F[k]))},lit=()=>F[t].reduce((a,b)=>a+b,0);
+function draw(){x.fillStyle='#123026';x.fillRect(0,0,448,448);x.fillStyle=t?'#eaf2e4':'#ffb52e';const a=F[t];for(let k=0;k<N*N;k++)if(a[k])x.fillRect(k%N*Q+.5,(k/N|0)*Q+.5,Q-1,Q-1);$('t').textContent='Frame '+t;$('s').value=t}
+const words=()=>say(t===0?'Each square looks at its four neighbours and lights up if an odd number of them are lit. Tap the picture to change it.':t===16?'Frame 16. The rule has built four copies of the scene. Nobody told it to.':t===32?'Frame 32. Everything is dark. Every scene on this board ends here, so the end tells you nothing about the start.':`${lit()} squares are lit. Always an even number.`);
+const go=k=>{t=k;draw();words()},stop=()=>{clearInterval(timer);timer=0;$('play').textContent=t>=32?'Start again':'Let it run'};
+$('play').onclick=()=>{if(timer)return stop();if(t>=32)t=0;$('play').textContent='Pause';timer=setInterval(()=>{go(t+1);if(t===16||t===32)stop()},140)};
+$('s').oninput=e=>{stop();go(+e.target.value);stop()};
+$('back').onclick=()=>{stop();if(t>0)return go(t-1);const n=lit();say(n%2?`There is no earlier frame. This rule only ever makes an even number of lit squares, and here there are ${n}. Someone made this.`:`${n} squares, an even number. This one might have had a past. Tap a square and it cannot.`);$('c').animate([{transform:'none'},{transform:'translateX(-9px)'},{transform:'none'}],{duration:220})};
+$('c').onclick=e=>{const r=$('c').getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/r.width*N),j=Math.floor((e.clientY-r.top)/r.height*N);stop();first=F[t].slice();first[j*N+i]^=1;t=0;all();draw();const n=lit();say(n%2?`${n} squares. No earlier frame can exist. This one is yours.`:`${n} squares. An earlier frame is not ruled out.`)};
+all();draw();words();
+</script>
+
+<footer><span>Quick demos</span><nav aria-label="Demos"><a href="9-four-verbs.html">Four verbs</a><a href="10-no-past.html" aria-current=page>No past</a><a href="11-what-is-running.html">What is running?</a><a href="12-the-map.html">The map</a><a href="13-missing-panel.html">The missing panel</a></nav></footer></body></html>

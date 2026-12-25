@@ -16,6 +16,11 @@ Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io
 | 6. Assembler | Robot arms building each subject out of cells | three.js |
 | 7. The stack | A cutaway tower with one subject per floor | three.js |
 | 8. Seven blocks | The stack as a playable voxel story | three.js |
+| 9. Four verbs | Eight lamps, one hidden rule: watch, poke, zoom, rewind | HTML and canvas, quick demo |
+| 10. No past | A drawn scene that no earlier frame could have made | HTML and canvas, quick demo |
+| 11. What is running? | A shape that crosses the field while no square moves | HTML and canvas, quick demo |
+| 12. The map | Shape the ground, let it rain, then find a tissue | HTML and canvas, quick demo |
+| 13. The missing panel | Two different stories fit the same comic | HTML and canvas, quick demo |
 
 ## Use one as a template
 
@@ -42,6 +47,8 @@ To pack a page back into one file you need esbuild. On a Mac with [Quarto](https
 ```bash
 python3 design-demos/export.py . design-demos/src/8-seven-blocks.html my-page.html
 ```
+
+Designs 9 to 13 are quick demos in `small/`, about 8 KB each with no libraries. Edit a file in `small/parts/`, then run `python3 design-demos/small/build.py`.
 
 ## License
 
