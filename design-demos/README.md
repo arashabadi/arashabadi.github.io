@@ -1,0 +1,48 @@
+# Design demos
+
+Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io/). They live only on this branch. The live site does not use them.
+
+**[Open the demos](https://raw.githack.com/arashabadi/arashabadi.github.io/dev/design-demos/index.html)**
+
+| Demo | Idea | Built with |
+|---|---|---|
+| Original | The live homepage, December 2026 | Quarto |
+| Pink plate | A 384-well plate | Quarto |
+| 1. One cell | One cell that changes as you scroll | Canvas |
+| 2. Focal depth | Focusing through layers | Canvas |
+| 3. The machine | A lab robot, drawn in lines | three.js |
+| 4. Pure type | Typography only | HTML and CSS |
+| 5. Strider | A six-legged robot scanning a tissue diorama | three.js |
+| 6. Assembler | Robot arms building each subject out of cells | three.js |
+| 7. The stack | A cutaway tower with one subject per floor | three.js |
+| 8. Seven blocks | The stack as a playable voxel story | three.js |
+
+## Use one as a template
+
+Each `.html` file in this folder is a finished page in a single file. To change a design, work from the source in `src/`:
+
+```bash
+git clone --depth 1 -b dev https://github.com/arashabadi/arashabadi.github.io.git
+cd arashabadi.github.io
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/design-demos/src/8-seven-blocks.html>. There is no build step.
+
+What to edit:
+
+- **Your text and links:** `src/shared.js` for designs 1 to 4, `stations` in `src/kit.js` for designs 5 to 8.
+- **The story in Seven blocks:** `tale` in `src/8-seven-blocks.html`.
+- **The floors, roof and island:** `src/stack-world.js`. Each floor is one function.
+- **The voxel engine:** `src/voxel.js`. It works on its own with three.js.
+- **The row of numbers that switches designs:** the end of `src/shared.js`. Delete it for a real site.
+
+To pack a page back into one file you need esbuild. On a Mac with [Quarto](https://quarto.org/) installed it is found for you. Anywhere else, set `ESBUILD` to the path of your copy.
+
+```bash
+python3 design-demos/export.py . design-demos/src/8-seven-blocks.html my-page.html
+```
+
+## License
+
+The code is under the [MIT License](../LICENSE). Please replace my name, photo, text and links with your own. three.js has its own [MIT license](../assets/vendor/three.LICENSE.txt).
