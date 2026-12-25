@@ -1,8 +1,8 @@
 # Design demos
 
-Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io/). They live only on this branch. The live site does not use them.
+Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io/). They live only on this branch, and the live site does not use them. The public copy is in [arashabadi/design-demos](https://github.com/arashabadi/design-demos).
 
-**[Open the demos](https://raw.githack.com/arashabadi/arashabadi.github.io/dev/design-demos/index.html)**
+**[Open the demos](https://arashabadi.github.io/design-demos/)**
 
 | Demo | Idea | Built with |
 |---|---|---|
