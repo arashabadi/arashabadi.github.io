@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2. Focal depth</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1d2427;--t:#eef2f2;--mut:#a9b5b8;--ac:#d6a653}
+*{box-sizing:border-box}html{background:var(--g);color:var(--t);font:400 1.2rem/1.45 Barlow,sans-serif;color-scheme:dark}body{margin:0}
+a{color:inherit;text-decoration:none}h1,h2,p{margin:0}canvas{position:fixed;inset:0;width:100%;height:100%}
+#sp section{height:115vh}
+#stage{position:fixed;inset:0}
+#stage article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4rem 6vw;will-change:filter,opacity,transform}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:.9;font-size:clamp(3.4rem,11vw,12rem);text-wrap:balance}
+h2{font-size:clamp(2.8rem,8.5vw,9.5rem)}
+article p{max-width:32em;margin-top:1.8rem;font-size:1.3rem}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 4vw;max-width:72rem;margin-top:2rem}
+.item b{display:block;font-weight:600;font-size:1.35rem;line-height:1.2}.item small,.item span{color:var(--mut);font-size:1.05rem}.item:hover b,.links a:hover{color:var(--ac)}
+.links a{font-weight:600;margin-right:2rem;border-bottom:2px solid var(--ac)}
+#z{position:fixed;right:2rem;top:18vh;height:64vh;width:2px;background:#56646a}#z i{position:absolute;left:-7px;width:16px;height:3px;background:var(--ac)}
+@media(max-width:800px){#stage article{padding:4rem 1.25rem}.list{grid-template-columns:1fr;gap:1rem}.item b{font-size:1.1rem}#z{right:.6rem}h1{font-size:15vw}article p{font-size:1.15rem}}
+</style></head><body><canvas aria-hidden="true"></canvas><div id="sp"></div><main id="stage"></main><div id="z" aria-hidden="true"><i></i></div>
+<script type="module">
+import {verbs,about,linkRow,paperList,projectList,still,clamp,mix,smooth,track} from './shared.js';
+const A=[`<h1>Arash<br>Bagherabadi</h1><p>Computational Immunology. Spatial Biology</p>`,`<h2>Small Worlds, Large Systems</h2><p>${about}</p>`,...verbs.map(([v,o,t])=>`<h2>${v}<br>${o}</h2><p>${t}</p>`),`<h2>Publications</h2><div class="list">${paperList()}</div>`,`<h2>Projects</h2><div class="list">${projectList()}</div>`,`<h2>Contact</h2>${linkRow()}`];
+sp.innerHTML=A.map(()=>'<section></section>').join('');stage.innerHTML=A.map(a=>`<article>${a}</article>`).join('');
+const steps=[...sp.children],arts=[...stage.children],cv=document.querySelector('canvas'),x=cv.getContext('2d'),knob=document.querySelector('#z i');
+// Each depth holds six hills [x, y, radius, height]; scrolling moves the focal plane between them.
+const P=[[[.74,.45,.3,1.2],[.62,.7,.16,.4],[.9,.2,.15,.35],[.2,1,.2,.2],[1,.9,.2,.3],[.5,.1,.1,.1]],
+[[.85,.75,.36,1],[.6,.95,.2,.5],[.95,.3,.2,.6],[.3,1.1,.2,.3],[.7,.4,.1,.2],[.1,.1,.2,.2]],
+[[.7,.35,.13,.9],[.85,.6,.13,.9],[.62,.72,.13,.9],[.95,.22,.12,.8],[.78,.9,.12,.8],[.5,.95,.1,.6]],
+[[.62,.2,.1,.8],[.74,.42,.12,1],[.88,.66,.12,1],[.9,.2,.09,.7],[.58,.8,.12,.9],[.76,.95,.1,.8]],
+[[.8,.5,.4,1.6],[.8,.5,.22,-.9],[.8,.5,.1,1],[1.2,.5,.1,0],[1.2,.5,.1,0],[1.2,.5,.1,0]],
+[[.5,1.05,.3,1],[.75,.95,.25,1],[1,.85,.3,1.2],[.25,1.1,.25,.7],[.88,.6,.14,.5],[.05,1.1,.2,.5]],
+[[.93,.5,.2,1],[.93,.1,.14,.6],[.93,.95,.16,.8],[.7,1,.12,.4],[.6,.05,.1,.4],[.4,1.05,.1,.3]],
+[[.75,.14,.16,.8],[.95,.35,.14,.7],[.9,.8,.18,.9],[.6,1,.12,.5],[.1,1,.12,.3],[.5,.05,.1,.4]],
+[[.72,.5,.34,1.7],[.72,.5,.34,.4],[1.3,.5,.1,0],[1.3,.5,.1,0],[1.3,.5,.1,0],[1.3,.5,.1,0]]];
+let W,H,C,Rw,f;const size=()=>{const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);const s=Math.max(9,W/130);C=Math.ceil(W/s)+1;Rw=Math.ceil(H/s)+1;f=new Float32Array(C*Rw);cv.s=s};addEventListener('resize',size);size();
+let q=track(steps),mx=.7,my=.5,sx=.7,sy=.5,mo=0;addEventListener('pointermove',e=>{mx=e.clientX/W;my=e.clientY/H;mo=1});
+function iso(l){const s=cv.s;for(let r=0;r<Rw-1;r++)for(let c=0;c<C-1;c++){const i=r*C+c,a=f[i],b=f[i+1],d=f[i+C+1],e=f[i+C],k=(a>l)|(b>l)<<1|(d>l)<<2|(e>l)<<3;if(k===0||k===15)continue;const X=c*s,Y=r*s,T=[X+s*(l-a)/(b-a),Y],Rr=[X+s,Y+s*(l-b)/(d-b)],Bb=[X+s*(l-e)/(d-e),Y+s],L=[X,Y+s*(l-a)/(e-a)];
+ const g=(u,v)=>{x.moveTo(u[0],u[1]);x.lineTo(v[0],v[1])};switch(k){case 1:case 14:g(L,T);break;case 2:case 13:g(T,Rr);break;case 3:case 12:g(L,Rr);break;case 4:case 11:g(Rr,Bb);break;case 6:case 9:g(T,Bb);break;case 7:case 8:g(L,Bb);break;case 5:g(L,T);g(Rr,Bb);break;case 10:g(T,Rr);g(L,Bb)}}}
+function draw(ms){const t=still?0:ms/1000;q+=(track(steps)-q)*(still?1:.1);sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+ const i=Math.min(P.length-2,Math.floor(q)),e=smooth(q-i),asp=W/H;
+ const B=P[i].map((a,n)=>a.map((v,k)=>mix(v,P[i+1][n][k],e)));
+ for(let r=0;r<Rw;r++)for(let c=0;c<C;c++){const u=c*cv.s/W,v=r*cv.s/H;let h=.1*Math.sin(u*7*Math.min(asp,1.6)+t*.35+q*1.7)*Math.cos(v*6-t*.27+q)+.05*Math.sin(u*15-v*9+t*.5);
+  for(const b of B){const dx=(u-b[0]-.012*Math.sin(t*.6+b[1]*9))*Math.max(asp,.8),dy=v-b[1]-.014*Math.cos(t*.5+b[0]*7),R=b[2]*(1+.05*Math.sin(t*.8+b[0]*20));h+=b[3]*Math.exp(-(dx*dx+dy*dy)/(R*R))}
+  const dx=(u-sx)*asp,dy=v-sy;h+=mo*.3*Math.exp(-(dx*dx+dy*dy)/.012);f[r*C+c]=h}
+ x.clearRect(0,0,W,H);x.lineWidth=1.1;x.strokeStyle='#73848a';x.beginPath();for(let l=.12;l<2;l+=.085)iso(l+.0001);x.stroke();
+ x.lineWidth=2.4;x.strokeStyle='#d6a653';x.beginPath();iso(.3+.28*(.5+.5*Math.sin(t*.45+q*2)));x.stroke();
+ arts.forEach((a,n)=>{const d=q-n,k=Math.abs(d),o=clamp(1.5-k*2.9);a.style.opacity=o;a.style.visibility=o<.01?'hidden':'visible';a.style.pointerEvents=k<.4?'auto':'none';if(!still){a.style.filter=k<.15?'none':`blur(${((k-.15)*32).toFixed(1)}px)`;a.style.transform=`scale(${(1+d*.16).toFixed(4)})`}});
+ knob.style.top=q/(A.length-1)*100+'%';requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script></body></html>

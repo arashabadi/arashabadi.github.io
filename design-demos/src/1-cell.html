@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1. One cell</title>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#dde2e4;--ink:#10171c;--mut:#4a5760;--ac:#1a3cff}
+*{box-sizing:border-box}html{background:var(--g);color:var(--ink);font:400 1.125rem/1.5 'Host Grotesk',sans-serif}
+body{margin:0}a{color:inherit;text-decoration:none}h1,h2,p{margin:0}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative}
+section{min-height:125vh;display:flex;align-items:center;padding:0 5vw}
+section>div{width:min(33rem,38vw)}
+section.r{justify-content:flex-end}
+.hero{min-height:100vh;align-items:flex-end;padding-bottom:3.2rem}.hero>div{width:100%}
+h1{font-size:10.6vw;font-weight:500;letter-spacing:-.055em;line-height:.9;margin-left:-.05em}
+.hero p{margin-top:1.4rem;color:var(--mut)}
+h2{font-size:clamp(2.4rem,4.8vw,5rem);font-weight:500;letter-spacing:-.04em;line-height:.98;margin-bottom:1.4rem;text-wrap:balance}
+.item{display:block;padding:1.1rem 0}.item small{display:block;color:var(--mut);font-size:1rem}.item b{font-weight:600;font-size:1.3rem;line-height:1.25;display:block}
+a:hover b,.links a:hover,.go:hover{color:var(--ac)}.links a,.go{font-weight:600;margin-right:1.6rem;border-bottom:2px solid var(--ac);padding-bottom:.2rem}.go{display:inline-block;margin-top:1.4rem}
+#cap{position:fixed;left:5vw;top:1.8rem;font-weight:600;display:flex;gap:.7rem;align-items:center}#cap i{width:.7rem;height:.7rem;border-radius:50%;background:var(--ac)}
+@media(max-width:800px){section{align-items:flex-end;padding:0 1.25rem 5rem;min-height:110vh}section>div,.hero>div{width:100%}h1{font-size:16.5vw}.hero{min-height:100svh}
+canvas{height:52svh;background:var(--g);z-index:2}#cap{z-index:3;left:1.25rem;top:1rem}section.r{justify-content:flex-start}.item b{font-size:1.1rem}}
+</style></head><body><canvas aria-hidden="true"></canvas><div id="cap" aria-hidden="true"><i></i><span></span></div><main></main>
+<script type="module">
+import {verbs,about,papers,projects,linkRow,paperList,still,clamp,mix,smooth,track} from './shared.js';
+const S=(html,c='')=>`<section class="${c}"><div>${html}</div></section>`;
+document.querySelector('main').innerHTML=S(`<h1>Arash Bagherabadi</h1><p>Computational Immunology. Spatial Biology</p>`,'hero')
+ +S(`<h2>Small Worlds, Large Systems</h2><p>${about}</p>`)
+ +verbs.map(([v,o,t])=>S(`<h2>${v} ${o}</h2><p>${t}</p>`)).join('')
+ +S(`<h2>Publications</h2>${paperList()}`,'r')
+ +projects.map(([n,d,u])=>S(`<h2>${n}</h2><p>${d}</p><a class="go" href="${u}">Open</a>`)).join('')
+ +S(`<h2>Contact, profiles, and a digital card</h2>${linkRow()}`);
+const caps=['One cell. Scroll to follow it.','Arash','A follicle beside an airway','Cells grouped by type','A printed form','A trail over hills','A gene network','Stacked image layers','A girih star','Cells choosing a fate','Airways of a lung','Scan it'];
+const small=innerWidth<=800,N=small?3400:6000;let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+const G=()=>Math.sqrt(-2*Math.log(R()+1e-6))*Math.cos(6.283*R());
+// A form: p = flat [x,y,z,size], turn = idle spin, pitch, mark = the blue cell
+function form(list,o={}){const p=new Float32Array(N*4);for(let i=0;i<N;i++){const q=list[list.length>N||o.spread?Math.floor(i*list.length/N):i%list.length];p.set(q,i*4)}return{p,turn:0,sway:.25,pitch:0,mark:[0,0,0,.035],...o}}
+const ball=(r)=>{const u=R()*2-1,a=R()*6.283,s=Math.sqrt(1-u*u);return[s*Math.cos(a)*r,u*r,s*Math.sin(a)*r]};
+const seg=(L,a,b,st,s)=>{const n=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])/st));for(let i=0;i<=n;i++)L.push([mix(a[0],b[0],i/n),mix(a[1],b[1],i/n),mix(a[2],b[2],i/n),s])};
+function cell(){const L=[];for(let i=0;i<N;i++){const k=i/N;if(k<.6){const j=i/(N*.6),y=1-2*j,s=Math.sqrt(1-y*y),a=i*2.39996,w=1+.035*Math.sin(5*a+y*6);L.push([s*Math.cos(a)*w,y*w,s*Math.sin(a)*w,.0075])}else if(k<.86){const[a,b,c]=ball(.4);L.push([a-.12,b+.05,c,.0095])}else{const[a,b,c]=ball(.5+R()*.42);L.push([a,b,c,.006+R()*.012])}}return form(L,{turn:.16,mark:[-.12,.05,.1,.06]})}
+function follicle(){const L=[];const m=Math.floor(N*.42);for(let i=0;i<m;i++){const r=Math.sqrt(i/m)*.46,a=i*2.39996;L.push([.3+Math.cos(a)*r*1.12,-.16+Math.sin(a)*r,G()*.03,.0088])}
+ for(let k=0;k<3;k++)for(let i=0;i<260;i++){const a=i/260*6.283,r=.33+k*.022+.022*Math.sin(9*a);L.push([-.5+Math.cos(a)*r,.24+Math.sin(a)*r,0,.0085])}
+ while(L.length<N){const c=[Math.round((R()*2-1)*7)/6.4,Math.round((R()*2-1)*7)/6.4];if(Math.round(c[1]*6.4)&1)c[0]+=.078;if(Math.hypot((c[0]-.3)/1.12,c[1]+.16)<.56||Math.hypot(c[0]+.5,c[1]-.24)<.46||Math.hypot(...c)>1.05)continue;const a=R()*6.283;L.push([c[0]+Math.cos(a)*.07,c[1]+Math.sin(a)*.07,0,.0052])}return form(L,{sway:.4,mark:[.3,-.16,.05,.035]})}
+function clusters(){const C=[...Array(8)].map((_,i)=>{const a=i*2.4;return[Math.cos(a)*(.35+.08*i),Math.sin(a)*(.35+.07*i),(R()-.5)*1.1,.07+R()*.09]});const L=[];for(let i=0;i<N;i++){const c=C[Math.floor(i/N*8)];L.push([c[0]+G()*c[3],c[1]+G()*c[3],c[2]+G()*c[3],.006+R()*.007])}return form(L,{turn:.12,mark:[C[2][0],C[2][1],C[2][2],.035]})}
+function vase(){const L=[],h=44,m=Math.floor(N/h);for(let k=0;k<h;k++)for(let i=0;i<m;i++){const y=.95-1.9*k/(h-1),a=i/m*6.283,r=(.5+.2*Math.sin(y*2.6+.8))*(1+.13*Math.cos(6*a+y*2.6));L.push([Math.cos(a)*r,y,Math.sin(a)*r,.0068])}return form(L,{turn:.3,pitch:.28,mark:[.4,-.98,0,.035]})}
+const hill=(x,z)=>.24*Math.sin(x*2.6+.6)*Math.cos(z*2.1)+.13*Math.sin(x*5.2+z*3)+.05*Math.cos(z*8);
+function terrain(){const L=[],c=Math.round(Math.sqrt(N*1.5)),r=Math.floor(N/c);for(let j=0;j<r;j++)for(let i=0;i<c;i++){const x=-.98+1.96*i/(c-1),z=-1+2*j/(r-1);L.push([x,.12-hill(x,z),z,.0062])}return form(L,{pitch:.55,turn:0,sway:.8,run:t=>{const x=.85*Math.sin(t*.35),z=.4*Math.cos(t*.5);return[x,.08-hill(x,z),z,.035]}})}
+function network(){const V=[...Array(54)].map((_,i)=>[...ball(i<6?.45:.6+R()*.45),i<6?.055:.018+R()*.018]),L=[];V.forEach((v,i)=>{for(let k=0;k<4;k++)L.push(v);V.map((w,j)=>[Math.hypot(v[0]-w[0],v[1]-w[1],v[2]-w[2]),j]).sort((a,b)=>a[0]-b[0]).slice(1,i<6?9:3).forEach(([,j])=>seg(L,v,V[j],.02,.0042))});return form(L,{turn:.1,mark:[V[0][0],V[0][1],V[0][2],.06]})}
+function layers(){const L=[],c=Math.floor(Math.sqrt(N/4));for(let k=0;k<4;k++)for(let i=0;i<c*c;i++){const x=-.85+1.7*(i%c)/(c-1),z=-.85+1.7*Math.floor(i/c)/(c-1),v=Math.sin(x*(4+k)+k*2)+Math.cos(z*(5-k*.6)+x*2+k);L.push([x,-.66+k*.44,z,v>.55?.0165:.0045])}return form(L,{pitch:.52,turn:.1,mark:[.2,-.7,.2,.035]})}
+function girih(){const L=[],at=(k,r)=>[Math.cos(k*Math.PI/10)*r,Math.sin(k*Math.PI/10)*r,0];[[.34,6],[.66,6],[1,6],[1,8]].forEach(([r,s],n)=>{for(let k=n==1?1:0;k<20;k+=2){seg(L,at(k,r),at(k+s,r),.0105,.0066)}});for(let k=0;k<20;k++)seg(L,at(k,1),at(k+1,1),.0105,.0066);return form(L,{spread:1,sway:.5,mark:[0,0,0,.05]})}
+function branch(){const L=[];for(let i=0;i<N;i++){if(i<N*.3){const t=i/(N*.3);L.push([-1+t*.85,G()*.07+.06*Math.sin(t*5),G()*.07,.007+R()*.006]);continue}const t=R(),f=i%3,w=.05+t*.05;L.push([-.15+t*[.85,1.1,.8][f]+G()*w,[-.75,.04,.72][f]*t**1.4+G()*w,[.4,-.35,.2][f]*t+G()*w,.006+R()*.008])}return form(L,{sway:.7,mark:[.98,.04,-.35,.04]})}
+function lung(){const L=[];const go=(p,d,l,s,k)=>{const e=[p[0]+d[0]*l,p[1]+d[1]*l,p[2]+d[2]*l];seg(L,p,e,.012,s);if(k==7){L.push([...e,.013]);L.push([...e,.013]);return}const a=R()*3.14,b=k?.62:.9;let u=k?[Math.cos(a),0,Math.sin(a)]:[1,0,0];for(const g of[-1,1]){let n=[d[0]+u[0]*b*g,d[1]*(k?1:.8),d[2]+u[2]*b*g];const h=Math.hypot(...n);go(e,n.map(v=>v/h),l*(k?.8:.85),s*.8,k+1)}};go([0,-1.05,0],[0,1,0],.46,.024,0);const M=Math.max(...L.map(p=>Math.hypot(p[0],p[2])));L.forEach(p=>{p[0]*=.95/M;p[2]*=.95/M});return form(L,{turn:.18,spread:1,mark:[0,-1.05,0,.04]})}
+const load=src=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+const pix=(img,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);return x.getImageData(0,0,w,h).data};
+async function portrait(){const img=await load('../images/profile-professional.webp');if(!img)return clusters();const W=1402,H=1122,d=pix(img,W,H);
+ const body=[[600,690],[505,790],[270,910],[190,1122],[1310,1122],[1235,860],[1000,765],[915,690]];
+ const inside=(x,y)=>{if(((x-715)/283)**2+((y-405)/372)**2<1)return true;let c=false;for(let i=0,j=body.length-1;i<body.length;j=i++){const[a,b]=body[i],[e,f]=body[j];if(b>y!=f>y&&x<(e-a)*(y-b)/(f-b)+a)c=!c}return c};
+ let L,p=15;do{L=[];p-=.25;for(let y=30,r=0;y<1120;y+=p,r++)for(let x=200+(r&1)*p/2;x<1230;x+=p){if(!inside(x,y))continue;const k=(Math.floor(y)*W+Math.floor(x))*4,l=(d[k]*.3+d[k+1]*.59+d[k+2]*.11)/255,v=clamp((.82-l)/.68)**1.05;if(v<.07)continue;const e=clamp((1115-y)/130)*clamp((x-200)/120)*clamp((1230-x)/120);L.push([(x-715)/546,(y-576)/546,v*.12,p/546*.56*Math.sqrt(v)*Math.sqrt(e)])}}while(L.length<N*.97&&p>7);
+ return form(L,{spread:1,sway:.22,mark:[(612-715)/546,(885-576)/546,.12,.022]})}
+async function qr(){const img=await load('../images/contact-qr.svg');if(!img)return girih();const d=pix(img,410,410),L=[],u=1.8/33;for(let y=4;y<37;y++)for(let x=4;x<37;x++)if(d[((y*10+5)*410+x*10+5)*4]<128)for(let k=0;k<4;k++)L.push([(x-20.5+.25+(k&1)*.5)*u,(y-20.5+.25+(k>>1)*.5)*u,0,u*.262]);return form(L,{sway:0,square:1,mark:[-16.25*u,-16.25*u,0,u*.26]})}
+const F=await Promise.all([cell(),portrait(),follicle(),clusters(),vase(),terrain(),network(),layers(),girih(),branch(),lung(),qr()]);
+const cv=document.querySelector('canvas'),x=cv.getContext('2d'),steps=[...document.querySelectorAll('section')],cap=document.querySelector('#cap span');
+const rnd=new Float32Array(N*3);for(let i=0;i<N*3;i++)rnd[i]=R()*2-1;
+let W,H;const size=()=>{const d=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};addEventListener('resize',size);size();
+let q=track(steps),px=0,py=0,mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const place=i=>small?[.5,.56,.4]:i==0?[.62,.39,.335]:steps[Math.round(i)]?.classList.contains('r')?[.28,.5,.36]:[.7,.5,.38];
+const ink='#10171c',ac='#1a3cff';
+function draw(ms){const t=still?0:ms/1000;q+=(track(steps)-q)*(still?1:.11);px+=(mx-px)*.05;py+=(my-py)*.05;
+ const i=Math.min(F.length-2,Math.floor(q)),m=clamp((q-i-.18)/.64),A=F[i],B=F[i+1];
+ const pa=place(i),pb=place(i+1),e=smooth(m),r=Math.min(mix(pa[2],pb[2],e)*H,W*(small?.42:.27)),cx=mix(pa[0],pb[0],e)*W,cy=mix(pa[1],pb[1],e)*H;
+ const rot=(f,k)=>{const y=f.turn*t+(q-k)*(f.turn?1.4:f.sway)+px*(f.sway||0)*2+(f.turn?0:Math.sin(t*.5)*f.sway*.35),p=f.pitch+py*(f.sway||0);return[Math.cos(y),Math.sin(y),Math.cos(p),Math.sin(p)]};
+ const ra=rot(A,i),rb=rot(B,i+1);x.clearRect(0,0,W,H);
+ const sq=(A.square&&m<.45)||(B.square&&m>.72);
+ const dot=(ax,ay,az,as,bx,by,bz,bs,k,n1,n2,n3)=>{let X=ax*ra[0]+az*ra[1],Z=az*ra[0]-ax*ra[1],Y=ay*ra[2]-Z*ra[3];Z=ay*ra[3]+Z*ra[2];let U=bx*rb[0]+bz*rb[1],Q=bz*rb[0]-bx*rb[1],V=by*rb[2]-Q*rb[3];Q=by*rb[3]+Q*rb[2];
+  const s=Math.sin(Math.PI*k)*.42;X=mix(X,U,k)+n1*s;Y=mix(Y,V,k)+n2*s;Z=mix(Z,Q,k)+n3*s;const f=3.4/(3.4-Z);return[cx+X*r*f,cy+Y*r*f,mix(as,bs,k)*r*f*(1-s*.6)]};
+ x.fillStyle=ink;x.beginPath();const a=A.p,b=B.p;
+ for(let n=0;n<N;n++){const j=n*4,k=still?Math.round(m):smooth(m*1.45-(rnd[n*3]*.5+.5)*.45),d=dot(a[j],a[j+1],a[j+2],a[j+3],b[j],b[j+1],b[j+2],b[j+3],k,rnd[n*3],rnd[n*3+1],rnd[n*3+2]),s=d[2];if(s<.12)continue;if(sq||s<.8)x.rect(d[0]-s,d[1]-s,s*2,s*2);else{x.moveTo(d[0]+s,d[1]);x.arc(d[0],d[1],s,0,6.284)}}x.fill();
+ const ma=A.run?A.run(t):A.mark,mb=B.run?B.run(t):B.mark,d=dot(...ma,...mb,e,0,0,0);x.fillStyle=ac;x.beginPath();sq?x.rect(d[0]-d[2],d[1]-d[2],d[2]*2,d[2]*2):x.arc(d[0],d[1],d[2]*(sq||still?1:1+.12*Math.sin(t*2.4)),0,6.284);x.fill();
+ const c=caps[Math.round(q)];if(cap.textContent!==c)cap.textContent=c;requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script></body></html>
