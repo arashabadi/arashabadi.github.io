@@ -10,18 +10,14 @@ project:
     - robots.txt
     - llms.txt
     - assets/arash-bagherabadi.vcf
-    - assets/hero-cells.js
-    - assets/data/spatial-demo.json
     - assets/protocols/
     - assets/comet-workshop/
-    - assets/vendor/three.core.min.js
-    - assets/vendor/three.module.min.js
-    - assets/vendor/three.LICENSE.txt
+    - assets/home.js
+    - assets/home.css
     - images/contact-qr.svg
+    - images/memo.svg
+    - images/share-memo.png
     - images/favicon.svg
-    - images/hero-spatial-layers.webp
-    - images/hero-spatial-girih.webp
-    - images/profile-professional.webp
     - images/small-worlds-large-systems.webp
     - images/publication-dna-methylation-ml.webp
     - images/publication-ccnd1-idcm.webp
@@ -85,6 +81,11 @@ format:
     css: styles.css
     filters:
       - scripts/site-breadcrumbs.lua
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
     include-before-body: site-header.html
     include-after-body: site-after-body.html
     toc: false

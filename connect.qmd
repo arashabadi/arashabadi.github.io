@@ -2,7 +2,7 @@
 title: "Connect with Arash Bagherabadi"
 breadcrumb-title: "Connect"
 description: "Contact Arash Bagherabadi and find his email, ORCID, Google Scholar, GitHub, LinkedIn, X, and downloadable digital contact card."
-image: images/profile-professional.webp
+image: images/share-memo.png
 page-layout: full
 title-block-style: none
 body-classes: connect-page
@@ -11,7 +11,7 @@ body-classes: connect-page
 ```{=html}
 <div class="digital-card-shell">
   <section class="digital-card" aria-labelledby="digital-card-title">
-    <img class="digital-card-portrait" src="images/profile-professional.webp" alt="Portrait of Arash Bagherabadi">
+    <img class="digital-card-memo" src="images/memo.svg" alt="MEMO, a small orange robot">
     <p class="eyebrow">Digital contact card</p>
     <h1 id="digital-card-title">Arash Bagherabadi <span class="alternate-name">(Arash B. Abadi)</span></h1>
     <p class="digital-card-focus">Spatial Biology <span aria-hidden="true">·</span> Immunology <span aria-hidden="true">·</span> Computation</p>
@@ -75,7 +75,7 @@ body-classes: connect-page
     <button class="dialog-close" type="button" data-dialog-close aria-label="Close save contact prompt" title="Close">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
-    <img src="images/profile-professional.webp" alt="" aria-hidden="true">
+    <img src="images/memo.svg" alt="" aria-hidden="true">
     <p class="eyebrow">Contact card</p>
     <h2 id="save-dialog-title">Save Arash to your contacts?</h2>
     <p>The contact file includes this website and Telegram. No phone number is included.</p>
