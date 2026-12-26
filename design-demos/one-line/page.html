@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>19. One line. Arash Bagherabadi</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
+<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||"dark"</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
+</head><body class="home-page">
+<header class="site-header"><nav class="site-nav" aria-label="Main">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="https://arashabadi.github.io/publications.html">Publications</a>
+    <a href="https://arashabadi.github.io/projects.html">Projects</a>
+    <a href="https://arashabadi.github.io/lab/index.html">Lab protocol</a>
+    <a href="https://arashabadi.github.io/blog.html">Blog</a>
+    <a href="https://arashabadi.github.io/connect.html">Connect</a>
+  </nav>
+<div class="site-header-actions"><button class="icon-button" type="button" data-theme-switch aria-label="Switch between dark and light"><svg class="bi-sun" viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg><svg class="bi-moon" viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button></div></header>
+<main class="content"><canvas id="world" aria-hidden="true"></canvas>
+<div class="opening">
+<h1 class="page-title">Arash Bagherabadi <span class="other-name">(Arash B. Abadi)</span></h1>
+<div class="open-row">
+<p>Computational Immunology. Spatial Biology.</p>
+<nav class="quick" aria-label="Profiles"><a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener">Scholar</a><a href="https://github.com/arashabadi" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a></nav>
+</div>
+</div>
+<div class="says" aria-hidden="true"></div>
+<p class="source" aria-hidden="true">Simplified drawing after Randall 2016, Fig. 1. An illustration, not data.</p>
+<button id="jumper" type="button" aria-label="Small robot. Press Enter to make it jump"></button>
+
+<section class="words" aria-label="About Arash in plain text">
+<h2>Small Worlds, Large Systems</h2>
+<p>Some worlds you design. Some build themselves. I am Arash, and one question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?</p>
+<h2>What I do</h2>
+<p>I am a PhD student at UAB. After influenza, some memory B cells stay in the lung. They can gather in small neighborhoods called iBALT. I study that memory, and how regulatory T cells use energy in cancer and obesity.</p>
+<p>Single-cell and spatial methods, including Xenium, show which cells are there and who their neighbors are. Reproducible bioinformatics, machine learning, and agentic AI help me read the rest.</p>
+<h2>Publications</h2>
+<p><a class="no-external" href="https://arashabadi.github.io/publications.html" target="_self">Read all four papers</a></p>
+<h2>Projects</h2>
+<p><a href="https://arashabadi.github.io/patoq/">PATOQ Book</a>, a place to start with bioinformatics, data science, and machine learning.</p>
+<p><a href="https://arashabadi.github.io/cellrank2-learning-lab/">CellRank 2 Learning Lab</a>, an app about the possible futures of a cell.</p>
+<p><a href="https://arashabadi.github.io/mlung3d/">Mouse Lung Explorer</a>, a 3D lung you can slice.</p>
+<p><a class="no-external" href="https://arashabadi.github.io/lab/index.html" target="_self">Lab protocols</a> for reproducible computing, single-cell analysis, and COMET imaging.</p>
+<p><a class="no-external" href="https://arashabadi.github.io/projects.html" target="_self">All projects</a></p>
+<h2>Life beyond the lab</h2>
+<p>I run, spend time in nature, play pickleball, and make miniature worlds by hand.</p>
+<p>You have seen some of my small worlds. Tell me about yours. <a class="no-external" href="https://arashabadi.github.io/connect.html" target="_self">Connect</a></p>
+</section>
+<noscript><style>.words { clip-path: none; height: auto; margin: 55vh var(--edge) 4rem; position: relative; width: auto; }</style></noscript>
+<div class="road"></div>
+</main>
+<script>
+document.querySelector('[data-theme-switch]').addEventListener('click', () => { const r = document.documentElement, n = r.dataset.theme === 'light' ? 'dark' : 'light'; r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch { /* storage is off */ } dispatchEvent(new Event('themechange')); });
+</script>
+<script type="module" src="line.js"></script>
+</body></html>

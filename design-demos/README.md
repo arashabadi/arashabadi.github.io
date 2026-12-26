@@ -25,7 +25,8 @@ Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io
 | 15. Made by hand | A day of light in a miniature room, waiting for photos of a real one | Photos and canvas |
 | 16. Night shift | A game in a miniature room: MEMO the robot, seven places, one flu virus | three.js |
 | 17. One world | An earlier homepage: a field of cells that becomes every scene, with MEMO on the ground line | HTML and canvas, no libraries |
-| 18. Mirza | The live homepage: give Mirza a word and a world grows from it, with a blue cell hidden in every scene | HTML and canvas, no libraries |
+| 18. Mirza | An earlier homepage: give Mirza a word and a world grows from it, with a blue cell hidden in every scene | HTML and canvas, no libraries |
+| 19. One line | The live homepage: a small robot walks one line in every direction, and a jump changes the world | HTML and canvas, no libraries |
 
 ## Use one as a template
 
@@ -64,6 +65,8 @@ Design 16 is in `night-shift/`. The words and places are in `story.js`, the game
 Design 17 is in `one-world/`, about 40 KB with no libraries. The text is in `page.html`, the scenes and MEMO are in `home.js`. After a change run `python3 design-demos/one-world/build.py`.
 
 Design 18 is in `mirza/`, about 70 KB with no libraries, dark by default. The text is in `page.html`, the scenes are in `home.js`, the cells are in `world.js` and the character is in `mirza.js`. After a change run `python3 design-demos/mirza/build.py`; it needs esbuild, which Quarto includes.
+
+Design 19 is in `one-line/`, about 65 KB with no libraries. The path, the spoken lines and the robot are in `line.js`, the plain text is in `page.html`. After a change run `python3 design-demos/one-line/build.py`; it needs esbuild, which Quarto includes.
 
 ## License
 
