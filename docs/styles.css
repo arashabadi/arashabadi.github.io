@@ -1,35 +1,39 @@
-/* One design for every page: a field of cells, one typeface, one line with Mirza on it. Dark unless the visitor picks light. */
+/* One design for every page: one typeface, one line, and a small robot walking on it. Dark unless the visitor picks light. */
 :root {
-  --ground: #0d1215;
-  --ground-soft: #151c20;
-  --surface: #1b2429;
-  --text: #e8edef;
-  --soft: #c2ccd1;
-  --muted: #93a1a8;
-  --line: rgba(232, 237, 239, 0.18);
-  --accent: #8ea2ff;
-  --cell: #4c6bff;
-  --mirza: #ee5a2b;
+  --ground: #0b0b0c;
+  --ground-soft: #151517;
+  --surface: #1d1d20;
+  --mass: #2b2b2f;
+  --stone: #77757a;
+  --tee: #5fa39d;
+  --text: #f6f2ea;
+  --soft: #cbc6bd;
+  --muted: #a19d96;
+  --line: rgba(246, 242, 234, 0.18);
+  --accent: #ff7a47;
+  --mirza: #ff5a1f;
   --code-key: #ff9d85;
-  --code-text: #a9b8ff;
+  --code-text: #8fc7c1;
   --ground-h: 6.6rem;
   --edge: 5vw;
   --sans: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color-scheme: dark;
 }
 :root[data-theme='light'] {
-  --ground: #dde2e4;
-  --ground-soft: #d2d9dc;
-  --surface: #e8ecee;
-  --text: #10171c;
-  --soft: #2f3b43;
-  --muted: #4a5760;
-  --line: rgba(16, 23, 28, 0.2);
-  --accent: #1a3cff;
-  --cell: #1a3cff;
-  --mirza: #d9481c;
+  --ground: #e4e6e6;
+  --ground-soft: #d8dcdc;
+  --surface: #eef0f0;
+  --mass: #c3c8c9;
+  --stone: #7d8689;
+  --tee: #2c8079;
+  --text: #101214;
+  --soft: #3a4145;
+  --muted: #4f585c;
+  --line: rgba(16, 18, 20, 0.2);
+  --accent: #b03408;
+  --mirza: #e0450f;
   --code-key: #a8330f;
-  --code-text: #1430c4;
+  --code-text: #1c645e;
   color-scheme: light;
 }
 
@@ -78,17 +82,15 @@ img { display: block; max-width: 100%; }
 .ground-line { background: var(--text); height: 2px; left: 0; position: absolute; right: 0; top: 4.2rem; }
 .ground nav a { color: var(--muted); font-size: 0.9rem; font-weight: 500; height: 2.4rem; pointer-events: auto; position: absolute; top: 4.2rem; transform: translateX(-50%); white-space: nowrap; }
 .ground nav a::before { background: var(--text); content: ''; height: 9px; left: 50%; position: absolute; top: 0; width: 2px; }
-.ground nav a.caught::before, .ground nav a.minor.caught::before { background: var(--cell); border-radius: 50%; height: 9px; margin-left: -3.5px; top: -3.5px; width: 9px; }
 .ground nav a span { display: block; padding: 0.85rem 0.3rem 0; }
 .ground nav a.minor { width: 2rem; }
 .ground nav a.minor::before { height: 5px; }
 .ground nav a.minor span { background: var(--ground); left: 50%; opacity: 0; pointer-events: none; position: absolute; transform: translateX(-50%); }
 .ground nav a.minor:hover span, .ground nav a.minor:focus-visible span { opacity: 1; z-index: 2; }
 .ground nav a:hover, .ground nav a[aria-current] { color: var(--text); }
-.ground nav a:not(.caught):hover::before { background: var(--accent); height: 14px; }
-.mirza { cursor: grab; height: 58px; left: -25.5px; pointer-events: auto; position: absolute; top: calc(4.2rem - 57px); touch-action: none; width: 51px; z-index: 2; }
+.ground nav a:hover::before { background: var(--accent); height: 14px; }
+.mirza { cursor: pointer; height: 58px; left: -25.5px; pointer-events: auto; position: absolute; top: calc(4.2rem - 57px); touch-action: none; width: 51px; z-index: 2; }
 .mirza::before { content: ''; inset: -8px -10px; position: absolute; }
-.mirza:active { cursor: grabbing; }
 .mirza svg { display: block; height: 100%; overflow: visible; position: relative; width: 100%; }
 .mirza:focus-visible { border-radius: 8px; outline-offset: 5px; }
 .mirza-says { font-size: 1rem; font-weight: 500; left: 0; line-height: 1.25; margin: 0; max-width: 62vw; position: absolute; top: 2.5rem; width: max-content; }
@@ -112,10 +114,9 @@ img { display: block; max-width: 100%; }
 .site-breadcrumbs .breadcrumb-separator { margin-inline-end: 0.55rem; }
 .site-breadcrumbs a:hover, .site-breadcrumbs a:focus-visible { text-decoration: underline; }
 
-/* Pages under a living band */
-.band { height: clamp(8rem, 27vh, 15rem); left: 0; position: absolute; top: 4.75rem; width: 100%; z-index: 0; }
+/* Pages */
 body:not(.home-page):not(.protocol-page) #quarto-content { display: block; padding: 0; }
-body:not(.home-page):not(.protocol-page) main.content { margin: 0; max-width: none; padding: calc(4.75rem + clamp(8rem, 27vh, 15rem) + 2.2rem) var(--edge) 2rem !important; position: relative; width: 100%; }
+body:not(.home-page):not(.protocol-page) main.content { margin: 0; max-width: none; padding: 9.5rem var(--edge) 2rem !important; position: relative; width: 100%; }
 body:not(.protocol-page) > .site-breadcrumbs, body:not(.protocol-page) .site-breadcrumbs, .connect-page #title-block-header, .home-page #title-block-header { display: none; }
 #title-block-header { margin: 0 0 clamp(2.5rem, 7vw, 6rem); }
 .page-title, #title-block-header .title { color: var(--text); font-size: min(9.4vw, 9.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.94; margin: 0 0 0 -0.05em; text-wrap: balance; }
@@ -168,8 +169,7 @@ h2.section-heading { border: 0; color: var(--muted); font-size: 1.35rem; font-we
   .page-title, #title-block-header .title { font-size: 15.4vw; }
   .blog-page #title-block-header .title { font-size: 13vw; }
   .other-name { display: block; font-size: 1.05rem; line-height: 1.3; margin: 0.6rem 0 0 0.15rem; }
-  .band { height: 24vh; top: 4.25rem; }
-  body:not(.home-page):not(.protocol-page) main.content { padding-top: calc(4.25rem + 24vh + 1.6rem) !important; }
+  body:not(.home-page):not(.protocol-page) main.content { padding-top: 7rem !important; }
   .publication-feature, .project-card, .digital-card { grid-template-columns: minmax(0, 1fr); }
   .project-card-copy { grid-column: 1; }
   .publication-figure, .project-card-media { max-width: 26rem; }
