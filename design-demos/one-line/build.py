@@ -5,7 +5,7 @@ read = lambda f: (d / f).read_text()
 uri = lambda f: 'data:image/svg+xml;base64,' + base64.b64encode((d / f).read_bytes()).decode()
 arch = 'aarch64' if platform.machine() == 'arm64' else 'x86_64'
 tool = os.environ.get('ESBUILD') or shutil.which('esbuild') or f'/Applications/quarto/bin/tools/{arch}/esbuild'
-js = subprocess.run([tool, str(d / 'line.js'), '--bundle', '--format=esm', '--charset=utf8'], capture_output=True, text=True, check=True).stdout
+js = subprocess.run([tool, 'line.js', '--bundle', '--format=esm', '--charset=utf8'], cwd=d, capture_output=True, text=True, check=True).stdout
 page = read('page.html')
 for old, new in [
     ('<link rel="stylesheet" href="site.css">', '<style>\n' + read('site.css') + '</style>'),
