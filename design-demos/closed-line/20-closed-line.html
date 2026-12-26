@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20. Closed line. Arash Bagherabadi</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMyIgeT0iMiIgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiByeD0iNi41IiBmaWxsPSIjZjA1MzIwIi8+PHJlY3QgeD0iNi41IiB5PSI1LjUiIHdpZHRoPSIxOSIgaGVpZ2h0PSI5LjUiIHJ4PSI0Ljc1IiBmaWxsPSIjMTAxNzFjIi8+PGcgZmlsbD0iI2Y0ZWZlNiI+PHJlY3QgeD0iMTAuNiIgeT0iNy43IiB3aWR0aD0iMyIgaGVpZ2h0PSI1LjIiIHJ4PSIxLjUiLz48cmVjdCB4PSIxOC40IiB5PSI3LjciIHdpZHRoPSIzIiBoZWlnaHQ9IjUuMiIgcng9IjEuNSIvPjwvZz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNiAyMC42KSBzY2FsZSguOCkgdHJhbnNsYXRlKC0yMiAtMzAuNikiIGQ9Ik0yMiAyNy4yQzE4LjUgMjQuNiAxMy41IDI2LjQgMTEgMjkuNiA5IDMyLjIgNS40IDMyLjQgMyAzMC40IDQuNCAzNS42IDkuNiAzNy4yIDE0IDM1LjggMTcuNCAzNC44IDIwLjQgMzMgMjIgMzEgMjMuNiAzMyAyNi42IDM0LjggMzAgMzUuOCAzNC40IDM3LjIgMzkuNiAzNS42IDQxIDMwLjQgMzguNiAzMi40IDM1IDMyLjIgMzMgMjkuNiAzMC41IDI2LjQgMjUuNSAyNC42IDIyIDI3LjJaIiBmaWxsPSIjZjRlZmU2IiBzdHJva2U9IiMxMDE3MWMiIHN0cm9rZS13aWR0aD0iMSIvPjwvc3ZnPgo=">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
+<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||"dark"</script>
+<style>
+/* One design for every page: one typeface, one line, and a small robot walking on it. Dark unless the visitor picks light. */
+:root {
+  --ground: #0b0b0c;
+  --ground-soft: #151517;
+  --surface: #1d1d20;
+  --mass: #2b2b2f;
+  --stone: #77757a;
+  --tee: #5fa39d;
+  --text: #f6f2ea;
+  --soft: #cbc6bd;
+  --muted: #a19d96;
+  --line: rgba(246, 242, 234, 0.18);
+  --accent: #ff7a47;
+  --mirza: #ff5a1f;
+  --code-key: #ff9d85;
+  --code-text: #8fc7c1;
+  --ground-h: 6.6rem;
+  --edge: 5vw;
+  --sans: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --ground: #e4e6e6;
+  --ground-soft: #d8dcdc;
+  --surface: #eef0f0;
+  --mass: #c3c8c9;
+  --stone: #7d8689;
+  --tee: #2c8079;
+  --text: #101214;
+  --soft: #3a4145;
+  --muted: #4f585c;
+  --line: rgba(16, 18, 20, 0.2);
+  --accent: #b03408;
+  --mirza: #e0450f;
+  --code-key: #a8330f;
+  --code-text: #1c645e;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ground); scroll-behavior: smooth; }
+body { background: var(--ground); color: var(--text); font-family: var(--sans); font-size: 1rem; line-height: 1.6; margin: 0; overflow-x: hidden; }
+body.menu-open { overflow: hidden; }
+a, a:hover { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button, input, textarea, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--mirza); color: #10171c; }
+.sr { clip-path: inset(50%); height: 1px; margin: 0; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+.header-section-number { display: none !important; }
+
+/* Header and menu */
+.site-header { align-items: center; display: flex; justify-content: space-between; left: 0; padding: 1rem var(--edge); pointer-events: none; position: fixed; right: 0; top: 0; z-index: 100; }
+.site-header.is-scrolled { background: var(--ground); }
+.site-header > * { pointer-events: auto; }
+.site-nav { display: none; gap: 1.75rem; }
+.site-nav a { font-weight: 500; padding: 0.4rem 0; }
+.site-nav a[aria-current] { box-shadow: 0 2px var(--mirza); }
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--accent); }
+.site-header-actions { display: flex; gap: 0.6rem; margin-left: auto; }
+.icon-button { align-items: center; appearance: none; background: transparent; border: 0; border-radius: 50%; color: var(--text); cursor: pointer; display: inline-flex; font-size: 1.25rem; height: 2.75rem; justify-content: center; line-height: 1; padding: 0; width: 2.75rem; }
+.icon-button:hover { color: var(--accent); }
+.icon-button .icon { height: 1em; width: 1em; }
+[data-theme='light'] .bi-sun, :root:not([data-theme='light']) .bi-moon { display: none; }
+.site-menu-backdrop { background: rgba(5, 8, 10, 0.6); inset: 0; opacity: 0; position: fixed; transition: opacity 220ms ease, visibility 220ms ease; visibility: hidden; z-index: 101; }
+.menu-open .site-menu-backdrop { opacity: 1; visibility: visible; }
+.site-menu { background: var(--ground); bottom: 0; display: flex; flex-direction: column; height: 100dvh; justify-content: space-between; max-width: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1.25rem 2.5rem; position: fixed; right: 0; top: 0; transform: translateX(100%); transition: transform 260ms ease, visibility 260ms; visibility: hidden; width: 26rem; z-index: 102; }
+.site-menu.is-open { transform: none; visibility: visible; }
+.site-menu .icon-button { align-self: flex-end; }
+.site-menu-links { display: flex; flex-direction: column; }
+.site-menu-links a { font-size: 2.1rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; padding: 0.7rem 0; }
+.site-menu-links a:hover, .site-menu-links a:focus-visible, .site-menu-social a:hover, .site-menu-social a:focus-visible { color: var(--accent); }
+.site-menu-social { display: flex; font-size: 1.4rem; gap: 1.5rem; }
+.site-menu-social a { padding: 0.5rem 0; }
+@media (min-width: 1000px) {
+  .site-nav { display: flex; }
+  .site-menu-button { display: none; }
+}
+
+/* The ground line and Mirza */
+.ground { background: var(--ground); bottom: 0; height: var(--ground-h); left: 0; pointer-events: none; position: fixed; right: 0; z-index: 50; }
+.ground-line { background: var(--text); height: 2px; left: 0; position: absolute; right: 0; top: 4.2rem; }
+.ground nav a { color: var(--muted); font-size: 0.9rem; font-weight: 500; height: 2.4rem; pointer-events: auto; position: absolute; top: 4.2rem; transform: translateX(-50%); white-space: nowrap; }
+.ground nav a::before { background: var(--text); content: ''; height: 9px; left: 50%; position: absolute; top: 0; width: 2px; }
+.ground nav a span { display: block; padding: 0.85rem 0.3rem 0; }
+.ground nav a.minor { width: 2rem; }
+.ground nav a.minor::before { height: 5px; }
+.ground nav a.minor span { background: var(--ground); left: 50%; opacity: 0; pointer-events: none; position: absolute; transform: translateX(-50%); }
+.ground nav a.minor:hover span, .ground nav a.minor:focus-visible span { opacity: 1; z-index: 2; }
+.ground nav a:hover, .ground nav a[aria-current] { color: var(--text); }
+.ground nav a:hover::before { background: var(--accent); height: 14px; }
+.mirza { cursor: pointer; height: 58px; left: -25.5px; pointer-events: auto; position: absolute; top: calc(4.2rem - 57px); touch-action: none; width: 51px; z-index: 2; }
+.mirza::before { content: ''; inset: -8px -10px; position: absolute; }
+.mirza svg { display: block; height: 100%; overflow: visible; position: relative; width: 100%; }
+.mirza:focus-visible { border-radius: 8px; outline-offset: 5px; }
+.mirza-says { font-size: 1rem; font-weight: 500; left: 0; line-height: 1.25; margin: 0; max-width: 62vw; position: absolute; top: 2.5rem; width: max-content; }
+.mirza-says a { border-bottom: 2px solid var(--mirza); font-weight: 600; pointer-events: auto; }
+.mirza-says a:hover { color: var(--accent); }
+.site-footer { align-items: center; color: var(--muted); display: flex; flex-wrap: wrap; font-size: 0.95rem; gap: 0.6rem 2.5rem; grid-column: screen-start / screen-end; justify-content: space-between; padding: 3rem var(--edge) calc(var(--ground-h) + 2rem); position: relative; width: 100%; z-index: 1; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--accent); }
+.site-footer p { margin: 0; }
+
+/* Links and buttons */
+.go, .publication-open, .project-card-copy a, .blog-actions a { border-bottom: 2px solid var(--accent); display: inline-block; font-weight: 600; margin: 0.6rem 1.6rem 0 0; padding-bottom: 0.2rem; }
+.go:hover, .publication-open:hover, .project-card-copy a:hover, .blog-actions a:hover { color: var(--accent); }
+.publication-open i, .blog-actions i { display: none; }
+.dark-action, .outline-action { align-items: center; border: 1.5px solid var(--text); border-radius: 7px; color: var(--text); display: inline-flex; font-weight: 600; gap: 0.7rem; justify-content: center; min-height: 3.1rem; padding: 0.6rem 1.2rem; }
+.dark-action { background: var(--text); color: var(--ground); }
+.dark-action:hover, .dark-action:focus-visible { background: var(--mirza); border-color: var(--mirza); color: #10171c; }
+.outline-action:hover, .outline-action:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+/* Lab breadcrumbs */
+.site-breadcrumbs { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.9rem; }
+.site-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.2rem 0.55rem; list-style: none; margin: 0; padding: 0; }
+.site-breadcrumbs .breadcrumb-separator { margin-inline-end: 0.55rem; }
+.site-breadcrumbs a:hover, .site-breadcrumbs a:focus-visible { text-decoration: underline; }
+
+/* Pages */
+body:not(.home-page):not(.protocol-page) #quarto-content { display: block; padding: 0; }
+body:not(.home-page):not(.protocol-page) main.content { margin: 0; max-width: none; padding: 9.5rem var(--edge) 2rem !important; position: relative; width: 100%; }
+body:not(.protocol-page) > .site-breadcrumbs, body:not(.protocol-page) .site-breadcrumbs, .connect-page #title-block-header, .home-page #title-block-header { display: none; }
+#title-block-header { margin: 0 0 clamp(2.5rem, 7vw, 6rem); }
+.page-title, #title-block-header .title { color: var(--text); font-size: min(9.4vw, 9.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.94; margin: 0 0 0 -0.05em; text-wrap: balance; }
+.other-name { color: var(--muted); display: inline-block; font-size: max(0.165em, 1rem); font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+#title-block-header .description { color: var(--soft); font-size: 1.35rem; margin-top: 2rem; }
+.quarto-title-meta:empty { display: none; }
+main .content { margin: 0; max-width: none; padding: 0; }
+
+.publication-feature, .project-card { display: grid; gap: 1.5rem 4vw; grid-template-columns: minmax(0, 24vw) minmax(0, 1fr); margin: 0 0 clamp(3rem, 6vw, 5.5rem); }
+.publication-figure, .project-card-media { margin: 0; }
+.publication-figure img, .project-card-media img { background: #fff; height: auto; width: 100%; }
+.project-card-media p, .project-card-media figure { margin: 0; }
+.project-card-media figcaption { display: none; }
+.project-card-copy { grid-column: 2; }
+.publication-meta { color: var(--muted); margin: 0 0 0.6rem; }
+.publication-feature h2, .project-card h3 { border: 0; color: var(--text); font-size: clamp(1.5rem, 2.5vw, 2.4rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.12; margin: 0 0 1rem; max-width: 24em; padding: 0; text-wrap: balance; }
+.project-card p { color: var(--soft); margin: 0 0 0.5rem; max-width: 40rem; }
+.project-card-copy p:has(> a:only-child) { display: inline-block; }
+h2.section-heading { border: 0; color: var(--muted); font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 1.2rem; padding: 0; }
+
+.worlds-visual { margin: 0 0 3rem; }
+.worlds-visual img { aspect-ratio: 2.4; object-fit: cover; width: 100%; }
+.blog-page .page-title, .blog-page #title-block-header .title { font-size: min(7.4vw, 7.6rem); }
+.blog-intro > p { font-size: clamp(1.5rem, 2.5vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 1rem; max-width: 24em; }
+.quarto-post { border: 0; display: block; margin: 0; padding: 1.5rem 0; }
+.quarto-post .listing-title { color: var(--text); font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; margin: 0; }
+.quarto-post .listing-date, .quarto-post .listing-description { color: var(--muted); }
+.blog-post main.content > p { max-width: 42rem; }
+
+.digital-card { display: grid; gap: 2.5rem 6vw; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.digital-card > header { grid-column: 1 / -1; }
+.digital-card .other-name { font-size: 1.25rem; letter-spacing: 0; margin: 1rem 0 0 0.1em; }
+.digital-card-role { font-size: 1.35rem; line-height: 1.4; margin: 0 0 1.8rem; max-width: 24em; }
+.digital-card-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.digital-card-actions a { white-space: nowrap; }
+.digital-link-list a { align-items: center; border-top: 1px solid var(--line); display: flex; gap: 1.1rem; min-height: 3.4rem; }
+.digital-link-list a:last-child { border-bottom: 1px solid var(--line); }
+.digital-link-list .bi, .digital-link-list .icon { flex: none; font-size: 1.3rem; line-height: 1; }
+.icon { height: 1em; width: 1em; }
+.digital-link-list strong { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+.digital-link-list a:hover, .digital-link-list a:focus-visible { color: var(--accent); }
+.contact-save-dialog { background: var(--surface); border: 0; border-radius: 12px; color: var(--text); max-width: calc(100vw - 2rem); padding: 2rem; width: 26rem; }
+.contact-save-dialog::backdrop { background: rgba(5, 8, 10, 0.7); }
+.contact-save-dialog h2 { border: 0; font-size: 2rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; margin: 0 2.5rem 0.4rem 0; padding: 0; }
+.contact-save-dialog p { color: var(--soft); margin: 0 0 1.5rem; }
+.contact-save-dialog .dark-action { width: 100%; }
+.dialog-close { position: absolute; right: 0.9rem; top: 0.9rem; }
+
+@media (max-width: 800px) {
+  :root { --edge: 1.25rem; --ground-h: 5rem; }
+  .site-header { padding-bottom: 0.75rem; padding-top: 0.75rem; }
+  .page-title, #title-block-header .title { font-size: 15.4vw; }
+  .blog-page #title-block-header .title { font-size: 13vw; }
+  .other-name { display: block; font-size: 1.05rem; line-height: 1.3; margin: 0.6rem 0 0 0.15rem; }
+  body:not(.home-page):not(.protocol-page) main.content { padding-top: 7rem !important; }
+  .publication-feature, .project-card, .digital-card { grid-template-columns: minmax(0, 1fr); }
+  .project-card-copy { grid-column: 1; }
+  .publication-figure, .project-card-media { max-width: 26rem; }
+  .worlds-visual img { aspect-ratio: 1.5; }
+  .digital-card-actions > * { flex: 1 1 40%; gap: 0.55rem; padding: 0.6rem 0.8rem; }
+  .ground-line, .ground nav a { top: 3.9rem; }
+  .ground nav a { height: 1.1rem; width: 1.4rem; }
+  .ground nav a span { display: none; }
+  .mirza { height: 50px; left: -22px; top: calc(3.9rem - 49px); width: 44px; }
+  .mirza-says { font-size: 0.95rem; max-width: min(60vw, var(--room, 60vw)); top: 2.1rem; }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .ground nav a:not(:hover) span { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+<style>
+/* Homepage: one line on a fixed canvas, the page itself only gives the scroll its length */
+body.home-page #quarto-content { display: block; padding: 0; }
+body.home-page main.content { margin: 0; max-width: none; padding: 0 !important; width: 100%; }
+.home-page .site-header { background: var(--ground); }
+.home-page .site-footer { display: none; }
+#world { height: 100%; inset: 0; position: fixed; width: 100%; }
+.opening { bottom: 38vh; left: var(--edge); position: fixed; right: var(--edge); transition: opacity 300ms ease, visibility 300ms; z-index: 3; }
+.opening.off { opacity: 0; visibility: hidden; }
+.opening .page-title { font-size: clamp(2.9rem, 8.6vw, 8.4rem); line-height: 0.98; }
+.opening .other-name { font-size: 1.25rem; letter-spacing: 0; margin: 1rem 0 0 0.1em; }
+.says { background: var(--text); border-radius: 0.9rem; color: var(--ground); font-size: 1.2rem; font-weight: 500; left: 0; line-height: 1.35; max-width: 25rem; opacity: 0; padding: 0.65rem 0.95rem; pointer-events: none; position: fixed; text-wrap: balance; top: 0; width: max-content; z-index: 4; }
+.says a { border-bottom: 2px solid var(--mirza); pointer-events: auto; white-space: nowrap; }
+.says a, .says a:hover { color: inherit; }
+.says a:hover { border-bottom-width: 4px; }
+.says i { background: var(--text); height: 0.8rem; position: absolute; transform: rotate(45deg); width: 0.8rem; }
+.spots a { left: 0; pointer-events: auto; position: fixed; top: 0; z-index: 2; }
+.source { background: var(--ground); bottom: 0; color: var(--soft); font-size: 0.875rem; left: 0; margin: 0; opacity: 0; padding: 0.5rem var(--edge) 0.9rem; position: fixed; right: 0; transition: opacity 300ms ease; visibility: hidden; z-index: 3; }
+.source.on { opacity: 1; visibility: visible; }
+#jumper { background: none; border: 0; height: 60px; left: 0; padding: 0; pointer-events: none; position: fixed; top: 0; width: 50px; z-index: 4; }
+
+/* The same story as plain text, for screen readers, search engines and browsers without scripts */
+.words { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; width: 1px; }
+.words:focus-within { background: var(--ground); clip-path: none; height: auto; left: var(--edge); max-height: 70vh; overflow: auto; padding: 1.5rem; position: fixed; right: var(--edge); top: 6rem; width: auto; z-index: 90; }
+.words h2 { border: 0; font-size: 1.5rem; margin: 1.5rem 0 0.5rem; padding: 0; }
+
+@media (max-width: 999px) {
+  /* Every page one tap away on the first screen */
+  .home-page .site-nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+  .home-page .site-header { align-items: flex-start; gap: 0.75rem; padding-bottom: 0.5rem; padding-top: 0.6rem; }
+  .home-page .site-nav a { padding: 0.35rem 0; }
+  .home-page .site-menu-button { display: none; }
+}
+@media (max-width: 760px) {
+  .home-page .site-nav { gap: 0 0.95rem; }
+  .home-page .site-nav a { font-size: 0.9rem; }
+  .opening { bottom: 41vh; }
+  .opening .other-name { display: block; font-size: 1.1rem; margin: 0.6rem 0 0; }
+  .says { font-size: 1.08rem; max-width: min(17rem, 78vw); }
+}
+@media (max-height: 520px) {
+  .opening { bottom: 47vh; }
+  .opening .page-title { font-size: clamp(2rem, 13vh, 4rem); }
+}
+/* Phones: the profile icons share the second row of the menu */
+@media (max-width: 599px) {
+  .home-page .site-header-actions { gap: 0; margin-right: -0.4rem; }
+  .home-page .site-header-actions .icon-button { font-size: 1.15rem; width: 2.1rem; }
+}
+@media (min-width: 351px) and (max-width: 599px) {
+  .home-page .site-nav { flex: 1; }
+  .home-page .site-header-actions { bottom: 0.3rem; position: absolute; right: var(--edge); }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .home-page .site-nav { gap: 0 1rem; }
+  .home-page .site-header-actions { gap: 0; margin-right: -0.7rem; }
+}
+</style>
+</head><body class="home-page">
+<header class="site-header"><nav class="site-nav" aria-label="Main">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="https://arashabadi.github.io/publications.html">Publications</a>
+    <a href="https://arashabadi.github.io/projects.html">Projects</a>
+    <a href="https://arashabadi.github.io/lab/index.html">Lab protocol</a>
+    <a href="https://arashabadi.github.io/blog.html">Blog</a>
+    <a href="https://arashabadi.github.io/connect.html">Connect</a>
+  </nav>
+<div class="site-header-actions"><a class="icon-button" href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a><a class="icon-button" href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a><a class="icon-button" href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><button class="icon-button" type="button" data-theme-switch aria-label="Switch between dark and light"><svg class="bi-sun" viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg><svg class="bi-moon" viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button></div></header>
+<main class="content"><canvas id="world" aria-hidden="true"></canvas>
+<div class="spots" aria-hidden="true"></div>
+<div class="opening">
+<h1 class="page-title">Arash Bagherabadi</h1>
+<p class="other-name">(Arash B. Abadi)</p>
+</div>
+<div class="says" aria-hidden="true"></div>
+<p class="source" aria-hidden="true">Simplified drawing after Randall 2016, Fig. 1. An illustration, not data.</p>
+<button id="jumper" type="button" aria-label="Mirza, a small robot"></button>
+
+<section class="words" aria-label="About Arash in plain text">
+<h2>Small Worlds, Large Systems</h2>
+<p>I am Arash. I studied molecular and cellular biology at the University of Mohaghegh Ardabili in Iran, and I am now a PhD student at the University of Alabama at Birmingham. One question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?</p>
+<h2>What I do</h2>
+<p>After influenza, some memory B cells stay in the lung. They can gather in small neighborhoods called iBALT. I study that memory, and how regulatory T cells use energy in cancer and obesity.</p>
+<p>Single-cell and spatial methods, including Xenium, show which cells are there and who their neighbors are. Reproducible bioinformatics, machine learning, and agentic AI help me read the rest.</p>
+<h2>Publications</h2>
+<ul>
+<li><a href="https://link.springer.com/article/10.1186/s13148-025-01967-0">DNA methylation and machine learning</a>, Clinical Epigenetics, 2025</li>
+<li><a href="https://www.mdpi.com/2073-4425/14/6/1243">CCND1 in idiopathic dilated cardiomyopathy</a>, Genes, 2023</li>
+<li><a href="https://www.mdpi.com/2073-4425/13/5/840">NTRK1 and tumor-infiltrating immune cells in prostate cancer</a>, Genes, 2022</li>
+<li><a href="https://www.mdpi.com/1999-4923/14/3/515">Protein kinases and epigenetic control in advanced prostate cancer</a>, Pharmaceutics, 2022</li>
+</ul>
+<p><a class="no-external" href="https://arashabadi.github.io/publications.html" target="_self">All publications</a></p>
+<h2>Projects</h2>
+<p><a href="https://arashabadi.github.io/patoq/">PATOQ Book</a>, a place to start with bioinformatics, data science, and machine learning.</p>
+<p><a href="https://arashabadi.github.io/cellrank2-learning-lab/">CellRank 2 Learning Lab</a>, an app about the possible futures of a cell.</p>
+<p><a href="https://arashabadi.github.io/mlung3d/">Mouse Lung Explorer</a>, a 3D lung you can slice.</p>
+<p><a class="no-external" href="https://arashabadi.github.io/lab/index.html" target="_self">Lab protocols</a> for reproducible computing, single-cell analysis, and COMET imaging.</p>
+<p><a class="no-external" href="https://arashabadi.github.io/projects.html" target="_self">All projects</a></p>
+<h2>Life beyond the lab</h2>
+<p>I run, spend time in nature, play pickleball, and make miniature worlds by hand. My notes will appear in <a class="no-external" href="https://arashabadi.github.io/blog.html" target="_self">Small Worlds, Large Systems</a>.</p>
+<p><a href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash">Write to me</a> or <a class="no-external" href="https://arashabadi.github.io/connect.html" target="_self">find me elsewhere</a>.</p>
+</section>
+<noscript><style>.words { clip-path: none; height: auto; margin: 55vh var(--edge) 4rem; position: relative; width: auto; }</style></noscript>
+<div class="road"></div>
+</main>
+<script>
+document.querySelector('[data-theme-switch]').addEventListener('click', () => { const r = document.documentElement, n = r.dataset.theme === 'light' ? 'dark' : 'light'; r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch { /* storage is off */ } dispatchEvent(new Event('themechange')); });
+</script>
+<script type="module">
+// ../../../../private/tmp/claude-501/s/714004597948/scratchpad/devwt/design-demos/closed-line/robot.js
+var MOUSTACHE = "M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z";
+
+// ../../../../private/tmp/claude-501/s/714004597948/scratchpad/devwt/design-demos/closed-line/figures.js
+var PI = Math.PI;
+var TAU = PI * 2;
+var clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+var mix = (a, b, t) => a + (b - a) * t;
+var smooth = (t) => {
+  t = clamp(t);
+  return t * t * (3 - 2 * t);
+};
+var DARK = { skin: "#d3a27c", shade: "#b98861", hair: "#6b4a36", shirt: "#2f7470", sleeve: "#286561", pants: "#8d8b90", leg: "#7a787e", shoe: "#f6f2ea", fur: "#b9b7b3", far: "#96948f", belly: "#dad7d0", ear: "#8c7a6c", ink: "#10171c" };
+var LIGHT = { ...DARK, skin: "#c8946c", shade: "#ad7a53", hair: "#4a3226", shirt: "#2c7a74", sleeve: "#246660", pants: "#5b6367", leg: "#4c5357", shoe: "#101214", fur: "#858b8d", far: "#6b7173", belly: "#b3b8b9", ear: "#6d5a4d" };
+var palette = (light) => light ? LIGHT : DARK;
+function lens(x2, C2, cx, cy, r, breath) {
+  x2.fillStyle = "#10171c";
+  x2.strokeStyle = C2.text;
+  x2.lineWidth = r * 0.13;
+  x2.beginPath();
+  x2.arc(cx, cy, r, 0, TAU);
+  x2.fill();
+  x2.stroke();
+  x2.save();
+  x2.translate(cx, cy + r * 0.06);
+  x2.scale(r / 10, r / 10);
+  x2.strokeStyle = "#f6f2ea";
+  x2.lineWidth = 1.1;
+  x2.lineCap = "round";
+  x2.beginPath();
+  x2.moveTo(0, -7);
+  x2.lineTo(0, -2.6);
+  x2.lineTo(-2.2, -0.4);
+  x2.moveTo(0, -2.6);
+  x2.lineTo(2.2, -0.4);
+  x2.stroke();
+  x2.fillStyle = "#5fa39d";
+  const b = 1 + breath * 0.09;
+  for (const f of [-1, 1]) {
+    x2.save();
+    x2.translate(f * 1.3, 0);
+    x2.scale(f * b, b);
+    x2.beginPath();
+    x2.moveTo(0, -1.6);
+    x2.bezierCurveTo(0.4, -5.4, 2.4, -6, 3.8, -3.6);
+    x2.bezierCurveTo(5.4, -0.8, 6, 2.8, 5.2, 4.8);
+    x2.bezierCurveTo(4.2, 6, 1.4, 5.2, 0.3, 4);
+    x2.closePath();
+    x2.fill();
+    x2.restore();
+  }
+  x2.restore();
+}
+function drawPerson(x2, C2, px, py, k, o = {}) {
+  const c = C2.cast, { face = 1, L = [0.16, 0.06], R: R3 = [0.16, 0.06], ph = 0, walk = 0, breath = 0, chest = false, paddle = 0, hop = 0, look = 0, T: T2 = 0, lean = 0 } = o;
+  x2.save();
+  x2.translate(px, py - hop * k);
+  x2.scale(k * face, k);
+  x2.lineCap = x2.lineJoin = "round";
+  const limb = (pts, w, col) => {
+    x2.strokeStyle = col;
+    x2.lineWidth = w;
+    x2.beginPath();
+    pts.forEach((p, i) => i ? x2.lineTo(...p) : x2.moveTo(...p));
+    x2.stroke();
+  };
+  const bob = walk * Math.abs(Math.sin(ph)) * 1.6;
+  x2.translate(0, -bob);
+  [1, -1].forEach((s, i) => {
+    const a = Math.sin(ph + i * PI) * 0.5 * walk, b = a - (0.5 + 0.5 * Math.cos(ph + i * PI)) * 0.75 * walk, h2 = [s * 4.7, -48], n = [h2[0] + s * 1.1 * (1 - walk) + Math.sin(a) * 22, -48 + Math.cos(a) * 22], f = [n[0] + s * 0.4 * (1 - walk) + Math.sin(b) * 21, n[1] + Math.cos(b) * 21];
+    limb([h2, n, f], 9.4, i ? c.pants : c.leg);
+    x2.fillStyle = c.shoe;
+    x2.save();
+    x2.translate(f[0], f[1] + 1.2);
+    x2.rotate(-b * 0.5 * walk);
+    x2.beginPath();
+    const d = walk || o.side ? 1 : s;
+    x2.roundRect(d > 0 ? -4.6 : -7.4, -1.2, 12, 5.4, [4, 4, 1.6, 1.6]);
+    x2.fill();
+    x2.restore();
+  });
+  x2.rotate(lean);
+  const arm = (s, [a, b], col) => {
+    const p = [s * 12.6, -76], e = [p[0] + s * Math.sin(a) * 16, p[1] + Math.cos(a) * 16], h2 = [e[0] + s * Math.sin(b) * 15.5, e[1] + Math.cos(b) * 15.5];
+    limb([e, h2], 5.6, c.skin);
+    limb([p, [mix(p[0], e[0], 0.92), mix(p[1], e[1], 0.92)]], 8, col);
+    x2.fillStyle = c.skin;
+    x2.beginPath();
+    x2.arc(...h2, 3.7, 0, TAU);
+    x2.fill();
+    return h2;
+  };
+  arm(-1, L, c.sleeve);
+  x2.fillStyle = c.shade;
+  x2.beginPath();
+  x2.roundRect(-3.6, -87, 7.2, 10, 2);
+  x2.fill();
+  x2.fillStyle = c.shirt;
+  x2.beginPath();
+  x2.moveTo(-4.6, -81.6);
+  x2.quadraticCurveTo(0, -78.4, 4.6, -81.6);
+  x2.bezierCurveTo(10, -81.4, 15.6, -80, 15.8, -74);
+  x2.bezierCurveTo(14.6, -66, 11.4, -58, 11, -45.6);
+  x2.quadraticCurveTo(0, -43.4, -11, -45.6);
+  x2.bezierCurveTo(-11.4, -58, -14.6, -66, -15.8, -74);
+  x2.bezierCurveTo(-15.6, -80, -10, -81.4, -4.6, -81.6);
+  x2.fill();
+  if (chest)
+    lens(x2, C2, 0, -67.5, 9.2, breath);
+  const h = arm(1, R3, c.sleeve);
+  if (paddle) {
+    x2.save();
+    x2.translate(...h);
+    x2.rotate(paddle);
+    x2.strokeStyle = C2.text;
+    x2.lineWidth = 2.4;
+    x2.beginPath();
+    x2.moveTo(0, 0);
+    x2.lineTo(0, -6);
+    x2.stroke();
+    x2.fillStyle = C2.tee;
+    x2.beginPath();
+    x2.roundRect(-6.4, -20, 12.8, 15.4, 5);
+    x2.fill();
+    x2.restore();
+  }
+  x2.translate(0, -92.6);
+  const t = look;
+  x2.fillStyle = c.shade;
+  for (const s of [-1, 1]) {
+    x2.beginPath();
+    x2.ellipse(s * 7.6 - t * 0.5, 0.8, 1.7, 2.3, 0, 0, TAU);
+    x2.fill();
+  }
+  x2.fillStyle = c.skin;
+  x2.beginPath();
+  x2.moveTo(-7.4, -3);
+  x2.bezierCurveTo(-7.6, 5, -4.4, 9.4, 0, 9.4);
+  x2.bezierCurveTo(4.4, 9.4, 7.6, 5, 7.4, -3);
+  x2.bezierCurveTo(6.6, -9, -6.6, -9, -7.4, -3);
+  x2.fill();
+  x2.fillStyle = c.hair;
+  x2.beginPath();
+  x2.moveTo(-8, 1);
+  x2.bezierCurveTo(-10, -8, -5.4, -12.4, 1, -12);
+  x2.bezierCurveTo(8, -12, 9.6, -6, 8, 1);
+  x2.bezierCurveTo(7.4, -1.4, 7, -3, 6, -4.2);
+  x2.bezierCurveTo(2.4, -3.4, -2, -4, -4.6, -5.6);
+  x2.bezierCurveTo(-6.4, -4, -7.4, -2, -8, 1);
+  x2.fill();
+  const blink = !o.still && (T2 + 1.3) % 3.7 < 0.12 ? 0.2 : 1;
+  x2.fillStyle = c.ink;
+  for (const s of [-1, 1]) {
+    x2.beginPath();
+    x2.ellipse(s * 2.9 + t, 0.6, 0.95, 1.35 * blink, 0, 0, TAU);
+    x2.fill();
+  }
+  x2.strokeStyle = c.hair;
+  x2.lineWidth = 0.9;
+  x2.beginPath();
+  for (const s of [-1, 1]) {
+    x2.moveTo(s * 1.7 + t, -2.3);
+    x2.quadraticCurveTo(s * 3 + t, -2.9, s * 4.4 + t, -2);
+  }
+  x2.stroke();
+  x2.strokeStyle = c.shade;
+  x2.lineWidth = 0.9;
+  x2.beginPath();
+  x2.moveTo(t * 1.3, 1.4);
+  x2.lineTo(t * 1.3 + 0.7, 3.2);
+  x2.lineTo(t * 1.3 - 0.2, 3.4);
+  x2.stroke();
+  if (o.happy) {
+    x2.fillStyle = "#fbf7f0";
+    x2.beginPath();
+    x2.moveTo(-2.7 + t, 4.8);
+    x2.quadraticCurveTo(t, 8.6, 2.7 + t, 4.8);
+    x2.closePath();
+    x2.fill();
+  } else {
+    x2.strokeStyle = "#7a4a33";
+    x2.beginPath();
+    x2.moveTo(-2 + t, 5.5);
+    x2.quadraticCurveTo(t + 0.2, 6.8, 2.2 + t, 5.3);
+    x2.stroke();
+  }
+  x2.restore();
+}
+function drawMouse(x2, C2, px, py, k, o = {}) {
+  const c = C2.cast, { face = 1, hop = 0, breath = 0, chest = false, T: T2 = 0, look = 0, still: still2 = false } = o, sway = still2 ? 0 : Math.sin(T2 * 1.6) * 3;
+  x2.save();
+  x2.translate(px, py - hop * k);
+  x2.scale(k * face, k);
+  x2.lineCap = x2.lineJoin = "round";
+  x2.fillStyle = c.ear;
+  x2.beginPath();
+  x2.moveTo(12, -13);
+  x2.bezierCurveTo(-10, -9, -22, 1, -38, -5);
+  x2.bezierCurveTo(-49, -9, -51, -18, -45, -24 + sway);
+  x2.bezierCurveTo(-49, -17, -47, -11, -37, -8.6);
+  x2.bezierCurveTo(-22, -5, -10, -16, 12, -20);
+  x2.fill();
+  x2.fillStyle = c.far;
+  x2.beginPath();
+  x2.ellipse(81, -41, 7, 9, 0.25, 0, TAU);
+  x2.fill();
+  x2.beginPath();
+  x2.ellipse(36, -2.4, 8, 2.6, 0, 0, TAU);
+  x2.ellipse(75, -2.4, 6, 2.4, 0, 0, TAU);
+  x2.fill();
+  const b = 1 + breath * 0.015;
+  x2.save();
+  x2.scale(1, b);
+  x2.fillStyle = c.fur;
+  x2.beginPath();
+  x2.moveTo(6, -13);
+  x2.bezierCurveTo(3, -34, 20, -48, 41, -46);
+  x2.bezierCurveTo(54, -45, 62, -40, 70, -38);
+  x2.bezierCurveTo(80, -39, 90, -34, 96, -26);
+  x2.bezierCurveTo(100, -21, 104, -18, 103.4, -15);
+  x2.bezierCurveTo(102, -11, 92, -10, 86, -9.6);
+  x2.bezierCurveTo(80, -5, 72, -3, 62, -2.6);
+  x2.lineTo(20, -2.6);
+  x2.bezierCurveTo(11, -3, 7, -7, 6, -13);
+  x2.fill();
+  x2.fillStyle = c.belly;
+  x2.beginPath();
+  x2.moveTo(30, -2.6);
+  x2.bezierCurveTo(42, -10, 62, -11, 86, -9.6);
+  x2.bezierCurveTo(80, -5, 72, -3, 62, -2.6);
+  x2.fill();
+  x2.strokeStyle = c.far;
+  x2.lineWidth = 1.5;
+  x2.beginPath();
+  x2.moveTo(15, -21);
+  x2.bezierCurveTo(21, -31, 36, -28, 37, -15);
+  x2.bezierCurveTo(37, -9, 33, -6, 29, -4.6);
+  x2.stroke();
+  x2.restore();
+  x2.fillStyle = c.ear;
+  x2.beginPath();
+  x2.ellipse(28, -2.3, 10, 2.8, 0, 0, TAU);
+  x2.fill();
+  x2.beginPath();
+  x2.ellipse(69, -2.3, 6.6, 2.5, 0, 0, TAU);
+  x2.fill();
+  if (chest)
+    lens(x2, C2, 58, -21, 11.5, breath);
+  const tw = still2 ? 0 : Math.max(0, Math.sin(T2 * 2.3) - 0.9) * 2;
+  x2.save();
+  x2.translate(72, -36);
+  x2.rotate(-0.28 - tw);
+  x2.fillStyle = c.fur;
+  x2.strokeStyle = c.far;
+  x2.lineWidth = 1.4;
+  x2.beginPath();
+  x2.ellipse(0, -9, 9.4, 11.4, 0, 0, TAU);
+  x2.fill();
+  x2.stroke();
+  x2.fillStyle = c.ear;
+  x2.beginPath();
+  x2.ellipse(0.6, -8, 5.8, 7.8, 0, 0, TAU);
+  x2.fill();
+  x2.restore();
+  const blink = !still2 && T2 % 3.1 < 0.1 ? 0.15 : 1;
+  x2.fillStyle = c.ink;
+  x2.beginPath();
+  x2.ellipse(88, -26, 2.7, 3 * blink, 0, 0, TAU);
+  x2.fill();
+  if (blink === 1) {
+    x2.fillStyle = "#fff";
+    x2.beginPath();
+    x2.arc(88.9 + look, -27.1, 0.95, 0, TAU);
+    x2.fill();
+  }
+  x2.fillStyle = c.ink;
+  x2.beginPath();
+  x2.ellipse(102.4, -17, 2.3, 1.9, 0.4, 0, TAU);
+  x2.fill();
+  x2.strokeStyle = C2.text;
+  x2.lineWidth = 0.7;
+  x2.beginPath();
+  const w = still2 ? 0 : Math.sin(T2 * 11) * 0.8;
+  for (const [dx, dy] of [[-3, -7], [0, -0.5], [-3, 5]]) {
+    x2.moveTo(97, -15);
+    x2.quadraticCurveTo(104, -15 + dy * 0.4, 113 + dx, -15 + dy + w);
+  }
+  x2.stroke();
+  x2.restore();
+}
+var disc = (x2, col, a, b, r) => {
+  x2.fillStyle = col;
+  x2.beginPath();
+  x2.arc(a, b, r, 0, TAU);
+  x2.fill();
+};
+var path = (x2, col, w, f) => {
+  x2.strokeStyle = col;
+  x2.lineWidth = w;
+  x2.beginPath();
+  f();
+  x2.stroke();
+};
+var seed = 5;
+var R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+var blob = [];
+var guests = [];
+for (let i = 0; i < 4e3 && blob.length < 26; i++) {
+  const a = R() * TAU, r = Math.sqrt(R()) * 1.75, p = [5.5 + Math.cos(a) * r * 1.15, 3.5 + Math.sin(a) * r];
+  if (blob.every((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.58))
+    blob.push(p);
+}
+for (let i = 0; i < 15; i++)
+  guests.push([i / 15 * TAU + R() * 0.3, R(), 0.7 + R() * 0.6]);
+var ART = {
+  // DNA wound around histones, with marks added and removed
+  histone(x2, C2, T2) {
+    path(x2, C2.stone, 0.22, () => {
+      x2.moveTo(-0.2, 5);
+      x2.bezierCurveTo(1, 5.4, 1.2, 4.6, 1.8, 4.3);
+      x2.moveTo(3.4, 4.3);
+      x2.quadraticCurveTo(4.1, 5.6, 4.7, 4.3);
+      x2.moveTo(6.3, 4.3);
+      x2.quadraticCurveTo(7, 5.6, 7.6, 4.3);
+      x2.moveTo(9.2, 4.3);
+      x2.quadraticCurveTo(10, 5.4, 11.2, 5);
+    });
+    [2.6, 5.5, 8.4].forEach((a, i) => {
+      const on = 0.5 + 0.5 * Math.sin(T2 * 1.1 + i * 2.1);
+      path(x2, C2.stone, 0.14, () => {
+        x2.moveTo(a, 3);
+        x2.quadraticCurveTo(a + 0.5, 2.4, a + 0.1, 1.7);
+      });
+      x2.globalAlpha *= 0.25 + 0.75 * on;
+      disc(x2, C2.tee, a + 0.1, 1.4, 0.46);
+      x2.globalAlpha /= 0.25 + 0.75 * on;
+      disc(x2, C2.text, a, 4, 1.15);
+      path(x2, C2.stone, 0.24, () => {
+        for (const d of [-0.42, 0.3]) {
+          x2.moveTo(a - 1.08, 4 + d + 0.25);
+          x2.quadraticCurveTo(a, 4 + d + 0.55, a + 1.08, 4 + d - 0.2);
+        }
+      });
+    });
+  },
+  // Immune cells moving into a tumor
+  tumor(x2, C2, T2) {
+    for (const [a, b] of blob)
+      disc(x2, C2.stone, a, b, 0.36);
+    for (const [a, off, sp] of guests) {
+      const t = (T2 * 0.07 * sp + off) % 1, r = mix(3.9, 1.5, smooth(t));
+      x2.save();
+      x2.globalAlpha *= smooth(t / 0.12) * smooth((1 - t) / 0.12);
+      disc(x2, C2.tee, 5.5 + Math.cos(a) * r * 1.3, 3.5 + Math.sin(a) * r * 0.86, 0.3);
+      x2.restore();
+    }
+  },
+  // A heart and its beat
+  heart(x2, C2, T2, still2) {
+    const p = still2 ? 0 : Math.exp(-(T2 % 1.1) * 7) * 0.07, s = 1 + p;
+    x2.save();
+    x2.translate(5.5, 3.6);
+    x2.scale(s, s);
+    x2.fillStyle = C2.tee;
+    x2.beginPath();
+    x2.moveTo(0, 2.9);
+    x2.bezierCurveTo(-4.6, -0.1, -3.3, -3.3, -1.5, -3);
+    x2.bezierCurveTo(-0.6, -2.9, -0.2, -2.3, 0, -1.7);
+    x2.bezierCurveTo(0.2, -2.3, 0.6, -2.9, 1.5, -3);
+    x2.bezierCurveTo(3.3, -3.3, 4.6, -0.1, 0, 2.9);
+    x2.fill();
+    x2.restore();
+    const beat = [[0.4, 3.6], [3.4, 3.6], [4, 3.1], [4.5, 3.6], [5, 3.9], [5.5, 1.5], [6, 5.4], [6.4, 3.6], [7.2, 3.6], [7.8, 3], [8.4, 3.6], [10.6, 3.6]];
+    path(x2, C2.text, 0.24, () => beat.forEach((q, i) => i ? x2.lineTo(...q) : x2.moveTo(...q)));
+  },
+  // Marks on DNA, read by a small network
+  dna(x2, C2, T2) {
+    const y = (k, s) => 3.5 + Math.sin(k * 1.5 + T2 * 0.8) * 1.5 * s;
+    for (let i = 0; i <= 9; i++) {
+      const k = 0.5 + i * 0.55, a = y(k, 1), b = y(k, -1);
+      path(x2, C2.stone, 0.12, () => {
+        x2.moveTo(k, a);
+        x2.lineTo(k, b);
+      });
+      if (i % 3 === 1)
+        disc(x2, C2.tee, k, Math.min(a, b) - 0.75, 0.3);
+    }
+    for (const [s, col] of [[1, C2.text], [-1, C2.stone]])
+      path(x2, col, 0.26, () => {
+        for (let k = 0.3; k <= 5.7; k += 0.15)
+          k === 0.3 ? x2.moveTo(k, y(k, s)) : x2.lineTo(k, y(k, s));
+      });
+    const net2 = [[6.9, [1.5, 3.5, 5.5]], [8.6, [2.5, 4.5]], [10.2, [3.5]]];
+    path(x2, C2.stone, 0.1, () => {
+      for (const [i, j] of [[0, 1], [1, 2]])
+        for (const a of net2[i][1])
+          for (const b of net2[j][1]) {
+            x2.moveTo(net2[i][0], a);
+            x2.lineTo(net2[j][0], b);
+          }
+    });
+    net2.forEach(([a, l], i) => l.forEach((b) => disc(x2, i === 2 ? C2.tee : C2.text, a, b, 0.36)));
+  },
+  // PATOQ: the twelve-petal rosette and stepped border of its cover
+  book(x2, C2) {
+    x2.fillStyle = C2.text;
+    x2.beginPath();
+    x2.roundRect(3.1, 0.5, 5.2, 6.2, 0.3);
+    x2.fill();
+    x2.fillStyle = "#1f4e79";
+    x2.beginPath();
+    x2.roundRect(2.7, 0.2, 5.2, 6.2, 0.3);
+    x2.fill();
+    x2.fillStyle = "#173a5b";
+    x2.fillRect(2.7, 0.35, 0.65, 5.9);
+    const gold = "#d9b36c";
+    x2.fillStyle = gold;
+    for (const [a, d] of [[3.75, 1], [7.5, -1]])
+      for (const [b, e] of [[0.6, 1], [6, -1]])
+        for (const [p, q, w] of [[0, 0, 1], [0, 0.28, 0.62], [0, 0.56, 0.3]])
+          x2.fillRect(d > 0 ? a + p : a - p - w, e > 0 ? b + q : b - q - 0.28, w, 0.28);
+    x2.save();
+    x2.translate(5.62, 3.3);
+    for (let i = 0; i < 12; i++) {
+      x2.save();
+      x2.rotate(i / 12 * TAU);
+      x2.beginPath();
+      x2.ellipse(0, -0.98, 0.235, 0.56, 0, 0, TAU);
+      x2.fill();
+      x2.restore();
+    }
+    x2.beginPath();
+    x2.arc(0, 0, 0.3, 0, TAU);
+    x2.fill();
+    x2.restore();
+  },
+  // One cell, several possible futures
+  tree(x2, C2, T2) {
+    const legs = [[[1.2, 3.5], [4, 3.5]], [[4, 3.5], [7, 1.9]], [[4, 3.5], [7, 5.1]], [[7, 1.9], [9.9, 0.9]], [[7, 1.9], [9.9, 2.6]], [[7, 5.1], [9.9, 4.4]], [[7, 5.1], [9.9, 6.1]]], pt = ([[a, b], [c, d]], t) => {
+      const u2 = 1 - t, m = (a + c) / 2;
+      return [u2 * u2 * u2 * a + 3 * u2 * u2 * t * m + 3 * u2 * t * t * m + t * t * t * c, u2 * u2 * u2 * b + 3 * u2 * u2 * t * b + 3 * u2 * t * t * d + t * t * t * d];
+    };
+    path(x2, C2.stone, 0.2, () => {
+      for (const [[a, b], [c, d]] of legs) {
+        x2.moveTo(a, b);
+        x2.bezierCurveTo((a + c) / 2, b, (a + c) / 2, d, c, d);
+      }
+    });
+    for (let i = 0; i < 8; i++) {
+      const t = (T2 * 0.13 + i / 8) % 1 * 3, w = i % 4, way = [0, w < 2 ? 1 : 2, 3 + w], [a, b] = pt(legs[way[Math.min(2, Math.floor(t))]], t % 1);
+      disc(x2, C2.text, a, b, 0.2);
+    }
+    disc(x2, C2.text, 1.2, 3.5, 0.6);
+    [[0.9, C2.text], [2.6, C2.tee], [4.4, C2.tee], [6.1, C2.stone]].forEach(([b, col]) => disc(x2, col, 9.9, b, 0.46));
+  },
+  // A lung, and the slice that moves through it
+  lung(x2, C2, T2) {
+    const cut = 5.5 + Math.sin(T2 * 0.9) * 3.1, both = () => {
+      x2.beginPath();
+      for (const f of [-1, 1]) {
+        const X = (v) => 5.5 + f * v;
+        x2.moveTo(X(0.5), 2.6);
+        x2.bezierCurveTo(X(0.6), 0.4, X(1.8), 0.1, X(2.6), 1.5);
+        x2.bezierCurveTo(X(3.6), 3.2, X(3.9), 5, X(3.4), 6.2);
+        x2.bezierCurveTo(X(2.6), 6.9, X(1), 6.3, X(0.5), 5.4);
+        x2.closePath();
+      }
+    };
+    path(x2, C2.text, 0.34, () => {
+      x2.moveTo(5.5, 0.1);
+      x2.lineTo(5.5, 2.1);
+      x2.lineTo(4.5, 3);
+      x2.moveTo(5.5, 2.1);
+      x2.lineTo(6.5, 3);
+    });
+    x2.fillStyle = C2.tee;
+    both();
+    x2.fill();
+    x2.save();
+    both();
+    x2.clip();
+    x2.fillStyle = C2.text;
+    x2.fillRect(cut - 0.3, 0, 0.6, 7);
+    x2.restore();
+    path(x2, C2.text, 0.1, () => {
+      x2.moveTo(cut, -0.1);
+      x2.lineTo(cut, 7);
+    });
+  },
+  // Tubes that fill one after another
+  tubes(x2, C2, T2, still2) {
+    const t = still2 ? 3.4 : T2 * 0.7 % 5;
+    [2.6, 4.5, 6.4, 8.3].forEach((a, i) => {
+      const f = clamp(t - i * 0.8), lv = mix(5.9, 2.7 + i % 2 * 0.6, f);
+      x2.save();
+      x2.beginPath();
+      x2.roundRect(a - 0.62, 0.9, 1.24, 5.4, [0.1, 0.1, 0.62, 0.62]);
+      x2.clip();
+      x2.fillStyle = i % 2 ? C2.text : C2.tee;
+      x2.fillRect(a - 0.7, lv, 1.4, 4);
+      x2.restore();
+      path(x2, C2.stone, 0.17, () => {
+        x2.roundRect(a - 0.62, 0.9, 1.24, 5.4, [0.1, 0.1, 0.62, 0.62]);
+        x2.moveTo(a - 0.85, 0.9);
+        x2.lineTo(a + 0.85, 0.9);
+      });
+    });
+    path(x2, C2.stone, 0.26, () => {
+      x2.moveTo(1.2, 2.2);
+      x2.lineTo(9.8, 2.2);
+    });
+  },
+  // An arm that visits one well after another
+  arm(x2, C2, T2, still2) {
+    const well = (i) => [2 + i * 5 % 7 * 1.17, 4 + i * 3 % 3 * 1.05], n = still2 ? 5 : Math.floor(T2 / 1.1), g = still2 ? 1 : smooth(T2 / 1.1 % 1 / 0.45), [p, q] = [well(n), well(n + 1)], hx = mix(p[0], q[0], g), hy = mix(p[1], q[1], g) - 0.3;
+    for (let i = 0; i < 7; i++)
+      for (let j = 0; j < 3; j++)
+        disc(x2, (i * 5 + j * 3) % 4 ? C2.stone : C2.tee, 2 + i * 1.17, 4 + j * 1.05, 0.38);
+    const L = 3.7, bx = 5.5, by = 0.2, d = Math.min(L * 1.98, Math.hypot(hx - bx, hy - by)), a = Math.atan2(hy - by, hx - bx) - Math.acos(clamp(d / 2 / L, -1, 1)), ex = bx + Math.cos(a) * L, ey = by + Math.sin(a) * L;
+    x2.lineCap = x2.lineJoin = "round";
+    path(x2, C2.text, 0.5, () => {
+      x2.moveTo(bx, by);
+      x2.lineTo(ex, ey);
+      x2.lineTo(hx, hy);
+    });
+    disc(x2, C2.stone, bx, by, 0.6);
+    disc(x2, C2.stone, ex, ey, 0.42);
+    disc(x2, C2.text, hx, hy, 0.4);
+  }
+};
+
+// ../../../../private/tmp/claude-501/s/714004597948/scratchpad/devwt/design-demos/closed-line/line.js
+var $ = (q) => document.querySelector(q);
+var cv = $("#world");
+var x = cv.getContext("2d");
+var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var PI2 = Math.PI;
+var clamp2 = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+var mix2 = (a, b, t) => a + (b - a) * t;
+var smooth2 = (t) => {
+  t = clamp2(t);
+  return t * t * (3 - 2 * t);
+};
+var TOP = 12;
+var RIGHT = 92;
+var LUNG = -26;
+var DEEP = 26;
+var UNDER = LUNG - DEEP;
+var LOW = UNDER - 36;
+var HOLE = RIGHT + 2;
+var EDGE = HOLE + 114;
+var WEST = -16;
+var FLOOR = LOW - 9;
+var HILL = [[-99, 0], [19, 1], [21, 2], [23, 4], [26, 6], [29, 8], [31, 11], [35, 8], [40, 10], [43, TOP]];
+var step = (list, v) => {
+  let h = 0;
+  for (const [a, y] of list)
+    if (v >= a)
+      h = y;
+  return h;
+};
+var gaps = [[13, 15]].map(([a, b]) => ({ a, b, seen: false, mended: false }));
+var left = /* @__PURE__ */ new Map();
+var paint = /* @__PURE__ */ new Set();
+var more = (n, c) => left.get(n + c) || 0;
+var land = (c) => step(HILL, c) + more("A", c);
+var slide = (from, to) => (k, y, n) => {
+  const t = k / n, a = PI2 + PI2 * smooth2(t / 0.55), c = mix2(from - 1.6, to + 1.6, t * t * (2 - t));
+  return [HOLE - Math.sin(a) * 1.6 + Math.sin(a) * y, c - Math.cos(a) * 1.6 + Math.cos(a) * y, a];
+};
+var parts = [
+  ["A", RIGHT, land, (k, y) => [k, y, 0]],
+  ["p", 14, () => 0, (k, y, n) => {
+    const t = k / n;
+    return [mix2(RIGHT, HOLE, smooth2(t / 0.25)), mix2(TOP, LUNG, t * t * (3 - 2 * t)) + y, 0];
+  }],
+  ["C", EDGE - HOLE, (c) => more("C", c), (k, y) => [HOLE + k, LUNG + y, 0]],
+  ["e", 2, () => 0, (k, y) => {
+    const a = k / 4 * PI2;
+    return [EDGE + Math.sin(a) * y, LUNG + Math.cos(a) * y, a];
+  }],
+  ["W", DEEP, () => 0, (k, y) => [EDGE + y, LUNG - k, PI2 / 2]],
+  ["f", 2, () => 0, (k, y) => {
+    const a = PI2 / 2 + k / 4 * PI2;
+    return [EDGE + Math.sin(a) * y, UNDER + Math.cos(a) * y, a];
+  }],
+  ["D", EDGE - HOLE, (c) => more("D", c), (k, y) => [EDGE - k, UNDER - y, PI2]],
+  ["q", 18, () => 0, slide(UNDER, LOW)],
+  ["F", 99, (c) => more("F", c), (k, y) => [HOLE + k, LOW + y, 0]]
+].reduce((l, [n, len, h, at2]) => {
+  const a = l.length ? l.at(-1).b : 0;
+  l.push({ n, a, b: a + len, len, h, at: at2 });
+  return l;
+}, []);
+var S = parts.at(-1).b;
+var P = Object.fromEntries(parts.map((p) => [p.n, p]));
+var part = (s) => parts.find((p) => s < p.b) || parts.at(-1);
+var ground = (s) => {
+  const p = part(s), k = s - p.a, c = Math.floor(k - 0.5), d = Math.floor(k + 0.5);
+  return p.n === "A" ? Math.max(p.h(c), p.h(Math.min(d, RIGHT - 1))) : Math.max(p.h(Math.max(0, c)), d < p.len ? p.h(d) : 0);
+};
+var pose = (s, y) => {
+  const p = part(s);
+  return p.at(s - p.a, y, p.len);
+};
+var WAY = [[HOLE + 99, LOW], [HOLE + 99, FLOOR], [WEST, FLOOR], [WEST, 0], [1, 0]];
+var LEGS = WAY.slice(1).map((p, i) => Math.hypot(p[0] - WAY[i][0], p[1] - WAY[i][1]));
+var HOME = LEGS.reduce((a, b) => a + b);
+var homeward = (d) => {
+  let i = 0, k = clamp2(d, 0, HOME);
+  while (i < 3 && k > LEGS[i])
+    k -= LEGS[i++];
+  const t = k / LEGS[i];
+  let turn = smooth2(d / 4), sum = 0;
+  for (let j = 0; j < 3; j++) {
+    sum += LEGS[j];
+    turn += smooth2((d - sum + 4) / 8);
+  }
+  return [mix2(WAY[i][0], WAY[i + 1][0], t), mix2(WAY[i][1], WAY[i + 1][1], t), turn * PI2 / 2];
+};
+var PERSON = 58;
+var MOUSE = 75;
+var TINY = 0.085;
+var CHEST = [MOUSE + 58 * TINY, TOP + 21 * TINY];
+var hello = [0, 0];
+var SPOTS = [
+  ["C", 65, "histone", "Gene control", "https://www.mdpi.com/1999-4923/14/3/515", "Protein kinases and epigenetic control in advanced prostate cancer"],
+  ["C", 78, "tumor", "Prostate cancer", "https://www.mdpi.com/2073-4425/13/5/840", "NTRK1 and tumor-infiltrating immune cells in prostate cancer"],
+  ["C", 91, "heart", "Heart muscle", "https://www.mdpi.com/2073-4425/14/6/1243", "CCND1 in idiopathic dilated cardiomyopathy"],
+  ["C", 104, "dna", "DNA and ML", "https://link.springer.com/article/10.1186/s13148-025-01967-0", "DNA methylation and machine learning"],
+  ["D", 14, "book", "PATOQ book", "https://arashabadi.github.io/patoq/", "PATOQ Book"],
+  ["D", 35, "tree", "Trajectory", "https://arashabadi.github.io/cellrank2-learning-lab/", "CellRank 2 Learning Lab"],
+  ["D", 56, "lung", "Mouse lung", "https://arashabadi.github.io/mlung3d/", "Mouse Lung Explorer"],
+  ["D", 77, "tubes", "Lab protocol", "https://arashabadi.github.io/lab/index.html", "Lab protocol"],
+  ["D", 98, "arm", "Robotics", "https://arashabadi.github.io/projects.html", "Projects"],
+  ["F", 91, "", "", "https://arashabadi.github.io/blog.html", "Blog"]
+].map(([n, k, art, name, href, title]) => {
+  const a = document.createElement("a"), sp = { n, k, art, name, a, hot: 0, h: 0, on: false };
+  a.href = href;
+  a.title = title;
+  a.tabIndex = -1;
+  a.className = "no-external";
+  a.style.visibility = "hidden";
+  a.addEventListener("pointerenter", () => {
+    sp.hot = 1;
+  });
+  a.addEventListener("pointerleave", () => {
+    sp.hot = 0;
+  });
+  $(".spots").append(a);
+  return sp;
+});
+var CARD = [11.6, 9.4];
+var LIFT = 4.6;
+var rs = 7;
+var R2 = () => (rs = rs * 16807 % 2147483647) / 2147483647;
+var BX = 16;
+var BW = 29;
+var AIR = [[-0.12, 0.7], [0, 0.61], [0.09, 0.55], [0.2, 0.507], [0.31, 0.54], [0.4, 0.65], [0.45, 0.72], [0.54, 0.82], [0.62, 0.92], [0.66, 1.02]];
+var CLUSTERS = [[20.6, 7.4, 2.9, 3.4], [27.6, 8.6, 2.9, 3.3], [33.2, 14.6, 3, 3.2], [39.6, 8, 3.2, 3.5], [41, 17, 3.2, 3.3]].map(([a, b, p, q]) => [(a - BX) / BW, b / DEEP, p / BW, q / DEEP]);
+var wall = (u2) => {
+  for (let i = 1; i < AIR.length; i++)
+    if (u2 <= AIR[i][0]) {
+      const [a, b] = [AIR[i - 1], AIR[i]];
+      return mix2(a[1], b[1], (u2 - a[0]) / (b[0] - a[0]));
+    }
+  return 9;
+};
+var near = (u2, v) => Math.min(...CLUSTERS.map(([a, b, p, q]) => Math.hypot((u2 - a) / p, (v - b) / q)));
+var cells = [];
+var sacs = [];
+for (let i = 0; i < 4e4 && cells.length < 900; i++) {
+  const u2 = R2() * 1.08 - 0.02, v = 0.03 + R2() * 0.95, d = near(u2, v);
+  if (v > wall(u2) - 0.045 || d > 1.72 || d > 0.98 && d < 1.13)
+    continue;
+  const c = [BX + u2 * BW, v * DEEP];
+  if (cells.some((k) => Math.hypot(k[0] - c[0], k[1] - c[1]) < 0.96))
+    continue;
+  cells.push([...c, d < 1 ? 1 : 2, R2() * 6.28]);
+}
+for (let i = 0; i < 9e3 && sacs.length < 120; i++) {
+  const k = R2() * (EDGE - HOLE + 2) - 2, y = 2 + R2() * (DEEP - 4), r = 1.5 + R2() * 1.1, u2 = (k - BX) / BW, v = y / DEEP;
+  if (u2 > -0.16 && u2 < 1.1 && (near(u2, v) < 2.1 || v > wall(u2) - 0.1) || sacs.some((q) => Math.hypot(q[0] - k, q[1] - y) < (q[2] + r) * 0.93))
+    continue;
+  sacs.push([k, y, r, Array.from({ length: 7 }, () => 0.86 + R2() * 0.26)]);
+}
+var net = [];
+for (let i = 0; i < cells.length; i++)
+  for (let j = i + 1; j < cells.length; j++)
+    if (Math.hypot(cells[i][0] - cells[j][0], cells[i][1] - cells[j][1]) < 1.5)
+      net.push([i, j]);
+var rim = Array.from({ length: 40 }, (_, i) => {
+  const a = i / 40 * 2 * PI2;
+  return Math.max(...cells.map(([k, y]) => {
+    const dx = k - 31.5, dy = y - 11.5, d = Math.hypot(dx, dy), c = (dx * Math.cos(a) + dy * Math.sin(a)) / (d || 1);
+    return c > 0.96 ? d : 0;
+  })) + 1.1;
+}).map((v, i, l) => {
+  const a = i / 40 * 2 * PI2, m = (l[(i + 39) % 40] + 2 * v + l[(i + 1) % 40]) / 4;
+  const k = 31.5 + Math.cos(a) * m, y = Math.max(0.9, 11.5 + Math.sin(a) * m);
+  return [k, Math.min(y, wall((k - BX) / BW) * DEEP - 0.8)];
+});
+for (let i = 0; i < 14; i++) {
+  const q = sacs[Math.floor(R2() * sacs.length)], a = R2() * 6.28;
+  cells.push([q[0] + Math.cos(a) * q[2], q[1] + Math.sin(a) * q[2], 1, a]);
+}
+var at = (n, k) => P[n].a + k;
+var go = (href, t) => `<a href="${href}" tabindex="-1">${t}</a>`;
+var LINES = [
+  ["A", 0, 10, "Who is Arash? Scroll with me."],
+  ["A", 20, 38, "Arash likes to build things."],
+  ["A", 40, 51, "Studied biology in Iran. Now a PhD student at UAB."],
+  ["A", 53, 66, "Arash studies the immune system."],
+  ["A", 68, 82, "How do cells work together to protect a body?"],
+  ["A", 84, RIGHT + 13, "Let us look inside a lung."],
+  ["C", 1, 11, "It is mostly air."],
+  ["C", 12, 21, "After the flu, some memory B cells stay."],
+  ["C", 22, 29, "They gather in groups."],
+  ["C", 30, 37, "T cells settle around them."],
+  ["C", 38, 45, "Together they are iBALT, a small immune base in the lung."],
+  ["C", 46, 54, "Arash maps which cells sit side by side."],
+  ["C", 58, 84, "Two papers on prostate cancer."],
+  ["C", 85, 97, "One on the heart."],
+  ["C", 98, 114, "One on DNA and machine learning. " + go("https://arashabadi.github.io/publications.html", "All papers")],
+  ["W", 3, 24, "Arash makes tools, too."],
+  ["D", 6, 23, "A book for learning bioinformatics."],
+  ["D", 25, 45, "An app that shows what a cell may become."],
+  ["D", 47, 66, "A mouse lung in 3D."],
+  ["D", 68, 87, "Lab guides, step by step."],
+  ["D", 89, 114, "A robot that reads lab plates. In progress. " + go("https://arashabadi.github.io/projects.html", "All projects")],
+  ["F", 4, 20, "After work, Arash runs. So do I."],
+  ["F", 23, 33, "We made it!"],
+  ["F", 40, 50, "Arash plays pickleball. My turn."],
+  ["F", 70, 84, "Arash builds tiny rooms by hand."],
+  ["F", 86, 99, "And writes here. " + go("https://arashabadi.github.io/blog.html", "Blog")]
+].map(([n, a, b, t]) => [at(n, a), at(n, b), t]);
+var FINALE = [[0.05, 0.22, "That was one line."], [0.3, 0.7, "And it leads back to the start."], [0.86, 1.01, "Now you know Arash. Say hello? " + go("mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash", "Write") + " &nbsp;" + go("https://arashabadi.github.io/connect.html", "Connect")]];
+var WOW = { hill: "Oh. A new block.", person: "Hello to you, too!", mouse: "It jumps back!", alive: "Careful. It is alive.", smash: "Smash!", other: "Did I do that?" };
+var amazed = /* @__PURE__ */ new Set();
+var wow = (k) => {
+  M.wow = 1.1;
+  if (amazed.has(k))
+    return;
+  amazed.add(k);
+  M.note = WOW[k];
+  M.noteFor = 2.4;
+};
+var nudge = (s) => {
+  const { n, a } = part(s), k = s - a;
+  return n === "A" ? "This way." : n === "C" && k < 54 ? "I could watch them all day." : n === "C" || n === "D" ? "There is more this way." : "";
+};
+var W;
+var H;
+var headH = 60;
+var u;
+var narrow;
+var per;
+var C = {};
+var road = 0;
+var end = 0;
+var ZOOM = 3600;
+var colors = () => {
+  const c = getComputedStyle(document.documentElement);
+  for (const k of ["ground", "mass", "stone", "tee", "text", "mirza"])
+    C[k] = c.getPropertyValue("--" + k).trim();
+  C.cast = palette(document.documentElement.dataset.theme === "light");
+};
+function size() {
+  const d = Math.min(2, devicePixelRatio || 1), was = road ? scrollY / road : 0;
+  W = document.documentElement.clientWidth;
+  H = innerHeight;
+  headH = $(".site-header").offsetHeight;
+  cv.width = W * d;
+  cv.height = H * d;
+  x.setTransform(d, 0, 0, d, 0, 0);
+  narrow = W <= 760;
+  u = narrow ? 13.5 : clamp2(Math.min(W / 66, H / 38), H < 480 ? 11.5 : 14, 27);
+  per = Math.max(17, u * 0.85);
+  road = S * per + ZOOM;
+  $(".road").style.height = road + H + "px";
+  if (was)
+    scrollTo(0, was * road);
+}
+var KEYS = (narrow2) => (narrow2 ? [["A", 1, 0.14, 0.7, 1], ["A", 16, 0.42, 0.7, 1], ["A", 46, 0.5, 0.66, 1], ["A", 58, 0.42, 0.68, 1], ["A", 88, 0.62, 0.58, 1], ["C", 0, 0.3, 0.36, 1], ["C", 16, 0.4, 0.34, 1], ["C", 48, 0.6, 0.34, 1], ["C", 53, 0.56, 0.36, 1], ["C", 62, 0.5, 0.6, 1], ["C", 114, 0.5, 0.6, 1], ["W", 12, 0.3, 0.5, 1], ["D", 8, 0.5, 0.42, 1], ["D", 114, 0.5, 0.42, 1], ["F", 4, 0.4, 0.62, 1], ["F", 26, 0.36, 0.62, 1], ["F", 44, 0.3, 0.62, 1], ["F", 72, 0.5, 0.62, 1], ["F", 99, 0.5, 0.62, 1]] : [["A", 1, 0.08, 0.74, 1], ["A", 18, 0.4, 0.74, 1], ["A", 46, 0.5, 0.7, 1], ["A", 58, 0.4, 0.74, 1.08], ["A", 88, 0.6, 0.56, 1], ["C", 0, 0.3, 0.36, 0.95], ["C", 16, 0.34, 0.34, 1.05], ["C", 48, 0.62, 0.34, 1.05], ["C", 53, 0.58, 0.36, 1], ["C", 62, 0.5, 0.62, 1], ["C", 114, 0.5, 0.62, 1], ["W", 12, 0.45, 0.5, 1], ["D", 8, 0.55, 0.42, 1], ["D", 114, 0.5, 0.42, 1], ["F", 4, 0.4, 0.66, 1.05], ["F", 99, 0.5, 0.66, 1.05]]).map(([n, k, ...v]) => [at(n, k), ...v]);
+var wide = KEYS(false);
+var slim = KEYS(true);
+var key = (list, s) => {
+  const i = list.findIndex((k) => k[0] > s);
+  if (i < 0)
+    return list.at(-1).slice(1);
+  if (!i)
+    return list[0].slice(1);
+  const a = list[i - 1], b = list[i], t = smooth2((s - a[0]) / (b[0] - a[0]));
+  return [1, 2, 3].map((n) => mix2(a[n], b[n], t));
+};
+var M = { s: 1, y: 0, vy: 0, phase: 0, face: 1, go: 0, flap: 0, fs: 0, jumped: false, air: false, boost: 0, over: null, hang: 0, gap: null, ahead: false, note: "", noteFor: 0, glide: 0, ball: 0, smash: 0, tilt: 0, idle: 0, talk: 0, ex: 0, ey: 0, home: 0, party: 0 };
+var cam = { x: 1, y: 0 };
+var reach = 12;
+var far = 0;
+var focus = { b: 0.3, t: 0.3, net: 0, rim: 0, air: 1 };
+var marks = 0;
+var T = 0;
+var shock = null;
+var clear = 0;
+var lip = new Path2D(MOUSTACHE);
+var ACTS = {
+  look: [2.6, (t) => ({ eye: Math.sin(t * 2.4) * 3.6, turn: Math.sin(t * 2.4) * 0.05 })],
+  copter: [3.4, (t) => {
+    const k = smooth2(t / 0.7) * smooth2((3.4 - t) / 0.8);
+    return { dy: k * 2.6 + Math.sin(t * 5) * 0.15 * k, spin: t * 26 * smooth2(t / 0.4) * (t < 3.1 ? 1 : 0), dx: Math.sin(t * 1.8) * k, legs: 1 };
+  }],
+  flip: [1.1, (t) => {
+    const k = t / 1.1;
+    return { dy: 4 * k * (1 - k) * 2.6, turn: smooth2(k) * 2 * PI2, legs: 1 };
+  }],
+  juggle: [4.2, (t) => {
+    const k = t % 0.84 / 0.84;
+    return { box: t < 3.9 ? [Math.sin(t * 2) * 0.3, 3.5 + 4 * k * (1 - k) * 2.4, t * 3] : [mix2(0.3, 2.4, (t - 3.9) / 0.3), 2.6, t * 3], low: k > 0.9 || k < 0.1 ? 3 : 0, up: 1 };
+  }],
+  dance: [3.2, (t) => ({ dx: Math.sin(t * 5.9) * 0.7, turn: Math.sin(t * 5.9) * 0.16, dy: Math.abs(Math.sin(t * 5.9)) * 0.35, step: 1 })],
+  sneeze: [2, (t) => t < 1.3 ? { turn: -0.12 * smooth2(t / 1.3), lid: 0.4, flap: Math.sin(t * 30) * 0.08 } : { turn: 0.3 * Math.exp(-(t - 1.3) * 5), flap: 1.3 * Math.exp(-(t - 1.3) * 4) * Math.cos((t - 1.3) * 20), dx: -0.6 * smooth2((t - 1.3) / 0.1) * smooth2((2 - t) / 0.3) }],
+  nap: [9, (t) => ({ low: 6 * smooth2(t / 0.8) * smooth2((9 - t) / 0.3), lid: 1 * smooth2(t / 0.8) * (t < 8.7 ? 1 : 0), flap: Math.sin(t * 2.2) * 0.14, z: t > 1.2 && t < 8.5 ? t : 0 })]
+};
+var act = null;
+var bag = [];
+var rest = 2.2;
+var O = {};
+var calm = { dx: 0, dy: 0, turn: 0, spin: 0, eye: 0, lid: 0, flap: 0, low: 0 };
+function play(dt, free) {
+  if (!free) {
+    if (act) {
+      act = null;
+    }
+    rest = 2.2;
+    M.idle = 0;
+  } else {
+    M.idle += dt;
+    if (!act && (rest -= dt) < 0) {
+      if (!bag.length)
+        bag = Object.keys(ACTS).filter((k) => k !== "nap").sort(() => Math.random() - 0.5);
+      act = { n: M.idle > 24 && Math.random() < 0.5 ? "nap" : bag.pop(), t: 0 };
+    }
+  }
+  let to = calm;
+  if (act) {
+    act.t += dt;
+    const [len, f] = ACTS[act.n];
+    if (act.t >= len) {
+      act = null;
+      rest = 1.6 + Math.random() * 2.6;
+      O.turn = 0;
+    } else
+      to = { ...calm, ...f(act.t) };
+  }
+  const quick = act ? 1 : 1 - Math.exp(-dt * 16);
+  for (const k in calm)
+    O[k] = mix2(O[k] || 0, to[k], quick);
+  O.box = to.box;
+  O.legs = to.legs;
+  O.step = to.step;
+  O.z = to.z;
+  O.up = to.up;
+  if (part(M.s).n === "p" && !still) {
+    O.spin = T * 24;
+    O.legs = 1;
+  }
+  if (M.glide > 0) {
+    O.spin = T * 30;
+    O.legs = 1;
+  }
+}
+function drawRobot(px, py, k, ang) {
+  x.save();
+  x.translate(px, py);
+  x.rotate(ang);
+  x.translate(O.dx * k * 15, -O.dy * k * 15);
+  x.scale(k * M.face, k);
+  x.translate(0, -24);
+  x.rotate((O.turn || 0) * M.face);
+  x.translate(0, 24);
+  x.rotate(M.tilt + (O.sport === "run" ? 0.09 : 0));
+  x.translate(-22, -49);
+  const kick = M.hang > 0, air = M.air || kick || O.legs, run = O.sport === "run" && !still, walk = O.step ? 0.8 : run ? 1 : M.go, ph = O.step ? T * 12 : run ? T * 15 : M.phase, low = O.low || 0;
+  x.lineCap = "round";
+  x.strokeStyle = x.fillStyle = C.text;
+  x.lineWidth = 3.6;
+  x.beginPath();
+  [0, 1].forEach((n) => {
+    const a = (kick || O.legs ? T * 16 : ph) + n * PI2, hx = n ? 27.5 : 16.5;
+    x.moveTo(hx, 34 + low);
+    x.lineTo(hx + (kick || O.legs ? Math.sin(a) * 5 : air ? n ? 5 : -5 : Math.sin(a) * 7 * walk + (n ? 1 : -1) * low * 0.6), 47.4 - (kick ? 0 : air ? 3 : Math.max(0, Math.cos(a)) * 5 * walk));
+  });
+  x.stroke();
+  x.translate(0, low - (air ? 0 : Math.abs(Math.sin(ph)) * 1.8 * walk));
+  x.lineWidth = 2.2;
+  x.beginPath();
+  x.moveTo(22, 12);
+  x.lineTo(22, 6);
+  x.stroke();
+  x.beginPath();
+  x.arc(22, 4.4, 3, 0, 7);
+  x.fill();
+  x.fillStyle = C.mirza;
+  x.beginPath();
+  x.roundRect(7, 11, 30, 26, 7);
+  x.fill();
+  if (O.sport === "run") {
+    const w = still ? 0 : Math.sin(T * 14) * 2;
+    x.fillStyle = x.strokeStyle = C.tee;
+    x.fillRect(6.6, 11, 30.8, 3);
+    x.lineWidth = 2;
+    x.beginPath();
+    x.moveTo(7, 12.4);
+    x.quadraticCurveTo(2, 11 + w, -4, 13 - w);
+    x.moveTo(7, 12.8);
+    x.quadraticCurveTo(3, 15 - w, -2, 18 + w);
+    x.stroke();
+  }
+  x.fillStyle = "#10171c";
+  x.beginPath();
+  x.roundRect(11.5, 14.5, 21, 10.5, 5.25);
+  x.fill();
+  const blink = Math.max(0.14, (!still && T % 4.1 < 0.12 ? 0.14 : 1) * (1 - (O.lid || 0))), ex = clamp2(M.ex * M.face + (O.eye || 0), -4, 4), ey = O.up ? -1.5 : M.ey;
+  x.fillStyle = "#f4efe6";
+  const big = 1 + 0.45 * smooth2((M.wow || 0) / 0.3);
+  for (const e of [18.05, 25.95]) {
+    x.beginPath();
+    x.roundRect(e + ex - 1.45 * big, 19.8 + ey - 2.6 * blink * big, 2.9 * big, 5.2 * blink * big, 1.4 * Math.min(1, blink * 2) * big);
+    x.fill();
+  }
+  const talk = M.talk > 0 ? Math.sin(T * 24) * 0.16 : 0, twitch = still ? 0 : Math.sin(M.phase * 2) * 0.05 * M.go;
+  x.translate(22, 29);
+  const spin = O.spin || 0;
+  x.rotate(twitch);
+  x.scale((kick ? 1.12 : 1) * (spin ? Math.cos(spin) : 1), clamp2(1 + M.flap + (O.flap || 0) + talk, 0.3, 2.2));
+  x.translate(-22, -29);
+  x.strokeStyle = "#10171c";
+  x.lineWidth = 0.8;
+  x.fill(lip);
+  x.stroke(lip);
+  if (O.sport === "ball") {
+    const near2 = Math.min(M.ball % 2, 2 - M.ball % 2);
+    x.translate(39, 31);
+    x.rotate(still ? 0 : 0.5 - 1.3 * Math.exp(-near2 * 7));
+    x.strokeStyle = C.tee;
+    x.fillStyle = C.tee;
+    x.lineWidth = 2.6;
+    x.beginPath();
+    x.moveTo(0, 0);
+    x.lineTo(7, -4);
+    x.stroke();
+    x.beginPath();
+    x.ellipse(12, -8, 6.4, 5.2, -0.6, 0, 7);
+    x.fill();
+  }
+  x.restore();
+  if (O.box) {
+    x.save();
+    x.translate(px, py);
+    x.rotate(ang);
+    x.translate((O.dx + O.box[0]) * k * 15, -O.box[1] * k * 15);
+    x.rotate(O.box[2]);
+    x.fillStyle = C.text;
+    x.fillRect(-k * 5, -k * 5, k * 10, k * 10);
+    x.restore();
+  }
+  if (O.z) {
+    x.fillStyle = C.text;
+    for (const n of [0, 1]) {
+      const t = (O.z * 0.5 + n * 0.5) % 1;
+      x.globalAlpha = 1 - t;
+      x.font = `500 ${(k * (8 + t * 8)).toFixed(1)}px 'Host Grotesk', sans-serif`;
+      x.fillText("z", px + k * (16 + t * 14), py - Math.cos(ang) * k * (38 + t * 26));
+    }
+    x.globalAlpha = 1;
+  }
+}
+function jump() {
+  if (still || M.hang > 0 || M.s > S - 1 || !["A", "C", "W", "D", "F"].includes(part(M.s).n))
+    return;
+  if (M.air) {
+    if (M.jumped && !M.glide)
+      M.glide = 0.9;
+    return;
+  }
+  M.vy = 17;
+  M.jumped = true;
+  M.air = true;
+  const g = gaps.find((k) => !k.mended && k.a - M.s > 0 && k.a - M.s < 5);
+  if (g)
+    cross(g, true);
+}
+function cross(g, mine) {
+  M.boost = (g.b + 1 - M.s) / 0.56;
+  M.over = { g, mine, to: g.b + 1 };
+}
+function mark() {
+  const p = part(M.s), c = Math.floor(M.s - p.a), who = p.n === "A" && c >= 52 ? c < 67 ? "person" : "mouse" : "", hill = p.n === "A" && c >= 19 && c < 47;
+  marks++;
+  wow(who || (p.n === "C" && c < 54 ? "alive" : O.sport === "ball" ? "smash" : hill ? "hill" : "other"));
+  if (who)
+    hello[who === "mouse" ? 1 : 0] = 1.8;
+  if (O.sport === "ball")
+    M.smash = 3;
+  if (p.n === "C")
+    shock = { x: HOLE + c, t: 0 };
+  if (hill || p.n === "D") {
+    if (more(p.n, c) < 2)
+      left.set(p.n + c, more(p.n, c) + 1);
+  } else {
+    paint.add(p.n + c);
+    if (c)
+      paint.add(p.n + (c - 1));
+  }
+}
+function leap(s) {
+  const o = $(".opening");
+  o.style.transition = "none";
+  setTimeout(() => {
+    o.style.transition = "";
+  }, 80);
+  M.s = s;
+  M.y = ground(s);
+  M.vy = 0;
+  M.air = M.jumped = M.ahead = false;
+  M.over = null;
+  M.glide = M.boost = M.hang = M.go = 0;
+  scrollTo({ top: s <= 1 ? 0 : s * per, behavior: "instant" });
+  const [a] = pose(s, M.y), [, b] = pose(s, M.y);
+  cam.x = a;
+  cam.y = b;
+}
+function update(dt) {
+  T += dt;
+  let want = clamp2(scrollY / per, 1, S) || 1;
+  for (const g of gaps)
+    if (!g.mended && want > g.a - 0.7 && want < g.b + 0.7)
+      want = M.s < g.a ? g.a - 0.7 : g.b + 0.7;
+  const was = M.s, d = want - M.s;
+  if (still) {
+    M.s = want;
+    M.y = ground(M.s);
+    M.air = false;
+  } else if (M.hang > 0) {
+    M.hang -= dt;
+    M.y = ground(M.gap.a - 1) - 1.22 + Math.sin(T * 13) * 0.12 * M.hang;
+    M.tilt = Math.sin(T * 11) * 0.07 * M.hang;
+    if (M.hang <= 0) {
+      M.vy = 15;
+      M.air = true;
+      cross(M.gap, false);
+    }
+  } else {
+    if (d >= 0 || d < -6)
+      M.ahead = false;
+    const top = Math.max(60, Math.abs(d) * 3);
+    let v2 = M.ahead ? 0 : clamp2(d * (1 - Math.exp(-dt * 7)), -top * dt, top * dt);
+    if (M.boost)
+      v2 = Math.max(v2, M.boost * dt);
+    let to = M.s + v2;
+    for (const g of gaps)
+      if (!g.mended && !M.over) {
+        if (M.s <= g.a - 0.3 && to > g.a - 0.3 && v2 > 0) {
+          if (M.jumped && M.air)
+            cross(g, true);
+          else if (!g.seen && d < 26) {
+            g.seen = true;
+            M.hang = 1.25;
+            M.gap = g;
+            to = (g.a + g.b) / 2;
+            M.vy = 0;
+            M.note = "The moustache holds.";
+            M.noteFor = 2.4;
+          } else {
+            M.vy = 13;
+            M.air = true;
+            cross(g, false);
+          }
+        } else if (v2 < 0 && M.s >= g.b + 0.3 && to < g.b + 0.3 && !M.air) {
+          M.vy = 13;
+          M.air = true;
+        }
+      }
+    if (part(M.s) !== part(to))
+      M.y += ground(to) - ground(M.s);
+    M.s = to;
+    if (M.over && M.s >= M.over.to) {
+      M.boost = 0;
+      M.ahead = true;
+    }
+    const h = ground(M.s);
+    if (M.hang <= 0) {
+      if (M.y < h) {
+        M.y += (h - M.y) * (1 - Math.exp(-dt * 24));
+        if (M.vy < 0)
+          M.vy = 0;
+        if (h - M.y < 0.03)
+          M.y = h;
+      }
+      if (M.glide > 0) {
+        M.glide -= dt;
+        M.vy = Math.max(M.vy - 20 * dt, 3.5);
+      } else
+        M.vy -= 50 * dt;
+      M.y += M.vy * dt;
+      if (!M.jumped && !M.over)
+        M.y = Math.min(M.y, h + 1.6);
+      if (M.y <= h + 1e-3 && M.vy <= 0) {
+        if (M.y > h - 0.6)
+          M.y = h;
+        if (M.air && M.vy < -4)
+          M.fs -= 5;
+        M.vy = 0;
+        if (M.over && M.s >= M.over.g.b) {
+          if (M.over.mine) {
+            M.over.g.mended = true;
+            marks++;
+          }
+          M.over = null;
+          M.boost = 0;
+        }
+        if (M.jumped) {
+          M.jumped = false;
+          mark();
+        }
+        M.air = false;
+        M.glide = 0;
+      } else
+        M.air = M.y > h + 0.3;
+    }
+  }
+  const pn = part(M.s).n, v = (M.s - was) / dt;
+  if (!M.air && M.hang <= 0) {
+    M.phase += Math.abs(v) * dt * 1.25;
+    M.go = mix2(M.go, still || pn === "p" || pn === "q" ? 0 : clamp2(Math.abs(v) / 5), 0.25);
+  }
+  if (Math.abs(v) > 0.4)
+    M.face = Math.sign(v);
+  M.fs += ((M.air ? clamp2(-M.vy / 17, -1, 1) * 0.5 : 0) - M.flap) * dt * 260;
+  M.fs *= Math.exp(-dt * 9);
+  M.flap = clamp2(M.flap + M.fs * dt, -0.6, 0.9);
+  if (M.hang <= 0)
+    M.tilt += ((M.air ? 0 : M.go * 0.07) - M.tilt) * 0.2;
+  reach = Math.max(reach, M.s + 11 + clamp2((M.s - 10) / 14) * 8);
+  hello = hello.map((v2) => Math.max(0, v2 - dt));
+  M.smash = Math.max(0, M.smash - dt);
+  if (!still)
+    M.ball += dt * (M.smash > 0 ? 1.7 : 1);
+  {
+    const k = M.s - P.F.a;
+    O.sport = end > 0.02 ? "" : k > 3 && k < 23 ? "run" : k >= 23 && k < 33 ? "cheer" : k > 40 && k < 50 ? "ball" : "";
+    if (O.sport === "ball")
+      M.face = 1;
+    M.party = still ? +(O.sport === "cheer") : mix2(M.party, +(O.sport === "cheer"), 1 - Math.exp(-dt * 5));
+  }
+  if (shock && (shock.t += dt) > 1.6)
+    shock = null;
+  {
+    const k = M.s - P.C.a, to = k < 11 ? [0.3, 0.3, 0, 0, 1] : k < 29.5 ? [1, 0.14, 0, 0, 0] : k < 37.5 ? [0.3, 1, 0, 0, 0] : k < 45.5 ? [1, 1, 0, 1, 0] : [1, 1, 1, 0.5, 0], q = still ? 1 : 1 - Math.exp(-dt * 6);
+    Object.keys(focus).forEach((n, i) => {
+      focus[n] = mix2(focus[n], to[i], q);
+    });
+  }
+  end = clamp2((scrollY - S * per) / ZOOM);
+  {
+    const was2 = M.home, goal = smooth2((end - 0.2) / 0.56) * HOME;
+    M.home = still || Math.abs(goal - was2) < 0.02 ? goal : mix2(was2, goal, 1 - Math.exp(-dt * 9));
+    far = Math.max(far, Math.min(HOME, M.home + 9 * +(end > 0.2)));
+    if (end > 0.02) {
+      const v2 = (M.home - was2) / dt;
+      M.go = still ? 0 : clamp2(Math.abs(v2) / 12);
+      M.phase += clamp2(Math.abs(v2), 0, 22) * dt * 0.9;
+      if (Math.abs(v2) > 1)
+        M.face = Math.sign(v2);
+      else if (end > 0.95)
+        M.face = 1;
+    }
+  }
+  play(dt, !still && !M.air && M.hang <= 0 && Math.abs(d) < 0.5 && end < 0.02 && !O.sport && pn !== "p" && pn !== "q");
+  M.noteFor -= dt;
+  M.talk -= dt;
+  M.wow = Math.max(0, (M.wow || 0) - dt);
+  let say = M.noteFor > 0 ? M.note : LINES.find(([a, b]) => M.s >= a && M.s < b)?.[2] || "";
+  if (M.noteFor <= 0 && M.idle % 32 > 10 && M.idle % 32 < 15 && !say.includes("<a") && act?.n !== "nap")
+    say = nudge(M.s) || say;
+  if (end > 0.02)
+    say = FINALE.find(([a, b]) => end >= a && end < b)?.[2] || "";
+  if (say !== M.said) {
+    M.said = say;
+    const el = $(".says");
+    if (say) {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.style.width = "";
+      el.innerHTML = `<span>${say}</span><i></i>`;
+      const q = document.createRange();
+      q.selectNodeContents(el.firstChild);
+      const cs = getComputedStyle(el);
+      el.style.width = Math.ceil(q.getBoundingClientRect().width + parseFloat(cs.paddingLeft) * 2 + 1) + "px";
+      M.talk = clamp2(say.replace(/<[^>]+>/g, "").length * 0.028, 0.4, 1.6);
+      if (!still)
+        el.animate([{ opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1 }], { duration: 170, easing: "ease-out" });
+    }
+    el.style.opacity = say ? 1 : 0;
+    el.style.visibility = say ? "visible" : "hidden";
+  }
+}
+var roomy = (y, up) => y + Math.max(0, Math.min(headH + 165, H * 0.8) - y) * clamp2(up) - Math.max(0, y - (H - 165)) * clamp2(-up);
+function draw(dt) {
+  const e = smooth2(end / 0.18) * (1 - smooth2((end - 0.76) / 0.18)), over = end > 0.5, first = over ? e < 0.3 : M.s < 17 && e < 0.05, [ax, ay, az] = key(narrow ? slim : wide, over ? 1 : M.s), [mx, my, ang] = end > 0 ? homeward(M.home) : pose(M.s, M.y), [gx, gy] = over ? [1, 0] : pose(M.s, ground(M.s));
+  if (over) {
+    cam.x = gx;
+    cam.y = gy;
+  }
+  const k = still ? 1 : 1 - Math.exp(-dt * 7);
+  cam.x += (gx - cam.x) * (still ? 1 : 1 - Math.exp(-dt * 14));
+  cam.y += (gy - cam.y) * k;
+  const box = [WEST, EDGE, FLOOR - 4, TOP + 19], fit = Math.min((W - (narrow ? 104 : 150)) / (box[1] - box[0]), H * 0.74 / (box[3] - box[2])), z = u * az * Math.pow(fit / u / az, e), cx = mix2(cam.x, (box[0] + box[1]) / 2, e), cy = mix2(cam.y, (box[2] + box[3]) / 2, e), sx = mix2(ax * W, W / 2, e), sy = mix2(roomy(ay * H, over ? 1 : Math.cos(end > 0 ? 0 : ang)), H * 0.47, e);
+  const front = end < 0.74 ? reach : end < 0.8 ? mix2(reach, 116, (end - 0.74) / 0.06) : mix2(116, 12, smooth2((end - 0.8) / 0.12));
+  const X = (v) => sx + (v - cx) * z, Y = (v) => sy - (v - cy) * z, pad = z * 0.06, lw = Math.max(1.5, z * 0.17), L = cx - sx / z - 2, Rt = cx + (W - sx) / z + 2, Up = cy + sy / z + 2, Dn = cy - (H - sy) / z - 2, seen = (a, b, c, d) => b > L && a < Rt && d > Dn && c < Up;
+  x.clearRect(0, 0, W, H);
+  const block = (c, y, lift2 = 0) => x.rect(X(c) + pad, Y(y + 1) + pad - lift2 * z * 7, z - 2 * pad, z - 2 * pad), rise = (s) => still ? +(front > s) : smooth2((front - s) / 5), fill = (c, f) => {
+    x.fillStyle = c;
+    x.beginPath();
+    f();
+    x.fill();
+  };
+  if (seen(19, 50, 0, TOP + 6)) {
+    for (let c = Math.max(19, Math.floor(L)); c < Math.min(47, Rt); c++) {
+      const t = rise(c);
+      if (t <= 0)
+        continue;
+      const own = step(HILL, c), castle = c >= 29;
+      x.globalAlpha = t;
+      fill(C.mass, () => {
+        for (let y = 0; y < (castle ? 4 : own); y++)
+          block(c, y, 1 - t);
+      });
+      if (castle)
+        fill(C.stone, () => {
+          for (let y = 4; y < own; y++)
+            if (!(c >= 36 && c < 39 && y < (c === 37 ? 7 : 6)) && !((c === 32 || c === 33) && y === 8))
+              block(c, y, 1 - t);
+        });
+      if (more("A", c))
+        fill(C.mirza, () => {
+          for (let y = own; y < own + more("A", c); y++)
+            block(c, y);
+        });
+    }
+    const f = rise(46);
+    x.globalAlpha = f;
+    if (f > 0) {
+      const fx = X(45), fy = Y(TOP), w2 = still ? 0 : Math.sin(T * 3) * z * 0.2;
+      x.strokeStyle = C.text;
+      x.lineWidth = lw * 0.7;
+      x.beginPath();
+      x.moveTo(fx, fy);
+      x.lineTo(fx, fy - z * 5 * f);
+      x.stroke();
+      fill(C.text, () => {
+        x.moveTo(fx, fy - z * 5 * f);
+        x.lineTo(fx + z * 2.4, fy - z * 4.2 * f + w2);
+        x.lineTo(fx, fy - z * 3.3 * f);
+      });
+    }
+    x.globalAlpha = 1;
+  }
+  const breath = (v) => still ? 0 : Math.sin(T * v), show = (c, f) => {
+    const t = rise(c);
+    if (t <= 0)
+      return;
+    x.globalAlpha = t;
+    f(0.7 + 0.3 * t);
+    x.globalAlpha = 1;
+  };
+  if (seen(50, 92, TOP, TOP + 19)) {
+    const w2 = hello[0] > 0 ? 1 : 0, j = hello[1] > 0 ? Math.abs(Math.sin(hello[1] * 5.2)) * 17 : 0;
+    show(PERSON + 1, (g) => drawPerson(x, C, X(PERSON), Y(TOP), z * 0.17 * g, { T, still, chest: true, breath: breath(1.7), happy: w2, R: w2 ? [1.9, 2.8 + Math.sin(T * 12) * 0.3] : [0.16 + breath(1.7) * 0.015, 0.06], look: clamp2((X(gx) - X(PERSON)) / z / 12, -1, 1) * 1.3 }));
+    show(MOUSE + 1, (g) => drawMouse(x, C, X(MOUSE), Y(TOP), z * TINY * g, { T, still, chest: true, breath: breath(7), hop: j }));
+  }
+  {
+    const g = still ? +(front > 92) : smooth2((front - 91) / 9), [a, b] = CHEST;
+    if (g > 0 && seen(70, EDGE, LUNG, TOP + 6)) {
+      x.strokeStyle = C.stone;
+      x.lineWidth = Math.max(1, z * 0.08);
+      x.globalAlpha = g * 0.9 * (1 - smooth2((M.s - P.p.b - 4) / 12) * (1 - e));
+      x.beginPath();
+      x.arc(X(a), Y(b), z * 1.35, 0, 6.284);
+      x.stroke();
+      x.setLineDash([z * 0.5, z * 0.5]);
+      x.beginPath();
+      for (const [p, q] of [[RIGHT, LUNG], [EDGE, LUNG]]) {
+        const d = Math.hypot(p - a, q - b), t = 1.35 / d;
+        x.moveTo(X(mix2(a, p, t)), Y(mix2(b, q, t)));
+        x.lineTo(X(mix2(a, p, mix2(t, 1, g))), Y(mix2(b, q, mix2(t, 1, g))));
+      }
+      x.stroke();
+      x.setLineDash([]);
+      x.globalAlpha = 1;
+    }
+  }
+  if (front > P.C.a && seen(HOLE - 2, EDGE, UNDER, LUNG)) {
+    x.save();
+    x.beginPath();
+    x.rect(X(HOLE - 2), Y(LUNG), z * (EDGE - HOLE + 2), z * DEEP);
+    x.clip();
+    const come = (kk) => still ? 1 : smooth2((front - P.C.a - kk + 14) / 9);
+    x.strokeStyle = C.mass;
+    x.lineWidth = Math.max(1, z * 0.16);
+    x.beginPath();
+    for (const [q, y, r, w2] of sacs) {
+      const t2 = come(q);
+      if (t2 <= 0 || HOLE + q < L - 3 || HOLE + q > Rt + 3)
+        continue;
+      const br = r * t2 * (still ? 1 : 1 + Math.sin(T * 1.1) * 0.025);
+      for (let i = 0; i <= 7; i++) {
+        const a = i / 7 * 2 * PI2, n = (i + 1) / 7 * 2 * PI2, p = (a2, j) => [X(HOLE + q + Math.cos(a2) * br * w2[j % 7]), Y(LUNG - y + Math.sin(a2) * br * w2[j % 7])], A = p(a, i), B = p(n, i + 1), m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+        if (!i)
+          x.moveTo(...m);
+        else
+          x.quadraticCurveTo(...A, ...m);
+      }
+    }
+    x.stroke();
+    const t = come(BX - 2);
+    if (t > 0) {
+      const wallPath = () => {
+        x.beginPath();
+        AIR.forEach(([a, b], i) => {
+          const p = [X(HOLE + BX + a * BW), Y(LUNG - b * DEEP)];
+          if (!i)
+            x.moveTo(...p);
+          else {
+            const q = AIR[i + 1] || [a, b], m = [X(HOLE + BX + (a + q[0]) / 2 * BW), Y(LUNG - (b + q[1]) / 2 * DEEP)];
+            x.quadraticCurveTo(...p, ...m);
+          }
+        });
+      };
+      x.globalAlpha = t;
+      x.strokeStyle = C.stone;
+      x.lineWidth = z * 0.95;
+      x.setLineDash([z * 0.72, z * 0.14]);
+      wallPath();
+      x.stroke();
+      x.setLineDash([]);
+      x.globalAlpha = 1;
+    }
+    const shown = [0, mix2(focus.b, 1, e), mix2(focus.t, 1, e)], spot = cells.map(() => null), inview = z > 9;
+    cells.forEach(([q, y, , ph], i) => {
+      const g = come(q), px2 = HOLE + q;
+      if (g <= 0 || px2 < L || px2 > Rt)
+        return;
+      let ox = still ? 0 : Math.sin(T * 0.9 + ph) * 0.07, oy = still ? 0 : Math.cos(T * 0.8 + ph * 2) * 0.07;
+      if (shock) {
+        const dist = Math.hypot(px2 - shock.x, y), f = Math.exp(-((dist - shock.t * 26) ** 2) / 14) * 1.1 * Math.exp(-shock.t * 1.2);
+        ox += (px2 - shock.x) / (dist + 1) * f;
+        oy += y / (dist + 1) * f;
+      }
+      spot[i] = [X(px2 + ox), Y(LUNG - y - oy), z * 0.42 * g];
+    });
+    for (const kind of [1, 2]) {
+      x.globalAlpha = shown[kind];
+      fill(kind === 1 ? C.text : C.tee, () => cells.forEach((c, i) => {
+        const p = spot[i];
+        if (!p || c[2] !== kind)
+          return;
+        const r = p[2] * (1 - 0.28 * focus.net * (1 - e));
+        x.moveTo(p[0] + r, p[1]);
+        x.arc(p[0], p[1], r, 0, 6.284);
+      }));
+    }
+    if (focus.net > 0.02 && e < 0.9) {
+      x.globalAlpha = focus.net * (1 - e);
+      x.strokeStyle = C.mirza;
+      x.lineWidth = Math.max(1, z * 0.09);
+      x.beginPath();
+      for (const [i, j] of net)
+        if (spot[i] && spot[j] && smooth2((focus.net * 60 - Math.hypot(cells[i][0] - 31, cells[i][1] - 11) * 2) / 6) > 0.5) {
+          x.moveTo(spot[i][0], spot[i][1]);
+          x.lineTo(spot[j][0], spot[j][1]);
+        }
+      x.stroke();
+    }
+    if (focus.rim > 0.02) {
+      x.globalAlpha = focus.rim * (1 - e);
+      x.strokeStyle = C.text;
+      x.lineWidth = Math.max(1.5, z * 0.13);
+      x.setLineDash([z * 0.6, z * 0.45]);
+      x.beginPath();
+      rim.forEach((p, i) => {
+        const q = rim[(i + 1) % 40], m = [X(HOLE + (p[0] + q[0]) / 2), Y(LUNG - (p[1] + q[1]) / 2)];
+        if (!i) {
+          const l = rim[39];
+          x.moveTo(X(HOLE + (p[0] + l[0]) / 2), Y(LUNG - (p[1] + l[1]) / 2));
+        }
+        x.quadraticCurveTo(X(HOLE + p[0]), Y(LUNG - p[1]), ...m);
+      });
+      x.stroke();
+      x.setLineDash([]);
+    }
+    if (inview)
+      for (const [k2, y, name, a, col] of [[4.5, 11, "Air sacs", focus.air], [19, 21, "Airway", focus.air], [27.6, 8.6, "B cells", clamp2(focus.b * 3 - 1.4 - focus.t * 2), C.text], [34, 8.2, "T cells", clamp2(focus.t * 3 - 1.2 - focus.b * 2), C.tee], [33.8, 2.6, "iBALT", clamp2(focus.rim * 2 - 1)]]) {
+        const g = a * (1 - e) * come(k2);
+        if (g < 0.03)
+          continue;
+        const size2 = Math.max(15, z * 0.85);
+        x.globalAlpha = g;
+        x.font = `600 ${size2.toFixed(1)}px 'Host Grotesk', sans-serif`;
+        const w2 = x.measureText(name).width + size2 * (col ? 2.1 : 1.2), px2 = X(HOLE + k2), py2 = Y(LUNG - y);
+        x.fillStyle = C.ground;
+        x.strokeStyle = C.stone;
+        x.lineWidth = 1.5;
+        x.beginPath();
+        x.roundRect(px2 - w2 / 2, py2 - size2 * 0.95, w2, size2 * 1.9, size2 * 0.95);
+        x.fill();
+        x.stroke();
+        if (col)
+          fill(col, () => x.arc(px2 - w2 / 2 + size2 * 0.95, py2, size2 * 0.36, 0, 6.284));
+        x.fillStyle = C.text;
+        x.textBaseline = "middle";
+        x.fillText(name, px2 - w2 / 2 + size2 * (col ? 1.5 : 0.6), py2 + size2 * 0.06);
+        x.textBaseline = "alphabetic";
+      }
+    x.globalAlpha = 1;
+    x.restore();
+  }
+  for (const sp of SPOTS) {
+    const up2 = sp.n === "C", cx2 = up2 ? HOLE + sp.k : sp.n === "D" ? EDGE - sp.k : HOLE + sp.k, t = rise(at(sp.n, sp.k - 3)) * (up2 && !still ? smooth2((M.s - at("C", 53)) / 3) : 1), w2 = sp.art ? CARD[0] : 6.6, h2 = sp.art ? CARD[1] : 8.4, cy2 = up2 ? LUNG + LIFT + h2 / 2 : sp.n === "D" ? UNDER - LIFT - h2 / 2 : LOW + h2 / 2;
+    const near2 = t > 0 && seen(cx2 - w2 / 2, cx2 + w2 / 2, cy2 - h2 / 2, cy2 + h2 / 2), on = near2 && t > 0.8 && e < 0.02;
+    if (on !== sp.on) {
+      sp.on = on;
+      sp.a.style.visibility = on ? "visible" : "hidden";
+      if (!on)
+        sp.hot = 0;
+    }
+    sp.h = still ? sp.hot : mix2(sp.h, sp.hot, 0.2);
+    if (on) {
+      sp.a.style.width = w2 * z + "px";
+      sp.a.style.height = h2 * z + "px";
+      sp.a.style.transform = `translate(${X(cx2 - w2 / 2).toFixed(1)}px,${Y(cy2 + h2 / 2).toFixed(1)}px)`;
+    }
+    if (!near2 || !sp.art)
+      continue;
+    x.save();
+    x.globalAlpha = t;
+    x.strokeStyle = C.stone;
+    x.lineWidth = lw * 0.8;
+    x.beginPath();
+    const base = up2 ? LUNG : UNDER, edge = up2 ? cy2 - h2 / 2 : cy2 + h2 / 2;
+    for (const d of [-3.6, 3.6]) {
+      x.moveTo(X(cx2 + d), Y(base));
+      x.lineTo(X(cx2 + d), Y(edge));
+    }
+    x.stroke();
+    x.translate(X(cx2), Y(cy2) + (up2 ? 1 : -1) * (1 - t) * z * -4);
+    x.scale(z * (1 + sp.h * 0.045), z * (1 + sp.h * 0.045));
+    x.fillStyle = C.mass;
+    x.beginPath();
+    x.roundRect(-w2 / 2, -h2 / 2, w2, h2, 0.55);
+    x.fill();
+    if (sp.h > 0.02) {
+      x.globalAlpha = t * sp.h;
+      x.strokeStyle = C.mirza;
+      x.lineWidth = 0.2;
+      x.stroke();
+      x.globalAlpha = t;
+    }
+    x.fillStyle = C.ground;
+    x.beginPath();
+    x.roundRect(-w2 / 2 + 0.3, -h2 / 2 + 0.3, w2 - 0.6, 7, 0.35);
+    x.fill();
+    x.save();
+    x.clip();
+    x.translate(-5.5, -h2 / 2 + 0.3);
+    x.lineCap = "round";
+    ART[sp.art](x, C, still ? 2 : T, still);
+    x.restore();
+    if (z > 9) {
+      const size2 = Math.max(1, 13 / z);
+      x.fillStyle = C.text;
+      x.textBaseline = "middle";
+      x.font = `600 ${size2.toFixed(3)}px 'Host Grotesk', sans-serif`;
+      x.fillText(sp.name, -w2 / 2 + 0.6, h2 / 2 - 1.03);
+      x.textBaseline = "alphabetic";
+      x.strokeStyle = sp.h > 0.5 ? C.mirza : C.text;
+      x.lineWidth = 0.17;
+      x.lineCap = x.lineJoin = "round";
+      x.beginPath();
+      x.moveTo(w2 / 2 - 1.55, h2 / 2 - 0.65);
+      x.lineTo(w2 / 2 - 0.75, h2 / 2 - 1.45);
+      x.moveTo(w2 / 2 - 1.45, h2 / 2 - 1.45);
+      x.lineTo(w2 / 2 - 0.75, h2 / 2 - 1.45);
+      x.lineTo(w2 / 2 - 0.75, h2 / 2 - 0.75);
+      x.stroke();
+    }
+    x.restore();
+  }
+  if (front > P.F.a && seen(HOLE, HOLE + 99, LOW, LOW + 14)) {
+    for (const [c, h2] of [[4.5, 4.4], [10.5, 6.2], [16.5, 5]]) {
+      const t = rise(at("F", c));
+      if (t <= 0)
+        continue;
+      const px2 = X(HOLE + c), g = z * t, sway = still ? 0 : Math.sin(T * 0.9 + c) * 0.12;
+      x.strokeStyle = C.stone;
+      x.lineCap = "round";
+      x.lineWidth = g * 0.42;
+      x.beginPath();
+      x.moveTo(px2, Y(LOW) - g * 0.2);
+      x.lineTo(px2, Y(LOW) - g * (h2 - 1.6));
+      x.moveTo(px2, Y(LOW) - g * (h2 - 3));
+      x.lineTo(px2 + g * 0.9, Y(LOW) - g * (h2 - 2.1));
+      x.stroke();
+      fill(C.cast.sleeve, () => {
+        for (const [a, b, q] of [[0, 0.3, 1.5], [-1.1, -0.7, 1.05], [1.15, -0.6, 1.1]]) {
+          x.moveTo(px2 + g * (a + sway + q), Y(LOW) - g * (h2 - 0.6 + b));
+          x.arc(px2 + g * (a + sway), Y(LOW) - g * (h2 - 0.6 + b), g * q, 0, 6.284);
+        }
+      });
+      fill(C.cast.shirt, () => x.arc(px2 + g * (-0.35 + sway), Y(LOW) - g * (h2 + 0.1), g * 0.85, 0, 6.284));
+    }
+    x.globalAlpha = 1;
+    const f = (k2) => rise(at("F", k2)), G = (k2) => X(HOLE + k2), V = (y) => Y(LOW + y);
+    if (f(21) > 0) {
+      x.globalAlpha = f(23);
+      x.fillStyle = C.stone;
+      x.fillRect(G(20.4), V(9.4), z * 0.3, z * 9.4);
+      x.fillRect(G(27.3), V(9.4), z * 0.3, z * 9.4);
+      x.fillStyle = "#f6f2ea";
+      x.fillRect(G(20.4), V(9.6), z * 7.2, z * 1.8);
+      x.fillStyle = "#10171c";
+      for (let i = 0; i < 12; i++)
+        for (let j = 0; j < 3; j++)
+          if ((i + j) % 2)
+            x.fillRect(G(20.4 + i * 0.6), V(9.6 - j * 0.6), z * 0.6, z * 0.6);
+      x.globalAlpha = 1;
+    }
+    const kk = M.s - P.F.a, go3 = smooth2((kk - 32) / 7), walk = still || go3 <= 0 || go3 >= 1 ? 0 : clamp2(M.go * 1.4), cheer = M.party, on = O.sport === "ball", ph = still ? 0.5 : M.ball % 2, k12 = ph < 1 ? ph : 2 - ph, from = kk + 2.2, sz = z * 0.082;
+    if (f(48) > 0) {
+      x.globalAlpha = f(50);
+      fill(C.text, () => {
+        x.rect(G(50.9), V(2.9), z * 0.24, z * 2.9);
+        x.rect(G(50.6), V(3.1), z * 0.84, z * 0.24);
+      });
+      x.globalAlpha = 1;
+    }
+    if (f(32) > 0) {
+      const pk = mix2(34, 57.5, go3), hit = on && !still ? Math.exp(-Math.abs(ph - 1) * 7) : 0, wave = still ? 0 : Math.sin(T * 9) * 0.18, ready = smooth2((go3 - 0.85) / 0.15);
+      x.globalAlpha = f(33);
+      drawPerson(x, C, G(pk), V(0), sz, { T, still, face: go3 > 0 && go3 < 1 && M.face > 0 ? 1 : -1, ph: pk * 1.15, walk, look: 1.4, happy: cheer > 0.4 || M.smash > 0, hop: still ? 0 : cheer * Math.abs(Math.sin(T * 6 + 1)) * 9, L: [mix2(0.2, 2.5 + wave, cheer), mix2(0.1, 2.85 + wave, cheer)], R: ready ? [mix2(0.2, 0.95 - hit * 0.5, ready), mix2(0.1, 1.7 + hit * 0.5, ready)] : [mix2(0.2, 2.5 - wave, cheer), mix2(0.1, 2.85 - wave, cheer)], paddle: ready > 0.3 ? 0.5 + hit * 0.9 : 0 });
+      const mk = mix2(38.4, 62, go3), left2 = !(go3 > 0 && go3 < 1 && M.face > 0), jolly = cheer > 0.3 ? Math.abs(Math.sin(T * 7)) * 22 * cheer : M.smash > 0 ? Math.abs(Math.sin(T * 8)) * 16 : walk * Math.abs(Math.sin(mk * 1.4)) * 8;
+      drawMouse(x, C, G(mk + (left2 ? 1.5 : -1.5)), V(0), z * 0.03, { T, still, face: left2 ? -1 : 1, breath: breath(7), hop: still ? 0 : jolly, look: on ? (k12 - 0.5) * -1.4 : 0 });
+      x.globalAlpha = 1;
+    }
+    if (f(50) > 0) {
+      x.globalAlpha = f(52);
+      fill(M.smash > 0 && on ? C.mirza : C.text, () => x.arc(on ? G(mix2(from, 54.2, k12)) : G(53), on ? V(mix2(2.2, 5.4, k12) + 4 * k12 * (1 - k12) * (M.smash > 0 ? 1 : 2.6)) : V(0.45), z * 0.4, 0, 6.284));
+      x.globalAlpha = 1;
+    }
+    if (cheer > 0.02)
+      for (let i = 0; i < 70; i++) {
+        const [h1, h2, h3] = [12.9898, 78.233, 39.425].map((q) => {
+          const v = Math.sin((i + 1) * q) * 43758.5453;
+          return v - Math.floor(v);
+        }), t = (h2 + (still ? 0 : T * (0.16 + h3 * 0.12))) % 1, px2 = G(17 + h1 * 27 + Math.sin(T * 2 + i) * 0.5), py2 = V(17 * (1 - t));
+        x.save();
+        x.globalAlpha = cheer * smooth2((1 - t) / 0.15) * smooth2(t / 0.1);
+        x.translate(px2, py2);
+        x.rotate(T * (1 + h3 * 3) + i);
+        x.fillStyle = [C.text, C.tee, C.mirza, C.stone][i % 4];
+        x.fillRect(-z * 0.22, -z * 0.13 * Math.cos(T * 4 + i), z * 0.44, z * 0.26 * Math.cos(T * 4 + i));
+        x.restore();
+      }
+    const G2 = (k2) => G(k2 + 18), G3 = (k2) => G(k2 + 16);
+    if (f(71) > 0) {
+      const lit = still ? 1 : clamp2(1 - (Math.abs(M.s - at("F", 77)) - 6) / 2), a = f(76);
+      x.globalAlpha = a;
+      x.strokeStyle = C.stone;
+      x.lineWidth = lw * 0.9;
+      x.beginPath();
+      x.moveTo(G2(53), V(4.2));
+      x.lineTo(G2(53), V(7.4));
+      x.lineTo(G2(59), V(10.8));
+      x.lineTo(G2(65), V(7.4));
+      x.lineTo(G2(65), V(4.2));
+      x.moveTo(G2(53), V(7.4));
+      x.lineTo(G2(65), V(7.4));
+      x.moveTo(G2(59), V(7.4));
+      x.lineTo(G2(59), V(6.4));
+      x.stroke();
+      x.globalAlpha = a * 0.16 * lit;
+      fill(C.text, () => {
+        x.moveTo(G2(58.4), V(6));
+        x.lineTo(G2(55.4), V(0));
+        x.lineTo(G2(62.6), V(0));
+        x.lineTo(G2(59.6), V(6));
+      });
+      x.globalAlpha = a;
+      fill(lit > 0.5 ? C.text : C.stone, () => {
+        x.moveTo(G2(58.6), V(6.6));
+        x.lineTo(G2(59.4), V(6.6));
+        x.lineTo(G2(60), V(5.8));
+        x.lineTo(G2(58), V(5.8));
+      });
+      fill(C.stone, () => {
+        x.rect(G2(61.2), V(1.8), z * 3, z * 0.3);
+        x.rect(G2(61.4), V(1.5), z * 0.25, z * 1.5);
+        x.rect(G2(63.7), V(1.5), z * 0.25, z * 1.5);
+        x.rect(G2(54.2), V(5.9), z * 1.8, z * 0.14);
+        x.rect(G2(54.2), V(4.3), z * 1.8, z * 0.14);
+        x.rect(G2(54.2), V(5.9), z * 0.14, z * 1.7);
+        x.rect(G2(55.9), V(5.9), z * 0.14, z * 1.7);
+      });
+      fill(C.text, () => {
+        for (const [p, q] of [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [2, 2]])
+          x.rect(G2(61.9 + p * 0.5), V(2.3 + q * 0.5), z * 0.44, z * 0.44);
+      });
+      x.globalAlpha = 1;
+    }
+    if (f(87) > 0) {
+      x.globalAlpha = f(88);
+      fill(C.text, () => {
+        x.moveTo(G3(72), V(0));
+        x.lineTo(G3(72), V(8));
+        x.lineTo(G3(76.8), V(8));
+        x.lineTo(G3(78), V(6.8));
+        x.lineTo(G3(78), V(0));
+      });
+      fill(C.stone, () => {
+        x.moveTo(G3(76.8), V(8));
+        x.lineTo(G3(76.8), V(6.8));
+        x.lineTo(G3(78), V(6.8));
+        [3.4, 4.4, 3.8, 4.4, 2.6].forEach((w2, i) => {
+          const t = still ? 1 : clamp2(T * 0.5 % 7 - i);
+          if (t > 0)
+            x.rect(G3(72.8), V(6.3 - i * 1.1), z * w2 * t, z * 0.22);
+        });
+      });
+      x.globalAlpha = 1;
+    }
+  }
+  for (const n of ["D"])
+    for (const [id] of left)
+      if (id[0] === n) {
+        const c = +id.slice(1), own = 0;
+        fill(C.mirza, () => {
+          for (let y = own; y < own + more(n, c); y++) {
+            const [a, b] = P[n].at(c + 0.5, y + 0.5);
+            x.rect(X(a - 0.5) + pad, Y(b + 0.5) + pad, z - 2 * pad, z - 2 * pad);
+          }
+        });
+      }
+  x.strokeStyle = C.text;
+  x.lineWidth = lw;
+  x.lineJoin = "miter";
+  x.lineCap = "butt";
+  x.beginPath();
+  let pen = false, last = 0;
+  if (L < RIGHT && Up > -2) {
+    const stop = Math.min(front, RIGHT);
+    for (let c = Math.max(WEST, Math.floor(L)); c < Math.min(stop, Rt); c++) {
+      const g = gaps.find((q) => c >= q.a && c < q.b), h2 = land(c), w2 = Math.min(1, stop - c);
+      if (g) {
+        pen = false;
+        continue;
+      }
+      if (!pen)
+        x.moveTo(X(c), Y(h2));
+      else if (h2 !== last)
+        x.lineTo(X(c), Y(h2));
+      x.lineTo(X(c + w2), Y(h2));
+      pen = true;
+      last = h2;
+    }
+  }
+  const trail = (p, x0) => {
+    const len = Math.min(front - p.a, p.len);
+    if (len <= 0)
+      return;
+    let h0 = p.h(0);
+    x.moveTo(X(x0), Y(p.at(0, 0)[1]));
+    {
+      const q = p.at(0, h0);
+      x.lineTo(X(q[0]), Y(q[1]));
+    }
+    for (let c = 0; c < len; c++) {
+      const h2 = p.h(c), w2 = Math.min(1, len - c);
+      let q;
+      if (h2 !== h0) {
+        q = p.at(c, h2);
+        x.lineTo(X(q[0]), Y(q[1]));
+      }
+      q = p.at(c + w2, h2);
+      x.lineTo(X(q[0]), Y(q[1]));
+      h0 = h2;
+    }
+    if (len >= p.len) {
+      const q = p.at(p.len, 0);
+      x.lineTo(X(q[0]), Y(q[1]));
+    }
+  };
+  const post = (p, from, to, tail) => {
+    if (front > p.a) {
+      x.moveTo(X(HOLE), Y(from));
+      x.lineTo(X(HOLE - 2), Y(from));
+      x.lineTo(X(HOLE - 2), Y(mix2(from, to, clamp2((front - p.a) / p.len))));
+    }
+  };
+  if (front > P.p.a) {
+    x.moveTo(X(RIGHT), Y(TOP));
+    x.lineTo(X(RIGHT), Y(mix2(TOP, LUNG, clamp2((front - P.p.a) / P.p.len))));
+  }
+  trail(P.C, HOLE - 2);
+  trail(P.W, EDGE);
+  trail(P.D, EDGE);
+  post(P.q, UNDER, LOW);
+  trail(P.F, HOLE - 2);
+  if (far > 0) {
+    let d = far;
+    x.moveTo(X(WAY[0][0]), Y(LOW));
+    LEGS.forEach((n, i) => {
+      if (d <= 0 || i === 3)
+        return;
+      const t = Math.min(1, d / n);
+      x.lineTo(X(mix2(WAY[i][0], WAY[i + 1][0], t)), Y(mix2(WAY[i][1], WAY[i + 1][1], t)));
+      d -= n;
+    });
+  }
+  x.stroke();
+  {
+    x.strokeStyle = C.mirza;
+    x.lineWidth = lw * 1.9;
+    x.beginPath();
+    for (const id of paint) {
+      const p = P[id[0]], c = +id.slice(1), a = p.at(c, p.h(c)), b = p.at(c + 1, p.h(c));
+      x.moveTo(X(a[0]), Y(a[1]));
+      x.lineTo(X(b[0]), Y(b[1]));
+    }
+    for (const g of gaps)
+      if (g.mended) {
+        x.moveTo(X(g.a), Y(land(g.a)));
+        x.lineTo(X(g.b), Y(land(g.a)));
+      }
+    x.stroke();
+  }
+  const px = X(mx), py = Y(my), k1 = Math.max(z * 3.3, narrow ? 34 : 46) / 50;
+  if (!M.air && P2.x > -900) {
+    M.ex = mix2(M.ex, clamp2((P2.x - px) / 90, -1, 1) * 3.2, 0.15);
+    M.ey = mix2(M.ey, clamp2((P2.y - py + 30) / 200, -1, 1) * 1.6 * Math.cos(ang), 0.15);
+  }
+  if (M.go > 0.1) {
+    M.ex = mix2(M.ex, 3 * M.face, 0.2);
+    M.ey = mix2(M.ey, 0, 0.2);
+  }
+  {
+    const free = Math.cos(ang) > 0.7 && M.said && e < 0.05 ? clamp2((py - 50 * k1 - $(".says").offsetHeight - clear - 12 - (headH + 8)) / (k1 * 15), 0.3, 9) : 9;
+    O.dy = Math.min(O.dy || 0, free);
+    if (O.box && free < 2.4)
+      O.box = [O.box[0], Math.min(O.box[1], 3.5 + free), O.box[2]];
+  }
+  if (O.sport === "run" && !still)
+    for (let i = 0; i < 3; i++) {
+      const t = (T * 1.6 + i / 3) % 1;
+      x.globalAlpha = (1 - t) * 0.5;
+      fill(C.stone, () => x.arc(px - M.face * (14 + t * 34) * k1, py - (2 + t * 8) * k1, (1.5 + t * 3) * k1, 0, 6.284));
+    }
+  x.globalAlpha = 1;
+  M.near = mix2(M.near || 0, +(Math.hypot(P2.x - px, P2.y - py + Math.cos(ang) * 25 * k1) < 30 * k1), 0.15);
+  if (M.near > 0.05) {
+    x.globalAlpha = M.near;
+    x.fillStyle = C.text;
+    x.font = "600 15px 'Host Grotesk', sans-serif";
+    x.textAlign = "center";
+    x.fillText("Mirza", px + Math.sin(ang) * -34, py + Math.cos(ang) * 14 + 8);
+    x.textAlign = "left";
+    x.globalAlpha = 1;
+  }
+  drawRobot(px, py - (O.sport === "cheer" && !still && M.go < 0.5 ? Math.abs(Math.sin(T * 7)) * 20 * k1 : 0), k1, ang);
+  const tall = 50 * k1, hx = px + Math.sin(ang) * tall * 0.5, hy = py - Math.cos(ang) * tall * 0.5;
+  $("#jumper").style.transform = `translate(${hx - 25}px,${hy - 30}px)`;
+  const el = $(".says"), w = el.offsetWidth, h = el.offsetHeight, up = Math.cos(ang), lift = Math.max(0, O.dy || 0) * k1 * 15 + (O.box ? k1 * 38 : 0);
+  let qx, qy, tx, ty;
+  if (!first && e > 0.5) {
+    qx = px - w / 2;
+    qy = Y(FLOOR) + tall + 14;
+    tx = null;
+    ty = -5;
+  } else if (first || Math.abs(up) < 0.7) {
+    const side = px + tall * 0.5 + w + 24 < W || Math.abs(up) < 0.7 && px < W * 0.6;
+    qx = side ? Math.abs(up) < 0.7 ? px + tall + 16 : px + tall * 0.5 + 14 : px - w / 2;
+    qy = side ? hy - h / 2 - 4 : py + 18 + (M.hang > 0 ? tall * 0.5 : 0);
+    tx = side ? -5 : w / 2 - 6;
+    ty = side ? h / 2 - 6 : -5;
+  } else {
+    const p = part(M.s);
+    let peak = 0;
+    if (e < 0.05) {
+      for (let j = -w / 2 / z; j <= w / 2 / z; j++)
+        if (M.s + j > p.a && M.s + j < Math.min(p.b, front) && true)
+          peak = Math.max(peak, ground(M.s + j) - ground(M.s));
+    }
+    if (e < 0.05) {
+      const k2 = M.s - P.F.a;
+      peak = Math.max(peak, k2 > 69 && k2 < 85 ? 11.4 : k2 >= 85 ? 8.8 : k2 > 17 && k2 < 34 ? 10.4 : k2 > 1 && k2 < 69 ? 6.4 : 0);
+    }
+    clear += (Math.max(0, peak * z - tall) - clear) * (1 - Math.exp(-dt * 10));
+    const shelf = e < 0.05 && (p.n === "D" ? 2 : M.s > 50 && M.s < 87 || p.n === "C" && M.s > at("C", 53) ? 1 : 0), beside = shelf > 0, below = shelf ? shelf === 1 : up < 0 || e > 0.5, off = beside ? 14 : 12 + lift + clear;
+    qx = px - w / 2;
+    qy = shelf === 2 ? Y(UNDER) - h - 14 : below ? (beside ? Y(gy) : py) + (up < 0 ? tall : 0) + off : py - tall - h - off;
+    tx = null;
+    ty = below ? -5 : h - 7;
+  }
+  const qx2 = clamp2(qx, 12, Math.max(12, W - w - 12)), qy2 = clamp2(qy, headH + 8, H - h - 12);
+  el.style.transform = `translate(${qx2.toFixed(1)}px,${qy2.toFixed(1)}px)`;
+  const tip = el.querySelector("i");
+  if (tip) {
+    tip.style.left = (tx ?? clamp2(px - qx2 - 6, 12, w - 26)).toFixed(1) + "px";
+    tip.style.top = ty.toFixed(1) + "px";
+  }
+  $(".opening").classList.toggle("off", M.s > 8 && end < 0.93 || end > 0 && end < 0.93);
+  $(".opening").style.display = M.s > 24 && end < 0.8 ? "none" : "";
+  $(".source").classList.toggle("on", M.s > at("C", 11) && M.s < at("C", 54) && end === 0);
+}
+var P2 = { x: -999, y: -999 };
+addEventListener("pointermove", (e) => {
+  if (e.pointerType === "mouse") {
+    P2.x = e.clientX;
+    P2.y = e.clientY;
+  }
+}, { passive: true });
+addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse" && e.button === 0 && !e.target.closest("a,button,.words,.site-menu"))
+    jump();
+});
+addEventListener("click", (e) => {
+  if (e.pointerType !== "mouse" && !e.target.closest("a,button,.words,.site-menu"))
+    jump();
+});
+$("#jumper").addEventListener("click", jump);
+addEventListener("keydown", (e) => {
+  if (e.key === " " && !e.target.closest?.("a,button,input") && marks) {
+    e.preventDefault();
+    if (!e.repeat)
+      jump();
+  }
+});
+var PLACES = { "#top": 1, "#about": at("A", 45), "#practice": at("C", 28), "#compute": at("C", 49), "#publications": at("C", 65), "#build": at("W", 8), "#projects": at("D", 14), "#patoq": at("D", 14), "#cellrank": at("D", 35), "#mouse-lung": at("D", 56), "#explore": at("F", 12) };
+var visit = (hash) => {
+  if (hash === "#connect") {
+    leap(S - 1);
+    scrollTo({ top: road, behavior: "instant" });
+  } else if (PLACES[hash])
+    leap(PLACES[hash]);
+};
+document.querySelectorAll(".site-header a").forEach((a) => {
+  const to = new URL(a.href);
+  if (to.origin !== location.origin || to.pathname.replace(/index\.html$/, "") !== location.pathname.replace(/index\.html$/, ""))
+    return;
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    history.replaceState(null, "", to.hash || location.pathname);
+    visit(to.hash || "#top");
+  });
+});
+addEventListener("hashchange", () => visit(location.hash));
+addEventListener("themechange", colors);
+addEventListener("resize", size);
+var frame = (dt) => {
+  update(dt);
+  draw(dt);
+};
+var then = 0;
+var loop = (ms) => {
+  frame(clamp2((ms - then) / 1e3, 1e-3, 0.034));
+  then = ms;
+  requestAnimationFrame(loop);
+};
+addEventListener("pagehide", () => {
+  try {
+    sessionStorage.setItem("line", scrollY / road);
+  } catch {
+  }
+});
+var back = () => {
+  try {
+    return performance.getEntriesByType("navigation")[0]?.type === "back_forward" ? +sessionStorage.getItem("line") || 0 : 0;
+  } catch {
+    return 0;
+  }
+};
+history.scrollRestoration = "manual";
+colors();
+size();
+var place = back();
+if (place) {
+  leap(Math.min(S - 1, place * road / per));
+  scrollTo({ top: place * road, behavior: "instant" });
+} else
+  visit(location.hash);
+requestAnimationFrame(loop);
+window.line = { M, P, S, ZOOM, frame, jump, leap, get per() {
+  return per;
+}, get marks() {
+  return marks;
+} };
+</script>
+</body></html>

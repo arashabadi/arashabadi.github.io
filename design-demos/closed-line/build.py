@@ -1,0 +1,18 @@
+# Pack page.html, the styles, the scripts and the icon into one file: 20-closed-line.html. Needs esbuild (Quarto ships one).
+import base64, os, pathlib, platform, shutil, subprocess
+d = pathlib.Path(__file__).parent
+read = lambda f: (d / f).read_text()
+uri = lambda f: 'data:image/svg+xml;base64,' + base64.b64encode((d / f).read_bytes()).decode()
+arch = 'aarch64' if platform.machine() == 'arm64' else 'x86_64'
+tool = os.environ.get('ESBUILD') or shutil.which('esbuild') or f'/Applications/quarto/bin/tools/{arch}/esbuild'
+js = subprocess.run([tool, str(d / 'line.js'), '--bundle', '--format=esm', '--charset=utf8'], capture_output=True, text=True, check=True).stdout
+page = read('page.html')
+for old, new in [
+    ('<link rel="stylesheet" href="site.css">', '<style>\n' + read('site.css') + '</style>'),
+    ('<link rel="stylesheet" href="home.css">', '<style>\n' + read('home.css') + '</style>'),
+    ('<script type="module" src="line.js"></script>', '<script type="module">\n' + js + '</script>'),
+    ('href="favicon.svg"', 'href="' + uri('favicon.svg') + '"'),
+]:
+    assert page.count(old) == 1, old
+    page = page.replace(old, new)
+(d / '20-closed-line.html').write_text(page)

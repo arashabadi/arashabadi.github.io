@@ -68,6 +68,8 @@ Design 18 is in `mirza/`, about 70 KB with no libraries, dark by default. The te
 
 Design 19 is in `one-line/`, about 65 KB with no libraries. The path, the spoken lines and the robot are in `line.js`, the plain text is in `page.html`. After a change run `python3 design-demos/one-line/build.py`; it needs esbuild, which Quarto includes.
 
+Design 20 is in `closed-line/`, about 80 KB with no libraries. The path, the spoken lines and the robot are in `line.js`; the person, the mouse and the pictures on the cards are in `figures.js`. After a change run `python3 design-demos/closed-line/build.py`; it needs esbuild, which Quarto includes.
+
 ## License
 
 The code is under the [MIT License](../LICENSE). Please replace my name, photo, text and links with your own. three.js has its own [MIT license](../assets/vendor/three.LICENSE.txt).
