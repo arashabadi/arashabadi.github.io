@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>18. Mirza. Arash Bagherabadi</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMSIgeT0iMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjI2IiByeD0iNyIgZmlsbD0iI2Q5NDgxYyIvPjxyZWN0IHg9IjUiIHk9IjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMyIgcng9IjYuNSIgZmlsbD0iIzEwMTcxYyIvPjxnIGZpbGw9IiNmNGVmZTYiPjxyZWN0IHg9IjEwIiB5PSIxMi41IiB3aWR0aD0iMy40IiBoZWlnaHQ9IjYiIHJ4PSIxLjciLz48cmVjdCB4PSIxOC42IiB5PSIxMi41IiB3aWR0aD0iMy40IiBoZWlnaHQ9IjYiIHJ4PSIxLjciLz48L2c+PC9zdmc+Cg==">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
+<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||"dark"</script>
+<style>
+/* One design for every page: a field of cells, one typeface, one line with Mirza on it. Dark unless the visitor picks light. */
+:root {
+  --ground: #0d1215;
+  --ground-soft: #151c20;
+  --surface: #1b2429;
+  --text: #e8edef;
+  --soft: #c2ccd1;
+  --muted: #93a1a8;
+  --line: rgba(232, 237, 239, 0.18);
+  --accent: #8ea2ff;
+  --cell: #4c6bff;
+  --mirza: #ee5a2b;
+  --code-key: #ff9d85;
+  --code-text: #a9b8ff;
+  --ground-h: 6.6rem;
+  --edge: 5vw;
+  --sans: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --ground: #dde2e4;
+  --ground-soft: #d2d9dc;
+  --surface: #e8ecee;
+  --text: #10171c;
+  --soft: #2f3b43;
+  --muted: #4a5760;
+  --line: rgba(16, 23, 28, 0.2);
+  --accent: #1a3cff;
+  --cell: #1a3cff;
+  --mirza: #d9481c;
+  --code-key: #a8330f;
+  --code-text: #1430c4;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ground); scroll-behavior: smooth; }
+body { background: var(--ground); color: var(--text); font-family: var(--sans); font-size: 1rem; line-height: 1.6; margin: 0; overflow-x: hidden; }
+body.menu-open { overflow: hidden; }
+a, a:hover { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button, input, textarea, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--mirza); color: #10171c; }
+.sr { clip-path: inset(50%); height: 1px; margin: 0; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+.header-section-number { display: none !important; }
+
+/* Header and menu */
+.site-header { align-items: center; display: flex; justify-content: space-between; left: 0; padding: 1rem var(--edge); pointer-events: none; position: fixed; right: 0; top: 0; z-index: 100; }
+.site-header.is-scrolled { background: var(--ground); }
+.site-header > * { pointer-events: auto; }
+.site-nav { display: none; gap: 1.75rem; }
+.site-nav a { font-weight: 500; padding: 0.4rem 0; }
+.site-nav a[aria-current] { box-shadow: 0 2px var(--mirza); }
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--accent); }
+.site-header-actions { display: flex; gap: 0.6rem; margin-left: auto; }
+.icon-button { align-items: center; appearance: none; background: transparent; border: 0; border-radius: 50%; color: var(--text); cursor: pointer; display: inline-flex; font-size: 1.25rem; height: 2.75rem; justify-content: center; line-height: 1; padding: 0; width: 2.75rem; }
+.icon-button:hover { color: var(--accent); }
+[data-theme='light'] .bi-sun, :root:not([data-theme='light']) .bi-moon { display: none; }
+.site-menu-backdrop { background: rgba(5, 8, 10, 0.6); inset: 0; opacity: 0; position: fixed; transition: opacity 220ms ease, visibility 220ms ease; visibility: hidden; z-index: 101; }
+.menu-open .site-menu-backdrop { opacity: 1; visibility: visible; }
+.site-menu { background: var(--ground); bottom: 0; display: flex; flex-direction: column; height: 100dvh; justify-content: space-between; max-width: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1.25rem 2.5rem; position: fixed; right: 0; top: 0; transform: translateX(100%); transition: transform 260ms ease, visibility 260ms; visibility: hidden; width: 26rem; z-index: 102; }
+.site-menu.is-open { transform: none; visibility: visible; }
+.site-menu .icon-button { align-self: flex-end; }
+.site-menu-links { display: flex; flex-direction: column; }
+.site-menu-links a { font-size: 2.1rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; padding: 0.7rem 0; }
+.site-menu-links a:hover, .site-menu-links a:focus-visible, .site-menu-social a:hover, .site-menu-social a:focus-visible { color: var(--accent); }
+.site-menu-social { display: flex; font-size: 1.4rem; gap: 1.5rem; }
+.site-menu-social a { padding: 0.5rem 0; }
+@media (min-width: 1000px) {
+  .site-nav { display: flex; }
+  .site-menu-button { display: none; }
+}
+
+/* The ground line and Mirza */
+.ground { background: var(--ground); bottom: 0; height: var(--ground-h); left: 0; pointer-events: none; position: fixed; right: 0; z-index: 50; }
+.ground-line { background: var(--text); height: 2px; left: 0; position: absolute; right: 0; top: 4.2rem; }
+.ground nav a { color: var(--muted); font-size: 0.9rem; font-weight: 500; height: 2.4rem; pointer-events: auto; position: absolute; top: 4.2rem; transform: translateX(-50%); white-space: nowrap; }
+.ground nav a::before { background: var(--text); content: ''; height: 9px; left: 50%; position: absolute; top: 0; width: 2px; }
+.ground nav a.caught::before, .ground nav a.minor.caught::before { background: var(--cell); border-radius: 50%; height: 9px; margin-left: -3.5px; top: -3.5px; width: 9px; }
+.ground nav a span { display: block; padding: 0.85rem 0.3rem 0; }
+.ground nav a.minor { width: 2rem; }
+.ground nav a.minor::before { height: 5px; }
+.ground nav a.minor span { background: var(--ground); left: 50%; opacity: 0; pointer-events: none; position: absolute; transform: translateX(-50%); }
+.ground nav a.minor:hover span, .ground nav a.minor:focus-visible span { opacity: 1; z-index: 2; }
+.ground nav a:hover, .ground nav a[aria-current] { color: var(--text); }
+.ground nav a:not(.caught):hover::before { background: var(--accent); height: 14px; }
+.mirza { cursor: grab; height: 58px; left: -25.5px; pointer-events: auto; position: absolute; top: calc(4.2rem - 57px); touch-action: none; width: 51px; z-index: 2; }
+.mirza::before { content: ''; inset: -8px -10px; position: absolute; }
+.mirza:active { cursor: grabbing; }
+.mirza svg { display: block; height: 100%; overflow: visible; position: relative; width: 100%; }
+.mirza:focus-visible { border-radius: 8px; outline-offset: 5px; }
+.mirza-says { font-size: 1rem; font-weight: 500; left: 0; line-height: 1.25; margin: 0; max-width: 62vw; position: absolute; top: 2.5rem; width: max-content; }
+.site-footer { align-items: center; color: var(--muted); display: flex; flex-wrap: wrap; font-size: 0.95rem; gap: 0.6rem 2.5rem; grid-column: screen-start / screen-end; justify-content: space-between; padding: 3rem var(--edge) calc(var(--ground-h) + 2rem); position: relative; width: 100%; z-index: 1; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--accent); }
+.site-footer p { margin: 0; }
+
+/* Links and buttons */
+.go, .publication-open, .project-card-copy a, .blog-actions a { border-bottom: 2px solid var(--accent); display: inline-block; font-weight: 600; margin: 0.6rem 1.6rem 0 0; padding-bottom: 0.2rem; }
+.go:hover, .publication-open:hover, .project-card-copy a:hover, .blog-actions a:hover { color: var(--accent); }
+.publication-open i, .blog-actions i { display: none; }
+.dark-action, .outline-action { align-items: center; border: 1.5px solid var(--text); border-radius: 7px; color: var(--text); display: inline-flex; font-weight: 600; gap: 0.7rem; justify-content: center; min-height: 3.1rem; padding: 0.6rem 1.2rem; }
+.dark-action { background: var(--text); color: var(--ground); }
+.dark-action:hover, .dark-action:focus-visible { background: var(--mirza); border-color: var(--mirza); color: #10171c; }
+.outline-action:hover, .outline-action:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+.page-title, #title-block-header .title { color: var(--text); font-size: min(9.4vw, 9.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.94; margin: 0 0 0 -0.05em; text-wrap: balance; }
+.other-name { color: var(--muted); display: inline-block; font-size: max(0.165em, 1rem); font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+/* Pages under a living band */
+.band { height: clamp(8rem, 27vh, 15rem); left: 0; position: absolute; top: 4.75rem; width: 100%; z-index: 0; }
+body:not(.home-page):not(.protocol-page) #quarto-content { display: block; padding: 0; }
+body:not(.home-page):not(.protocol-page) main.content { margin: 0; max-width: none; padding: calc(4.75rem + clamp(8rem, 27vh, 15rem) + 2.2rem) var(--edge) 2rem !important; position: relative; width: 100%; }
+body:not(.protocol-page) > .site-breadcrumbs, body:not(.protocol-page) .site-breadcrumbs, .connect-page #title-block-header, .home-page #title-block-header { display: none; }
+#title-block-header { margin: 0 0 clamp(2.5rem, 7vw, 6rem); }
+.page-title, #title-block-header .title { color: var(--text); font-size: min(9.4vw, 9.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 0.94; margin: 0 0 0 -0.05em; text-wrap: balance; }
+.other-name { color: var(--muted); display: inline-block; font-size: max(0.165em, 1rem); font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+#title-block-header .description { color: var(--soft); font-size: 1.35rem; margin-top: 2rem; }
+.quarto-title-meta:empty { display: none; }
+main .content { margin: 0; max-width: none; padding: 0; }
+
+.publication-feature, .project-card { display: grid; gap: 1.5rem 4vw; grid-template-columns: minmax(0, 24vw) minmax(0, 1fr); margin: 0 0 clamp(3rem, 6vw, 5.5rem); }
+.publication-figure, .project-card-media { margin: 0; }
+.publication-figure img, .project-card-media img { background: #fff; height: auto; width: 100%; }
+.project-card-media p, .project-card-media figure { margin: 0; }
+.project-card-media figcaption { display: none; }
+.project-card-copy { grid-column: 2; }
+.publication-meta { color: var(--muted); margin: 0 0 0.6rem; }
+.publication-feature h2, .project-card h3 { border: 0; color: var(--text); font-size: clamp(1.5rem, 2.5vw, 2.4rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.12; margin: 0 0 1rem; max-width: 24em; padding: 0; text-wrap: balance; }
+.project-card p { color: var(--soft); margin: 0 0 0.5rem; max-width: 40rem; }
+.project-card-copy p:has(> a:only-child) { display: inline-block; }
+h2.section-heading { border: 0; color: var(--muted); font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 1.2rem; padding: 0; }
+
+.worlds-visual { margin: 0 0 3rem; }
+.worlds-visual img { aspect-ratio: 2.4; object-fit: cover; width: 100%; }
+.blog-page .page-title, .blog-page #title-block-header .title { font-size: min(7.4vw, 7.6rem); }
+.blog-intro > p { font-size: clamp(1.5rem, 2.5vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 1rem; max-width: 24em; }
+.quarto-post { border: 0; display: block; margin: 0; padding: 1.5rem 0; }
+.quarto-post .listing-title { color: var(--text); font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; margin: 0; }
+.quarto-post .listing-date, .quarto-post .listing-description { color: var(--muted); }
+.blog-post main.content > p { max-width: 42rem; }
+
+.digital-card { display: grid; gap: 2.5rem 6vw; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.digital-card .page-title { grid-column: 1 / -1; }
+.digital-card-role { font-size: 1.35rem; line-height: 1.4; margin: 0 0 1.8rem; max-width: 24em; }
+.digital-card-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.digital-link-list a { align-items: baseline; display: grid; gap: 0 1.5rem; grid-template-columns: 9rem minmax(0, 1fr); padding: 0.55rem 0; }
+.digital-link-list span { color: var(--muted); }
+.digital-link-list strong { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+.digital-link-list a:hover, .digital-link-list a:focus-visible { color: var(--accent); }
+.contact-save-dialog { background: var(--surface); border: 0; border-radius: 12px; color: var(--text); max-width: calc(100vw - 2rem); padding: 2rem; width: 26rem; }
+.contact-save-dialog::backdrop { background: rgba(5, 8, 10, 0.7); }
+.contact-save-dialog svg { height: 4.5rem; margin: 0 0 1rem -0.6rem; width: auto; }
+.contact-save-dialog h2 { border: 0; font-size: 2rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 1rem; padding: 0; }
+.contact-save-dialog p { color: var(--soft); margin: 0 0 1.5rem; }
+.contact-save-dialog .dark-action { width: 100%; }
+.dialog-close { position: absolute; right: 0.9rem; top: 0.9rem; }
+.dialog-later { appearance: none; background: transparent; border: 0; color: var(--soft); cursor: pointer; display: block; margin: 0.8rem auto 0; padding: 0.5rem; }
+
+@media (max-width: 800px) {
+  :root { --edge: 1.25rem; --ground-h: 5rem; }
+  .site-header { padding-bottom: 0.75rem; padding-top: 0.75rem; }
+  .page-title, #title-block-header .title { font-size: 15.4vw; }
+  .blog-page #title-block-header .title { font-size: 13vw; }
+  .other-name { display: block; font-size: 1.05rem; line-height: 1.3; margin: 0.6rem 0 0 0.15rem; }
+  .band { height: 24vh; top: 4.25rem; }
+  body:not(.home-page):not(.protocol-page) main.content { padding-top: calc(4.25rem + 24vh + 1.6rem) !important; }
+  .publication-feature, .project-card, .digital-card { grid-template-columns: minmax(0, 1fr); }
+  .project-card-copy { grid-column: 1; }
+  .publication-figure, .project-card-media { max-width: 26rem; }
+  .worlds-visual img { aspect-ratio: 1.5; }
+  .digital-link-list a { grid-template-columns: minmax(0, 1fr); }
+  .digital-card-actions > * { flex: 1 1 40%; }
+  .ground-line, .ground nav a { top: 3.9rem; }
+  .ground nav a { height: 1.1rem; width: 1.4rem; }
+  .ground nav a span { display: none; }
+  .mirza { height: 50px; left: -22px; top: calc(3.9rem - 49px); width: 44px; }
+  .mirza-says { font-size: 0.95rem; max-width: min(60vw, var(--room, 60vw)); top: 2.1rem; }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .ground nav a:not(:hover) span { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+<style>
+/* Homepage scenes: one fixed world of cells with the talk on top of it */
+body.home-page #quarto-content { display: block; padding: 0; }
+body.home-page main.content { margin: 0; max-width: none; padding: 0 !important; width: 100%; }
+#world { height: 100vh; height: 100svh; left: 0; pointer-events: none; position: fixed; top: 0; width: 100%; z-index: 0; }
+.scene { align-items: center; display: flex; min-height: 125vh; padding: 0 var(--edge); position: relative; scroll-margin-top: -12.5vh; }
+.scene > div { width: min(33rem, 38vw); }
+.scene.right { justify-content: flex-end; }
+.scene.right > div { width: min(37rem, 44vw); }
+.scene h2 { border: 0; color: var(--text); font-size: clamp(2.4rem, 4.6vw, 4.6rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1; margin: 0 0 1.4rem; padding: 0; text-wrap: balance; }
+.scene p { color: var(--soft); font-size: 1.15rem; line-height: 1.5; margin: 0 0 0.9rem; }
+.scene p b { color: var(--text); font-weight: 600; }
+.scene a:hover, .scene a:focus-visible, .scene a:hover b { color: var(--accent); }
+.near-cell, .near-cell * { cursor: pointer; }
+
+.scene-open { align-items: flex-end; min-height: 100vh; min-height: 100svh; padding-bottom: calc(var(--ground-h) + 1.4rem); scroll-margin-top: 0; }
+.scene-open > div { width: 100%; }
+.open-row { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0.6rem 2.5rem; justify-content: space-between; margin-top: 1.3rem; }
+.open-row p { margin: 0; }
+.quick { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; }
+.quick a { font-weight: 600; padding: 0.35rem 0; }
+.quick .pages { display: none; }
+.item { display: block; padding: 0.9rem 0; }
+.item small { color: var(--muted); display: block; font-size: 1rem; }
+.item b { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.28; }
+
+.ask { display: flex; gap: 0.5rem; left: 0; pointer-events: auto; position: absolute; top: 1.15rem; }
+.ask[hidden] { display: none; }
+.ask input { background: var(--surface); border: 1.5px solid var(--muted); border-radius: 7px; color: var(--text); font-size: 1rem; height: 2.6rem; padding: 0 0.8rem; width: 10rem; }
+.ask input::placeholder { color: var(--muted); opacity: 1; }
+.ask input:focus { border-color: var(--mirza); outline: none; }
+.ask button { background: var(--mirza); border: 0; border-radius: 7px; color: #10171c; font-weight: 600; height: 2.6rem; padding: 0 1.1rem; }
+.ask button:hover { background: var(--text); color: var(--ground); }
+
+@media (max-width: 999px) { .quick .pages { display: contents; } }
+@media (max-width: 800px) {
+  #world { background: var(--ground); height: 38svh; z-index: 2; }
+  .home-page .site-header.is-scrolled { background: transparent; }
+  .scene { align-items: flex-end; margin-bottom: 14svh; min-height: 100svh; padding: 0 var(--edge) calc(var(--ground-h) + 1.1rem); scroll-margin-top: 0; }
+  .scene.right { justify-content: flex-start; }
+  .scene > div, .scene.right > div { width: 100%; }
+  .scene h2 { font-size: 2.3rem; margin-bottom: 0.9rem; }
+  .scene p { font-size: 1.06rem; }
+  .item { padding: 0.55rem 0; }
+  .item b { font-size: 1.03rem; }
+  .go { margin-top: 0.4rem; }
+  .scene-open { --ground-h: 7.6rem; min-height: 100svh; padding-bottom: calc(var(--ground-h) + 0.4rem); }
+  .open-row { gap: 0.3rem 1rem; margin-top: 0.5rem; }
+  .open-row > p { font-size: min(1rem, 4vw); white-space: nowrap; }
+  .quick { display: grid; gap: 0 1rem; grid-template-columns: repeat(3, auto); justify-content: space-between; width: 100%; }
+  .quick a { padding: 0.45rem 0; }
+  .ask { top: 0.85rem; }
+  .ask input { flex: 1; width: 8.4rem; }
+}
+@media (max-width: 800px) and (max-height: 740px) {
+  #world { height: 31svh; }
+  .scene h2 { font-size: 2rem; }
+  .scene p { font-size: 1rem; }
+  .scene .item ~ .item { display: none; }
+  .quick a { padding: 0.3rem 0; }
+}
+@media (max-width: 1100px) {
+  /* Mirza speaks above the form on narrow screens */
+  .ground:has(.ask:not([hidden])) { height: calc(var(--ground-h) + 2.4rem); }
+  .ground:has(.ask:not([hidden])) > :not(.ask) { margin-top: 2.4rem; }
+  .ground:has(.ask:not([hidden])) nav { margin-top: 0; position: absolute; top: 2.4rem; left: 0; }
+  .ground:has(.ask:not([hidden])) .mirza-says { top: 0.95rem; margin-top: 0; max-width: 80vw; }
+  .ask { top: 3.1rem; }
+}
+</style>
+</head><body class="home-page">
+<header class="site-header"><nav class="site-nav" aria-label="Main">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="https://arashabadi.github.io/publications.html">Publications</a>
+    <a href="https://arashabadi.github.io/projects.html">Projects</a>
+    <a href="https://arashabadi.github.io/lab/index.html">Lab protocol</a>
+    <a href="https://arashabadi.github.io/blog.html">Blog</a>
+    <a href="https://arashabadi.github.io/connect.html">Connect</a>
+  </nav>
+<div class="site-header-actions"><button class="icon-button" type="button" data-theme-switch aria-label="Switch between dark and light"><svg class="bi-sun" viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg><svg class="bi-moon" viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button></div></header>
+<main><div class="home-world">
+<canvas id="world" aria-hidden="true"></canvas>
+
+<section class="scene scene-open" id="top" data-name="Start"><div>
+<h1 class="page-title">Arash Bagherabadi <span class="other-name">(Arash B. Abadi)</span></h1>
+<div class="open-row">
+<p>Computational Immunology. Spatial Biology.</p>
+<nav class="quick" aria-label="Quick links">
+<span class="pages"><a href="#about">About</a><a href="https://arashabadi.github.io/publications.html">Publications</a><a href="https://arashabadi.github.io/projects.html">Projects</a><a href="https://arashabadi.github.io/lab/index.html">Lab protocol</a><a href="https://arashabadi.github.io/blog.html">Blog</a><a href="https://arashabadi.github.io/connect.html">Connect</a></span>
+<a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener">Scholar</a><a href="https://github.com/arashabadi" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
+</nav>
+</div>
+</div></section>
+
+<section class="scene" id="about" data-name="About" data-stop="About"><div>
+<h2>Small Worlds, Large Systems</h2>
+<p>I am Arash, and one question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?</p>
+<p>Patterns do it on this page. Immune cells do it in your lungs. I am a PhD student at UAB, and I study the second kind, where the answer can inform vaccines and immunotherapy.</p>
+</div></section>
+
+<section class="scene" id="practice" data-name="Study immune systems" data-stop="What I do"><div>
+<h2>Some cells remember.</h2>
+<p>After influenza, some memory B cells stay in the lung. They can gather in small neighborhoods called iBALT, ready for the next infection. I study that memory, and how regulatory T cells use energy in cancer and obesity.</p>
+</div></section>
+
+<section class="scene" id="compute" data-name="Compute across scales"><div>
+<h2>No cell sees the whole picture.</h2>
+<p>So I step back. Single-cell and spatial methods, including Xenium, show which cells are there and who their neighbors are. Reproducible bioinformatics, machine learning, and agentic AI help me read the rest.</p>
+</div></section>
+
+<section class="scene" id="build" data-name="Build and communicate"><div>
+<h2>I understand things by making them.</h2>
+<p>Lab robots, 3D prints, teaching tools, figures, and stories. Once an idea has a shape, I can hand it to someone else.</p>
+</div></section>
+
+<section class="scene" id="explore" data-name="Life beyond the lab"><div>
+<h2>Then I go outside.</h2>
+<p>I run, spend time in nature, play pickleball, and make miniature worlds by hand. Mathematics and small experiments come along.</p>
+</div></section>
+
+<section class="scene right" id="publications" data-name="Publications" data-stop="Publications"><div>
+<h2>Some of it is published.</h2>
+<a class="item" href="https://link.springer.com/article/10.1186/s13148-025-01967-0"><small>Clinical Epigenetics, 2025</small><b>DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics</b></a>
+<a class="item" href="https://www.mdpi.com/2073-4425/13/5/840"><small>Genes, 2022</small><b>Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis</b></a>
+<a class="go" href="https://arashabadi.github.io/publications.html">All publications</a>
+</div></section>
+
+<section class="scene" id="projects" data-name="Lab protocol" data-stop="Projects"><div>
+<h2>Some of it is yours to use.</h2>
+<p><b>Lab protocol.</b> Reproducible computing, single-cell analysis, and COMET imaging.</p>
+<a class="go" href="https://arashabadi.github.io/lab/index.html">Open protocols</a><a class="go" href="https://arashabadi.github.io/projects.html">All projects</a>
+</div></section>
+
+<section class="scene" id="patoq" data-name="PATOQ Book"><div>
+<h2>PATOQ Book</h2>
+<p>A place to start with bioinformatics, data science, and machine learning.</p>
+<a class="go" href="https://arashabadi.github.io/patoq/">Open book</a><a class="go" href="https://arashabadi.github.io/projects.html">All projects</a>
+</div></section>
+
+<section class="scene" id="cellrank" data-name="CellRank 2 Learning Lab"><div>
+<h2>CellRank 2 Learning Lab</h2>
+<p>A cell has several possible futures. This app shows how neighborhood graphs become transitions, macrostates, and fate probabilities.</p>
+<a class="go" href="https://arashabadi.github.io/cellrank2-learning-lab/">Launch app</a><a class="go" href="https://arashabadi.github.io/projects.html">All projects</a>
+</div></section>
+
+<section class="scene" id="mouse-lung" data-name="Mouse Lung Explorer"><div>
+<h2>Mouse Lung Explorer</h2>
+<p>Which brings us back to the lung. Place a section plane through a 3D reference and look inside.</p>
+<a class="go" href="https://arashabadi.github.io/mlung3d/">Explore the lung</a><a class="go" href="https://arashabadi.github.io/projects.html">All projects</a>
+</div></section>
+
+<section class="scene" id="connect" data-name="Connect" data-stop="Connect"><div>
+<h2>Now it is your turn.</h2>
+<p>You have seen some of my small worlds. Tell me about yours.</p>
+<a class="go" href="https://arashabadi.github.io/connect.html">Open contact card</a><a class="go" href="https://github.com/arashabadi" rel="me noopener">GitHub</a><a class="go" href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
+</div></section>
+</div>
+</main>
+<script>
+document.querySelector('[data-theme-switch]').onclick = () => {
+  const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {}
+  dispatchEvent(new Event('themechange'));
+};
+</script>
+<script type="module">
+// design-concepts/mirza/world.js
+var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+var mix = (a, b, t) => a + (b - a) * t;
+var smooth = (t) => {
+  t = clamp(t);
+  return t * t * t * (t * (t * 6 - 15) + 10);
+};
+var color = {};
+var readColors = () => {
+  const s = getComputedStyle(document.documentElement);
+  for (const k of ["text", "ground", "cell", "mirza"])
+    color[k] = s.getPropertyValue("--" + k).trim();
+  color.light = document.documentElement.dataset.theme === "light";
+};
+readColors();
+addEventListener("themechange", readColors);
+var tint = (k) => k === 3 ? color.cell : k === 2 ? color.mirza : color.text;
+function life(c, r) {
+  let a = new Uint8Array(c * r), b = new Uint8Array(c * r), born = 1 << 3, stay = 1 << 2 | 1 << 3;
+  const at = (i, j) => (j % r + r) % r * c + (i % c + c) % c;
+  const self = {
+    get cells() {
+      return a;
+    },
+    law: "B3/S23",
+    clear() {
+      a.fill(0);
+    },
+    fill(d) {
+      for (let i = 0; i < a.length; i++)
+        a[i] = Math.random() < d ? 1 : 0;
+    },
+    set(i, j, k = 1) {
+      a[at(i, j)] = k;
+    },
+    wake(i, j, k = 2) {
+      for (const [u, v] of [[0, 0], [0, -1], [1, -1], [-1, 0], [0, 1]])
+        a[at(i + u, j + v)] = k;
+    },
+    // Every world gets another law: B3/S23 plus some of the crowded cases. S6 is left out because it boils.
+    newLaw() {
+      let name;
+      const last2 = self.law;
+      do {
+        const pick = (l) => l.filter(() => Math.random() < 0.4), p = pick([6, 7, 8]), s = pick([7, 8]);
+        born = 8;
+        stay = 12;
+        p.forEach((n) => born |= 1 << n);
+        s.forEach((n) => stay |= 1 << n);
+        name = `B3${p.join("")}/S23${s.join("")}`;
+      } while (name === last2);
+      return self.law = name;
+    },
+    step() {
+      for (let j = 0; j < r; j++) {
+        const u = (j + r - 1) % r * c, d = (j + 1) % r * c, o = j * c;
+        for (let i = 0; i < c; i++) {
+          const w = i ? i - 1 : c - 1, e = i < c - 1 ? i + 1 : 0;
+          const p = [a[u + w], a[u + i], a[u + e], a[o + w], a[o + e], a[d + w], a[d + i], a[d + e]];
+          let n = 0, t = 0, z = 0;
+          for (const k of p)
+            if (k) {
+              n++;
+              if (k === 2)
+                t++;
+              else if (k === 3)
+                z++;
+            }
+          const me = a[o + i];
+          b[o + i] = me ? stay >> n & 1 ? me : 0 : born >> n & 1 ? z * 2 > n ? 3 : t * 2 > n ? 2 : 1 : 0;
+        }
+      }
+      [a, b] = [b, a];
+    }
+  };
+  return self;
+}
+var pad = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+function letters(text, h) {
+  const W2 = pad.canvas.width = 220, H2 = pad.canvas.height = 40;
+  pad.font = `700 ${h * 1.38}px 'Host Grotesk', 'Vazirmatn', system-ui, sans-serif`;
+  pad.textBaseline = "middle";
+  pad.fillStyle = "#000";
+  pad.fillText(text, 6, H2 / 2);
+  const d = pad.getImageData(0, 0, W2, H2).data, L = [];
+  for (let j = 0; j < H2; j++)
+    for (let i = 0; i < W2; i++)
+      if (d[(j * W2 + i) * 4 + 3] > 120)
+        L.push([i, j]);
+  if (!L.length)
+    return { w: 3, h: 3, cells: [[0, 1], [1, 0], [1, 1], [1, 2], [2, 0]] };
+  const x0 = Math.min(...L.map((p) => p[0])), y0 = Math.min(...L.map((p) => p[1]));
+  return { w: Math.max(...L.map((p) => p[0])) - x0 + 1, h: Math.max(...L.map((p) => p[1])) - y0 + 1, cells: L.map(([i, j]) => [i - x0, j - y0]) };
+}
+function openField(from) {
+  const f = { x: 0, y: 0, c: 1, r: 1, cell: 8, alive: false, age: 0, word: "", size: null, L: null };
+  let clock = 0, hold = 0, feed = 0, thrown = 0, groups = [], chars = [], plan = null, ring = 0;
+  f.build = (x0, y0, x1, y1, max) => {
+    const w = x1 - x0, h = y1 - y0;
+    let cell = Math.max(Math.sqrt(w * h / max) * 1.004, 7);
+    let c = Math.ceil(w / cell), r = Math.floor(h / cell);
+    while (c * r > max) {
+      cell *= 1.01;
+      c = Math.ceil(w / cell);
+      r = Math.floor(h / cell);
+    }
+    Object.assign(f, { x: x0, y: y0 + (h - r * cell) / 2, w, h, c, r, cell, L: life(c, r), size: new Float32Array(c * r) });
+    groups = [];
+    if (f.alive)
+      f.start(f.word, f.gift);
+    paint(1);
+  };
+  const toss = (text, i0, j0, k, big) => {
+    const g = letters(text, clamp(Math.floor(f.r * (big ? 0.34 : 0.24)), 7, big ? 15 : 11)), o = from(), cells2 = [];
+    const i = Math.round(clamp(i0, 1, Math.max(1, f.c - g.w - 1))), j = Math.round(clamp(j0 - g.h / 2, 1, Math.max(1, f.r - g.h - 1)));
+    for (const [u, v] of g.cells) {
+      cells2.push([i + u, j + v]);
+      if (plan.mirror)
+        cells2.push([f.c - 1 - i - u, j + v], [i + u, f.r - 1 - j - v], [f.c - 1 - i - u, f.r - 1 - j - v]);
+    }
+    if (still)
+      cells2.forEach(([u, v]) => f.L.set(u, v, k));
+    else
+      groups.push({ cells: cells2.map((p) => [...p, Math.random() * 0.3]), k, t: 0, o, big });
+    return i + g.w;
+  };
+  f.start = (word2, gift = false) => {
+    f.word = word2;
+    f.gift = gift;
+    f.alive = true;
+    f.age = 0;
+    f.L.clear();
+    f.L.newLaw();
+    groups = [];
+    clock = 0;
+    feed = 1.7;
+    thrown = 0;
+    chars = [...word2.replace(/\s/g, "")];
+    plan = { mirror: gift || Math.random() < 0.2, shape: Math.floor(Math.random() * 3), turn: Math.random() * 6.283 };
+    hold = 1.9;
+    toss(word2, plan.mirror ? f.c * 0.12 : clamp((from()[0] - f.x) / f.cell + 2, 2, f.c * 0.3), f.r * (plan.mirror ? 0.27 : 0.5), 2, true);
+    if (still) {
+      for (let k = 0; k < 14; k++)
+        next();
+      for (let k = 0; k < 40; k++)
+        f.L.step();
+      paint(1);
+    }
+  };
+  const next = () => {
+    const n = 14, k = thrown++, u = k < n ? (k + 1.2) / (n + 0.6) : Math.random();
+    const row = [Math.random() * 0.7 + 0.15, 0.5 + 0.32 * Math.sin(k * 0.95 + plan.turn), k % 2 ? 0.25 : 0.75][plan.shape];
+    toss(chars[k % chars.length], f.c * (plan.mirror ? u / 2 : u), f.r * row, f.gift && k % 3 === 1 ? 3 : k % 2 ? 2 : 1);
+  };
+  f.plant = (px, py) => {
+    const i = Math.floor((px - f.x) / f.cell), j = Math.floor((py - f.y) / f.cell);
+    if (i < 0 || j < 0 || i >= f.c || j >= f.r)
+      return false;
+    if (f.alive)
+      f.L.wake(i, j, 2);
+    return true;
+  };
+  const paint = (e) => {
+    const on = f.cell * 0.4, off = 0.85, a = f.L.cells, o = from(), oi = (o[0] - f.x) / f.cell, oj = (o[1] - f.y) / f.cell;
+    for (let n = 0; n < a.length; n++) {
+      let s = a[n] ? on : off;
+      if (!f.alive && !still) {
+        const d = Math.hypot(n % f.c - oi, Math.floor(n / f.c) - oj), g = 1 - Math.abs(d - ring) / 3.2;
+        if (g > 0)
+          s += g * f.cell * 0.2 * clamp(1 - ring / 95);
+      }
+      f.size[n] += (s - f.size[n]) * e;
+    }
+  };
+  f.tick = (dt) => {
+    f.age += dt;
+    ring = (ring + dt * 26) % 110;
+    for (const g of groups)
+      if ((g.t += dt) > 1.05) {
+        g.cells.forEach(([i, j]) => f.L.set(i, j, g.k));
+        g.done = true;
+      }
+    groups = groups.filter((g) => !g.done);
+    if (f.alive) {
+      if ((hold -= dt) < 0) {
+        clock += dt;
+        if (clock > 0.125) {
+          clock = 0;
+          f.L.step();
+        }
+      }
+      if ((feed -= dt) < 0) {
+        let live = 0;
+        for (const k of f.L.cells)
+          if (k)
+            live++;
+        if (thrown < 14 || live < f.L.cells.length * 0.13) {
+          next();
+          if (thrown > 4)
+            next();
+        }
+        feed = thrown < 14 ? 0.8 : 2.4;
+      }
+    }
+    paint(1 - Math.exp(-dt * 13));
+  };
+  f.flying = (x2) => {
+    for (const g of groups) {
+      x2.fillStyle = tint(g.k);
+      x2.beginPath();
+      for (const [i, j, w] of g.cells) {
+        const t = clamp((g.t - w) / 0.7), e = 1 - (1 - t) ** 3, px = mix(g.o[0], f.x + (i + 0.5) * f.cell, e), py = mix(g.o[1], f.y + (j + 0.5) * f.cell, e) - Math.sin(Math.PI * t) * 40, s = f.cell * 0.4 * clamp(t * 6);
+        if (s > 0.2) {
+          x2.moveTo(px + s, py);
+          x2.arc(px, py, s, 0, 6.284);
+        }
+      }
+      x2.fill();
+    }
+  };
+  f.draw = (x2) => {
+    const a = f.L.cells;
+    for (let k = 0; k < 4; k++) {
+      x2.fillStyle = tint(k);
+      x2.beginPath();
+      for (let n = 0; n < a.length; n++) {
+        if (a[n] !== k)
+          continue;
+        const s = f.size[n], px = f.x + (n % f.c + 0.5) * f.cell, py = f.y + (Math.floor(n / f.c) + 0.5) * f.cell;
+        if (s < 1)
+          x2.rect(px - s, py - s, s * 2, s * 2);
+        else {
+          x2.moveTo(px + s, py);
+          x2.arc(px, py, s, 0, 6.284);
+        }
+      }
+      x2.fill();
+    }
+    f.flying(x2);
+  };
+  return f;
+}
+function fit(cv2) {
+  const d = Math.min(devicePixelRatio || 1, 2), w = cv2.clientWidth, h = cv2.clientHeight, x2 = cv2.getContext("2d");
+  cv2.width = w * d;
+  cv2.height = h * d;
+  x2.setTransform(d, 0, 0, d, 0, 0);
+  return [x2, w, h];
+}
+function run(frame2) {
+  let then = 0;
+  const go = (ms) => {
+    const dt = clamp((ms - then) / 1e3, 1e-3, 0.05);
+    then = ms;
+    frame2(dt);
+  };
+  if (!still) {
+    const loop = (t) => {
+      go(t);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+    return () => {
+    };
+  }
+  let due = 0;
+  const once = () => {
+    if (!due)
+      due = requestAnimationFrame((t) => {
+        due = 0;
+        go(t);
+      });
+  };
+  ["scroll", "pointermove", "pointerup", "click", "keydown", "submit", "resize", "themechange"].forEach((n) => addEventListener(n, once, { passive: true }));
+  once();
+  return once;
+}
+
+// design-concepts/mirza/mirza.js
+var body = `<g class="legs" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="none"><path/><path/></g>
+<g class="top"><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"/><circle class="light" cx="22" cy="4.4" r="3" fill="var(--cell)"/><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"/><rect x="11.5" y="16.5" width="21" height="11.5" rx="5.75" fill="#10171c"/><g class="eyes" fill="#f4efe6"><rect x="16.6" y="19.6" width="2.9" height="5.2" rx="1.45"/><rect x="24.5" y="19.6" width="2.9" height="5.2" rx="1.45"/></g></g>`;
+function wakeMirza(o) {
+  const g = document.createElement("div");
+  g.className = "ground";
+  g.innerHTML = `<div class="ground-line"></div><nav aria-label="Places on this page"></nav><p class="mirza-says" aria-hidden="true"></p><p class="sr" role="status"></p>
+<div class="mirza" role="slider" tabindex="0" aria-label="Mirza. Move to another part of the page" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 44 50" aria-hidden="true">${body}</svg></div>`;
+  document.body.append(g);
+  document.body.classList.add("has-mirza");
+  const $2 = (s) => g.querySelector(s), el = $2(".mirza"), say = $2(".mirza-says"), top = $2(".top"), eyes = $2(".eyes"), light = $2(".light"), legs = [...g.querySelectorAll(".legs path")], nav = $2("nav");
+  const M = { el, ground: g, x: 0, lift: 0, vy: 0, phase: 0, face: 1, mode: "walk", idle: 0, go: 0, land: 0, sayX: 0, sayW: 0, note: "", noteFor: 0 };
+  let W2, pad2, line, text = "", sayH = 0, now = -1, links = [];
+  const P2 = { x: -999, y: -999 };
+  const spot = (p) => pad2 + clamp(p) * (W2 - 2 * pad2);
+  M.head = () => [M.x, line - M.lift - 46];
+  M.speak = (t, s = 4) => {
+    M.note = t;
+    M.noteFor = s;
+  };
+  M.announce = (t) => {
+    $2(".sr").textContent = t;
+  };
+  M.layout = () => {
+    W2 = document.documentElement.clientWidth;
+    pad2 = Math.max(30, W2 * 0.05);
+    line = g.getBoundingClientRect().top + $2(".ground-line").offsetTop;
+    text = null;
+    if (links.length !== o.stops.length) {
+      nav.innerHTML = o.stops.map((s, i) => `<a href="${s.href || "#"}" data-i="${i}"><span></span></a>`).join("");
+      links = [...nav.children];
+      links.forEach((a, i) => {
+        a.firstChild.textContent = o.stops[i].label || o.stops[i].name;
+        a.setAttribute("aria-label", o.stops[i].name);
+        if (!o.stops[i].label)
+          a.className = "minor";
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          o.goTo(o.stops[i].at());
+          if (o.stops[i].href)
+            history.replaceState(null, "", o.stops[i].href);
+        });
+      });
+    }
+    links.forEach((a, i) => {
+      a.style.left = spot(o.stops[i].at()) + "px";
+    });
+  };
+  M.mark = (i) => links[i]?.classList.add("caught");
+  M.setLight = (k) => light.setAttribute("r", (3 + k * 1.6).toFixed(2));
+  const jump = (v = 430) => {
+    M.idle = 0;
+    if (still)
+      return;
+    M.mode = "fall";
+    M.vy = v;
+  };
+  M.jump = jump;
+  el.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    el.setPointerCapture?.(e.pointerId);
+    M.mode = "held";
+    M.moved = 0;
+    M.vy = 0;
+    M.from = [e.clientX, e.clientY];
+    M.off = e.clientX - M.x;
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (M.mode !== "held")
+      return;
+    M.moved = Math.max(M.moved, Math.hypot(e.clientX - M.from[0], e.clientY - M.from[1]));
+    if (M.moved < 5)
+      return;
+    const nx = clamp(e.clientX - M.off, 24, W2 - 24);
+    M.phase += Math.abs(nx - M.x) / 7;
+    if (nx !== M.x)
+      M.face = Math.sign(nx - M.x);
+    M.x = nx;
+    M.lift = clamp(M.from[1] - e.clientY - 14, 0, line - 60);
+    if (M.lift < 50)
+      o.goTo(clamp((M.x - pad2) / (W2 - 2 * pad2)), "instant");
+    else
+      o.lift?.(M.x, line - M.lift - 22);
+  });
+  const release = () => {
+    if (M.mode !== "held")
+      return;
+    if (M.moved < 5) {
+      M.mode = "walk";
+      jump();
+      return o.tap?.(false);
+    }
+    M.mode = M.lift > 0 ? "fall" : "walk";
+    M.vy = 0;
+    if (M.lift > 50)
+      o.drop?.(M.x, line - M.lift - 25);
+    if (o.settle) {
+      const p = o.progress();
+      o.goTo(o.stops.map((k) => k.at()).reduce((x2, y) => Math.abs(y - p) < Math.abs(x2 - p) ? y : x2));
+    }
+  };
+  el.addEventListener("pointerup", release);
+  el.addEventListener("pointercancel", release);
+  const pace = (d) => {
+    const p = o.progress(), s = o.stops.map((k) => k.at()), i = d > 0 ? s.findIndex((v) => v > p + 4e-3) : s.findLastIndex((v) => v < p - 4e-3);
+    o.goTo(i < 0 ? d > 0 ? 1 : 0 : s[i]);
+  };
+  addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input,textarea,select,[contenteditable],pre") || document.body.classList.contains("menu-open"))
+      return;
+    const on = e.target === el;
+    if (e.key === "ArrowRight" && (on || o.arrows))
+      pace(1);
+    else if (e.key === "ArrowLeft" && (on || o.arrows))
+      pace(-1);
+    else if (on && (e.key === "Enter" || e.key === " ")) {
+      jump();
+      o.tap?.(true);
+    } else if (on && e.key === "Home")
+      o.goTo(0);
+    else if (on && e.key === "End")
+      o.goTo(1);
+    else
+      return;
+    e.preventDefault();
+  });
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "touch") {
+      P2.x = e.clientX;
+      P2.y = e.clientY;
+    }
+  }, { passive: true });
+  M.update = (dt, T2) => {
+    const p = o.progress(), goal = spot(p), before = M.x;
+    if (M.first === void 0) {
+      M.first = 1;
+      M.x = goal;
+    }
+    if (M.mode === "fall") {
+      M.vy -= 1500 * dt;
+      M.lift += M.vy * dt;
+      if (M.lift <= 0) {
+        M.lift = 0;
+        M.land = 1;
+        M.mode = "walk";
+      }
+    }
+    if (M.mode === "walk")
+      M.x += still ? goal - M.x : clamp((goal - M.x) * (1 - Math.exp(-dt * 8)), -1500 * dt, 1500 * dt);
+    const v = M.x - before;
+    if (M.mode === "walk" && Math.abs(v) > 0.05) {
+      M.phase += Math.abs(v) / 6.5;
+      M.face = Math.sign(v);
+    }
+    M.go = mix(M.go, M.mode === "walk" && !still ? clamp(Math.abs(v) / dt / 90) : 0, 0.3);
+    M.idle = M.go > 0.05 || M.mode !== "walk" ? 0 : M.idle + dt;
+    M.land *= Math.exp(-dt * 9);
+    const sit = smooth((M.idle - 20) / 0.8) * 6, air = M.lift > 2, bob = Math.abs(Math.sin(M.phase)) * 1.8 * M.go, low = sit + M.land * 5;
+    legs.forEach((l, k) => {
+      const a = M.phase + k * Math.PI, hx = k ? 27.5 : 16.5, fx = air ? Math.sin(T2 * 9 + k * 2) * 2.5 : Math.sin(a) * 6 * M.go * M.face + (k ? 1 : -1) * low * 0.6, fy = air ? 1.5 : -Math.max(0, Math.cos(a)) * 4 * M.go;
+      l.setAttribute("d", `M${hx} ${34 + low - bob}L${(hx + fx).toFixed(1)} ${(47.6 + fy).toFixed(1)}`);
+    });
+    top.setAttribute("transform", `translate(0 ${(low - bob).toFixed(1)}) rotate(${(M.go * M.face * 5).toFixed(1)} 22 37)`);
+    const near = M.go < 0.1 && P2.x > -900, ex = near ? clamp((P2.x - M.x) / 160, -1, 1) * 3.4 : M.face * 3.2 * clamp(M.go + 0.3), ey = near ? clamp((P2.y - line + M.lift) / 300, -1, 0) * 1.6 : 0, blink = T2 % 4.1 < 0.12 ? 0.12 : 1;
+    eyes.setAttribute("transform", `translate(${ex.toFixed(1)} ${(ey + 22.2 * (1 - blink)).toFixed(1)}) scale(1 ${blink})`);
+    el.style.transform = `translate(${M.x.toFixed(1)}px,${(-M.lift).toFixed(1)}px)`;
+    M.noteFor -= dt;
+    const t = M.noteFor > 0 ? M.note : o.says(M) || "";
+    if (t !== text) {
+      text = t;
+      say.textContent = t;
+    }
+    const left = M.x > W2 * 0.52, room = Math.round(((left ? M.x : W2 - M.x) - 48) / 6) * 6;
+    if (room !== M.room) {
+      M.room = room;
+      say.style.setProperty("--room", Math.max(130, room) + "px");
+    }
+    M.sayW = say.offsetWidth;
+    sayH = say.offsetHeight;
+    M.sayX = clamp(left ? M.x - 36 - M.sayW : M.x + 36, 12, Math.max(12, W2 - M.sayW - 12));
+    say.style.transform = `translate(${M.sayX.toFixed(1)}px,${(-sayH / 2).toFixed(1)}px)`;
+    el.setAttribute("aria-valuenow", Math.round(p * 100));
+    let i = 0;
+    o.stops.forEach((s, k) => {
+      if (s.at() <= p + 0.012)
+        i = k;
+    });
+    if (i !== now && links.length) {
+      now = i;
+      el.setAttribute("aria-valuetext", o.stops[i].name);
+      links.forEach((a, k) => k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    }
+  };
+  M.layout();
+  return M;
+}
+
+// design-concepts/mirza/home.js
+var $ = (q2, r = document) => r.querySelector(q2);
+var small = innerWidth <= 800;
+var N = small ? 3400 : 5800;
+var seed = 7;
+var R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+var G = () => Math.sqrt(-2 * Math.log(R() + 1e-6)) * Math.cos(6.283 * R());
+var cv = $("#world");
+var steps = [...document.querySelectorAll(".scene")];
+var last = steps.length - 1;
+var x;
+var W;
+var H;
+var mirza;
+function form(list, o = {}) {
+  const p = new Float32Array(N * 4);
+  for (let i = 0; i < N; i++)
+    p.set(list[list.length > N || o.spread ? Math.floor(i * list.length / N) : i % list.length], i * 4);
+  return { p, turn: 0, sway: 0.25, pitch: 0, mark: [0, 0, 0, 0.035], ...o };
+}
+var blank = (o) => ({ p: new Float32Array(N * 4), turn: 0, sway: 0.25, pitch: 0, mark: [0, 0, 0, 0.035], ...o });
+var ball = (r) => {
+  const u = R() * 2 - 1, a = R() * 6.283, s = Math.sqrt(1 - u * u);
+  return [s * Math.cos(a) * r, u * r, s * Math.sin(a) * r];
+};
+var seg = (L, a, b, st, s) => {
+  const n = Math.max(1, Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / st));
+  for (let i = 0; i <= n; i++)
+    L.push([mix(a[0], b[0], i / n), mix(a[1], b[1], i / n), mix(a[2], b[2], i / n), s]);
+};
+var world = openField(() => mirza ? mirza.head() : [0, 0]);
+function openWorld() {
+  const f = blank({ sway: 0, mark: [0, 0, 0, 0.04] });
+  let drift = 0;
+  const copy = () => {
+    const u = world.h / 2;
+    for (let n = 0; n < world.size.length; n++)
+      f.p[n * 4 + 3] = world.size[n] / u;
+  };
+  f.build = (x0, y0, x1, y1) => {
+    world.build(x0, y0, x1, y1, N);
+    const u = world.h / 2, { c, r, cell } = world;
+    f.p.fill(0);
+    for (let n = 0; n < c * r; n++)
+      f.p.set([((n % c + 0.5) * cell - world.w / 2) / u, ((Math.floor(n / c) + 0.5) * cell - r * cell / 2) / u, 0, 0], n * 4);
+    copy();
+  };
+  f.tick = (t, dt) => {
+    drift += ((world.alive ? 1 : 0) - drift) * (1 - Math.exp(-dt * 0.8));
+    world.tick(dt);
+    copy();
+  };
+  f.run = (t) => {
+    const u = world.h / 2, k = world.w / world.h, wx = (mirza.head()[0] - world.w / 2) / u;
+    return [mix(wx, Math.sin(t * 0.13 - 1) * 0.82 * k, drift), mix(0.86, Math.sin(t * 0.23) * 0.7, drift), 0, small ? 0.045 : 0.035];
+  };
+  return f;
+}
+function ruleWorld() {
+  const r = Math.floor(Math.sqrt(N / 2)), c = 2 * r - 1, u = 2.3 / c, rules = [30, 90, 150, 22];
+  const on = new Uint8Array(c * r), f = blank({ sway: 0.3, mark: [0, -r * u / 2 + u / 2, 0, 0.03], rule: 30 });
+  let k = 0, shown = r, wait = 5;
+  const grow = () => {
+    on.fill(0);
+    on[r - 1] = 1;
+    for (let j = 1; j < r; j++)
+      for (let i = 0; i < c; i++) {
+        const q2 = (j - 1) * c;
+        on[j * c + i] = f.rule >> (on[q2 + (i + c - 1) % c] << 2 | on[q2 + i] << 1 | on[q2 + (i + 1) % c]) & 1;
+      }
+  };
+  for (let n = 0; n < c * r; n++)
+    f.p.set([(n % c - r + 1) * u, (Math.floor(n / c) - r / 2 + 0.5) * u, 0, 0], n * 4);
+  const paint = (e) => {
+    for (let n = 0; n < c * r; n++) {
+      const j = n * 4 + 3;
+      f.p[j] += ((on[n] && n < Math.floor(shown) * c ? u * 0.43 : 0) - f.p[j]) * e;
+    }
+  };
+  f.next = () => {
+    k = (k + 1) % rules.length;
+    f.rule = rules[k];
+    grow();
+    shown = 1;
+    wait = 5;
+  };
+  f.tick = (t, dt) => {
+    if (shown < r)
+      shown = Math.min(r, shown + dt * 11);
+    else if ((wait -= dt) < 0)
+      f.next();
+    paint(1 - Math.exp(-dt * 12));
+  };
+  grow();
+  paint(1);
+  return f;
+}
+function follicle() {
+  const L = [], m = Math.floor(N * 0.42);
+  for (let i = 0; i < m; i++) {
+    const r = Math.sqrt(i / m) * 0.46, a = i * 2.39996;
+    L.push([0.3 + Math.cos(a) * r * 1.12, -0.16 + Math.sin(a) * r, G() * 0.03, 88e-4]);
+  }
+  for (let k = 0; k < 3; k++)
+    for (let i = 0; i < 260; i++) {
+      const a = i / 260 * 6.283, r = 0.33 + k * 0.022 + 0.022 * Math.sin(9 * a);
+      L.push([-0.5 + Math.cos(a) * r, 0.24 + Math.sin(a) * r, 0, 85e-4]);
+    }
+  while (L.length < N) {
+    const c = [Math.round((R() * 2 - 1) * 7) / 6.4, Math.round((R() * 2 - 1) * 7) / 6.4];
+    if (Math.round(c[1] * 6.4) & 1)
+      c[0] += 0.078;
+    if (Math.hypot((c[0] - 0.3) / 1.12, c[1] + 0.16) < 0.56 || Math.hypot(c[0] + 0.5, c[1] - 0.24) < 0.46 || Math.hypot(...c) > 1.05)
+      continue;
+    const a = R() * 6.283;
+    L.push([c[0] + Math.cos(a) * 0.07, c[1] + Math.sin(a) * 0.07, 0, 52e-4]);
+  }
+  return form(L, { sway: 0.4, run: (t) => {
+    const r = 0.3 + 0.1 * Math.sin(t * 0.37);
+    return [0.3 + Math.cos(t * 0.5) * r, -0.16 + Math.sin(t * 0.62) * r, 0.05, 0.035];
+  } });
+}
+function scales() {
+  const c = Math.floor(Math.sqrt(N / 4) / 12) * 12, u = 0.92 / c, sheets = [1, 3, 6, 12];
+  const L = life(c, c), f = blank({ sway: 0.35, mark: [0, 0, 0, 0.03] });
+  const goal = new Float32Array(N);
+  let clock = 0, quiet = 0;
+  sheets.forEach((b, s) => {
+    for (let n = 0; n < c * c; n++) {
+      const i = n % c, j = Math.floor(n / c), m = (v) => (Math.floor(v / b) * b + b / 2 - c / 2) * u;
+      f.p.set([m(i) + (s % 2 ? 0.53 : -0.53), m(j) + (s > 1 ? 0.53 : -0.53), 0, 0], (s * c * c + n) * 4);
+    }
+  });
+  const read = () => sheets.forEach((b, s) => {
+    for (let j = 0; j < c; j += b)
+      for (let i = 0; i < c; i += b) {
+        let sum = 0;
+        for (let v = 0; v < b; v++)
+          for (let w = 0; w < b; w++)
+            if (L.cells[(j + v) * c + i + w])
+              sum++;
+        goal[s * c * c + j * c + i] = Math.max(22e-4, u * b * 0.46 * Math.sqrt(Math.min(1, sum / b / b * (b > 1 ? 2.2 : 1))));
+      }
+  });
+  const paint = (e) => {
+    for (let n = 0; n < N; n++)
+      f.p[n * 4 + 3] += (goal[n] - f.p[n * 4 + 3]) * e;
+  };
+  f.tick = (t, dt) => {
+    clock += dt;
+    quiet += dt;
+    if (quiet > 1.2) {
+      quiet = 0;
+      L.wake(Math.floor(R() * c), Math.floor(R() * c), 1);
+    }
+    if (clock > 0.18) {
+      clock = 0;
+      L.step();
+      read();
+    }
+    paint(1 - Math.exp(-dt * 9));
+  };
+  L.fill(0.3);
+  for (let k = 0; k < 12; k++)
+    L.step();
+  read();
+  paint(1);
+  return f;
+}
+function vase() {
+  const h = 44, m = Math.floor(N / h), f = blank({ turn: 0.3, pitch: 0.28 });
+  let done = h, wait = 3;
+  const shape = (k, a) => {
+    const y = 0.95 - 1.9 * k / (h - 1), r = (0.5 + 0.2 * Math.sin(y * 2.6 + 0.8)) * (1 + 0.13 * Math.cos(6 * a + y * 2.6));
+    return [Math.cos(a) * r, y, Math.sin(a) * r];
+  };
+  for (let k = 0; k < h; k++)
+    for (let i = 0; i < m; i++)
+      f.p.set([...shape(k, i / m * 6.283), 68e-4], (k * m + i) * 4);
+  f.tick = (t, dt) => {
+    if (done < h)
+      done += dt * 6;
+    else if ((wait -= dt) < 0) {
+      done = 4;
+      wait = 4;
+    }
+    const e = 1 - Math.exp(-dt * 10);
+    for (let n = 0; n < h * m; n++)
+      f.p[n * 4 + 3] += ((n < done * m ? 68e-4 : 0) - f.p[n * 4 + 3]) * e;
+  };
+  f.run = (t) => [...shape(Math.min(h - 1, done), done < h ? done % 1 * 6.283 : t), 0.035];
+  return f;
+}
+var hill = (a, z) => 0.24 * Math.sin(a * 2.6 + 0.6) * Math.cos(z * 2.1) + 0.13 * Math.sin(a * 5.2 + z * 3) + 0.05 * Math.cos(z * 8);
+function terrain() {
+  const L = [], c = Math.round(Math.sqrt(N * 1.5)), r = Math.floor(N / c);
+  for (let j = 0; j < r; j++)
+    for (let i = 0; i < c; i++) {
+      const a = -0.98 + 1.96 * i / (c - 1), z = -1 + 2 * j / (r - 1);
+      L.push([a, 0.12 - hill(a, z), z, 62e-4]);
+    }
+  const f = form(L, { pitch: 0.55, sway: 0.8 }), base = 62e-4, path = (t) => [0.85 * Math.sin(t * 0.35), 0.62 * Math.cos(t * 0.5)];
+  f.tick = (t, dt) => {
+    const [a, z] = path(t), i0 = (a + 0.98) / 1.96 * (c - 1), j0 = (z + 1) / 2 * (r - 1);
+    for (let n = 0; n < c * r; n++)
+      f.p[n * 4 + 3] += (base - f.p[n * 4 + 3]) * dt * 0.1;
+    for (let j = Math.floor(j0); j < j0 + 1; j++)
+      for (let i = Math.floor(i0); i < i0 + 1; i++)
+        if (i >= 0 && j >= 0 && i < c && j < r)
+          f.p[(j * c + i) * 4 + 3] = 0.0135;
+  };
+  f.run = (t) => {
+    const [a, z] = path(t);
+    return [a, 0.08 - hill(a, z), z, 0.035];
+  };
+  return f;
+}
+function network() {
+  const V = [...Array(54)].map((_, i) => [...ball(i < 6 ? 0.45 : 0.6 + R() * 0.45), i < 6 ? 0.055 : 0.018 + R() * 0.018]), L = [];
+  V.forEach((v, i) => {
+    for (let k = 0; k < 4; k++)
+      L.push(v);
+    V.map((w, j) => [Math.hypot(v[0] - w[0], v[1] - w[1], v[2] - w[2]), j]).sort((a, b) => a[0] - b[0]).slice(1, i < 6 ? 9 : 3).forEach(([, j]) => seg(L, v, V[j], 0.02, 42e-4));
+  });
+  return form(L, { turn: 0.1, mark: [V[0][0], V[0][1], V[0][2], 0.06] });
+}
+function dish() {
+  const c = Math.floor(Math.sqrt(N)), u = 2 / c, f = blank({ sway: 0.35, mark: [0, 0, 0, 0.03] });
+  let A = new Float32Array(c * c).fill(1), B = new Float32Array(c * c), A2 = A.slice(), B2 = B.slice();
+  for (let n = 0; n < c * c; n++)
+    f.p.set([(n % c - c / 2 + 0.5) * u, (Math.floor(n / c) - c / 2 + 0.5) * u, 0, 0], n * 4);
+  const drop = (i, j) => {
+    for (let v = -2; v < 3; v++)
+      for (let w = -2; w < 3; w++) {
+        const q2 = (j + v) * c + i + w;
+        if (q2 >= 0 && q2 < c * c)
+          B[q2] = 1;
+      }
+  };
+  const step = () => {
+    for (let j = 1; j < c - 1; j++)
+      for (let i = 1; i < c - 1; i++) {
+        const q2 = j * c + i, a = A[q2], b = B[q2], z = a * b * b;
+        A2[q2] = a + 0.2 * (A[q2 - 1] + A[q2 + 1] + A[q2 - c] + A[q2 + c] - 4 * a) - z + 0.037 * (1 - a);
+        B2[q2] = b + 0.1 * (B[q2 - 1] + B[q2 + 1] + B[q2 - c] + B[q2 + c] - 4 * b) + z - 0.097 * b;
+      }
+    [A, A2, B, B2] = [A2, A, B2, B];
+  };
+  const paint = () => {
+    for (let n = 0; n < c * c; n++) {
+      const j = n * 4, d = Math.hypot(f.p[j], f.p[j + 1]);
+      f.p[j + 3] = d > 0.98 ? 0 : 28e-4 + Math.min(1, B[n] * 3.2) * u * 0.4;
+    }
+  };
+  const h = c >> 1;
+  drop(h, h);
+  drop(h - 9, h + 5);
+  drop(h + 11, h - 7);
+  drop(h + 4, h + 15);
+  drop(h - 13, h - 11);
+  f.tick = () => {
+    for (let k = 0; k < 6; k++)
+      step();
+    paint();
+  };
+  f.poke = () => drop(Math.floor(c * (0.3 + R() * 0.4)), Math.floor(c * (0.3 + R() * 0.4)));
+  if (still)
+    for (let k = 0; k < 2500; k++)
+      step();
+  paint();
+  return f;
+}
+function girih() {
+  const L = [], at = (k, r) => [Math.cos(k * Math.PI / 10) * r, Math.sin(k * Math.PI / 10) * r, 0];
+  [[0.34, 6], [0.66, 6], [1, 6], [1, 8]].forEach(([r, s], n) => {
+    for (let k = n === 1 ? 1 : 0; k < 20; k += 2)
+      seg(L, at(k, r), at(k + s, r), 0.0105, 66e-4);
+  });
+  for (let k = 0; k < 20; k++)
+    seg(L, at(k, 1), at(k + 1, 1), 0.0105, 66e-4);
+  return form(L, { spread: 1, sway: 0.5, mark: [0, 0, 0, 0.05] });
+}
+function fates() {
+  const f = blank({ sway: 0.7 }), T2 = new Float32Array(N), O = new Float32Array(N * 4);
+  for (let i = 0; i < N; i++) {
+    T2[i] = R();
+    O.set([G(), G(), G(), 6e-3 + R() * 8e-3], i * 4);
+  }
+  const at = (v, b) => v < 0.3 ? [-1 + v / 0.3 * 0.85, 0.06 * Math.sin(v / 0.3 * 5), 0] : (v = (v - 0.3) / 0.7, [-0.15 + v * [0.85, 1.1, 0.8][b], [-0.75, 0.04, 0.72][b] * v ** 1.4, [0.4, -0.35, 0.2][b] * v]);
+  const set = (t) => {
+    for (let i = 0; i < N; i++) {
+      const v = (T2[i] + t * 0.022) % 1, q2 = at(v, i % 3), w = v < 0.3 ? 0.06 : 0.05 + v * 0.05, o = i * 4;
+      f.p[o] = q2[0] + O[o] * w;
+      f.p[o + 1] = q2[1] + O[o + 1] * w;
+      f.p[o + 2] = q2[2] + O[o + 2] * w;
+      f.p[o + 3] = O[o + 3] * clamp(v * 14) * clamp((1 - v) * 14);
+    }
+  };
+  f.tick = set;
+  f.run = (t) => {
+    const v = t * 0.07;
+    return [...at(v % 1, Math.floor(v) % 3), 0.04];
+  };
+  set(0);
+  return f;
+}
+function lung() {
+  const L = [];
+  const go = (p, d, l, s, k) => {
+    const e = [p[0] + d[0] * l, p[1] + d[1] * l, p[2] + d[2] * l];
+    seg(L, p, e, 0.012, s);
+    if (k === 7) {
+      L.push([...e, 0.013], [...e, 0.013]);
+      return;
+    }
+    const a = R() * 3.14, b = k ? 0.62 : 0.9, u = k ? [Math.cos(a), 0, Math.sin(a)] : [1, 0, 0];
+    for (const g of [-1, 1]) {
+      const n = [d[0] + u[0] * b * g, d[1] * (k ? 1 : 0.8), d[2] + u[2] * b * g], h = Math.hypot(...n);
+      go(e, n.map((v) => v / h), l * (k ? 0.8 : 0.85), s * 0.8, k + 1);
+    }
+  };
+  go([0, -1.05, 0], [0, 1, 0], 0.46, 0.024, 0);
+  const M = Math.max(...L.map((p) => Math.hypot(p[0], p[2])));
+  L.forEach((p) => {
+    p[0] *= 0.95 / M;
+    p[2] *= 0.95 / M;
+  });
+  return form(L, { turn: 0.18, spread: 1, mark: [0, -1.05, 0, 0.04], breathe: (t) => 1 + 0.035 * Math.sin(t * 1.3) });
+}
+async function code() {
+  const img = new Image();
+  img.src = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiB2aWV3Qm94PSIwIDAgNDEgNDEiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTAgMGg0MXY0MUgweiIvPjxwYXRoIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQgNC41aDdtMyAwaDJtMSAwaDFtMiAwaDJtMSAwaDJtMiAwaDFtMiAwaDdNNCA1LjVoMW01IDBoMW0yIDBoOW0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW01IDBoMU00IDYuNWgxbTEgMGgzbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTIgMGgzbTIgMGgybTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxTTQgNy41aDFtMSAwaDNtMSAwaDFtMSAwaDJtNCAwaDFtMSAwaDFtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDNtMSAwaDFNNCA4LjVoMW0xIDBoM20xIDBoMW0xIDBoMm01IDBoMW0yIDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoM20xIDBoMU00IDkuNWgxbTUgMGgxbTEgMGgxbTIgMGgzbTEgMGgybTMgMGgybTIgMGgxbTEgMGgxbTUgMGgxTTQgMTAuNWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3TTEyIDExLjVoNW0xIDBoMm0yIDBoMW0yIDBoNE00IDEyLjVoMW0xIDBoNW02IDBoM20xIDBoMW00IDBoMW0xIDBoMW0xIDBoNU03IDEzLjVoMW0xIDBoMW0xIDBoMW0yIDBoM201IDBoM20yIDBoMW0yIDBoMm0xIDBoMm0xIDBoMU00IDE0LjVoMm0xIDBoMm0xIDBoMm03IDBoMm0xIDBoMW0xIDBoM20yIDBoMW0yIDBoMW0xIDBoMk00IDE1LjVoMW0yIDBoM20xIDBoMW0yIDBoMm0yIDBoMW0xIDBoMW0yIDBoNm0zIDBoM20xIDBoMU03IDE2LjVoMm0xIDBoMW0xIDBoMm0xIDBoMm01IDBoMW0zIDBoMW0yIDBoMW0yIDBoMm0xIDBoMk00IDE3LjVoMW0xIDBoM20zIDBoM20xIDBoNm0yIDBoNG0yIDBoMW0yIDBoNE00IDE4LjVoM20xIDBoMW0xIDBoMW0yIDBoMm0yIDBoMW00IDBoMm00IDBoNG0xIDBoM002IDE5LjVoMW01IDBoNG00IDBoMW0xIDBoNG0yIDBoN000IDIwLjVoM20yIDBoMm0xIDBoMW0xIDBoM200IDBoMW0xIDBoMW0yIDBoMW0yIDBoMW0xIDBoMm0zIDBoMU00IDIxLjVoM20xIDBoMW0zIDBoMW0yIDBoNG0xIDBoMm0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMm0xIDBoMU03IDIyLjVoMW0yIDBoMW0zIDBoMm0yIDBoNG0zIDBoMW0zIDBoNG0xIDBoMk00IDIzLjVoMW0xIDBoM20xMCAwaDFtMSAwaDVtMiAwaDJtMSAwaDRtMSAwaDFNNCAyNC41aDFtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtMiAwaDFtMiAwaDFtMSAwaDNtMSAwaDJNNCAyNS41aDJtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDFtMiAwaDJtMiAwaDFtMiAwaDNtMiAwaDFtMyAwaDFtMSAwaDFNNCAyNi41aDFtMSAwaDJtMiAwaDFtMSAwaDFtMSAwaDFtMiAwaDRtMyAwaDJtNSAwaDNtMSAwaDFNNCAyNy41aDFtMSAwaDJtMyAwaDNtMiAwaDJtMSAwaDFtNSAwaDNtMSAwaDFtMiAwaDNtMSAwaDFNNCAyOC41aDFtMiAwaDRtNSAwaDFtMiAwaDFtMSAwaDFtNCAwaDhNMTIgMjkuNWgxbTIgMGgybTMgMGgxbTEgMGgybTEgMGgxbTIgMGgxbTMgMGgxbTEgMGgxbTEgMGgxTTQgMzAuNWg3bTMgMGg2bTIgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgyTTQgMzEuNWgxbTUgMGgxbTEgMGgzbTEgMGgxbTMgMGgxbTQgMGgxbTEgMGgybTMgMGg1TTQgMzIuNWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbTMgMGgzbTMgMGg2bTEgMGgyTTQgMzMuNWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgzbTIgMGgxbTEgMGgybTIgMGgxbTIgMGg1TTQgMzQuNWgxbTEgMGgzbTEgMGgxbTEgMGgxbTMgMGgybTMgMGgybTEgMGgzbTEgMGg0bTIgMGgxTTQgMzUuNWgxbTUgMGgxbTIgMGgxbTEgMGgybTMgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTEgMGgybTEgMGgxbTEgMGgxTTQgMzYuNWg3bTEgMGgxbTMgMGgybTMgMGgzbTIgMGgxbTEgMGgxbTIgMGgxbTMgMGgxIi8+PC9zdmc+Cg==';
+  try {
+    await img.decode();
+  } catch {
+    return girih();
+  }
+  const c = document.createElement("canvas");
+  c.width = c.height = 410;
+  const g = c.getContext("2d");
+  g.drawImage(img, 0, 0, 410, 410);
+  const d = g.getImageData(0, 0, 410, 410).data, L = [], u = 1.8 / 33;
+  for (let y = 4; y < 37; y++)
+    for (let i = 4; i < 37; i++)
+      if (d[((y * 10 + 5) * 410 + i * 10 + 5) * 4] < 128)
+        for (let k = 0; k < 4; k++)
+          L.push([(i - 20.25 + (k & 1) * 0.5) * u, (y - 20.25 + (k >> 1) * 0.5) * u, 0, u * 0.262]);
+  return form(L, { sway: 0, square: true, mark: [-16.25 * u, -16.25 * u, 0, u * 0.26] });
+}
+var F = [openWorld(), ruleWorld(), follicle(), scales(), vase(), terrain(), network(), dish(), girih(), fates(), lung(), await code()];
+var mids = () => steps.map((e) => {
+  const r = e.getBoundingClientRect();
+  return r.top + r.height / 2;
+});
+function track() {
+  if (scrollY <= 0)
+    return 0;
+  const m = mids(), probe = innerHeight / 2;
+  for (let i = 0; i < last; i++)
+    if (probe < m[i + 1])
+      return i + clamp((probe - m[i]) / (m[i + 1] - m[i]));
+  return last;
+}
+function goTo(v, behavior = still ? "instant" : "smooth") {
+  const m = mids(), i = Math.min(last - 1, Math.floor(v));
+  scrollTo({ top: Math.max(0, scrollY + mix(m[i], m[i + 1], v - i) - innerHeight / 2), behavior });
+}
+var wide = innerWidth > 1100;
+var T = 0;
+var q = 0;
+var word = "";
+var quote = () => `“${word}”`;
+var opening = () => {
+  if (!world.alive)
+    return wide ? "I am Mirza, Arash’s assistant. Give me a word and I will grow a world." : T < 3.2 && !still ? "I am Mirza, Arash’s assistant." : "Give me a word and I will grow a world.";
+  return world.age < 5 ? `${quote()}. Now watch.` : world.age < 13 ? `Law ${world.L.law}. Nobody drew this.` : "The same word will never do that twice.";
+};
+var says = [
+  opening,
+  () => word ? `You gave me ${quote()}. This one began with a single cell. Rule ${F[1].rule}.` : `One cell and one rule. This is rule ${F[1].rule}.`,
+  "No cell in here has seen the whole tissue.",
+  "One world, seen from four distances.",
+  "One thin layer. Then another.",
+  "Some paths exist because someone ran them.",
+  "A gene means little without its neighbors.",
+  "Repeat the same small step. The pattern comes back.",
+  "One line, turned and repeated.",
+  "The same start. Several futures.",
+  "One instruction: split in two. Repeat.",
+  () => word ? `It began with ${quote()}. Scan this to keep going.` : "Scan it. This is a grid of cells, too."
+];
+var KEY = "mirza-cells";
+var kept = /* @__PURE__ */ new Set();
+try {
+  kept = new Set(JSON.parse(localStorage.getItem(KEY)) || []);
+} catch {
+}
+var mark = { x: -999, y: -999, dx: 0, dy: 0 };
+var gifts = [];
+var all = () => kept.size >= steps.length;
+function keep(byKey) {
+  const i = Math.round(q);
+  if (kept.has(i) || Math.abs(q - i) > 0.3)
+    return false;
+  kept.add(i);
+  try {
+    localStorage.setItem(KEY, JSON.stringify([...kept]));
+  } catch {
+  }
+  gifts.push({ x: mark.x, y: mark.y, t: 0 });
+  mirza.jump(520);
+  mirza.mark(i);
+  mirza.setLight(kept.size / steps.length);
+  const n = kept.size, t = n === 1 ? "You caught a blue cell. There is one in every scene." : all() ? "All twelve! Go back to the start and give me one more word." : `${n} of ${steps.length}. I will remember this one.`;
+  mirza.speak(t, all() ? 9 : 4);
+  mirza.announce(t);
+  if (byKey)
+    mirza.el.focus({ preventScroll: true });
+  return true;
+}
+mirza = wakeMirza({
+  settle: true,
+  arrows: true,
+  stops: steps.map((e, i) => ({ name: e.dataset.name, label: e.dataset.stop, href: "#" + e.id, at: () => i / last })),
+  progress: () => track() / last,
+  goTo: (p, b) => goTo(p * last, b),
+  says: (m) => {
+    if (m.mode === "held" && m.lift > 50)
+      return q < 0.5 ? "Every place I touch becomes a cell." : "Drop me in. The shape will find its way back.";
+    const s = says[Math.round(q)];
+    return typeof s === "function" ? s() : s;
+  },
+  drop: (a, b) => {
+    if (Math.hypot(a - mark.x, b - mark.y) < 70 && keep())
+      return;
+    shock(a, b);
+  },
+  lift: (a, b) => {
+    if (q < 0.5 && Math.hypot(a - trail[0], b - trail[1]) > 34) {
+      trail[0] = a;
+      trail[1] = b;
+      if (!world.alive)
+        begin("");
+      world.plant(a, b);
+    }
+  },
+  tap: (byKey) => {
+    if (byKey && keep(true))
+      return;
+    if (q < 0.4 && !world.alive)
+      return begin("");
+    if (!kept.has(Math.round(q)))
+      mirza.speak("Can you catch the blue cell for me?", 3.5);
+  }
+});
+var trail = [0, 0];
+kept.forEach((i) => mirza.mark(i));
+mirza.setLight(kept.size / steps.length);
+var ask = document.createElement("form");
+ask.className = "ask";
+ask.innerHTML = '<label class="sr" for="seed-word">A word for Mirza</label><input id="seed-word" type="text" maxlength="12" placeholder="any word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="submit">Start</button>';
+mirza.ground.append(ask);
+var box = $("input", ask);
+var press = $("button", ask);
+var own = ["memory", "neighbor", "tissue", "river", "lung", "signal", "city", "seed"];
+function begin(t) {
+  word = t.trim().slice(0, 12);
+  if (!word) {
+    word = own[Math.floor(Math.random() * own.length)];
+    mirza.speak(`Then I will choose: ${quote()}.`, 2.6);
+  }
+  mirza.jump();
+  world.start(word, all());
+  box.value = "";
+  press.textContent = "Again";
+  box.placeholder = "another word";
+}
+ask.addEventListener("submit", (e) => {
+  e.preventDefault();
+  box.blur();
+  begin(box.value);
+});
+function placeAsk() {
+  const on = q < 0.4 && mirza.mode === "walk" && (!world.alive || world.age > 5) && (wide || still || T > 3.2 || world.alive);
+  if (ask.hidden === on)
+    ask.hidden = !on;
+  if (on)
+    ask.style.transform = `translateX(${(small ? mirza.x + 36 : mirza.sayX + mirza.sayW + 18).toFixed(1)}px)`;
+}
+var P = { x: -999, y: -999, sx: -999, sy: -999, nx: 0, ny: 0, k: 0 };
+var waves = [];
+function shock(a, b) {
+  if (q < 0.6) {
+    if (!world.alive)
+      begin("");
+    else
+      world.plant(a, b);
+    return;
+  }
+  waves.push({ x: a, y: b, r: 0 });
+  if (Math.round(q) === 1)
+    F[1].next();
+  if (Math.round(q) === 7)
+    F[7].poke();
+}
+var close = (a, b, d) => !kept.has(Math.round(q)) && Math.hypot(a - mark.x, b - mark.y) < d;
+addEventListener("pointermove", (e) => {
+  P.nx = e.clientX / innerWidth - 0.5;
+  P.ny = e.clientY / innerHeight - 0.5;
+  if (e.pointerType === "touch")
+    return;
+  P.x = e.clientX;
+  P.y = e.clientY;
+  document.documentElement.classList.toggle("near-cell", close(P.x, P.y, 34));
+}, { passive: true });
+document.documentElement.addEventListener("pointerleave", () => {
+  P.x = P.y = -999;
+});
+addEventListener("click", (e) => {
+  if (e.target.closest("a,button,[role=slider],.site-menu,.ground"))
+    return;
+  if (close(e.clientX, e.clientY, small ? 46 : 36) && keep())
+    return;
+  if (!e.target.closest("p,h1,h2") && (!small || e.clientY < H))
+    shock(e.clientX, e.clientY);
+});
+var rnd = new Float32Array(N * 3).map(() => R() * 2 - 1);
+function size() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  mirza.layout();
+  if (w === W && h === H)
+    return;
+  [x, W, H] = fit(cv);
+  const top = $(".site-header").offsetHeight + (small ? 0 : 10);
+  F[0].build(0, top, W, small ? H - 6 : Math.max(top + 160, $(".scene-open h1").getBoundingClientRect().top + scrollY - 26));
+}
+var sway = [0, 0];
+var place = (i) => {
+  if (i === 0)
+    return [world.x + world.w / 2, world.y + world.r * world.cell / 2, world.h / 2];
+  const s = small ? [0.5, 0.56, 0.38] : steps[i].classList.contains("right") ? [0.27, 0.48, 0.355] : [0.71, 0.48, 0.355];
+  return [s[0] * W, s[1] * H, Math.min(s[2] * H, W * (small ? 0.42 : 0.25))];
+};
+var spin = (f, k) => {
+  const y = f.turn * T + (q - k) * (f.turn ? 1.4 : f.sway) + sway[0] * f.sway * 2 + (f.turn ? 0 : Math.sin(T * 0.5) * f.sway * 0.35), p = f.pitch + sway[1] * f.sway;
+  return [Math.cos(y), Math.sin(y), Math.cos(p), Math.sin(p)];
+};
+function cells(dt) {
+  const i = Math.min(last - 1, Math.floor(q)), m = clamp((q - i - 0.18) / 0.64), A = F[i], B = F[i + 1];
+  if (!still) {
+    if (m < 1)
+      A.tick?.(T, dt);
+    if (m > 0)
+      B.tick?.(T, dt);
+  }
+  const pa = place(i), pb = place(i + 1), e = smooth(m), cx = mix(pa[0], pb[0], e), cy = mix(pa[1], pb[1], e), r = mix(pa[2] * (A.breathe?.(T) || 1), pb[2] * (B.breathe?.(T) || 1), e);
+  const ra = spin(A, i), rb = spin(B, i + 1), sq = A.square && m < 0.45 || B.square && m > 0.72, a = A.p, b = B.p;
+  const push = [];
+  if (q > 0.35 && !sq && P.k > 0.01)
+    push.push([P.sx, P.sy, 70, 30 * P.k]);
+  if (mirza.lift > 50 && q > 0.35)
+    push.push([mirza.x, mirza.head()[1] + 24, 105, 70]);
+  const O = [0, 0, 0];
+  const dot = (ax, ay, az, as, bx, by, bz, bs, k, n1, n2, n3) => {
+    let X = ax * ra[0] + az * ra[1], Z = az * ra[0] - ax * ra[1], Y = ay * ra[2] - Z * ra[3];
+    Z = ay * ra[3] + Z * ra[2];
+    let U = bx * rb[0] + bz * rb[1], Q = bz * rb[0] - bx * rb[1], V = by * rb[2] - Q * rb[3];
+    Q = by * rb[3] + Q * rb[2];
+    const s2 = Math.sin(Math.PI * k) * 0.42;
+    X = mix(X, U, k) + n1 * s2;
+    Y = mix(Y, V, k) + n2 * s2;
+    Z = mix(Z, Q, k) + n3 * s2;
+    const f = 3.4 / (3.4 - Z);
+    let px2 = cx + X * r * f, py2 = cy + Y * r * f;
+    for (const h of push) {
+      const dx = px2 - h[0], dy = py2 - h[1], d2 = Math.hypot(dx, dy);
+      if (d2 < h[2] && d2 > 0.01) {
+        const g = (1 - d2 / h[2]) * h[3] / d2;
+        px2 += dx * g;
+        py2 += dy * g;
+      }
+    }
+    for (const w of waves) {
+      const dx = px2 - w.x, dy = py2 - w.y, d2 = Math.hypot(dx, dy), g = Math.abs(d2 - w.r);
+      if (g < 80 && d2 > 0.01) {
+        const z2 = (1 - g / 80) * 30 * (1 - w.r / 900) / d2;
+        px2 += dx * z2;
+        py2 += dy * z2;
+      }
+    }
+    O[0] = px2;
+    O[1] = py2;
+    O[2] = mix(as, bs, k) * r * f * (1 - s2 * 0.6);
+  };
+  x.clearRect(0, 0, W, H);
+  const sheet = color.light ? 0 : B.square ? smooth((m - 0.5) / 0.22) : A.square ? smooth((0.5 - m) / 0.22) : 0;
+  if (sheet > 0) {
+    const w = r * 1;
+    x.globalAlpha = sheet;
+    x.fillStyle = "#dde2e4";
+    x.fillRect(cx - w, cy - w, w * 2, w * 2);
+    x.globalAlpha = 1;
+  }
+  const live = i === 0 && m < 0.6 ? world.L.cells : null, ink = sheet > 0.5 ? "#10171c" : color.text;
+  for (let pass = 1; pass < (live ? 4 : 2); pass++) {
+    x.fillStyle = pass > 1 ? tint(pass) : ink;
+    x.beginPath();
+    for (let n = 0; n < N; n++) {
+      const j = n * 4;
+      if (live && (n < live.length && live[n] > 1 ? live[n] : 1) !== pass)
+        continue;
+      const k = still ? Math.round(m) : smooth(m * 1.45 - (rnd[n * 3] * 0.5 + 0.5) * 0.45);
+      dot(a[j], a[j + 1], a[j + 2], a[j + 3], b[j], b[j + 1], b[j + 2], b[j + 3], k, rnd[n * 3], rnd[n * 3 + 1], rnd[n * 3 + 2]);
+      const s2 = O[2], X = O[0], Y = O[1];
+      if (s2 < 0.16)
+        continue;
+      if (sq || s2 < 0.9)
+        x.rect(X - s2, Y - s2, s2 * 2, s2 * 2);
+      else {
+        x.moveTo(X + s2, Y);
+        x.arc(X, Y, s2, 0, 6.284);
+      }
+    }
+    x.fill();
+  }
+  if (live && m < 0.2)
+    world.flying(x);
+  const ma = A.run?.(T) || A.mark, mb = B.run?.(T) || B.mark;
+  dot(...ma, ...mb, e, 0, 0, 0);
+  const near = Math.round(q), had = kept.has(near), px = O[0] + mark.dx - P.x, py = O[1] + mark.dy - P.y, d = Math.hypot(px, py), run2 = !had && !sq && !still && d < 85 && d > 1 ? (1 - d / 85) * 330 * dt : 0;
+  mark.dx = clamp((mark.dx + px / (d || 1) * run2) * Math.exp(-dt * 1.4), -60, 60);
+  mark.dy = clamp((mark.dy + py / (d || 1) * run2) * Math.exp(-dt * 1.4), -60, 60);
+  mark.x = O[0] + mark.dx;
+  mark.y = O[1] + mark.dy;
+  const s = O[2], z = s * (1 + 0.12 * Math.sin(T * 2.4));
+  x.fillStyle = x.strokeStyle = color.cell;
+  x.beginPath();
+  if (sq)
+    x.rect(mark.x - s, mark.y - s, s * 2, s * 2);
+  else
+    x.arc(mark.x, mark.y, had ? Math.max(3, z * 0.8) : z, 0, 6.284);
+  if (had && !sq) {
+    x.lineWidth = 2;
+    x.stroke();
+  } else
+    x.fill();
+  for (let k = gifts.length; k--; ) {
+    const g = gifts[k], h = mirza.head(), t = smooth((g.t += dt) / 0.75);
+    if (g.t > 0.75) {
+      gifts.splice(k, 1);
+      continue;
+    }
+    x.beginPath();
+    x.arc(mix(g.x, h[0], t), Math.min(mix(g.y, h[1], t) - Math.sin(Math.PI * t) * 70, H - 4), 8 - t * 4, 0, 6.284);
+    x.fill();
+  }
+}
+function frame(dt) {
+  if (!still)
+    T += dt;
+  q += (track() - q) * (still ? 1 : 1 - Math.exp(-dt * 7));
+  sway[0] += (P.nx - sway[0]) * 0.05;
+  sway[1] += (P.ny - sway[1]) * 0.05;
+  if (P.sx < -900) {
+    P.sx = P.x;
+    P.sy = P.y;
+  }
+  P.sx += (P.x - P.sx) * 0.2;
+  P.sy += (P.y - P.sy) * 0.2;
+  P.k += ((P.x > -900 ? 1 : 0) - P.k) * 0.1;
+  if (still)
+    waves.length = 0;
+  for (let i = waves.length; i--; )
+    if ((waves[i].r += dt * 900) > 900)
+      waves.splice(i, 1);
+  mirza.update(dt, T);
+  placeAsk();
+  cells(dt);
+}
+await document.fonts?.ready;
+size();
+q = track();
+addEventListener("resize", size);
+run(frame);
+</script>
+</body></html>

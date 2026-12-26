@@ -24,7 +24,8 @@ Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io
 | 14. Shadow | One object, three hidden shadows to find, and other objects that cast the same one | WebGL, no libraries |
 | 15. Made by hand | A day of light in a miniature room, waiting for photos of a real one | Photos and canvas |
 | 16. Night shift | A game in a miniature room: MEMO the robot, seven places, one flu virus | three.js |
-| 17. One world | The live homepage: a field of cells that becomes every scene, with MEMO on the ground line | HTML and canvas, no libraries |
+| 17. One world | An earlier homepage: a field of cells that becomes every scene, with MEMO on the ground line | HTML and canvas, no libraries |
+| 18. Mirza | The live homepage: give Mirza a word and a world grows from it, with a blue cell hidden in every scene | HTML and canvas, no libraries |
 
 ## Use one as a template
 
@@ -61,6 +62,8 @@ Design 15 is in `made-by-hand/`. The room in it is a computer-drawn stand-in. To
 Design 16 is in `night-shift/`. The words and places are in `story.js`, the game is in `game.js` and the room is in `world.js`. After a change run `python3 design-demos/night-shift/build.py`; it needs esbuild, which Quarto includes. Photos of a real room can replace the wallpaper, floor, rug, pictures and last scene: see `night-shift/photos/photos.js`, or `night-shift/PHOTOS.fa.md` in Persian.
 
 Design 17 is in `one-world/`, about 40 KB with no libraries. The text is in `page.html`, the scenes and MEMO are in `home.js`. After a change run `python3 design-demos/one-world/build.py`.
+
+Design 18 is in `mirza/`, about 70 KB with no libraries, dark by default. The text is in `page.html`, the scenes are in `home.js`, the cells are in `world.js` and the character is in `mirza.js`. After a change run `python3 design-demos/mirza/build.py`; it needs esbuild, which Quarto includes.
 
 ## License
 
