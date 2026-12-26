@@ -115,10 +115,12 @@ let stop = '', ready = false, from = 0, zoom = 0, view = null; // stop: the open
 let finger = matchMedia('(pointer: coarse)').matches; const cue = $('.play'), [playB, leaveB] = cue.querySelectorAll('button'), how = cue.querySelector('p');
 function openGame(id) { if (stop === id) { games[id].again(); M.noteFor = 0; } else { stop = id; ready = false; from = scrollY; } showCue(); }
 function closeGame() { if (!stop) return; games[stop].leave(); stop = ''; ready = false; M.noteFor = 0; showCue(); }
+// A small mouse or fingertip, so nobody has to guess what to press
+const HAND = (touch) => `<svg viewBox="0 0 20 24" aria-hidden="true">${touch ? '<circle class="press" cx="10" cy="12" r="4.5"/><circle class="ring" cx="10" cy="12" r="8"/>' : '<path class="press" d="M10 2v9H3V9a7 7 0 0 1 7-7z"/><path d="M3 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM10 2v9M3 11h14"/>'}</svg>`;
 // One button at the bottom: it names the game, and what to do with this device
 function showCue() {
-  const id = stop || (still ? '' : IDS.find((n) => M.s > at(GAMES[n].n, GAMES[n].from) && M.s < at(GAMES[n].n, GAMES[n].to)) || ''), over = stop && games[stop].over, state = [id, !!stop, over, finger].join(); if (state === cue.dataset.state) return; cue.dataset.state = state;
-  cue.classList.toggle('on', !!id); if (!id) return; playB.dataset.game = id; playB.hidden = !!stop && !over; playB.textContent = stop ? 'Play again' : `${finger ? 'Tap' : 'Click'} to ${GAMES[id].call}`; leaveB.hidden = !stop; how.textContent = stop && !over ? GAMES[id].how[+finger] : '';
+  const id = stop || (still ? '' : IDS.find((n) => M.s > at(GAMES[n].n, GAMES[n].from) && M.s < at(GAMES[n].n, GAMES[n].to)) || ''), over = stop && games[stop].over, now = stop && !!games[stop].cue, state = [id, !!stop, over, finger, now].join(); if (state === cue.dataset.state) return; cue.dataset.state = state;
+  cue.classList.toggle('on', !!id); if (!id) return; playB.dataset.game = id; playB.hidden = !!stop && !over; playB.innerHTML = stop ? 'Play again' : `${HAND(finger)}<span>${finger ? 'Tap' : 'Click'} here to ${GAMES[id].call}<small>or keep scrolling</small></span>`; leaveB.hidden = !stop; how.textContent = !stop || over ? '' : now ? GAMES[id].first[+finger] : GAMES[id].how[+finger];
 }
 
 /* ---------- View ---------- */
@@ -302,7 +304,7 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
     for (let i = 0; i < 5; i++) { const t = still ? .4 : (T * .09 + i / 5) % 1, g = rise(MOUSE + 2) * smooth(t / .15) * smooth((1 - t) / .2); if (g > 0) { x.globalAlpha = g; drawVirus(x, C, X(mix(MOUSE + 17, MOUSE + 8.6, t)), Y(TOP + 1.5 + (i % 3) * 1.4 * (1 - t) + Math.sin(T * 1.4 + i * 2) * .3), z * .36, T + i); x.globalAlpha = 1; } }
   }
   // The lung
-  const V = { x, C, T, z, still, W, at: (k, y) => [X(HOLE + k), Y(LUNG + y)] }, near2 = (k) => still ? 1 : smooth((front - P.C.a - k + 12) / 8);
+  const V = { x, C, T, z, still, W, finger, at: (k, y) => [X(HOLE + k), Y(LUNG + y)] }, near2 = (k) => still ? 1 : smooth((front - P.C.a - k + 12) / 8);
   if (!outside && front > P.p.a && seen(HOLE - 2, LX, UNDER, LUNG + 9)) { drawVessel(V, near2, 38.6, AIRY + 1); const u2 = still ? 1 : clamp((M.s - P.C.a - 17) / 15); drawGuests(V, u2, near2(24)); drawNode(V, near2); drawWedding(V, near2, u2 >= 1 ? 1 : 0); }
   if (!outside && front > P.C.a + AIRY - 12 && seen(LX - 2, EDGE, UNDER, LUNG + 9)) {
     drawParty(V, near2, AIRY, games.party.joy); x.save(); x.beginPath(); x.rect(X(LX), Y(LUNG), z * (EDGE - LX), z * DEEP); x.clip();

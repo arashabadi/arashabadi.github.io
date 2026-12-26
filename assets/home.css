@@ -26,6 +26,13 @@ body.home-page main.content { margin: 0; max-width: none; padding: 0 !important;
 .play p { background: var(--ground); border-radius: 0.5rem; font-weight: 600; margin: 0; padding: 0.4rem 0.7rem; pointer-events: none; }
 .play p:empty { display: none; }
 .play button { background: var(--ground); border: 2px solid var(--mirza); border-radius: 0.6rem; color: var(--text); font-weight: 600; min-height: 2.75rem; padding: 0.4rem 1.1rem; }
+.play button:first-of-type:not([hidden]) { align-items: center; display: inline-flex; gap: 0.7rem; text-align: left; }
+.play small { color: var(--soft); display: block; font-size: 0.82rem; font-weight: 500; }
+.play button:hover small { color: inherit; }
+.play svg { fill: none; height: 1.7rem; stroke: currentColor; stroke-linejoin: round; stroke-width: 1.8; width: 1.4rem; }
+.play svg .press { animation: press 1.4s steps(1) infinite; fill: var(--mirza); stroke: none; }
+.play button:hover svg .press { fill: currentColor; }
+@keyframes press { 50% { opacity: 0.15; } }
 .play button:hover { background: var(--mirza); color: #10171c; }
 .play button + button { border-color: var(--stone); }
 .play button[hidden] { display: none; }
