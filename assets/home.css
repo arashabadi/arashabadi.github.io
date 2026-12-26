@@ -20,6 +20,16 @@ body.home-page main.content { margin: 0; max-width: none; padding: 0 !important;
 .source.on { opacity: 1; visibility: visible; }
 #jumper { background: none; border: 0; height: 60px; left: 0; padding: 0; pointer-events: none; position: fixed; top: 0; width: 50px; z-index: 4; }
 
+/* The only way into a game: one button. It never covers the words or stops the scroll */
+.play { align-items: center; bottom: 3.6rem; display: flex; flex-wrap: wrap; gap: 0.6rem 0.8rem; justify-content: center; left: 50%; max-width: calc(100vw - 2 * var(--edge)); opacity: 0; position: fixed; transform: translateX(-50%); transition: opacity 200ms ease, visibility 200ms; visibility: hidden; width: max-content; z-index: 5; }
+.play.on { opacity: 1; visibility: visible; }
+.play p { background: var(--ground); border-radius: 0.5rem; font-weight: 600; margin: 0; padding: 0.4rem 0.7rem; pointer-events: none; }
+.play p:empty { display: none; }
+.play button { background: var(--ground); border: 2px solid var(--mirza); border-radius: 0.6rem; color: var(--text); font-weight: 600; min-height: 2.75rem; padding: 0.4rem 1.1rem; }
+.play button:hover { background: var(--mirza); color: #10171c; }
+.play button + button { border-color: var(--stone); }
+.play button[hidden] { display: none; }
+
 /* The same story as plain text, for screen readers, search engines and browsers without scripts */
 .words { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; width: 1px; }
 .words:focus-within { background: var(--ground); clip-path: none; height: auto; left: var(--edge); max-height: 70vh; overflow: auto; padding: 1.5rem; position: fixed; right: var(--edge); top: 6rem; width: auto; z-index: 90; }
@@ -39,8 +49,10 @@ body.home-page main.content { margin: 0; max-width: none; padding: 0 !important;
   .opening .other-name { display: block; font-size: 1.1rem; margin: 0.6rem 0 0; }
   .says { font-size: 1.08rem; max-width: min(17rem, 78vw); }
   .says.big { font-size: 1.4rem; max-width: 86vw; }
+  .play { bottom: 4.6rem; }
 }
 @media (max-height: 520px) {
+  .play { bottom: 0.5rem; }
   .opening { bottom: 47vh; }
   .opening .page-title { font-size: clamp(2rem, 13vh, 4rem); }
   .opening.high .page-title { font-size: clamp(1.8rem, 9.5vh, 2.6rem); }

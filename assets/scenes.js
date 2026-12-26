@@ -25,7 +25,14 @@ tables.forEach(([k, y], n) => {
     if (inside && !(row > 1 && Math.abs(i) < 2)) seats.push({ k, y, kind: 2, open: (row === 0 && (i === -5 || i === 3)) || (row === 2 && (i === -4 || i === 5)) });
   }
 });
-export const openSeats = seats.filter((s) => s.open);
+const openSeats = seats.filter((s) => s.open);
+// The last guests take their seats while Mirza walks by. u goes from 0 to 1
+export function drawGuests({ x, C, z, at }, u, shown) {
+  const n = openSeats.length, now = u * n, spot = (i) => [24.6 + i * 1.35, .62], dot = (kind, p, r) => { x.fillStyle = kind === 1 ? C.text : C.tee; x.beginPath(); x.arc(...at(...p), z * r, 0, TAU); x.fill(); };
+  openSeats.forEach((s, i) => { s.open = i + 1 > now; }); if (shown <= 0) return; x.save(); x.globalAlpha = shown;
+  openSeats.forEach((s, i) => { if (!s.open || i - now > 4.5) return; const t = Math.max(0, now - i), e = t * t * (3 - 2 * t), [k, y] = spot(Math.max(0, i - now)); dot(s.kind, [mix(k, s.k, e), mix(y, s.y, e) + Math.sin(e * Math.PI) * 1.6], .5); });
+  x.restore();
+}
 
 const smoothPath = (x, points, at) => {
   x.beginPath();
@@ -85,11 +92,12 @@ export function drawWedding(V, come, joy) {
   x.restore();
 }
 
-// Blood carries cells from the node to the lung
+// Cells leave the node in lymph, which joins the blood; blood brings them to the lung. The way is much shorter here
 export function drawVessel(V, come, from, to) {
   const g = come(from), { x, C, T, z, still, at } = V; if (g <= 0) return;
   const y = (k, side) => -12.6 + Math.sin((k - from) / (to - from) * Math.PI) * 2.2 + side; x.save(); x.globalAlpha = g; x.strokeStyle = C.stone; x.lineWidth = Math.max(1.6, z * .2);
-  for (const side of [-1.5, 1.5]) { x.beginPath(); for (let k = from; k <= to; k++) (k === from ? x.moveTo(...at(k, y(k, side))) : x.lineTo(...at(k, y(k, side)))); x.stroke(); }
+  const half = (from + to) / 2; for (const [a, b, col] of [[from, half, C.stone], [half, to, C.mirza]]) { x.strokeStyle = col; for (const side of [-1.5, 1.5]) { x.beginPath(); for (let i = 0; i <= 12; i++) { const k = mix(a, b, i / 12); i ? x.lineTo(...at(k, y(k, side))) : x.moveTo(...at(k, y(k, side))); } x.stroke(); } }
+  x.font = `600 ${Math.max(14, z * .8).toFixed(0)}px ${FONT}`; x.textAlign = 'center'; x.fillStyle = C.text; for (const [name, u] of [['Lymph', .3], ['Blood', .72]]) x.fillText(name, ...at(mix(from, to, u), y(mix(from, to, u), 2.4)));
   for (let i = 0; i < 9; i++) { const u = ((still ? 0 : T * .09) + i / 9) % 1, k = mix(from, to, u); x.globalAlpha = g * Math.min(1, u * 8, (1 - u) * 8); x.fillStyle = i % 3 ? C.text : C.tee; x.beginPath(); x.arc(...at(k, y(k, Math.sin(i * 7) * .7)), z * .46, 0, TAU); x.fill(); }
   x.restore();
 }
@@ -120,6 +128,38 @@ export function drawParty(V, come, o, joy) {
 export function drawBeams(V, o, level, depth) {
   if (level < .02) return; const { x, C, T, still, at } = V, a0 = still ? 0 : T * .35; x.save();
   for (let i = 0; i < 6; i++) { const a = Math.sin(a0 + i * 1.7) * 1.05, k = o + 36 + Math.tan(a) * depth * .8; x.globalAlpha = level * .1; x.fillStyle = [C.tee, C.mirza, C.text][i % 3]; x.beginPath(); x.moveTo(...at(o + 36, 0)); x.lineTo(...at(k - 1.6, -depth)); x.lineTo(...at(k + 1.6, -depth)); x.fill(); }
+  x.restore();
+}
+
+/* ---------- Pictures beside the papers and the projects ---------- */
+// Two strands of DNA find each other, letter by letter. u goes from 0 to 1
+const PAIR = { A: 'T', T: 'A', G: 'C', C: 'G' }, TOP_STRAND = [...'GATTACAGC'];
+export function drawPairs({ x, C, T, z, still, at }, u, shown) {
+  if (shown <= 0) return; const n = TOP_STRAND.length, now = u * n, mid = -8.4, k = (i) => 98 - (i - (n - 1) / 2) * 2.05, twist = (i, s) => s * (u >= 1 && !still ? Math.cos(T * 1.2 + i * .5) : 1); x.save(); x.globalAlpha = shown; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineCap = 'round';
+  const strand = (s, col, upto) => { x.strokeStyle = col; x.lineWidth = z * .32; x.beginPath(); for (let i = 0; i < upto; i++) { const p = at(k(i), mid + twist(i, s * 2.5)); i ? x.lineTo(...p) : x.moveTo(...p); } x.stroke(); };
+  x.strokeStyle = C.stone; x.lineWidth = z * .14; x.beginPath(); for (const i of [0, n - 1]) { x.moveTo(...at(k(i), 0)); x.lineTo(...at(k(i), mid + twist(i, 2.5))); } x.stroke(); strand(1, C.stone, n); strand(-1, C.tee, Math.floor(now));
+  const tab = (i, s, letter, col, ink, drop = 0) => { const [a, b] = at(k(i), mid + twist(i, s * 1.25) - drop); x.fillStyle = col; x.beginPath(); x.roundRect(a - z * .78, b - z * .95, z * 1.56, z * 1.9, z * .25); x.fill(); x.fillStyle = ink; x.font = `700 ${Math.max(13, z * 1.05).toFixed(1)}px ${FONT}`; x.fillText(letter, a, b + z * .05); };
+  TOP_STRAND.forEach((l, i) => { tab(i, 1, l, C.mass, C.text); const t = Math.min(1, now - i); if (t > 0) { x.globalAlpha = shown * t; tab(i, -1, PAIR[l], C.tee, '#10171c', (1 - t) * 4); x.globalAlpha = shown; } }); x.restore();
+}
+
+// One cell after another chooses what it becomes
+const FORK = [[-4.5, 9.6], [2.5, 12.9], [2.5, 6.3]], ENDS = [[10, 14.6], [10, 11.2], [10, 7.9], [10, 4.4]], ROOT = [-11, 9.6];
+export function drawFate({ x, C, T, z, still, at }, shown) {
+  if (shown <= 0) return; const P = ([k, y]) => at(50 + k, y), time = still ? 0 : T / 1.1, turn = Math.floor(time / 4), u = still ? 4 : time % 4, end = [1, 3, 0, 2, 3, 1, 2, 0][turn % 8], fork = FORK[1 + (end >> 1)], legs = [[ROOT, FORK[0]], [FORK[0], fork], [fork, ENDS[end]]]; x.save(); x.globalAlpha = shown; x.lineCap = 'round';
+  const road = (a, b, col, w) => { const p = P(a), q = P(b), m = (p[0] + q[0]) / 2; x.strokeStyle = col; x.lineWidth = z * w; x.beginPath(); x.moveTo(...p); x.bezierCurveTo(m, p[1], m, q[1], ...q); x.stroke(); }, dot = (col, p, r) => { x.fillStyle = col; x.beginPath(); x.arc(...p, r, 0, TAU); x.fill(); };
+  for (const [a, b] of [[ROOT, FORK[0]], [FORK[0], FORK[1]], [FORK[0], FORK[2]], ...ENDS.map((e, i) => [FORK[1 + (i >> 1)], e])]) road(a, b, C.mass, .62); legs.forEach(([a, b], i) => { if (u > i) road(a, b, C.text, .42); });
+  FORK.forEach((f) => { dot(C.ground, P(f), z * .72); x.strokeStyle = C.text; x.lineWidth = z * .2; x.stroke(); });
+  ENDS.forEach((e, i) => { const [a, b] = P(e), r = z * 1.05 * (i === end && u > 3 ? 1 + Math.sin(Math.min(1, u - 3) * Math.PI) * .35 : 1); x.fillStyle = [C.text, C.tee, C.stone, C.fdc][i]; x.beginPath(); if (i === 0) x.arc(a, b, r * .9, 0, TAU); else if (i === 1) x.roundRect(a - r * .85, b - r * .85, r * 1.7, r * 1.7, r * .3); else if (i === 2) x.ellipse(a, b, r * 1.15, r * .7, 0, 0, TAU); else for (let j = 0; j < 14; j++) { const q = j % 2 ? r * .6 : r * 1.1, t = j / 14 * TAU; x[j ? 'lineTo' : 'moveTo'](a + Math.cos(t) * q, b + Math.sin(t) * q); } x.fill(); });
+  if (u < 3) { const [a, b] = legs[Math.floor(u)], t = u % 1, m = (a[0] + b[0]) / 2, q = 1 - t; dot(C.mirza, P([q ** 3 * a[0] + 3 * q * t * m + t ** 3 * b[0], q * q * (1 + 2 * t) * a[1] + t * t * (3 - 2 * t) * b[1]]), z * .62); }
+  x.restore();
+}
+
+// A tiny house grows floor by floor. u goes from 0 to 1
+export function drawHouse({ x, C, z, at }, o, u, shown) {
+  if (shown <= 0) return; const n = 5, h = 1.45, w = 5.4, now = u * (n + 1); x.save(); x.globalAlpha = shown; x.fillStyle = C.stone; x.fillRect(...at(o - 3.4, .2), z * 6.8, z * .2);
+  for (let i = 0; i <= n; i++) { const t = Math.min(1, now - i); if (t <= 0) break; x.globalAlpha = shown * Math.min(1, t * 3); const y = i * h + (1 - t) ** 2 * 5, [a, b] = at(o - w / 2, y + h);
+    if (i === n) { x.fillStyle = C.mirza; x.beginPath(); x.moveTo(...at(o - w / 2 - .5, y)); x.lineTo(...at(o, y + 2.2)); x.lineTo(...at(o + w / 2 + .5, y)); x.fill(); break; }
+    x.fillStyle = i % 2 ? C.tee : C.text; x.fillRect(a, b + 1, w * z, h * z - 2); for (let j = 0; j < 3; j++) { x.fillStyle = (i * 2 + j) % 3 && u > .4 ? C.fdc : C.ground; x.fillRect(...at(o - 1.75 + j * 1.5, y + 1.08), z * .55, z * .7); } }
   x.restore();
 }
 

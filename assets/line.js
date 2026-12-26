@@ -2,8 +2,8 @@
 // s is how far he has come. Each stretch of the line knows where it is, which way is up, and how high the ground is.
 import { MOUSTACHE } from './mirza.js';
 import { ART, drawMouse, drawPerson, palette } from './figures.js';
-import { drawBeams, drawNode, drawParty, drawSign, drawVessel, drawVirus, drawWedding } from './scenes.js';
-import { NET, PRIZES, STOPS, banner, makeGames, makePaper } from './games.js';
+import { drawBeams, drawFate, drawGuests, drawHouse, drawNode, drawPairs, drawParty, drawSign, drawVessel, drawVirus, drawWedding } from './scenes.js';
+import { GAMES, NET, banner, makeGames, makePaper } from './games.js';
 const $ = (q) => document.querySelector(q), cv = $('#world'), x = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, PI = Math.PI;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 
@@ -80,14 +80,14 @@ const at = (n, k) => P[n].a + k, go = (href, t) => `<a href="${href}" tabindex="
 const LINES = [
   ['A', 0, 10, 'Who is Arash? Scroll with me.'], ['A', 20, 38, 'Arash likes to build things.'], ['A', 40, 51, 'Studied biology in Iran. Now a PhD student at UAB.'],
   ['A', 53, 64, 'Arash studies the immune system.'], ['A', 65, 72, 'It protects us. And mice.'], ['A', 72.5, 78, 'This one caught the flu.'], ['A', 78, RIGHT + 11, 'Let us go in.'],
-  ['C', 0, 10, 'A lymph node. Immune cells meet here.'], ['C', 11, 17, 'Think of a wedding.'], ['C', 18, 27, 'Planned. Clean. Everyone has a seat.'], ['C', 28, 38, 'B cells at round tables. T cells in rows.'], ['C', 42, 58, 'But the flu is in the lung. Some cells meet there.'],
-  ['C', 61, 70, 'It is mostly air.'], ['C', 71, 80, 'After the flu, some B cells enter the lung.'], ['C', 81, 88, 'They gather around cells called FDCs.'], ['C', 89, 95, 'T cells settle around them.'],
+  ['C', 0, 10, 'A lymph node. Immune cells meet here.'], ['C', 11, 17, 'Think of a wedding.'], ['C', 18, 27, 'Planned. Clean. Everyone has a seat.'], ['C', 28, 38, 'B cells at round tables. T cells in rows.'], ['C', 41, 48.5, 'But the flu is in the lung.'], ['C', 49, 59, 'Cells travel by lymph, then by blood.'],
+  ['C', 61, 70, 'It is mostly air.'], ['C', 71, 80, 'After the flu, B cells enter the lung.'], ['C', 81, 88, 'They form clusters. FDCs appear inside.'], ['C', 89, 95, 'T cells stay close by.'],
   ['C', 96, 102, 'No plan. No seats. This is a party.'], ['C', 102, 108, 'Messy, but it can do the job.'], ['C', 109, 115, 'It is called a TLS. In the lung, iBALT.'], ['C', 115.5, LONG, 'Arash maps who stands next to whom.'],
   ['W', 3, 24, 'Before this, Arash asked other questions.'],
-  ['D', 6, 41, 'Two papers on prostate cancer.'], ['D', 46, 62, 'One on the heart.'], ['D', 66, 88, 'One on DNA and machine learning. ' + go('publications.html', 'All papers')], ['D', 92, 106, 'Which letter fits?'],
+  ['D', 6, 41, 'Two papers on prostate cancer.'], ['D', 46, 62, 'One on the heart.'], ['D', 66, 88, 'One on DNA and machine learning. ' + go('publications.html', 'All papers')], ['D', 92, 106, 'Every letter has a partner.'],
   ['G', 4, 20, 'He makes tools, too. A book to learn bioinformatics.'], ['G', 22, 40, 'An app that shows what a cell may become.'], ['G', 44, 58, 'This cell has to choose.'], ['G', 65, 82, 'A mouse lung in 3D.'], ['G', 83, 99, 'Lab guides, step by step.'], ['G', 100, LONG, 'A robot that reads lab plates. In progress. ' + go('projects.html', 'All projects')],
-  ['F', 5, 18, 'After work, Arash runs.'], ['F', 19, 30, 'So do I.'], ['F', 46, 57, 'We made it!'], ['F', 62, 76, 'Arash plays pickleball. My turn.'],
-  ['F', 104, 121, 'Arash builds tiny rooms by hand.'], ['F', 122, 132, 'One more floor?'], ['F', 146, BLOG_END, 'And writes here. ' + go('blog.html', 'Blog')],
+  ['F', 5, 18, 'After work, Arash runs.'], ['F', 19, 30, 'So do I.'], ['F', 46, 57, 'We made it!'], ['F', 62, 76, 'Arash plays pickleball. Me, too.'],
+  ['F', 104, 121, 'Arash builds tiny rooms by hand.'], ['F', 122, 132, 'Floor by floor.'], ['F', 146, BLOG_END, 'And writes here. ' + go('blog.html', 'Blog')],
 ].map(([n, a, b, t]) => [at(n, a), at(n, b), t]);
 // Where a new part of the story begins
 const SIGNS = [['C', -4.5, 'Lymph node'], ['C', 61.5, 'Lung'], ['D', 4, 'Papers'], ['G', 2, 'Projects'], ['F', 3, 'After work'], ['F', 145, 'Blog']];
@@ -103,26 +103,30 @@ const WOW = { hill: 'Oh. A new block.', person: 'Hello to you, too!', mouse: 'It
 const wow = (k) => { M.wow = 1.1; if (amazed.has(k)) return; amazed.add(k); M.note = WOW[k]; M.noteFor = 2.4; };
 const nudge = (s) => { const { n, a } = part(s), k = s - a; return n === 'A' ? 'This way.' : n === 'C' && k > AIRY ? 'I could watch them all day.' : n === 'C' || n === 'D' || n === 'G' ? 'There is more this way.' : ''; };
 
-/* ---------- Stops ----------
-   At a stop the page keeps scrolling while Mirza stays, so there is time to play. r is scrolling in blocks, s is the place on the line. */
-const HOLDS = STOPS.map(([n, k, len, id]) => ({ s: at(n, k), len, id })), ROAD = S + HOLDS.reduce((n, h) => n + h.len, 0);
-const place = (r) => { for (const h of HOLDS) { if (r <= h.s) return [r]; if (r < h.s + h.len) return [h.s, h.id]; r -= h.len; } return [r]; };
-const scrollOf = (s) => s + HOLDS.reduce((n, h) => n + (h.s < s - .01 ? h.len : Math.abs(h.s - s) <= .01 ? h.len * .3 : 0), 0);
-// What the visitor has won stays in this browser, nowhere else
-const GAPS = [33, 37, 42], prizes = new Set(), best = new Map(); try { const kept = JSON.parse(localStorage.getItem('mirza') || '{}'); for (const p of kept.prizes || []) if (PRIZES.includes(p)) prizes.add(p); for (const p in kept.best || {}) if (PRIZES.includes(p) && kept.best[p] > 0) best.set(p, +kept.best[p]); } catch { /* storage is off */ }
-const keep = () => { try { localStorage.setItem('mirza', JSON.stringify({ prizes: [...prizes], best: Object.fromEntries(best) })); } catch { /* storage is off */ } };
-const paper = makePaper(), won = (name) => { if (!still) paper.throw(M.px || W / 2, (M.py || H / 2) - 30); prizes.add(name); keep(); };
-const games = makeGames({ still, won, best: { get: (n) => best.get(n), set: (n, v) => { best.set(n, v); keep(); } }, shake: (v) => { if (!still) M.shake = Math.max(M.shake || 0, v); }, say: (t, s = 2.6) => { M.note = t; M.noteFor = s; }, height: () => M.y - ground(M.s) });
+/* ---------- Games ----------
+   Scrolling tells the whole story and never stops. A game opens only with its own button, and closes when the visitor scrolls on. */
+// The three wins stay in this browser, nowhere else. Together they earn Mirza a crown
+const GAPS = [33, 37, 42], IDS = Object.keys(GAMES), wins = new Set(); try { for (const p of JSON.parse(localStorage.getItem('mirza') || '{}').wins || []) if (IDS.includes(p)) wins.add(p); } catch { /* storage is off */ }
+const paper = makePaper(), won = (name) => { if (!still) paper.throw(M.px || W / 2, (M.py || H / 2) - 30); if (!IDS.includes(name)) return; wins.add(name); try { localStorage.setItem('mirza', JSON.stringify({ wins: [...wins] })); } catch { /* storage is off */ } };
+const games = makeGames({ still, won, shake: (v) => { if (!still) M.shake = Math.max(M.shake || 0, v); }, say: (t, s = 2.6) => { M.note = t; M.noteFor = s; }, height: () => M.y - ground(M.s) });
 games.party.homes = air.filter((q) => (q[0] > 5 && q[0] < 15) || (q[0] > 47 && q[0] < 58)).map((q) => [AIRY + q[0], -q[1]]);
 games.party.doors = AIR.slice(2, 9).map(([a, b]) => [AIRY + BX + a * BW, -b * DEEP]); games.party.bases = CLUSTERS.map(([a, b]) => [AIRY + BX + a * BW, -b * DEEP]);
-let stop = '', view = null;
+let stop = '', ready = false, from = 0, zoom = 0, view = null; // stop: the open game. ready: Mirza has reached his place in it
+let finger = matchMedia('(pointer: coarse)').matches; const cue = $('.play'), [playB, leaveB] = cue.querySelectorAll('button'), how = cue.querySelector('p');
+function openGame(id) { if (stop === id) { games[id].again(); M.noteFor = 0; } else { stop = id; ready = false; from = scrollY; } showCue(); }
+function closeGame() { if (!stop) return; games[stop].leave(); stop = ''; ready = false; M.noteFor = 0; showCue(); }
+// One button at the bottom: it names the game, and what to do with this device
+function showCue() {
+  const id = stop || (still ? '' : IDS.find((n) => M.s > at(GAMES[n].n, GAMES[n].from) && M.s < at(GAMES[n].n, GAMES[n].to)) || ''), over = stop && games[stop].over, state = [id, !!stop, over, finger].join(); if (state === cue.dataset.state) return; cue.dataset.state = state;
+  cue.classList.toggle('on', !!id); if (!id) return; playB.dataset.game = id; playB.hidden = !!stop && !over; playB.textContent = stop ? 'Play again' : `${finger ? 'Tap' : 'Click'} to ${GAMES[id].call}`; leaveB.hidden = !stop; how.textContent = stop && !over ? GAMES[id].how[+finger] : '';
+}
 
 /* ---------- View ---------- */
 let W, H, headH = 60, u, narrow, per, C = {}, road = 0;
 const colors = () => { const c = getComputedStyle(document.documentElement); for (const k of ['ground', 'mass', 'stone', 'tee', 'text', 'mirza']) C[k] = c.getPropertyValue('--' + k).trim(); C.soft = c.getPropertyValue('--ground-soft').trim(); C.cast = palette(document.documentElement.dataset.theme === 'light'); C.fdc = document.documentElement.dataset.theme === 'light' ? '#9a6a12' : '#e3b65f'; };
 function size() {
   const d = Math.min(2, devicePixelRatio || 1), was = road ? scrollY / road : 0; W = document.documentElement.clientWidth; H = innerHeight; headH = $('.site-header').offsetHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
-  narrow = W <= 760; u = narrow ? 13.5 : clamp(Math.min(W / 66, H / 38), H < 480 ? 11.5 : 14, 27); per = Math.max(17, u * .85); road = Math.ceil(ROAD * per); $('.road').style.height = road + H + 'px'; if (was) scrollTo(0, was * road);
+  narrow = W <= 760; u = narrow ? 13.5 : clamp(Math.min(W / 66, H / 38), H < 480 ? 11.5 : 14, 27); per = Math.max(17, u * .85); road = Math.ceil(S * per); $('.road').style.height = road + H + 'px'; if (was) scrollTo(0, was * road); from = scrollY;
 }
 // where on the screen he stands, and how close we look
 const KEYS = (narrow) => (narrow
@@ -154,11 +158,25 @@ let act = null, bag = [], rest = 2.2, O = {}; const calm = { dx: 0, dy: 0, turn:
 function play(dt, free) {
   if (!free) { if (act) { act = null; } rest = 2.2; M.idle = 0; } else { M.idle += dt; if (!act && (rest -= dt) < 0) { if (!bag.length) bag = Object.keys(ACTS).filter((k) => k !== 'nap').sort(() => Math.random() - .5); act = { n: M.idle > 24 && Math.random() < .5 ? 'nap' : bag.pop(), t: 0 }; } }
   let to = calm; if (act) { act.t += dt; const [len, f] = ACTS[act.n]; if (act.t >= len) { act = null; rest = 1.6 + Math.random() * 2.6; O.turn = 0; } else to = { ...calm, ...f(act.t) }; }
-  const quick = act ? 1 : 1 - Math.exp(-dt * 16); for (const k in calm) O[k] = mix(O[k] || 0, to[k], quick); O.box = to.box; O.legs = to.legs; O.step = to.step; O.z = to.z; O.up = to.up;
+  Object.assign(O, O.own); const quick = act ? 1 : 1 - Math.exp(-dt * 16); for (const k in calm) O[k] = mix(O[k] || 0, to[k], quick); O.box = to.box; O.legs = to.legs; O.step = to.step; O.z = to.z; O.up = to.up;
   if (part(M.s).n === 'p' && !still) { O.spin = T * 24; O.legs = 1; } if (M.glide > 0) { O.spin = T * 30; O.legs = 1; }
+  const { dx, dy, turn, flap, lid } = O; O.own = { dx, dy, turn, flap, lid }; danceStep();
+}
+// At the wedding he waltzes with a B cell: slow, upright, three steps. At the party he bounces with the music and spins on his head
+function dance(dt) {
+  const k = M.s - P.C.a, won = stop && games[stop].over === 'won'; O.moves = still || M.air ? '' : won ? 'party' : k > 13 && k < 41 ? 'waltz' : k > AIRY + 34 && k < AIRY + 57 ? 'party' : ''; const q = 1 - Math.exp(-dt * 5); O.waltz = mix(O.waltz || 0, +(O.moves === 'waltz'), q); O.rave = mix(O.rave || 0, +(O.moves === 'party'), q);
+}
+function danceStep() {
+  const slow = 1 - M.go * .6, w = O.waltz * slow, r = O.rave * slow; O.twirl = 1; if (w < .01 && r < .01) return;
+  if (w > .01) { const b = T * 2.2, spin = smooth((T % 5.7 - 3.8) / 1.9); O.dx += Math.sin(b) * 1.25 * w; O.dy += Math.sin(b * 1.5) ** 2 * .22 * w; O.turn += Math.sin(b) * .13 * w; O.lid = Math.max(O.lid || 0, .45 * w); const c = mix(1, Math.cos(spin * 2 * PI), w); O.twirl = Math.abs(c) < .12 ? .12 * (Math.sign(c) || 1) : c; }
+  if (r > .01) { const t = T % 5.2, up = smooth((t - 3) / .3) * smooth((5.1 - t) / .3), b = T * 7; O.dy += (Math.abs(Math.sin(b)) * .75 * (1 - up) + .1) * r; O.dx += (Math.sin(b / 2) * .95 + Math.sin(T * 1.7) * .5) * (1 - up) * r; O.turn += (Math.sin(b) * .24 * (1 - up) + PI * up) * r; O.flap += Math.sin(b * 2) * .3 * r; O.legs = up > .1 ? 1 : O.legs; O.step = 1; if (up > .5) { const c = Math.cos(T * 15); O.twirl = Math.abs(c) < .15 ? .15 * (Math.sign(c) || 1) : c; } }
+}
+// His partner: one B cell, eyes closed
+function drawPartner(px, py, k) {
+  if (O.waltz < .03) return; const b = T * 2.2, a = px + (O.dx * 15 + 26 * clamp(Math.cos(b * .5) * 2.6, -1, 1)) * k, c = py - (22 + Math.sin(b * 1.5) ** 2 * 5) * k, r = 10.5 * k * O.waltz; x.fillStyle = C.text; x.beginPath(); x.arc(a, c, r, 0, 6.284); x.fill(); x.strokeStyle = C.tee; x.lineWidth = 1.8 * k; x.stroke(); x.strokeStyle = C.ground; x.lineWidth = 1.5 * k; x.lineCap = 'round'; x.beginPath(); for (const e of [-3.4, 3.4]) { x.moveTo(a + (e - 1.8) * k, c - k); x.quadraticCurveTo(a + e * k, c + 1.2 * k, a + (e + 1.8) * k, c - k); } x.stroke();
 }
 function drawRobot(px, py, k, ang) {
-  x.save(); x.translate(px, py); x.rotate(ang); x.translate(O.dx * k * 15, -O.dy * k * 15); x.scale(k * M.face, k); x.translate(0, -24); x.rotate((O.turn || 0) * M.face); x.translate(0, 24); x.rotate(M.tilt + (O.sport === 'run' ? .09 : 0)); x.translate(-22, -49);
+  x.save(); x.translate(px, py); x.rotate(ang); x.translate(O.dx * k * 15, -O.dy * k * 15); x.scale(k * M.face * (O.twirl ?? 1), k); x.translate(0, -24); x.rotate((O.turn || 0) * M.face); x.translate(0, 24); x.rotate(M.tilt + (O.sport === 'run' ? .09 : 0)); x.translate(-22, -49);
   const air = M.air || O.legs, run = O.sport === 'run' && !still, walk = O.step ? .8 : run ? 1 : M.go, ph = O.step ? T * 12 : run ? T * 15 : M.phase, low = O.low || 0;
   x.lineCap = 'round'; x.strokeStyle = x.fillStyle = C.text; x.lineWidth = 3.6; x.beginPath();
   [0, 1].forEach((n) => { const a = (O.legs ? T * 16 : ph) + n * PI, hx = n ? 27.5 : 16.5; x.moveTo(hx, 34 + low); x.lineTo(hx + (O.legs ? Math.sin(a) * 5 : air ? (n ? 5 : -5) : Math.sin(a) * 7 * walk + (n ? 1 : -1) * low * .6), 47.4 - (air ? 3 : Math.max(0, Math.cos(a)) * 5 * walk)); }); x.stroke();
@@ -167,7 +185,7 @@ function drawRobot(px, py, k, ang) {
   x.fillStyle = C.mirza; x.beginPath(); x.roundRect(7, 11, 30, 26, 7); x.fill();
   if (O.sport === 'run') { const w = still ? 0 : Math.sin(T * 14) * 2; x.fillStyle = x.strokeStyle = C.tee; x.fillRect(6.6, 11, 30.8, 3); x.lineWidth = 2; x.beginPath(); x.moveTo(7, 12.4); x.quadraticCurveTo(2, 11 + w, -4, 13 - w); x.moveTo(7, 12.8); x.quadraticCurveTo(3, 15 - w, -2, 18 + w); x.stroke(); }
   if (O.hat > .02) { x.save(); x.translate(26, 11); x.rotate(.24); x.scale(O.hat, O.hat); x.fillStyle = C.tee; x.beginPath(); x.moveTo(-7, 1); x.lineTo(7, 1); x.lineTo(0, -15); x.fill(); x.fillStyle = C.text; x.beginPath(); x.arc(0, -15, 2.6, 0, 7); x.fill(); x.fillRect(-5.2, -3.4, 10.4, 1.8); x.restore(); }
-  else if (prizes.size === PRIZES.length && O.sport !== 'run') { x.fillStyle = C.fdc; x.beginPath(); x.moveTo(12, 12); [[10.6, 4], [16, 8], [22, 1.6], [28, 8], [33.4, 4], [32, 12]].forEach((q) => x.lineTo(...q)); x.fill(); }
+  else if (wins.size === IDS.length && O.sport !== 'run') { x.fillStyle = C.fdc; x.beginPath(); x.moveTo(12, 12); [[10.6, 4], [16, 8], [22, 1.6], [28, 8], [33.4, 4], [32, 12]].forEach((q) => x.lineTo(...q)); x.fill(); }
   x.fillStyle = '#10171c'; x.beginPath(); x.roundRect(11.5, 14.5, 21, 10.5, 5.25); x.fill();
   if (O.tie > .02) { x.save(); x.translate(22, 38.6); x.scale(O.tie, O.tie); x.fillStyle = C.text; x.strokeStyle = '#10171c'; x.lineWidth = .8; for (const f of [-1, 1]) { x.beginPath(); x.moveTo(0, 0); x.lineTo(f * 7, -3.6); x.lineTo(f * 7, 3.6); x.closePath(); x.fill(); x.stroke(); } x.restore(); }
   const blink = Math.max(.14, (!still && T % 4.1 < .12 ? .14 : 1) * (1 - (O.lid || 0))), ex = clamp(M.ex * M.face + (O.eye || 0), -4, 4), ey = O.up ? -1.5 : M.ey; x.fillStyle = '#f4efe6';
@@ -182,8 +200,8 @@ function drawRobot(px, py, k, ang) {
 // p is where the visitor touched the page, in pixels; nothing for the keyboard
 function jump(p) {
   if (stop && view) {
-    const [n] = STOPS.find((q) => q[3] === stop), wx = p && view.cx + (p.x - view.sx) / view.z, wy = p && view.cy - (p.y - view.sy) / view.z;
-    if (games[stop].tap(p ? { k: n === 'D' ? EDGE - wx : wx - (n === 'F' ? LIFE : HOLE), y: wy - (n === 'C' ? LUNG : n === 'D' ? UNDER : LOW), touch: p.touch } : null)) { marks++; M.talk = .15; return; }
+    if (!ready) return; const { n } = GAMES[stop], wx = p && view.cx + (p.x - view.sx) / view.z, wy = p && view.cy - (p.y - view.sy) / view.z;
+    if (games[stop].tap(p ? { k: wx - (n === 'F' ? LIFE : HOLE), y: wy - (n === 'C' ? LUNG : LOW) } : null)) return;
   }
   if (still || M.s > S - 1 || !['A', 'C', 'W', 'D', 'G', 'F'].includes(part(M.s).n)) return;
   if (M.air) { if (M.jumped && !M.glide && !stop) M.glide = .9; return; } // once more in the air: the moustache is a propeller
@@ -196,10 +214,10 @@ function mark() {
   if (hill || p.n === 'D') { if (more(p.n, c) < 2) left.set(p.n + c, more(p.n, c) + 1); if (GAPS.includes(c) && !M.whole && GAPS.every((g) => more('A', g))) { M.whole = true; M.note = 'The castle is whole!'; M.noteFor = 4; won('castle'); } } else { paint.add(p.n + c); if (c) paint.add(p.n + (c - 1)); }
 }
 // Straight to a place, with nothing in between
-function leap(s) { const o = $('.opening'); o.style.transition = 'none'; setTimeout(() => { o.style.transition = ''; }, 80); M.s = s; M.y = ground(s); M.vy = 0; M.air = M.jumped = false; M.glide = M.go = 0; scrollTo({ top: s <= 1 ? 0 : scrollOf(s) * per, behavior: 'instant' }); const [a] = pose(s, M.y), [, b] = pose(s, M.y); cam.x = a; cam.y = b; }
+function leap(s) { closeGame(); const o = $('.opening'); o.style.transition = 'none'; setTimeout(() => { o.style.transition = ''; }, 80); M.s = s; M.y = ground(s); M.vy = 0; M.air = M.jumped = false; M.glide = M.go = 0; scrollTo({ top: s <= 1 ? 0 : s * per, behavior: 'instant' }); const [a] = pose(s, M.y), [, b] = pose(s, M.y); cam.x = a; cam.y = b; }
 
 function update(dt) {
-  T += dt; const [want, hold] = place(clamp(scrollY / per, 1, ROAD) || 1);
+  T += dt; if (stop && Math.abs(scrollY - from) > 110) closeGame(); const spot = stop && at(GAMES[stop].n, GAMES[stop].k), want = spot || clamp(scrollY / per, 1, S) || 1;
   const was = M.s, d = want - M.s;
   if (still) { M.s = want; M.y = ground(M.s); M.air = false; }
   else {
@@ -214,20 +232,20 @@ function update(dt) {
       M.vy = 0; if (M.jumped) { M.jumped = false; mark(); } M.air = false; M.glide = 0;
     } else M.air = M.y > h + .3;
   }
-  { const now = hold && Math.abs(M.s - want) < .35 ? hold : ''; if (now !== stop) { if (stop) games[stop].leave(); M.noteFor = 0; stop = now; if (now) games[now].enter(); } }
-  for (const id of PRIZES.slice(1)) { const g = games[id]; g.a = still ? +(stop === id) : mix(g.a, +(stop === id), 1 - Math.exp(-dt * 6)); if (stop === id || g.a > .02) g.step(dt); }
+  if (stop && !ready && Math.abs(M.s - spot) < .35) { ready = true; games[stop].enter(); }
+  for (const id of IDS) { const g = games[id], on = +(stop === id && ready); g.a = still ? 0 : mix(g.a, on, 1 - Math.exp(-dt * 6)); if (on || g.a > .02) g.step(dt); } zoom = mix(zoom, +(stop === 'ball'), 1 - Math.exp(-dt * 5));
   const pn = part(M.s).n, v = (M.s - was) / dt; if (!M.air) { M.phase += Math.abs(v) * dt * 1.25; M.go = mix(M.go, still || pn === 'p' || pn === 'q' ? 0 : clamp(Math.abs(v) / 5), .25); } if (Math.abs(v) > .4) M.face = Math.sign(v);
   M.fs += ((M.air ? clamp(-M.vy / 17, -1, 1) * .5 : 0) - M.flap) * dt * 260; M.fs *= Math.exp(-dt * 9); M.flap = clamp(M.flap + M.fs * dt, -.6, .9); M.tilt += ((M.air ? 0 : M.go * .07) - M.tilt) * .2;
   reach = Math.max(reach, M.s + 11 + clamp((M.s - 10) / 14) * 8); if (stop === 'run' || stop === 'ball') reach = Math.max(reach, M.s + (stop === 'run' ? 50 : 26)); hello = hello.map((v) => Math.max(0, v - dt));
   { const k = M.s - P.F.a; O.sport = k > 10 && k < 45 ? (stop === 'run' && games.run.v < 1 ? 'rest' : 'run') : k >= 45 && k < 58 ? 'cheer' : k > 66 && k < 75 ? 'ball' : ''; if (O.sport === 'ball' || stop === 'run') M.face = 1; { const c = M.s - P.C.a, q = 1 - Math.exp(-dt * 7); O.tie = mix(O.tie || 0, +(c > 10 && c < 42), q); O.hat = mix(O.hat || 0, +(c > AIRY + 35 && c < AIRY + 55), q); } M.party = still ? +(O.sport === 'cheer') : mix(M.party, +(O.sport === 'cheer'), 1 - Math.exp(-dt * 5)); }
   if (shock && (shock.t += dt) > 1.6) shock = null;
   { const k = M.s - P.C.a - AIRY, to = k < 11 ? [.3, .3, 0, 0, 1, 0, 0] : k < 21 ? [1, .14, 0, 0, 0, 0, 0] : k < 28.5 ? [.8, .14, 0, 0, 0, 1, 0] : k < 35.5 ? [.3, 1, 0, 0, 0, .5, 0] : k < 48.5 ? [1, 1, 0, .25, 0, .9, 1] : k < 55 ? [1, 1, 0, 1, 0, 1, .4] : [1, 1, 1, .5, 0, .8, 0], q = still ? 1 : 1 - Math.exp(-dt * 6); Object.keys(focus).forEach((n, i) => { focus[n] = mix(focus[n], to[i], q); }); }
-  play(dt, !still && !M.air && Math.abs(d) < .5 && !finishing() && !O.sport && !stop && pn !== 'p' && pn !== 'q');
+  dance(dt); play(dt, !still && !O.moves && !M.air && Math.abs(d) < .5 && !finishing() && !O.sport && !stop && pn !== 'p' && pn !== 'q');
 
   M.noteFor -= dt; M.talk -= dt; M.wow = Math.max(0, (M.wow || 0) - dt); let say = M.noteFor > 0 ? M.note : LINES.find(([a, b]) => M.s >= a && M.s < b)?.[2] || ''; if (M.noteFor <= 0 && M.idle % 32 > 10 && M.idle % 32 < 15 && !say.includes('<a') && act?.n !== 'nap') say = nudge(M.s) || say;
-  if (stop && games[stop].live && M.noteFor <= 0) say = ''; // no talking during play
+  if (stop && M.noteFor <= 0) say = ''; // no talking during play
   if (finishing()) say = FINALE;
-  if (M.said === undefined || Math.floor(T * 4) !== M.beat) { M.beat = Math.floor(T * 4); const name = MENU.findLast(([s]) => M.s >= s)?.[1] || 'Home'; if (name !== M.menu) { M.menu = name; document.querySelectorAll('.site-nav a').forEach((a) => (a.textContent === name ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); } }
+  if (M.said === undefined || Math.floor(T * 4) !== M.beat) { M.beat = Math.floor(T * 4); showCue(); const name = MENU.findLast(([s]) => M.s >= s)?.[1] || 'Home'; if (name !== M.menu) { M.menu = name; document.querySelectorAll('.site-nav a').forEach((a) => (a.textContent === name ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); } }
   if (say !== M.said) { M.said = say; const el = $('.says'); if (say) { el.classList.toggle('big', finishing()); el.getAnimations().forEach((a) => a.cancel()); el.style.width = ''; el.innerHTML = `<span>${say}</span><i></i>`; const q = document.createRange(); q.selectNodeContents(el.firstChild); const cs = getComputedStyle(el); el.style.width = Math.ceil(q.getBoundingClientRect().width + parseFloat(cs.paddingLeft) * 2 + 1) + 'px'; M.talk = clamp(say.replace(/<[^>]+>/g, '').length * .028, .4, 1.6); if (!still) el.animate([{ opacity: 0, scale: .92 }, { opacity: 1, scale: 1 }], { duration: 170, easing: 'ease-out' }); } el.style.opacity = say ? 1 : 0; el.style.visibility = say ? 'visible' : 'hidden'; }
 }
 
@@ -235,7 +253,7 @@ function update(dt) {
 // Low screens, such as a phone on its side: keep room for the robot and his words between the menu and the line
 const roomy = (y, up) => y + Math.max(0, Math.min(headH + 165, H * .8) - y) * clamp(up) - Math.max(0, y - (H - 165)) * clamp(-up);
 function draw(dt) {
-  const first = M.s < 17, [ax, ay, az] = key(narrow ? slim : wide, M.s);
+  const first = M.s < 17, court = narrow ? W / 24.5 : Math.min(W / 31, H / 19), base = key(narrow ? slim : wide, M.s), [ax, ay, az] = zoom < .002 ? base : [.5 - (narrow ? 9.8 : 12) * court / W, narrow ? .55 : .7, court / u].map((v, i) => mix(base[i], v, zoom)); // the court fills the screen during play
   const [mx, my, ang] = pose(M.s, M.y), [gx, gy] = pose(M.s, ground(M.s));
   const k = still ? 1 : 1 - Math.exp(-dt * 7); cam.x += (gx - cam.x) * (still ? 1 : 1 - Math.exp(-dt * 14)); cam.y += (gy - cam.y) * k;
   // Keep the final words clear of the header on short screens and narrow phones.
@@ -285,7 +303,7 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
   }
   // The lung
   const V = { x, C, T, z, still, W, at: (k, y) => [X(HOLE + k), Y(LUNG + y)] }, near2 = (k) => still ? 1 : smooth((front - P.C.a - k + 12) / 8);
-  if (!outside && front > P.p.a && seen(HOLE - 2, LX, UNDER, LUNG + 9)) { drawVessel(V, near2, 38.6, AIRY + 1); drawNode(V, near2); drawWedding(V, near2, games.wedding.joy); games.wedding.draw(V); }
+  if (!outside && front > P.p.a && seen(HOLE - 2, LX, UNDER, LUNG + 9)) { drawVessel(V, near2, 38.6, AIRY + 1); const u2 = still ? 1 : clamp((M.s - P.C.a - 17) / 15); drawGuests(V, u2, near2(24)); drawNode(V, near2); drawWedding(V, near2, u2 >= 1 ? 1 : 0); }
   if (!outside && front > P.C.a + AIRY - 12 && seen(LX - 2, EDGE, UNDER, LUNG + 9)) {
     drawParty(V, near2, AIRY, games.party.joy); x.save(); x.beginPath(); x.rect(X(LX), Y(LUNG), z * (EDGE - LX), z * DEEP); x.clip();
     const come = (kk) => still ? 1 : smooth((front - P.C.a - AIRY - kk + 14) / 9);
@@ -311,7 +329,7 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
   }
   // Papers hang from the line, projects stand on it
   if (!outside) for (const sp of SPOTS) {
-    const up = sp.n === 'G', cx2 = up ? HOLE + sp.k : sp.n === 'D' ? EDGE - sp.k : LIFE + sp.k, t = (1 - approach) * rise(at(sp.n, sp.k - 3)) * (1 - (up ? games.fate.a * +(sp.k === 30 || sp.k === 74) * .75 : 0)), w = sp.art ? CARD[0] : 6.6, h = sp.art ? CARD[1] : 8.4, cy2 = up ? LOW + LIFT + h / 2 : sp.n === 'D' ? UNDER - LIFT - h / 2 : LOW + h / 2;
+    const up = sp.n === 'G', cx2 = up ? HOLE + sp.k : sp.n === 'D' ? EDGE - sp.k : LIFE + sp.k, t = (1 - approach) * rise(at(sp.n, sp.k - 3)) * 1, w = sp.art ? CARD[0] : 6.6, h = sp.art ? CARD[1] : 8.4, cy2 = up ? LOW + LIFT + h / 2 : sp.n === 'D' ? UNDER - LIFT - h / 2 : LOW + h / 2;
     const near = t > 0 && seen(cx2 - w / 2, cx2 + w / 2, cy2 - h / 2, cy2 + h / 2), on = near && t > .2; if (on !== sp.on) { sp.on = on; sp.a.style.visibility = on ? 'visible' : 'hidden'; if (!on) sp.hot = 0; } sp.h = still ? sp.hot : mix(sp.h, sp.hot, .2);
     if (on) { sp.a.style.width = w * z + 'px'; sp.a.style.height = h * z + 'px'; sp.a.style.transform = `translate(${X(cx2 - w / 2).toFixed(1)}px,${Y(cy2 + h / 2).toFixed(1)}px)`; } if (!near || !sp.art) continue;
     x.save(); x.globalAlpha = t; x.strokeStyle = C.stone; x.lineWidth = lw * .8; x.beginPath(); const base = up ? LOW : UNDER, edge = up ? cy2 - h / 2 : cy2 + h / 2; for (const d of [-3.6, 3.6]) { x.moveTo(X(cx2 + d), Y(base)); x.lineTo(X(cx2 + d), Y(edge)); } x.stroke();
@@ -323,8 +341,8 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
   if (outside) x.globalAlpha = 1;
   else {
     const D = { ...V, at: (k, y) => [X(EDGE - k), Y(UNDER + y)] }, G0 = { ...V, at: (k, y) => [X(HOLE + k), Y(LOW + y)] };
-    if (seen(EDGE - 110, EDGE - 86, UNDER - 14, UNDER)) games.dna.draw(D, rise(at('D', 90)));
-    if (seen(HOLE + 38, HOLE + 62, LOW, LOW + 16)) games.fate.draw(G0, rise(at('G', 42)));
+    if (seen(EDGE - 110, EDGE - 86, UNDER - 14, UNDER)) drawPairs(D, still ? 1 : clamp((M.s - at('D', 91)) / 11), rise(at('D', 90)));
+    if (seen(HOLE + 38, HOLE + 62, LOW, LOW + 16)) drawFate(G0, rise(at('G', 42)));
     for (const [n, k, text] of SIGNS) { const [a, b] = P[n].at(k, 0); if (seen(a - 2, a + 12, b - 5, b + 5)) drawSign(V, X(a), Y(b), text, rise(at(n, k)) * (n === 'C' && k < 0 ? smooth(M.s - P.C.a) : 1) * (n === 'F' ? (k > 99 ? 1 - approach : 1 - games.run.a) : 1), n === 'D'); }
   }
   // After work
@@ -334,17 +352,22 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
     // The finish: a chequered banner, and friends on the other side
     if (f(44) > 0) { x.globalAlpha = f(46) * calm; banner(x, z, C, F.at, 43); x.globalAlpha = 1; }
     const kk = M.s - P.F.a, go3 = smooth((kk - 58) / 9), walk = still || go3 <= 0 || go3 >= 1 ? 0 : clamp(M.go * 1.4), cheer = M.party, ball = games.ball, bp = ball.place(), on = stop === 'ball', sz = z * .082;
-    // Pickleball with a friend. The mouse keeps its eyes on the ball
-    if (f(NET - 4) > 0) { // the court: a net with a mesh, and two lines on the ground
-      x.globalAlpha = f(NET - 2); fill(C.text, () => { x.rect(G(NET - .12), lv(2.9), z * .24, z * 2.9); x.rect(G(NET - .45), lv(3.1), z * .9, z * .26); }); fill(C.stone, () => { for (const k of [NET - 13.6, NET - 4.2, NET + 4.2, NET + 15.4]) x.rect(G(k), lv(0) + lw, z * .3, z * .7); }); x.globalAlpha = 1;
+    // Pickleball with Arash. In the story they pass the ball; in the game the ball keeps the score
+    const gag = ball.gag, court = f(NET - 6), rally = !still && !on && go3 > .98 && kk < NET - 3, leg = T / 1.15 % 2; if (rally) { ball.swing = leg >= 1 ? (leg - 1) * 1.15 : 9; ball.hit = leg < 1 ? leg * 1.15 : 9; }
+    ball.court(F, court);
+    if (f(9) > 0) { // Arash runs ahead of Mirza, waits at the finish, then walks to the court
+      const lead = Math.min(60, Math.max(14, kk + 6.5)), jog = lead < 60, pk = mix(lead, NET + ball.ax, go3), hit = still ? 0 : Math.exp(-ball.hit * 7), wave = still ? 0 : Math.sin(T * 9) * .18, racket = smooth((go3 - .85) / .15), glad = on && (ball.over === 'lost' || (!ball.shot && ball.he > 0 && ball.rest < 1.3));
+      const run2 = jog && !still ? Math.max(M.go, .8) : 0, pace = T * 9, stride = Math.sin(pace) * .6 * run2, fall = gag?.kind === 'dive' ? smooth(gag.t / .25) * (1 - smooth((gag.t - 1.45) / .45)) : 0, dizzy = gag?.kind === 'bonk' ? Math.sin(gag.t * 9) * .14 * Math.exp(-gag.t) : 0, moving = on && Math.abs(ball.goal - ball.ax) > .1;
+      x.save(); x.globalAlpha = f(jog ? 10 : 58) * calm; x.translate(G(pk - fall * 1.2), lv(0)); x.rotate(-1.42 * fall + dizzy);
+      drawPerson(x, C, 0, 0, sz, { T, still, face: jog && kk > 6 ? (M.face > 0 ? 1 : -1) : go3 > 0 && go3 < 1 && M.face > 0 ? 1 : -1, side: jog, ph: jog ? pace : pk * 1.15, walk: run2 || walk || (moving ? .9 : 0), lean: run2 * .1, look: 1.4, happy: cheer > .4 || glad, hop: still ? 0 : cheer * Math.abs(Math.sin(T * 6 + 1)) * 9 + (glad ? Math.abs(Math.sin(T * 7)) * 5 : 0), L: jog ? [-.5 * run2 + .16 + stride, .1 + .8 * run2] : [mix(.2, 2.5 + wave, cheer), mix(.1, 2.85 + wave, cheer)], R: jog ? [.5 * run2 + .16 - stride, .1 + 1.2 * run2] : racket ? [mix(.2, .95 - hit * .5, racket), mix(.1, 1.7 + hit * .5, racket)] : [mix(.2, 2.5 - wave, cheer), mix(.1, 2.85 - wave, cheer)], paddle: racket > .3 ? .5 + hit * .9 : 0 }); x.restore();
     }
-    if (f(56) > 0) {
-      const pk = mix(60, NET + ball.ax, go3), hit = on && !still ? Math.exp(-ball.hit * 7) : 0, glad = on && ball.over === 'lost', wave = still ? 0 : Math.sin(T * 9) * .18, ready = smooth((go3 - .85) / .15);
-      x.globalAlpha = f(58) * calm; drawPerson(x, C, G(pk), lv(0), sz, { T, still, face: go3 > 0 && go3 < 1 && M.face > 0 ? 1 : -1, ph: pk * 1.15, walk: walk || (on && ball.shot?.by === 'me' && !still ? clamp(Math.abs(ball.shot.to[0] + .9 - ball.ax)) * .9 : 0), look: 1.4, happy: cheer > .4 || glad, hop: still ? 0 : cheer * Math.abs(Math.sin(T * 6 + 1)) * 9, L: [mix(.2, 2.5 + wave, cheer), mix(.1, 2.85 + wave, cheer)], R: ready ? [mix(.2, .95 - hit * .5, ready), mix(.1, 1.7 + hit * .5, ready)] : [mix(.2, 2.5 - wave, cheer), mix(.1, 2.85 - wave, cheer)], paddle: ready > .3 ? .5 + hit * .9 : 0 });
-      const mk = mix(65, NET + 19.5, go3), left2 = !(go3 > 0 && go3 < 1 && M.face > 0), jolly = cheer > .3 ? Math.abs(Math.sin(T * 7)) * 22 * cheer : on && (ball.cheer > 0 || ball.over) ? Math.abs(Math.sin(T * 8)) * 16 : walk * Math.abs(Math.sin(mk * 1.4)) * 8;
-      drawMouse(x, C, G(mk + (left2 ? 1.5 : -1.5)), lv(0), z * .03, { T, still, face: left2 ? -1 : 1, breath: breath(7), hop: still ? 0 : jolly, look: bp ? clamp(-bp[0] / 9, -1, 1) * -.7 : 0 }); x.globalAlpha = 1;
+    if (f(56) > 0) { // the mouse watches, and sometimes takes the ball
+      const steal = gag?.kind === 'steal' ? gag.t : -1, come = steal < 0 ? 0 : smooth(steal / .3), away = steal < 0 ? 0 : smooth((steal - .45) / 1), left2 = steal >= 0 ? steal < .4 : !(go3 > 0 && go3 < 1 && M.face > 0), mk = mix(65, NET + 19.5, go3) - come * 6.5 + away * 13, jolly = cheer > .3 ? Math.abs(Math.sin(T * 7)) * 22 * cheer : steal > .4 ? Math.abs(Math.sin(T * 14)) * 12 : walk * Math.abs(Math.sin(mk * 1.4)) * 8;
+      x.globalAlpha = f(58) * calm; drawMouse(x, C, G(mk + (left2 ? 1.5 : -1.5)), lv(0), z * .03, { T, still, face: left2 ? -1 : 1, breath: breath(7), hop: still ? 0 : jolly, look: bp ? clamp(-bp[0] / 9, -1, 1) * -.7 : 0 });
+      if (steal > .25) fill(C.fdc, () => x.arc(G(mk + (left2 ? -1.9 : 1.9)), lv(.75) - jolly * z * .03, z * .5, 0, 6.284)); x.globalAlpha = 1;
     }
-    if (on || ball.a > .02) ball.draw(F); else if (f(NET) > 0) { x.globalAlpha = f(NET + 2); fill(C.text, () => x.arc(G(NET - 2), lv(.45), z * .4, 0, 6.284)); x.globalAlpha = 1; }
+    ball.net(F, court);
+    if (ball.a > .02) ball.draw(F); if (rally) { const u2 = leg % 1, hand = [kk + 2, 1.9], his = [NET + 8 - 3.7, 6.2], [p, q] = leg < 1 ? [his, hand] : [hand, his]; x.globalAlpha = court * (1 - ball.a); fill(C.fdc, () => x.arc(G(mix(p[0], q[0], u2)), lv(mix(p[1], q[1], u2) + 4 * 2.6 * u2 * (1 - u2)), z * .46, 0, 6.284)); x.globalAlpha = 1; }
     if (cheer > .02) for (let i = 0; i < 70; i++) { const [h1, h2, h3] = [12.9898, 78.233, 39.425].map((q) => { const v = Math.sin((i + 1) * q) * 43758.5453; return v - Math.floor(v); }), t = (h2 + (still ? 0 : T * (.16 + h3 * .12))) % 1, px = G(40 + h1 * 27 + Math.sin(T * 2 + i) * .5), py = lv(17 * (1 - t)); x.save(); x.globalAlpha = cheer * smooth((1 - t) / .15) * smooth(t / .1); x.translate(px, py); x.rotate(T * (1 + h3 * 3) + i); x.fillStyle = [C.text, C.tee, C.mirza, C.stone][i % 4]; x.fillRect(-z * .22, -z * .13 * Math.cos(T * 4 + i), z * .44, z * .26 * Math.cos(T * 4 + i)); x.restore(); }
     const G2 = (k) => G(k + 57), G3 = (k) => G(k + 78);
     // A tiny room. The lamp comes on when he walks in
@@ -355,7 +378,7 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
       fill(C.stone, () => { x.rect(G2(61.2), lv(1.8), z * 3, z * .3); x.rect(G2(61.4), lv(1.5), z * .25, z * 1.5); x.rect(G2(63.7), lv(1.5), z * .25, z * 1.5); x.rect(G2(54.2), lv(5.9), z * 1.8, z * .14); x.rect(G2(54.2), lv(4.3), z * 1.8, z * .14); x.rect(G2(54.2), lv(5.9), z * .14, z * 1.7); x.rect(G2(55.9), lv(5.9), z * .14, z * 1.7); });
       fill(C.text, () => { for (const [p, q] of [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [2, 2]]) x.rect(G2(61.9 + p * .5), lv(2.3 + q * .5), z * .44, z * .44); }); x.globalAlpha = 1;
     }
-    if (f(126) > 0) games.tower.draw(F, f(128));
+    if (f(126) > 0) drawHouse(F, 134, still ? 1 : clamp((kk - 119) / 11), f(127));
     // A notebook, a line at a time
     if (f(149) > 0) { x.globalAlpha = f(150); fill(C.text, () => { x.moveTo(G3(72), lv(0)); x.lineTo(G3(72), lv(8)); x.lineTo(G3(76.8), lv(8)); x.lineTo(G3(78), lv(6.8)); x.lineTo(G3(78), lv(0)); }); fill(C.stone, () => { x.moveTo(G3(76.8), lv(8)); x.lineTo(G3(76.8), lv(6.8)); x.lineTo(G3(78), lv(6.8)); [3.4, 4.4, 3.8, 4.4, 2.6].forEach((w, i) => { const t = still ? 1 : clamp(T * .5 % 7 - i); if (t > 0) x.rect(G3(72.8), lv(6.3 - i * 1.1), z * w * t, z * .22); }); }); x.globalAlpha = 1; }
   }
@@ -396,28 +419,33 @@ function drawMirza(dt, { mx, my, ang, gx, gy, first, op, low }) {
   { const free = Math.cos(ang) > .7 && M.said ? clamp((py - 50 * k1 - $('.says').offsetHeight - clear - 12 - (headH + 8)) / (k1 * 15), .3, 9) : 9; O.dy = Math.min(O.dy || 0, free); if (O.box && free < 2.4) O.box = [O.box[0], Math.min(O.box[1], 3.5 + free), O.box[2]]; }
   if (O.sport === 'run' && !still) for (let i = 0; i < 3; i++) { const t = (T * 1.6 + i / 3) % 1; x.globalAlpha = (1 - t) * .5; fill(C.stone, () => x.arc(px - M.face * (14 + t * 34) * k1, py - (2 + t * 8) * k1, (1.5 + t * 3) * k1, 0, 6.284)); } x.globalAlpha = 1;
   M.near = mix(M.near || 0, +(Math.hypot(P2.x - px, P2.y - py + Math.cos(ang) * 25 * k1) < 30 * k1), .15); if (M.near > .05) { x.globalAlpha = M.near; x.fillStyle = C.text; x.font = "600 15px 'Host Grotesk', sans-serif"; x.textAlign = 'center'; x.fillText('Mirza', px + Math.sin(ang) * -34, py + Math.cos(ang) * 14 + 8); x.textAlign = 'left'; x.globalAlpha = 1; }
-  drawRobot(px, py - (O.sport === 'cheer' && !still && M.go < .5 ? Math.abs(Math.sin(T * 7)) * 20 * k1 : 0), k1, ang); const tall = 50 * k1, hx = px + Math.sin(ang) * tall * .5, hy = py - Math.cos(ang) * tall * .5; $('#jumper').style.transform = `translate(${hx - 25}px,${hy - 30}px)`;
-  const el = $('.says'), w = el.offsetWidth, h = el.offsetHeight, up = Math.cos(ang), lift = Math.max(0, O.dy || 0) * k1 * 15 + (O.box ? k1 * 38 : 0); let qx, qy, tx, ty;
+  const front2 = Math.sin(T * 1.1) > 0; if (!front2) drawPartner(px, py, k1); drawRobot(px, py - (O.sport === 'cheer' && !still && M.go < .5 ? Math.abs(Math.sin(T * 7)) * 20 * k1 : 0), k1, ang); if (front2) drawPartner(px, py, k1); const tall = 50 * k1, hx = px + Math.sin(ang) * tall * .5, hy = py - Math.cos(ang) * tall * .5; $('#jumper').style.transform = `translate(${hx - 25}px,${hy - 30}px)`;
+  const el = $('.says'), w = el.offsetWidth, h = el.offsetHeight, up = Math.cos(ang), lift = Math.max(0, O.own?.dy || 0, O.rave * 1.4 || 0) * k1 * 15 + (O.box ? k1 * 38 : 0); let qx, qy, tx, ty;
   if (first || Math.abs(up) < .7) { const side = px + tall * .5 + w + 24 < W || Math.abs(up) < .7 && px < W * .6; qx = side ? (Math.abs(up) < .7 ? px + tall + 16 : px + tall * .5 + 14) : px - w / 2; qy = side ? hy - h / 2 - 4 : py + 18; tx = side ? -5 : null; ty = side ? h / 2 - 6 : -5; }
   else {
     const p = part(M.s); let peak = 0; for (let j = -w / 2 / z; j <= w / 2 / z; j++) if (M.s + j > p.a && M.s + j < Math.min(p.b, front)) peak = Math.max(peak, ground(M.s + j) - ground(M.s));
-    { const k = M.s - P.F.a; const c = M.s - P.C.a; peak = Math.max(peak, c > 8 && c < 40 ? 7.9 : c > AIRY + 26 && c < LONG ? 8 : 0, k > 107 && k < 142 ? (stop === 'tower' ? 4 : 11.4) : k >= BLOG_END ? mix(8.8, 5.4, smooth((k - BLOG_END - 3) / 7)) : k >= 142 ? 8.8 : stop === 'run' ? 9.6 : k > 38 && k < 58 ? 10.4 : stop === 'ball' ? 4.6 : k > 1 && k < 107 ? 6.6 : 0); }
+    { const k = M.s - P.F.a; const c = M.s - P.C.a; peak = Math.max(peak, c > 8 && c < 40 ? 7.9 : c > AIRY + 26 && c < LONG ? 8 : 0, k > 107 && k < 142 ? 11.4 : k >= BLOG_END ? mix(8.8, 5.4, smooth((k - BLOG_END - 3) / 7)) : k >= 142 ? 8.8 : stop === 'run' ? 9.6 : k > 38 && k < 58 ? 10.4 : k > 1 && k < 107 ? 6.6 : 0); }
     clear += (Math.max(0, peak * z - tall) - clear) * (still ? 1 : 1 - Math.exp(-dt * 10)); const shelf = (p.n === 'D' ? 2 : M.s > 50 && M.s < P.C.a || p.n === 'G' ? 1 : 0), beside = shelf > 0, below = shelf ? shelf === 1 : up < 0, off = beside ? 14 : 12 + lift + clear;
     qx = px - w / 2; qy = shelf === 2 ? Y(UNDER) - h - 14 : below ? (beside ? Y(gy) : py) + (up < 0 ? tall : 0) + off : py - tall - h - off; tx = null; ty = below ? -5 : h - 7;
   }
   const qx2 = clamp(qx, 12, Math.max(12, W - w - 12)), qy2 = clamp(qy, headH + 8, H - h - 12); el.style.translate = `${qx2.toFixed(1)}px ${qy2.toFixed(1)}px`; // not transform: the bubble also grows when it opens const tip = el.querySelector('i'); if (tip) { tip.style.left = (tx ?? clamp(px - qx2 - 6, 12, w - 26)).toFixed(1) + 'px'; tip.style.top = ty.toFixed(1) + 'px'; }
-  op.classList.toggle('off', M.s > 8); op.style.display = M.s > 24 ? 'none' : ''; op.classList.toggle('high', built); op.style.bottom = built ? `${Math.round(H - low + 17.5 * z + 8)}px` : ''; { const c = M.s - P.C.a, text = c > 6 && c < 44 ? 'A cartoon of a lymph node. An illustration, not data.' : c > AIRY + 11 && c < LONG ? SOURCE : '', el2 = $('.source'); if (text && el2.textContent !== text) el2.textContent = text; el2.classList.toggle('on', !!text); }
-  if (prizes.size) { const s = 9, wide = PRIZES.length * 14 - 5, left2 = W - wide - Math.max(20, W * .05); x.fillStyle = C.ground; x.fillRect(left2 - 6, headH + 6, wide + 12, s + 12); PRIZES.forEach((name, i) => { x.fillStyle = prizes.has(name) ? C.mirza : C.mass; x.fillRect(left2 + i * 14, headH + 12, s, s); }); }
+  op.classList.toggle('off', M.s > 8); op.style.display = M.s > 24 ? 'none' : ''; op.classList.toggle('high', built); op.style.bottom = built ? `${Math.round(H - low + 17.5 * z + 8)}px` : ''; { const c = M.s - P.C.a, text = c > 6 && c < 44 ? 'A cartoon of a lymph node. An illustration, not data.' : c >= 44 && c < 60 ? 'The way is shortened here: lymph vessels, the thoracic duct, blood, the lung.' : c > AIRY + 11 && c < LONG ? SOURCE : '', el2 = $('.source'); if (text && el2.textContent !== text) el2.textContent = text; el2.classList.toggle('on', !!text); }
   paper.draw(x, C, dt);
 }
 
 /* ---------- Input ---------- */
-const P2 = { x: -999, y: -999 };
+const P2 = { x: -999, y: -999 }; let tapped = 0;
 addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { P2.x = e.clientX; P2.y = e.clientY; } }, { passive: true });
+addEventListener('pointerdown', (e) => { if ((e.pointerType !== 'mouse') !== finger) { finger = !finger; showCue(); } }, true);
 addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0 && !e.target.closest('a,button,.words,.site-menu')) jump({ x: e.clientX, y: e.clientY }); });
-addEventListener('click', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('a,button,.words,.site-menu')) jump({ x: e.clientX, y: e.clientY, touch: true }); });
+addEventListener('touchstart', (e) => { if (stop && ready && !e.target.closest('a,button,.site-menu')) { const t = e.changedTouches[0]; tapped = e.timeStamp; jump({ x: t.clientX, y: t.clientY }); } }, { passive: true }); // a finger plays at once, and may still scroll away
+addEventListener('click', (e) => { if (stop && tapped && e.timeStamp - tapped < 900) return; if (e.pointerType !== 'mouse' && !e.target.closest('a,button,.words,.site-menu')) jump({ x: e.clientX, y: e.clientY, touch: true }); });
 $('#jumper').addEventListener('click', () => jump());
-addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest?.('a,button,input') && marks) { e.preventDefault(); if (!e.repeat) jump(); } }); // space scrolls as usual until the visitor has started to jump
+addEventListener('keydown', (e) => { // Space scrolls as usual, except inside an open game
+  if (!stop) return; if (e.key === 'Escape') return closeGame(); if (e.key !== ' ' || e.target.closest?.('a,button,input')) return; e.preventDefault(); if (e.repeat) return;
+  const g = games[stop]; if (!g.over) jump(); else if (g.since > .9) openGame(stop);
+});
+playB.addEventListener('click', () => { openGame(playB.dataset.game); playB.blur(); }); leaveB.addEventListener('click', () => { closeGame(); leaveB.blur(); });
 const PLACES = { '#top': 1, '#about': at('A', 45), '#practice': at('C', AIRY + 25), '#compute': at('C', 117), '#publications': at('D', 14), '#build': at('G', 10), '#projects': at('G', 10), '#patoq': at('G', 10), '#cellrank': at('G', 30), '#mouse-lung': at('G', 74), '#explore': at('F', 14) };
 const visit = (hash) => { if (hash === '#connect') leap(S); else if (PLACES[hash]) leap(PLACES[hash]); };
 document.querySelectorAll('.site-header a').forEach((a) => { const to = new URL(a.href); if (to.origin !== location.origin || to.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return; a.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', to.hash || location.pathname); visit(to.hash || '#top'); }); });
@@ -430,5 +458,5 @@ let then = 0; const loop = (ms) => { frame(clamp((ms - then) / 1000, .001, .25))
 // Coming back from another page continues where the visitor left the line
 addEventListener('pagehide', () => { try { sessionStorage.setItem('line', scrollY / road); } catch { /* storage is off */ } });
 const back = () => { try { return performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? +sessionStorage.getItem('line') || 0 : 0; } catch { return 0; } };
-history.scrollRestoration = 'manual'; colors(); size(); const was = back(); if (was) { leap(place(Math.min(ROAD, was * road / per))[0]); scrollTo({ top: was * road, behavior: 'instant' }); } else visit(location.hash); requestAnimationFrame(loop);
-window.line = { M, P, S, at, games, prizes, scrollOf, frame, get stop() { return stop; }, get view() { return view; }, jump, leap, get per() { return per; }, get marks() { return marks; } };
+history.scrollRestoration = 'manual'; colors(); size(); const was = back(); if (was) { leap(clamp(was * road / per, 1, S)); scrollTo({ top: was * road, behavior: 'instant' }); } else visit(location.hash); requestAnimationFrame(loop);
+window.line = { M, O, P, S, at, games, wins, frame, get stop() { return stop; }, get view() { return view; }, jump, leap, openGame, closeGame };
