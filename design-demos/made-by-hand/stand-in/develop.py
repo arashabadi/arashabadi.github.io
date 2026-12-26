@@ -1,4 +1,4 @@
-"""Mix the separate lights into one picture per hour. python3 develop.py in.raw W H out_prefix hours|desk
+"""Mix the separate lights into one picture per hour. python3 develop.py in.raw W H out_prefix hours|desk|morning:T
 The lamps are kept apart, as their own picture, so the page can switch them on and off."""
 import sys, subprocess, numpy as np
 f, W, H, pre, what = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
@@ -19,6 +19,6 @@ def frame(t, room_light=1):
     return film(c)
 def save(img, p):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '1', '-filter_threads', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-i', '-', '-vf', 'nlmeans=s=2.2:p=5:r=9', p], input=img.tobytes(), check=True)
-jobs = [('desk', f'{pre}desk.png'), (None, f'{pre}desk-lamp.png')] if what == 'desk' else [(i/(int(what)-1), f'{pre}day-{i:02d}.png') for i in range(int(what))]+[(None, f'{pre}lamp.png')]
+jobs = [('desk', f'{pre}desk.png'), (None, f'{pre}desk-lamp.png')] if what == 'desk' else [(float(what[8:]), f'{pre}morning.png')] if what.startswith('morning:') else [(i/(int(what)-1), f'{pre}day-{i:02d}.png') for i in range(int(what))]+[(None, f'{pre}lamp.png')]
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(1) as pool: list(pool.map(lambda j: save(lamp() if j[0] is None else frame(1, 2.6) if j[0] == 'desk' else frame(j[0]), j[1]), jobs))

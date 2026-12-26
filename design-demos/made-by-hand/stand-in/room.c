@@ -1,6 +1,7 @@
 // A small path tracer for the stand-in room. Units are centimetres.
 // clang -O3 -march=native -ffast-math -o room room.c && nice -n 19 ./room W H SPP x0 x1 y0 y1 out.raw
 // Uses 3 processor cores unless THREADS says otherwise. NIGHT=1 skips the sun, for the last picture.
+// SUN=2 keeps one of the 17 sun positions only. MEMO=1 puts the robot on the bookcase, for Night shift.
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -82,6 +83,13 @@ static void scene(void){
   for(int i=0;i<12;i++){p=put(BOX,v(-2+R()*9,-.93,29+R()*3),v(.12+.5*R(),.06,.1+.25*R()),.01,i%3?oak:i%2?trim:green,0);rot(p,R()*180,0,0);}
   p=cy(19,-1.0,-.85,26.2,1.21,1.21,v(.60,.60,.60));p->gloss=.8;}
 }
+// MEMO, one centimetre tall: the same boxes as in the game
+static void part(float x,float y,float z,float yaw,float a,float b,float c,float w,float h,float d,float r,V col){float u=.08f,s=sinf(yaw*.01745f),k=cosf(yaw*.01745f);a*=u;b*=u;c*=u;P*p=put(BOX,v(x+k*a+s*c,y+b,z-s*a+k*c),v(w*u/2,h*u/2,d*u/2),r,col,PLAIN);rot(p,yaw,0,0);p->gloss=.25;}
+static void robot(float x,float y,float z,float yaw){V hot=v(.69,.066,.012),ink=v(.008,.01,.011),stone=v(.32,.33,.31),cream=v(.95,.88,.72),blue=v(.12,.42,1);
+#define B(...) part(x,y,z,yaw,__VA_ARGS__)
+ for(int i=-1;i<2;i+=2){B(1.7*i,2.4,0,2,3.2,2.4,.02,stone);B(1.7*i,.5,.3,2.4,1,3.4,.02,ink);B(4.5*i,7,0,1.3,3.4,1.8,.03,hot);B(4.5*i,4.6,0,1.5,1.6,2,.03,ink);B(1.4*i,11.9,2.92,1,1.5,.2,0,cream);B(4*i,11.8,0,.8,2,2,.02,ink);}
+ B(0,6.5,0,7.2,5,4.4,.06,hot);B(0,4.3,0,7.4,.9,4.6,.02,ink);B(0,6.8,2.1,4.2,3,.6,.02,v(.02,.03,.05));B(0,6.8,2.45,1.8,1.8,.3,.01,blue);B(0,11.8,0,7.6,5.2,5.4,.08,hot);B(0,11.8,2.6,6,3.2,.5,.02,ink);B(0,15.1,0,.7,1.6,.7,.01,ink);B(0,16.2,0,1.3,1.3,1.3,.04,blue);
+}
 typedef struct{V lo,hi;int a,b,n;}N;static N T[2000];static int nT=0,ord[900];
 static void bounds(P*p){V e=p->h;if(p->type==CONE){float r=fmaxf(p->h.x,p->h.z);e=v(r,p->h.y,r);}V d=v(fabsf(p->X.x)*e.x+fabsf(p->Y.x)*e.y+fabsf(p->Z.x)*e.z,fabsf(p->X.y)*e.x+fabsf(p->Y.y)*e.y+fabsf(p->Z.y)*e.z,fabsf(p->X.z)*e.x+fabsf(p->Y.z)*e.y+fabsf(p->Z.z)*e.z);d=add(d,v(1e-3,1e-3,1e-3));p->lo=sub(p->c,d);p->hi=add(p->c,d);}
 static int ax_;static int cmp(const void*a,const void*b){float x=((float*)&S[*(int*)a].c)[ax_],y=((float*)&S[*(int*)b].c)[ax_];return x<y?-1:x>y;}
@@ -117,7 +125,7 @@ static V tint(const P*p,V w,V n){V q=sub(w,p->c),l=v(dot(q,p->X),dot(q,p->Y),dot
  case PAGE:{float k=l.z*7;k=k-floorf(k);if(k<.34f&&fabsf(l.x)<p->h.x*.78f&&fabsf(l.z)<p->h.z*.8f&&h2(floorf(l.z*7),floorf(l.x*9))<.86f)c=mul(c,.55f);break;}}
  return c;}
 #define NS 17
-static V sunD[NS];static int suns=NS;static int W,H,SPP;static float X0,X1,Y0,Y1;static float*out;static atomic_int row;
+static V sunD[NS];static int suns=NS,sun0=0;static int W,H,SPP;static float X0,X1,Y0,Y1;static float*out;static atomic_int row;
 static V sky(V d){if(d.y<0)return v(0,0,0);float k=.45f+.55f*d.y+.9f*powf(fmaxf(dot(d,norm(v(.75,.5,.45))),0),3);return v(k,k,k);}
 static inline float rn(u32*s){*s^=*s<<13;*s^=*s>>17;*s^=*s<<5;return(*s>>8)/16777216.f;}
 static void basis(V n,V*a,V*b){*a=norm(fabsf(n.x)>.7f?cross(n,v(0,1,0)):cross(n,v(1,0,0)));*b=cross(n,*a);}
@@ -128,11 +136,11 @@ static void*work(void*_){float acc[(NS+2)*3];for(int y;(y=atomic_fetch_add(&row,
    float c=-dot(n,d);if(c<0){n=mul(n,-1);c=-c;}V q=add(w,mul(n,2e-3f));if(p->gloss>0){float F=(.04f+.96f*powf(1-c,5))*p->gloss*1.6f;if(rn(&s)<F){V m=add(d,mul(n,2*c));float ro=.12f;m=norm(add(m,mul(v(rn(&s)-.5f,rn(&s)-.5f,rn(&s)-.5f),ro)));if(dot(m,n)<=0)break;o=q;d=m;continue;}}
    th=mulv(th,tint(p,w,n));V A,B;basis(n,&A,&B);
    for(int j=0;j<nL;j++){float z=2*rn(&s)-1,f=6.2832f*rn(&s),g=sqrtf(1-z*z);V l=add(LP[j].c,mul(v(g*cosf(f),g*sinf(f),z),LP[j].r));V e=sub(l,q);float D=dot(e,e);float L=sqrtf(D);e=mul(e,1/L);float co=dot(e,n);if(co<=0)continue;float u=L-.01f;if(trace(q,e,&u,0,1)>=0)continue;V z2=mul(mulv(th,LP[j].e),co/(D+.4f)*.32f);if(k){z2.x=fminf(z2.x,2.5f);z2.y=fminf(z2.y,2);z2.z=fminf(z2.z,1.5f);}acc[3]+=z2.x;acc[4]+=z2.y;acc[5]+=z2.z;}
-   for(int j=0;j<suns;j++){V e=sunD[j];if(dot(e,n)<-.05f)continue;V ea,eb;basis(e,&ea,&eb);float R1=sqrtf(rn(&s))*.035f,f=6.2832f*rn(&s);e=norm(add(e,add(mul(ea,R1*cosf(f)),mul(eb,R1*sinf(f)))));float co=dot(e,n);if(co<=0)continue;float u=1e9;
+   for(int j=sun0;j<suns;j++){V e=sunD[j];if(dot(e,n)<-.05f)continue;V ea,eb;basis(e,&ea,&eb);float R1=sqrtf(rn(&s))*.035f,f=6.2832f*rn(&s);e=norm(add(e,add(mul(ea,R1*cosf(f)),mul(eb,R1*sinf(f)))));float co=dot(e,n);if(co<=0)continue;float u=1e9;
      if(trace(q,e,&u,0,1)>=0)continue;acc[6+j*3]+=th.x*co;acc[7+j*3]+=th.y*co;acc[8+j*3]+=th.z*co;}
    float r1=rn(&s),f=6.2832f*rn(&s),sr1=sqrtf(r1);d=norm(add(add(mul(A,sr1*cosf(f)),mul(B,sr1*sinf(f))),mul(n,sqrtf(1-r1))));o=q;}}
  float*o=out+(size_t)(y*W+x)*(NS+2)*3;for(int i=0;i<(NS+2)*3;i++)o[i]=acc[i]/SPP;}return 0;}
-int main(int c,char**a){W=atoi(a[1]);H=atoi(a[2]);SPP=atoi(a[3]);X0=atof(a[4]);X1=atof(a[5]);Y0=atof(a[6]);Y1=atof(a[7]);if(getenv("NIGHT"))suns=0;scene();for(int i=0;i<nS;i++){bounds(&S[i]);ord[i]=i;}build(0,nS);
+int main(int c,char**a){W=atoi(a[1]);H=atoi(a[2]);SPP=atoi(a[3]);X0=atof(a[4]);X1=atof(a[5]);Y0=atof(a[6]);Y1=atof(a[7]);if(getenv("NIGHT"))suns=0;if(getenv("SUN")){sun0=atoi(getenv("SUN"));suns=sun0+1;}scene();if(getenv("MEMO"))robot(10.55,9.8,1.35,34);for(int i=0;i<nS;i++){bounds(&S[i]);ord[i]=i;}build(0,nS);
  // the sun starts behind the window, passes over the open side and sets at the right
  for(int i=0;i<NS;i++){float t=i/(NS-1.f),az=(-12+158*t)*.0174533f,e=t<.5f?36+20*sinf(3.14159f*t):56-46*powf((t-.5f)*2,1.5f);e*=.0174533f;sunD[i]=v(cosf(e)*sinf(az),sinf(e),-cosf(e)*cosf(az));}
  V at=v(1.6,3.1,3.2);eye=add(at,mul(v(23.4,16.9,39.8),1.5f));cf=norm(sub(at,eye));cr=norm(cross(cf,v(0,1,0)));cu=cross(cr,cf);foc=dot(sub(v(7.5,3,5.5),eye),cf);

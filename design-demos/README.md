@@ -23,6 +23,7 @@ Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io
 | 13. The missing panel | Two different stories fit the same comic | HTML and canvas, quick demo |
 | 14. Shadow | One object, three hidden shadows to find, and other objects that cast the same one | WebGL, no libraries |
 | 15. Made by hand | A day of light in a miniature room, waiting for photos of a real one | Photos and canvas |
+| 16. Night shift | A game in a miniature room: MEMO the robot, seven places, one flu virus | three.js |
 
 ## Use one as a template
 
@@ -55,6 +56,8 @@ Designs 9 to 13 are quick demos in `small/`, about 8 KB each with no libraries. 
 Design 14 is in `shadow/`, about 24 KB with no libraries. Edit `shadow/page.html`, then run `python3 design-demos/shadow/build.py`. To cast other shapes, change `parts` in `shadow/find_object.py`; it looks for outlines that one solid can cast, needs numpy, and takes about half a minute.
 
 Design 15 is in `made-by-hand/`. The room in it is a computer-drawn stand-in. To use photos of your own miniature, put them in a folder and run `python3 design-demos/made-by-hand/prepare.py my-photos`. The top of that file says which photos it needs, and `made-by-hand/PHOTO-GUIDE.fa.md` explains how to take them, in Persian.
+
+Design 16 is in `night-shift/`. The words and places are in `story.js`, the game is in `game.js` and the room is in `world.js`. After a change run `python3 design-demos/night-shift/build.py`; it needs esbuild, which Quarto includes. Photos of a real room can replace the wallpaper, floor, rug, pictures and last scene: see `night-shift/photos/photos.js`, or `night-shift/PHOTOS.fa.md` in Persian.
 
 ## License
 
