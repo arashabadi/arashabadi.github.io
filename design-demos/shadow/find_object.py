@@ -62,7 +62,7 @@ def run(seed):
     return c,[round(float(x),4) for x in l],q
 if __name__=='__main__':
     print('start',cost(P0))
-    with mp.Pool() as p: r=sorted(p.map(run,range(48)),key=lambda t:t[0])
+    with mp.Pool(3) as p: r=sorted(p.map(run,range(48)),key=lambda t:t[0])
     for x in r[:4]: print(round(x[0],3),x[1])
     # smooth.json also has two small hand edits: a lower head and a closed gap under the arm
     json.dump(dict(parts=parts(r[0][2]),smooth=SM),open('found.json','w'))

@@ -22,6 +22,7 @@ Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io
 | 12. The map | Shape the ground, let it rain, then find a tissue | HTML and canvas, quick demo |
 | 13. The missing panel | Two different stories fit the same comic | HTML and canvas, quick demo |
 | 14. Shadow | One object, three hidden shadows to find, and other objects that cast the same one | WebGL, no libraries |
+| 15. Made by hand | A day of light in a miniature room, waiting for photos of a real one | Photos and canvas |
 
 ## Use one as a template
 
@@ -51,7 +52,9 @@ python3 design-demos/export.py . design-demos/src/8-seven-blocks.html my-page.ht
 
 Designs 9 to 13 are quick demos in `small/`, about 8 KB each with no libraries. Edit a file in `small/parts/`, then run `python3 design-demos/small/build.py`.
 
-Design 14 is in `shadow/`, about 24 KB with no libraries. Edit `shadow/page.html`, then run `python3 design-demos/shadow/build.py`. To cast other shapes, change `parts` in `shadow/find_object.py`; it looks for outlines that one solid can cast, needs numpy, and uses every processor core for a few seconds.
+Design 14 is in `shadow/`, about 24 KB with no libraries. Edit `shadow/page.html`, then run `python3 design-demos/shadow/build.py`. To cast other shapes, change `parts` in `shadow/find_object.py`; it looks for outlines that one solid can cast, needs numpy, and takes about half a minute.
+
+Design 15 is in `made-by-hand/`. The room in it is a computer-drawn stand-in. To use photos of your own miniature, put them in a folder and run `python3 design-demos/made-by-hand/prepare.py my-photos`. The top of that file says which photos it needs, and `made-by-hand/PHOTO-GUIDE.fa.md` explains how to take them, in Persian.
 
 ## License
 
