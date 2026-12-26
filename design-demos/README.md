@@ -26,7 +26,9 @@ Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io
 | 16. Night shift | A game in a miniature room: MEMO the robot, seven places, one flu virus | three.js |
 | 17. One world | An earlier homepage: a field of cells that becomes every scene, with MEMO on the ground line | HTML and canvas, no libraries |
 | 18. Mirza | An earlier homepage: give Mirza a word and a world grows from it, with a blue cell hidden in every scene | HTML and canvas, no libraries |
-| 19. One line | The live homepage: a small robot walks one line in every direction, and a jump changes the world | HTML and canvas, no libraries |
+| 19. One line | An earlier homepage: a small robot walks one line in every direction, and a jump changes the world | HTML and canvas, no libraries |
+| 20. Closed line | An earlier homepage: Mirza finds out who Arash is, and the line ends where it began | HTML and canvas, no libraries |
+| 21. The wedding and the party | The live homepage: a lymph node as a wedding, an iBALT as a party, and three short games beside the story | HTML and canvas, no libraries |
 
 ## Use one as a template
 
@@ -69,6 +71,8 @@ Design 18 is in `mirza/`, about 70 KB with no libraries, dark by default. The te
 Design 19 is in `one-line/`, about 65 KB with no libraries. The path, the spoken lines and the robot are in `line.js`, the plain text is in `page.html`. After a change run `python3 design-demos/one-line/build.py`; it needs esbuild, which Quarto includes.
 
 Design 20 is in `closed-line/`, about 80 KB with no libraries. The path, the spoken lines and the robot are in `line.js`; the person, the mouse and the pictures on the cards are in `figures.js`. After a change run `python3 design-demos/closed-line/build.py`; it needs esbuild, which Quarto includes.
+
+Design 21 is in `wedding-and-party/`, about 160 KB with no libraries. The path, the spoken lines and the robot are in `line.js`, the pictures are in `scenes.js` and `figures.js`, and the three games are in `games.js`. After a change run `python3 design-demos/wedding-and-party/build.py`; it needs esbuild, which Quarto includes.
 
 ## License
 
