@@ -42,7 +42,7 @@ format:
 <h2>Small Worlds, Large Systems</h2>
 <p>I am Arash. I studied molecular and cellular biology at the University of Mohaghegh Ardabili in Iran, and I am now a PhD student at the University of Alabama at Birmingham. One question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?</p>
 <h2>What I do</h2>
-<p>After influenza, some memory B cells stay in the lung. They can gather in small neighborhoods called iBALT. I study that memory, and how regulatory T cells use energy in cancer and obesity.</p>
+<p>After influenza, some B cells enter the lung. They gather around follicular dendritic cells (FDCs), with T cells close by, and form tertiary lymphoid structures (TLSs). In the lung these are called iBALT. I study how they are organized, and how regulatory T cells use energy in cancer and obesity.</p>
 <p>Single-cell and spatial methods, including Xenium, show which cells are there and who their neighbors are. Reproducible bioinformatics, machine learning, and agentic AI help me read the rest.</p>
 <h2>Publications</h2>
 <ul>

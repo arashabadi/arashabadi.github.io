@@ -48,9 +48,11 @@ body.home-page main.content { margin: 0; max-width: none; padding: 0 !important;
 /* Phones: the profile icons share the second row of the menu */
 @media (max-width: 599px) {
   .home-page .site-header-actions { gap: 0; margin-right: -0.4rem; }
-  .home-page .site-header-actions .icon-button { font-size: 1.15rem; width: 2.1rem; }
+  .home-page .site-header-actions .icon-button { font-size: 1.1rem; width: 1.85rem; }
 }
-@media (min-width: 351px) and (max-width: 599px) {
+@media (min-width: 356px) and (max-width: 599px) {
+  .home-page .site-nav { gap: 0 0.75rem; }
+  .home-page .site-nav a { font-size: 0.87rem; }
   .home-page .site-nav { flex: 1; }
   .home-page .site-header-actions { bottom: 0.3rem; position: absolute; right: var(--edge); }
 }
