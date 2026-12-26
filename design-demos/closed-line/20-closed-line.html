@@ -212,6 +212,7 @@ body.home-page main.content { margin: 0; max-width: none; padding: 0 !important;
 .opening .page-title { font-size: clamp(2.9rem, 8.6vw, 8.4rem); line-height: 0.98; }
 .opening .other-name { font-size: 1.25rem; letter-spacing: 0; margin: 1rem 0 0 0.1em; }
 .says { background: var(--text); border-radius: 0.9rem; color: var(--ground); font-size: 1.2rem; font-weight: 500; left: 0; line-height: 1.35; max-width: 25rem; opacity: 0; padding: 0.65rem 0.95rem; pointer-events: none; position: fixed; text-wrap: balance; top: 0; width: max-content; z-index: 4; }
+.says.big { border-radius: 1.2rem; font-size: clamp(1.35rem, 2.1vw, 1.9rem); max-width: 34rem; padding: 1rem 1.4rem; }
 .says a { border-bottom: 2px solid var(--mirza); pointer-events: auto; white-space: nowrap; }
 .says a, .says a:hover { color: inherit; }
 .says a:hover { border-bottom-width: 4px; }
@@ -239,10 +240,13 @@ body.home-page main.content { margin: 0; max-width: none; padding: 0 !important;
   .opening { bottom: 41vh; }
   .opening .other-name { display: block; font-size: 1.1rem; margin: 0.6rem 0 0; }
   .says { font-size: 1.08rem; max-width: min(17rem, 78vw); }
+  .says.big { font-size: 1.4rem; max-width: 86vw; }
 }
 @media (max-height: 520px) {
   .opening { bottom: 47vh; }
   .opening .page-title { font-size: clamp(2rem, 13vh, 4rem); }
+  .opening.high .page-title { font-size: clamp(1.8rem, 9.5vh, 2.6rem); }
+  .opening.high .other-name { margin-top: 0.3rem; }
 }
 /* Phones: the profile icons share the second row of the menu */
 @media (max-width: 599px) {
@@ -871,7 +875,6 @@ var step = (list, v) => {
       h = y;
   return h;
 };
-var gaps = [[13, 15]].map(([a, b]) => ({ a, b, seen: false, mended: false }));
 var left = /* @__PURE__ */ new Map();
 var paint = /* @__PURE__ */ new Set();
 var more = (n, c) => left.get(n + c) || 0;
@@ -1046,7 +1049,8 @@ var LINES = [
   ["F", 70, 84, "Arash builds tiny rooms by hand."],
   ["F", 86, 99, "And writes here. " + go("https://arashabadi.github.io/blog.html", "Blog")]
 ].map(([n, a, b, t]) => [at(n, a), at(n, b), t]);
-var FINALE = [[0.05, 0.22, "That was one line."], [0.3, 0.7, "And it leads back to the start."], [0.86, 1.01, "Now you know Arash. Say hello? " + go("mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash", "Write") + " &nbsp;" + go("https://arashabadi.github.io/connect.html", "Connect")]];
+var MEET = 0.66;
+var FINALE = [[0.04, 0.18, "That was one line."], [0.24, MEET - 0.02, "And it leads back to the start."], [0.9, 1.01, "Now you know Arash. Say hello? " + go("mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash", "Write") + " &nbsp;" + go("https://arashabadi.github.io/connect.html", "Connect")]];
 var WOW = { hill: "Oh. A new block.", person: "Hello to you, too!", mouse: "It jumps back!", alive: "Careful. It is alive.", smash: "Smash!", other: "Did I do that?" };
 var amazed = /* @__PURE__ */ new Set();
 var wow = (k) => {
@@ -1105,8 +1109,9 @@ var key = (list, s) => {
   const a = list[i - 1], b = list[i], t = smooth2((s - a[0]) / (b[0] - a[0]));
   return [1, 2, 3].map((n) => mix2(a[n], b[n], t));
 };
-var M = { s: 1, y: 0, vy: 0, phase: 0, face: 1, go: 0, flap: 0, fs: 0, jumped: false, air: false, boost: 0, over: null, hang: 0, gap: null, ahead: false, note: "", noteFor: 0, glide: 0, ball: 0, smash: 0, tilt: 0, idle: 0, talk: 0, ex: 0, ey: 0, home: 0, party: 0 };
+var M = { s: 1, y: 0, vy: 0, phase: 0, face: 1, go: 0, flap: 0, fs: 0, jumped: false, air: false, note: "", noteFor: 0, glide: 0, ball: 0, smash: 0, tilt: 0, idle: 0, talk: 0, ex: 0, ey: 0, home: 0, party: 0 };
 var cam = { x: 1, y: 0 };
+var built = false;
 var reach = 12;
 var far = 0;
 var focus = { b: 0.3, t: 0.3, net: 0, rim: 0, air: 1 };
@@ -1192,15 +1197,15 @@ function drawRobot(px, py, k, ang) {
   x.translate(0, 24);
   x.rotate(M.tilt + (O.sport === "run" ? 0.09 : 0));
   x.translate(-22, -49);
-  const kick = M.hang > 0, air = M.air || kick || O.legs, run = O.sport === "run" && !still, walk = O.step ? 0.8 : run ? 1 : M.go, ph = O.step ? T * 12 : run ? T * 15 : M.phase, low = O.low || 0;
+  const air = M.air || O.legs, run = O.sport === "run" && !still, walk = O.step ? 0.8 : run ? 1 : M.go, ph = O.step ? T * 12 : run ? T * 15 : M.phase, low = O.low || 0;
   x.lineCap = "round";
   x.strokeStyle = x.fillStyle = C.text;
   x.lineWidth = 3.6;
   x.beginPath();
   [0, 1].forEach((n) => {
-    const a = (kick || O.legs ? T * 16 : ph) + n * PI2, hx = n ? 27.5 : 16.5;
+    const a = (O.legs ? T * 16 : ph) + n * PI2, hx = n ? 27.5 : 16.5;
     x.moveTo(hx, 34 + low);
-    x.lineTo(hx + (kick || O.legs ? Math.sin(a) * 5 : air ? n ? 5 : -5 : Math.sin(a) * 7 * walk + (n ? 1 : -1) * low * 0.6), 47.4 - (kick ? 0 : air ? 3 : Math.max(0, Math.cos(a)) * 5 * walk));
+    x.lineTo(hx + (O.legs ? Math.sin(a) * 5 : air ? n ? 5 : -5 : Math.sin(a) * 7 * walk + (n ? 1 : -1) * low * 0.6), 47.4 - (air ? 3 : Math.max(0, Math.cos(a)) * 5 * walk));
   });
   x.stroke();
   x.translate(0, low - (air ? 0 : Math.abs(Math.sin(ph)) * 1.8 * walk));
@@ -1244,7 +1249,7 @@ function drawRobot(px, py, k, ang) {
   x.translate(22, 29);
   const spin = O.spin || 0;
   x.rotate(twitch);
-  x.scale((kick ? 1.12 : 1) * (spin ? Math.cos(spin) : 1), clamp2(1 + M.flap + (O.flap || 0) + talk, 0.3, 2.2));
+  x.scale(spin ? Math.cos(spin) : 1, clamp2(1 + M.flap + (O.flap || 0) + talk, 0.3, 2.2));
   x.translate(-22, -29);
   x.strokeStyle = "#10171c";
   x.lineWidth = 0.8;
@@ -1288,7 +1293,7 @@ function drawRobot(px, py, k, ang) {
   }
 }
 function jump() {
-  if (still || M.hang > 0 || M.s > S - 1 || !["A", "C", "W", "D", "F"].includes(part(M.s).n))
+  if (still || M.s > S - 1 || !["A", "C", "W", "D", "F"].includes(part(M.s).n))
     return;
   if (M.air) {
     if (M.jumped && !M.glide)
@@ -1298,13 +1303,6 @@ function jump() {
   M.vy = 17;
   M.jumped = true;
   M.air = true;
-  const g = gaps.find((k) => !k.mended && k.a - M.s > 0 && k.a - M.s < 5);
-  if (g)
-    cross(g, true);
-}
-function cross(g, mine) {
-  M.boost = (g.b + 1 - M.s) / 0.56;
-  M.over = { g, mine, to: g.b + 1 };
 }
 function mark() {
   const p = part(M.s), c = Math.floor(M.s - p.a), who = p.n === "A" && c >= 52 ? c < 67 ? "person" : "mouse" : "", hill = p.n === "A" && c >= 19 && c < 47;
@@ -1334,9 +1332,8 @@ function leap(s) {
   M.s = s;
   M.y = ground(s);
   M.vy = 0;
-  M.air = M.jumped = M.ahead = false;
-  M.over = null;
-  M.glide = M.boost = M.hang = M.go = 0;
+  M.air = M.jumped = false;
+  M.glide = M.go = 0;
   scrollTo({ top: s <= 1 ? 0 : s * per, behavior: "instant" });
   const [a] = pose(s, M.y), [, b] = pose(s, M.y);
   cam.x = a;
@@ -1344,105 +1341,50 @@ function leap(s) {
 }
 function update(dt) {
   T += dt;
-  let want = clamp2(scrollY / per, 1, S) || 1;
-  for (const g of gaps)
-    if (!g.mended && want > g.a - 0.7 && want < g.b + 0.7)
-      want = M.s < g.a ? g.a - 0.7 : g.b + 0.7;
+  const want = clamp2(scrollY / per, 1, S) || 1;
   const was = M.s, d = want - M.s;
   if (still) {
     M.s = want;
     M.y = ground(M.s);
     M.air = false;
-  } else if (M.hang > 0) {
-    M.hang -= dt;
-    M.y = ground(M.gap.a - 1) - 1.22 + Math.sin(T * 13) * 0.12 * M.hang;
-    M.tilt = Math.sin(T * 11) * 0.07 * M.hang;
-    if (M.hang <= 0) {
-      M.vy = 15;
-      M.air = true;
-      cross(M.gap, false);
-    }
   } else {
-    if (d >= 0 || d < -6)
-      M.ahead = false;
-    const top = Math.max(60, Math.abs(d) * 3);
-    let v2 = M.ahead ? 0 : clamp2(d * (1 - Math.exp(-dt * 7)), -top * dt, top * dt);
-    if (M.boost)
-      v2 = Math.max(v2, M.boost * dt);
-    let to = M.s + v2;
-    for (const g of gaps)
-      if (!g.mended && !M.over) {
-        if (M.s <= g.a - 0.3 && to > g.a - 0.3 && v2 > 0) {
-          if (M.jumped && M.air)
-            cross(g, true);
-          else if (!g.seen && d < 26) {
-            g.seen = true;
-            M.hang = 1.25;
-            M.gap = g;
-            to = (g.a + g.b) / 2;
-            M.vy = 0;
-            M.note = "The moustache holds.";
-            M.noteFor = 2.4;
-          } else {
-            M.vy = 13;
-            M.air = true;
-            cross(g, false);
-          }
-        } else if (v2 < 0 && M.s >= g.b + 0.3 && to < g.b + 0.3 && !M.air) {
-          M.vy = 13;
-          M.air = true;
-        }
-      }
+    const top = Math.max(60, Math.abs(d) * 3), to = M.s + clamp2(d * (1 - Math.exp(-dt * 7)), -top * dt, top * dt);
     if (part(M.s) !== part(to))
       M.y += ground(to) - ground(M.s);
     M.s = to;
-    if (M.over && M.s >= M.over.to) {
-      M.boost = 0;
-      M.ahead = true;
-    }
     const h = ground(M.s);
-    if (M.hang <= 0) {
-      if (M.y < h) {
-        M.y += (h - M.y) * (1 - Math.exp(-dt * 24));
-        if (M.vy < 0)
-          M.vy = 0;
-        if (h - M.y < 0.03)
-          M.y = h;
-      }
-      if (M.glide > 0) {
-        M.glide -= dt;
-        M.vy = Math.max(M.vy - 20 * dt, 3.5);
-      } else
-        M.vy -= 50 * dt;
-      M.y += M.vy * dt;
-      if (!M.jumped && !M.over)
-        M.y = Math.min(M.y, h + 1.6);
-      if (M.y <= h + 1e-3 && M.vy <= 0) {
-        if (M.y > h - 0.6)
-          M.y = h;
-        if (M.air && M.vy < -4)
-          M.fs -= 5;
+    if (M.y < h) {
+      M.y += (h - M.y) * (1 - Math.exp(-dt * 24));
+      if (M.vy < 0)
         M.vy = 0;
-        if (M.over && M.s >= M.over.g.b) {
-          if (M.over.mine) {
-            M.over.g.mended = true;
-            marks++;
-          }
-          M.over = null;
-          M.boost = 0;
-        }
-        if (M.jumped) {
-          M.jumped = false;
-          mark();
-        }
-        M.air = false;
-        M.glide = 0;
-      } else
-        M.air = M.y > h + 0.3;
+      if (h - M.y < 0.03)
+        M.y = h;
     }
+    if (M.glide > 0) {
+      M.glide -= dt;
+      M.vy = Math.max(M.vy - 20 * dt, 3.5);
+    } else
+      M.vy -= 50 * dt;
+    M.y += M.vy * dt;
+    if (!M.jumped)
+      M.y = Math.min(M.y, h + 1.6);
+    if (M.y <= h + 1e-3 && M.vy <= 0) {
+      if (M.y > h - 0.6)
+        M.y = h;
+      if (M.air && M.vy < -4)
+        M.fs -= 5;
+      M.vy = 0;
+      if (M.jumped) {
+        M.jumped = false;
+        mark();
+      }
+      M.air = false;
+      M.glide = 0;
+    } else
+      M.air = M.y > h + 0.3;
   }
   const pn = part(M.s).n, v = (M.s - was) / dt;
-  if (!M.air && M.hang <= 0) {
+  if (!M.air) {
     M.phase += Math.abs(v) * dt * 1.25;
     M.go = mix2(M.go, still || pn === "p" || pn === "q" ? 0 : clamp2(Math.abs(v) / 5), 0.25);
   }
@@ -1451,8 +1393,7 @@ function update(dt) {
   M.fs += ((M.air ? clamp2(-M.vy / 17, -1, 1) * 0.5 : 0) - M.flap) * dt * 260;
   M.fs *= Math.exp(-dt * 9);
   M.flap = clamp2(M.flap + M.fs * dt, -0.6, 0.9);
-  if (M.hang <= 0)
-    M.tilt += ((M.air ? 0 : M.go * 0.07) - M.tilt) * 0.2;
+  M.tilt += ((M.air ? 0 : M.go * 0.07) - M.tilt) * 0.2;
   reach = Math.max(reach, M.s + 11 + clamp2((M.s - 10) / 14) * 8);
   hello = hello.map((v2) => Math.max(0, v2 - dt));
   M.smash = Math.max(0, M.smash - dt);
@@ -1475,9 +1416,9 @@ function update(dt) {
   }
   end = clamp2((scrollY - S * per) / ZOOM);
   {
-    const was2 = M.home, goal = smooth2((end - 0.2) / 0.56) * HOME;
+    const was2 = M.home, walk = clamp2((end - 0.17) / (MEET - 0.17)), goal = (walk < 0.2 ? walk * walk * 2.5 : walk - 0.1) / 0.9 * HOME;
     M.home = still || Math.abs(goal - was2) < 0.02 ? goal : mix2(was2, goal, 1 - Math.exp(-dt * 9));
-    far = Math.max(far, Math.min(HOME, M.home + 9 * +(end > 0.2)));
+    far = Math.max(far, Math.min(HOME, M.home + 9 * +(end > 0.17)));
     if (end > 0.02) {
       const v2 = (M.home - was2) / dt;
       M.go = still ? 0 : clamp2(Math.abs(v2) / 12);
@@ -1488,7 +1429,7 @@ function update(dt) {
         M.face = 1;
     }
   }
-  play(dt, !still && !M.air && M.hang <= 0 && Math.abs(d) < 0.5 && end < 0.02 && !O.sport && pn !== "p" && pn !== "q");
+  play(dt, !still && !M.air && Math.abs(d) < 0.5 && end < 0.02 && !O.sport && pn !== "p" && pn !== "q");
   M.noteFor -= dt;
   M.talk -= dt;
   M.wow = Math.max(0, (M.wow || 0) - dt);
@@ -1501,6 +1442,7 @@ function update(dt) {
     M.said = say;
     const el = $(".says");
     if (say) {
+      el.classList.toggle("big", end > 0.8);
       el.getAnimations().forEach((a) => a.cancel());
       el.style.width = "";
       el.innerHTML = `<span>${say}</span><i></i>`;
@@ -1518,7 +1460,7 @@ function update(dt) {
 }
 var roomy = (y, up) => y + Math.max(0, Math.min(headH + 165, H * 0.8) - y) * clamp2(up) - Math.max(0, y - (H - 165)) * clamp2(-up);
 function draw(dt) {
-  const e = smooth2(end / 0.18) * (1 - smooth2((end - 0.76) / 0.18)), over = end > 0.5, first = over ? e < 0.3 : M.s < 17 && e < 0.05, [ax, ay, az] = key(narrow ? slim : wide, over ? 1 : M.s), [mx, my, ang] = end > 0 ? homeward(M.home) : pose(M.s, M.y), [gx, gy] = over ? [1, 0] : pose(M.s, ground(M.s));
+  const e = smooth2(end / 0.16) * (1 - smooth2((end - MEET) / 0.24)), over = end > 0.5, first = over ? e < 0.3 : M.s < 17 && e < 0.05, [ax, ay, az] = over ? [narrow ? 0.74 : H < 480 ? 0.5 : 0.57, narrow ? 0.62 : 0.74, 1.9] : key(narrow ? slim : wide, M.s), [mx, my, ang] = end > 0 ? homeward(M.home) : pose(M.s, M.y), [gx, gy] = over ? [1, 0] : pose(M.s, ground(M.s));
   if (over) {
     cam.x = gx;
     cam.y = gy;
@@ -1526,9 +1468,14 @@ function draw(dt) {
   const k = still ? 1 : 1 - Math.exp(-dt * 7);
   cam.x += (gx - cam.x) * (still ? 1 : 1 - Math.exp(-dt * 14));
   cam.y += (gy - cam.y) * k;
-  const box = [WEST, EDGE, FLOOR - 4, TOP + 19], fit = Math.min((W - (narrow ? 104 : 150)) / (box[1] - box[0]), H * 0.74 / (box[3] - box[2])), z = u * az * Math.pow(fit / u / az, e), cx = mix2(cam.x, (box[0] + box[1]) / 2, e), cy = mix2(cam.y, (box[2] + box[3]) / 2, e), sx = mix2(ax * W, W / 2, e), sy = mix2(roomy(ay * H, over ? 1 : Math.cos(end > 0 ? 0 : ang)), H * 0.47, e);
-  const front = end < 0.74 ? reach : end < 0.8 ? mix2(reach, 116, (end - 0.74) / 0.06) : mix2(116, 12, smooth2((end - 0.8) / 0.12));
-  const X = (v) => sx + (v - cx) * z, Y = (v) => sy - (v - cy) * z, pad = z * 0.06, lw = Math.max(1.5, z * 0.17), L = cx - sx / z - 2, Rt = cx + (W - sx) / z + 2, Up = cy + sy / z + 2, Dn = cy - (H - sy) / z - 2, seen = (a, b, c, d) => b > L && a < Rt && d > Dn && c < Up;
+  const box = [WEST, EDGE, FLOOR - 4, TOP + 19], fit = Math.min((W - (narrow ? 104 : 150)) / (box[1] - box[0]), H * 0.74 / (box[3] - box[2])), mid = [(box[0] + box[1]) / 2, (box[2] + box[3]) / 2], low = roomy(ay * H, over ? 1 : Math.cos(end > 0 ? 0 : ang));
+  const op = $(".opening");
+  if (op.classList.contains("off"))
+    built = reach > 40;
+  const room = clamp2((low - headH - 40 - op.offsetHeight) / (17.5 * u), 0.5, 0.9), near1 = over ? az : built ? mix2(room, az, smooth2((M.s - 1) / 16)) : az, z = u * near1 * Math.pow(fit / u / near1, e);
+  const cx = over ? 1 : mix2(cam.x, mid[0], e), cy = over ? 0 : mix2(cam.y, mid[1], e), sx = mix2(ax * W, W / 2 + (over ? (1 - mid[0]) * fit : 0), e), sy = mix2(low, H * 0.47 + (over ? mid[1] * fit : 0), e);
+  const front = reach;
+  const X = (v) => sx + (v - cx) * z, Y = (v) => sy - (v - cy) * z, pad = z * 0.06, lw = clamp2(z * 0.17, 1.5, 4.6), L = cx - sx / z - 2, Rt = cx + (W - sx) / z + 2, Up = cy + sy / z + 2, Dn = cy - (H - sy) / z - 2, seen = (a, b, c, d) => b > L && a < Rt && d > Dn && c < Up;
   x.clearRect(0, 0, W, H);
   const block = (c, y, lift2 = 0) => x.rect(X(c) + pad, Y(y + 1) + pad - lift2 * z * 7, z - 2 * pad, z - 2 * pad), rise = (s) => still ? +(front > s) : smooth2((front - s) / 5), fill = (c, f) => {
     x.fillStyle = c;
@@ -1970,11 +1917,7 @@ function draw(dt) {
   if (L < RIGHT && Up > -2) {
     const stop = Math.min(front, RIGHT);
     for (let c = Math.max(WEST, Math.floor(L)); c < Math.min(stop, Rt); c++) {
-      const g = gaps.find((q) => c >= q.a && c < q.b), h2 = land(c), w2 = Math.min(1, stop - c);
-      if (g) {
-        pen = false;
-        continue;
-      }
+      const h2 = land(c), w2 = Math.min(1, stop - c);
       if (!pen)
         x.moveTo(X(c), Y(h2));
       else if (h2 !== last)
@@ -2030,8 +1973,12 @@ function draw(dt) {
     let d = far;
     x.moveTo(X(WAY[0][0]), Y(LOW));
     LEGS.forEach((n, i) => {
-      if (d <= 0 || i === 3)
+      if (d <= 0)
         return;
+      if (i === 3) {
+        x.lineTo(X(WEST + 1), Y(0));
+        return;
+      }
       const t = Math.min(1, d / n);
       x.lineTo(X(mix2(WAY[i][0], WAY[i + 1][0], t)), Y(mix2(WAY[i][1], WAY[i + 1][1], t)));
       d -= n;
@@ -2047,12 +1994,20 @@ function draw(dt) {
       x.moveTo(X(a[0]), Y(a[1]));
       x.lineTo(X(b[0]), Y(b[1]));
     }
-    for (const g of gaps)
-      if (g.mended) {
-        x.moveTo(X(g.a), Y(land(g.a)));
-        x.lineTo(X(g.b), Y(land(g.a)));
-      }
     x.stroke();
+  }
+  if (over && !still) {
+    const t = clamp2((end - MEET + 0.01) / 0.13);
+    if (t > 0 && t < 1) {
+      x.globalAlpha = 1 - t * t;
+      x.strokeStyle = C.mirza;
+      x.lineWidth = lw * 2.2;
+      x.beginPath();
+      x.moveTo(X(1 - 17 * t), Y(0));
+      x.lineTo(X(1 + 17 * t), Y(0));
+      x.stroke();
+      x.globalAlpha = 1;
+    }
   }
   const px = X(mx), py = Y(my), k1 = Math.max(z * 3.3, narrow ? 34 : 46) / 50;
   if (!M.air && P2.x > -900) {
@@ -2099,8 +2054,10 @@ function draw(dt) {
   } else if (first || Math.abs(up) < 0.7) {
     const side = px + tall * 0.5 + w + 24 < W || Math.abs(up) < 0.7 && px < W * 0.6;
     qx = side ? Math.abs(up) < 0.7 ? px + tall + 16 : px + tall * 0.5 + 14 : px - w / 2;
-    qy = side ? hy - h / 2 - 4 : py + 18 + (M.hang > 0 ? tall * 0.5 : 0);
-    tx = side ? -5 : w / 2 - 6;
+    qy = side ? hy - h / 2 - 4 : py + 18;
+    tx = side ? -5 : over ? null : w / 2 - 6;
+    if (over && !side)
+      qx = W - w - W * 0.05;
     ty = side ? h / 2 - 6 : -5;
   } else {
     const p = part(M.s);
@@ -2128,8 +2085,10 @@ function draw(dt) {
     tip.style.left = (tx ?? clamp2(px - qx2 - 6, 12, w - 26)).toFixed(1) + "px";
     tip.style.top = ty.toFixed(1) + "px";
   }
-  $(".opening").classList.toggle("off", M.s > 8 && end < 0.93 || end > 0 && end < 0.93);
-  $(".opening").style.display = M.s > 24 && end < 0.8 ? "none" : "";
+  op.classList.toggle("off", M.s > 8 && end < 0.88 || end > 0 && end < 0.88);
+  op.style.display = M.s > 24 && end < 0.5 ? "none" : "";
+  op.classList.toggle("high", built);
+  op.style.bottom = over ? `${Math.round(H - low + u * 6.3 + (narrow ? 70 : 34))}px` : built ? `${Math.round(H - low + 17.5 * z + 8)}px` : "";
   $(".source").classList.toggle("on", M.s > at("C", 11) && M.s < at("C", 54) && end === 0);
 }
 var P2 = { x: -999, y: -999 };
@@ -2177,12 +2136,13 @@ addEventListener("hashchange", () => visit(location.hash));
 addEventListener("themechange", colors);
 addEventListener("resize", size);
 var frame = (dt) => {
-  update(dt);
+  for (let n = Math.ceil(dt / 0.03), i = 0; i < n; i++)
+    update(dt / n);
   draw(dt);
 };
 var then = 0;
 var loop = (ms) => {
-  frame(clamp2((ms - then) / 1e3, 1e-3, 0.034));
+  frame(clamp2((ms - then) / 1e3, 1e-3, 0.25));
   then = ms;
   requestAnimationFrame(loop);
 };
