@@ -13,6 +13,7 @@ project:
     - assets/protocols/
     - assets/comet-workshop/
     - assets/line.js
+    - assets/figures.js
     - assets/world.js
     - assets/mirza.js
     - assets/page.js

@@ -5,7 +5,7 @@ import { wakeMirza } from './mirza.js';
 async function start() {
   const path = location.pathname.split('/').pop(), title = document.querySelector('main h1')?.firstChild?.textContent.trim() || document.title;
   const guide = document.body.classList.contains('protocol-page');
-  const lines = [[/publications/, 'Four papers so far. I keep the shelf in order.'], [/projects/, 'Take what you need. It is all meant to be used.'], [/blog/, 'The first notes are still being written.'], [/connect/, 'Write to Arash. I will keep the light on.']];
+  const lines = [[/publications/, 'The papers live here.'], [/projects/, 'Arash made all of these.'], [/blog/, 'First note coming soon.'], [/connect/, '<a href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash" tabindex="-1">Write to Arash</a>']];
   const line = lines.find(([k]) => k.test(path))?.[1];
   const max = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const heads = [...document.querySelectorAll(guide ? 'main h2' : 'main h2.section-heading, .publication-feature h2')];

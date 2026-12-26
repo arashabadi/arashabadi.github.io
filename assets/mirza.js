@@ -9,7 +9,7 @@ const body = `<g class="legs" stroke="currentColor" stroke-width="3.6" stroke-li
 export function wakeMirza(o) {
   const g = document.createElement('div'); g.className = 'ground';
   g.innerHTML = `<div class="ground-line"></div><nav aria-label="Places on this page"></nav><p class="mirza-says" aria-hidden="true"></p><p class="sr" role="status"></p>
-<div class="mirza" role="slider" tabindex="0" aria-label="Small robot. Move to another part of the page, or press Enter to make it jump" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 44 50" aria-hidden="true">${body}</svg></div>`;
+<div class="mirza" role="slider" tabindex="0" title="Mirza" aria-label="Mirza, a small robot. Move to another part of the page" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 44 50" aria-hidden="true">${body}</svg></div>`;
   document.body.append(g); document.body.classList.add('has-mirza');
   const $ = (s) => g.querySelector(s), el = $('.mirza'), say = $('.mirza-says'), top = $('.top'), eyes = $('.eyes'), lip = $('.lip'), legs = [...g.querySelectorAll('.legs path')], nav = $('nav');
   const M = { el, ground: g, x: 0, lift: 0, vy: 0, phase: 0, face: 1, mode: 'walk', idle: 0, go: 0, land: 0, sayX: 0, sayW: 0, note: '', noteFor: 0 };
@@ -79,7 +79,7 @@ export function wakeMirza(o) {
     el.style.transform = `translate(${M.x.toFixed(1)}px,${(-M.lift).toFixed(1)}px)`;
 
     M.noteFor -= dt; const t = M.noteFor > 0 ? M.note : o.says(M) || '';
-    if (t !== text) { text = t; say.textContent = t; }
+    if (t !== text) { text = t; if (t.startsWith('<a ')) say.innerHTML = t; else say.textContent = t; }
     const left = M.x > W * .52, room = Math.round(((left ? M.x : W - M.x) - 48) / 6) * 6;
     if (room !== M.room) { M.room = room; say.style.setProperty('--room', Math.max(130, room) + 'px'); }
     M.sayW = say.offsetWidth; sayH = say.offsetHeight;
