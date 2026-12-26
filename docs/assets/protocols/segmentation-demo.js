@@ -44,7 +44,7 @@
   }
 
   function label(text, x, y) {
-    ctx.fillStyle = "#d9e6f5";
+    ctx.fillStyle = "#f6f2ea";
     ctx.font = "14px system-ui";
     ctx.textAlign = "center";
     ctx.fillText(text, x, y);
@@ -74,16 +74,16 @@
 
     if (ctx) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#101923";
+      ctx.fillStyle = "#151517";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#183047";
+      ctx.fillStyle = "#22302f";
       ctx.fillRect(24, 37, seam - 24, 114);
       if (mode !== "roi") {
-        ctx.fillStyle = "#233244";
+        ctx.fillStyle = "#2b2b2f";
         ctx.fillRect(seam, 37, 256, 114);
       }
       if (mode === "resolve" || mode === "core") {
-        ctx.fillStyle = "#36506b";
+        ctx.fillStyle = "#45434a";
         ctx.fillRect(seam - overlap, 37, overlap * 2, 114);
       }
       if (mode === "core") {
@@ -92,7 +92,7 @@
       }
       ctx.beginPath();
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = "#a5b8cc";
+      ctx.strokeStyle = "#cbc6bd";
       ctx.moveTo(seam, 29);
       ctx.lineTo(seam, 157);
       ctx.stroke();
@@ -100,12 +100,12 @@
       label(mode === "roi" ? "Analyzed crop" : "Left core", 145, 61);
       label(mode === "roi" ? "Outside crop" : "Right core", 415, 61);
       if (mode === "resolve") {
-        shape(center - 4, 103, radius, "#9fbeff", 24, seam + overlap);
-        shape(center + 4, 103, radius, "#f5c37a", seam - overlap, 536);
-        shape(center, 103, radius + 4, "#79d7bc", 24, 536);
+        shape(center - 4, 103, radius, "#f6f2ea", 24, seam + overlap);
+        shape(center + 4, 103, radius, "#ff7a47", seam - overlap, 536);
+        shape(center, 103, radius + 4, "#5fa39d", 24, 536);
       } else {
         const accepted = mode === "roi" ? keepInCrop : !seamExcluded;
-        shape(center, 103, radius, accepted ? "#79d7bc" : "#f5c37a", 24, 536);
+        shape(center, 103, radius, accepted ? "#5fa39d" : "#ff7a47", 24, 536);
       }
       label(mode === "roi" ? "Crop edge" : mode === "core" ? "Seam guard" : "Shared pixels", seam, 173);
     }

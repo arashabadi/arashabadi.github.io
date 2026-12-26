@@ -154,8 +154,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="no-external" href="./index.html" target="_self">Home</a>
     <a class="no-external" href="./index.html#about" target="_self">About</a>
     <a class="no-external" href="./publications.html" target="_self">Publications</a>
-    <a class="no-external" href="./projects.html" target="_self">Projects</a>
-    <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
+    <span class="nav-group">
+      <a class="no-external" href="./projects.html" target="_self">Projects</a>
+      <span class="nav-more"><a class="no-external" href="./lab/index.html" target="_self">Lab protocols</a></span>
+    </span>
     <a class="no-external" href="./blog.html" target="_self">Blog</a>
     <a class="no-external" href="./connect.html" target="_self">Connect</a>
   </nav>
@@ -179,7 +181,7 @@ ul.task-list li input[type="checkbox"] {
       <a class="no-external" href="./index.html#practice" target="_self">What I do</a>
       <a class="no-external" href="./publications.html" target="_self">Publications</a>
       <a class="no-external" href="./projects.html" target="_self">Projects</a>
-      <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
+      <a class="no-external site-menu-child" href="./lab/index.html" target="_self">Lab protocols</a>
       <a class="no-external" href="./blog.html" target="_self">Blog</a>
       <a class="no-external" href="./connect.html" target="_self">Connect</a>
     </div>
@@ -206,7 +208,7 @@ ul.task-list li input[type="checkbox"] {
   "name": "Arash Bagherabadi (Arash B. Abadi)",
   "description": "Spatial biology, computational immunology, scientific machine learning, laboratory robotics, and educational making.",
   "inLanguage": "en",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-26",
   "isPartOf": { "@id": "https://arashabadi.github.io/#website" },
   "mainEntity": { "@id": "https://arashabadi.github.io/#person" }
 }
@@ -226,7 +228,8 @@ ul.task-list li input[type="checkbox"] {
 <h2>Small Worlds, Large Systems</h2>
 <p>I am Arash. I studied molecular and cellular biology at the University of Mohaghegh Ardabili in Iran, and I am now a PhD student at the University of Alabama at Birmingham. One question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?</p>
 <h2>What I do</h2>
-<p>After influenza, some B cells enter the lung. They gather around follicular dendritic cells (FDCs), with T cells close by, and form tertiary lymphoid structures (TLSs). In the lung these are called iBALT. I study how they are organized, and how regulatory T cells use energy in cancer and obesity.</p>
+<p>A lymph node is like a wedding. It is planned and clean, and every immune cell has a seat. After influenza, the lung holds something closer to a party. Nobody planned it and it is messier, but it can do the job.</p>
+<p>It begins when some B cells enter the lung. They gather around follicular dendritic cells (FDCs), with T cells close by, and form tertiary lymphoid structures (TLSs). In the lung these are called iBALT. I study how they are organized, and how regulatory T cells use energy in cancer and obesity.</p>
 <p>Single-cell and spatial methods, including Xenium, show which cells are there and who their neighbors are. Reproducible bioinformatics, machine learning, and agentic AI help me read the rest.</p>
 <h2>Publications</h2>
 <ul>
@@ -257,7 +260,6 @@ ul.task-list li input[type="checkbox"] {
   <nav aria-label="Footer navigation">
     <a class="no-external" href="./publications.html" target="_self">Publications</a>
     <a class="no-external" href="./projects.html" target="_self">Projects</a>
-    <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
     <a class="no-external" href="./blog.html" target="_self">Blog</a>
     <a class="no-external" href="./connect.html" target="_self">Digital card</a>
     <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
@@ -313,7 +315,7 @@ ul.task-list li input[type="checkbox"] {
   document.querySelectorAll('.site-nav a').forEach(function (link) {
     const path = new URL(link.href).pathname.replace(/index\.html$/, '');
     const home = link.textContent === 'Home';
-    if (!link.hash && (home ? here === path : here === path || (/\/lab\/$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
+    if (!link.hash && (home ? here === path : here === path || (/\/(projects\.html|lab\/)$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
   });
 
   document.addEventListener('keydown', function (event) {

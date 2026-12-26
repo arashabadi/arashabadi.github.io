@@ -3,11 +3,11 @@ title: "RNA-seq QC and clustering with Scanpy"
 description: "A Python and Scanpy walkthrough from RNA count matrices to interpretable cell populations."
 ---
 
-Use this protocol to explore a single-cell RNA-seq count matrix and identify candidate cell populations. The walkthrough uses the public 10x PBMC teaching dataset. Prepare a count matrix and per-cell sample metadata for your own analysis. [Public PBMC teaching dataset](https://scanpy.scverse.org/en/stable/api/generated/scanpy.datasets.pbmc3k.html)
+You will go from a table of RNA counts to groups of cells with careful names. The code uses a public teaching set of human blood cells from 10x Genomics, called [PBMC 3k](https://scanpy.scverse.org/en/stable/api/generated/scanpy.datasets.pbmc3k.html). For your own data you need a count matrix and a table that says which specimen each cell came from.
 
 ## 1. Set up Scanpy
 
-Create a separate Python environment and install Scanpy with its clustering dependencies. If you are using a notebook, select that environment’s kernel. [Scanpy installation](https://scanpy.scverse.org/en/stable/installation.html)
+Make a separate Python environment, so this project does not disturb another one. In a notebook, choose the kernel of this environment. [Scanpy installation](https://scanpy.scverse.org/en/stable/installation.html)
 
 ~~~bash
 python3 -m venv .venv
@@ -29,11 +29,37 @@ sc.pp.calculate_qc_metrics(
 sc.pl.violin(adata, ["n_genes_by_counts", "total_counts", "pct_counts_mt"])
 ~~~
 
-Inspect the number of detected genes, total counts, and mitochondrial fraction. In a multi-sample study, inspect them by sample and flag possible doublets before interpreting clusters. The uppercase mitochondrial prefix here applies to this human gene-symbol example.
+Three numbers describe each cell: how many genes were found, how many molecules were counted, and what share of them is mitochondrial. The prefix `MT-` fits human gene symbols. Mouse symbols begin with `mt-`.
+
+::::: {.scene}
+
+::: {.step fig="qc"}
+
+### Draw the limits yourself
+
+A broken cell often loses its RNA but keeps its mitochondria. It shows few genes and a high mitochondrial share: the orange points.
+
+But a high share is not always damage. The gold cells here are healthy and busy. A strict limit removes a real population, and you will never see that it was there.
+
+Drag the orange corner. Find limits that remove the orange points and keep the gold ones.
+
+:::
+
+::: {.step fig="unit"}
+
+### Look at each sample alone
+
+One bad sample can hide inside a good average. Draw the same plots for each specimen.
+
+Two cells can also share one droplet. They look like one cell with too many genes. Mark likely doublets before you believe a new group.
+
+:::
+
+:::::
 
 ## 3. Build a cell map
 
-These filters match the teaching example. Choose cutoffs for your own assay after reviewing the distributions. Keep raw counts before normalizing. [Scanpy PBMC walkthrough](https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html)
+These limits fit the teaching data. For your own assay, look at the distributions first. The code keeps a copy of the raw counts before it changes them. [Scanpy PBMC walkthrough](https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html)
 
 ~~~python
 keep = (
@@ -53,8 +79,59 @@ sc.tl.leiden(adata, flavor="igraph", n_iterations=2, random_state=0)
 sc.pl.umap(adata, color=["leiden", "MS4A1", "NKG7", "LST1"])
 ~~~
 
+What each part does:
+
+| Step | Why |
+|---|---|
+| `normalize_total`, `log1p` | Cells were not counted equally deeply. This makes them comparable and calms the few very large numbers. |
+| `highly_variable_genes` | Keeps the genes that differ between cells. |
+| `pca` | Writes thousands of genes as a few main directions. |
+| `neighbors`, `umap` | Finds similar cells, then draws them close together. |
+| `leiden` | Cuts the network of similar cells into groups. |
+
+::::: {.scene}
+
+::: {.step fig="groups" v=".1"}
+
+### Choose how finely to cut
+
+`resolution` decides how many groups you get. No single value is true. Try a few, and ask whether a new group has its own marker genes in more than one sample.
+
+Do not read distances on a UMAP as measurements. Islands that are far apart are not twice as different.
+
+:::
+
+::: {.step fig="markers"}
+
+### Ask the genes
+
+Colour the map by a gene you know. A name needs several genes that agree, and also the absence of genes that should not be there.
+
+:::
+
+:::::
+
 ## 4. Review before naming a population
 
-Use multiple markers, inspect conflicting signals, and check whether a cluster is dominated by one sample or by QC metrics. Keep uncertain labels provisional. For condition comparisons, use the independent biological samples as replicates and retain raw counts for appropriate sample-level analysis.
+- Use several markers, and look at the signals that disagree.
+- Check whether a group comes mostly from one sample or from cells of poor quality.
+- Keep an uncertain name uncertain: `T cell, unclear` is better than a wrong subtype.
+- To compare conditions, use the independent samples as replicates, and start from the raw counts.
 
-Save the annotated object, the QC decisions and an environment record when you hand off the analysis. [Run record and handoff](analysis-handoff.qmd)
+::: {.check}
+
+**A new group appears only in one of six donors. What now?**
+
+- Announce a new cell type [It may be real, or it may be one unusual sample. One donor cannot tell.]{.why}
+- [Check that donor for quality and doublets, and keep the name provisional]{.yes} [Yes. Report it as seen in one donor.]{.why}
+- Delete the group [Do not hide it. Explain it, or say that you cannot yet.]{.why}
+
+:::
+
+Save the annotated object, the quality decisions and the environment. [Run record and handoff](analysis-handoff.qmd)
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [PCA](https://arashabadi.github.io/patoq/mathematics_fundamentals.html#pca) · [Signal and noise](https://arashabadi.github.io/patoq/mathematics_fundamentals.html#signal-and-noise) · [Many tests](https://arashabadi.github.io/patoq/mathematics_fundamentals.html#many-tests) · [A flat picture of many dimensions](https://arashabadi.github.io/patoq/spatial-python.html#flat-pictures)
+
+:::

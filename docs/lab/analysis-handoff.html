@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e38020ce6f1776a13ccfea354d7fcd0e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cc8d91acb67516373eb8aea0c11df039.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -84,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-sidebar docked protocol-page quarto-light">
+<body class="nav-sidebar docked protocol-page fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -108,7 +108,7 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Lab protocol</a> 
+      <a href="../">Lab protocols</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -234,17 +234,7 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul class="collapse">
-  <li><a href="#what-to-hand-off" id="toc-what-to-hand-off" class="nav-link active" data-scroll-target="#what-to-hand-off">What to hand off</a></li>
-  <li><a href="#copy-a-run-record" id="toc-copy-a-run-record" class="nav-link" data-scroll-target="#copy-a-run-record">Copy a run record</a></li>
-  <li><a href="#verify-the-handoff" id="toc-verify-the-handoff" class="nav-link" data-scroll-target="#verify-the-handoff">Verify the handoff</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 <script type="application/ld+json">
@@ -301,8 +291,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="no-external" href="../index.html" target="_self">Home</a>
     <a class="no-external" href="../index.html#about" target="_self">About</a>
     <a class="no-external" href="../publications.html" target="_self">Publications</a>
-    <a class="no-external" href="../projects.html" target="_self">Projects</a>
-    <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
+    <span class="nav-group">
+      <a class="no-external" href="../projects.html" target="_self">Projects</a>
+      <span class="nav-more"><a class="no-external" href="../lab/index.html" target="_self">Lab protocols</a></span>
+    </span>
     <a class="no-external" href="../blog.html" target="_self">Blog</a>
     <a class="no-external" href="../connect.html" target="_self">Connect</a>
   </nav>
@@ -326,7 +318,7 @@ ul.task-list li input[type="checkbox"] {
       <a class="no-external" href="../index.html#practice" target="_self">What I do</a>
       <a class="no-external" href="../publications.html" target="_self">Publications</a>
       <a class="no-external" href="../projects.html" target="_self">Projects</a>
-      <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
+      <a class="no-external site-menu-child" href="../lab/index.html" target="_self">Lab protocols</a>
       <a class="no-external" href="../blog.html" target="_self">Blog</a>
       <a class="no-external" href="../connect.html" target="_self">Connect</a>
     </div>
@@ -337,7 +329,7 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </nav>
 </header>
-<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../lab/index.html">Lab protocol</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>Analysis handoff</li></ol></nav>
+<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../projects.html">Projects</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../lab/index.html">Lab protocols</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>Analysis handoff</li></ol></nav>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -363,56 +355,67 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="protocol-flow" aria-label="Analysis handoff workflow">
-<div>
-<p><strong>Inputs</strong></p>
-<p>Identify files and biological units.</p>
-</div>
-<div>
-<p><strong>Execution</strong></p>
-<p>Record the command and environment.</p>
-</div>
-<div>
-<p><strong>Results</strong></p>
-<p>Connect the figure to its inputs and QC.</p>
-</div>
-</div>
+<p>A good handoff answers questions before anyone asks them. The next person should be able to pick one number in a figure and walk back to the file it came from.</p>
 <section id="what-to-hand-off" class="level2">
 <h2 data-anchor-id="what-to-hand-off">What to hand off</h2>
+<div class="scene">
+<section id="keep-the-whole-chain" class="level3 step" data-fig="chain">
+<h3 data-anchor-id="keep-the-whole-chain">Keep the whole chain</h3>
 <ol type="1">
-<li><strong>Inputs.</strong> The manifest and approved storage location, stable specimen IDs, and the smallest example needed to verify the workflow.</li>
-<li><strong>Execution.</strong> The commit, environment file, settings, exact invocation, and job IDs. Point to the executed notebook and the log.</li>
-<li><strong>Results.</strong> The QC decision, report or figure source, and output location. Explain any exclusions, unresolved inputs, or comparisons with insufficient support.</li>
+<li><strong>Inputs.</strong> The manifest, the approved storage place, fixed specimen names, and the smallest example that tests the workflow.</li>
+<li><strong>Execution.</strong> The commit, environment file, settings, exact command and job numbers. Point to the executed notebook and its log.</li>
+<li><strong>Results.</strong> The quality decision, the source of each figure, and the output folder.</li>
 </ol>
+<p>Say what you left out and why. An honest gap is easier to repair than a hidden one.</p>
+</section>
+</div>
 </section>
 <section id="copy-a-run-record" class="level2">
 <h2 data-anchor-id="copy-a-run-record">Copy a run record</h2>
-<pre class="text"><code>run_id:
-operator:
-run_date:
-biological_unit:
-input_manifest:
-code_commit:
-environment_manifest:
-parameter_file:
-command:
-slurm_job_ids: []
-job_status:
-executed_notebook:
-output_directory:
-qc_decision:
-unresolved_items: []
-figure_sources: []</code></pre>
+<p>Fill in what you know. The text is made in your browser and is not sent anywhere.</p>
+<div class="run-record" data-run-record="">
+<div class="run-fields">
+<label>Run name<input name="run_id" placeholder="lung-pilot-03" autocomplete="off" spellcheck="false"></label>
+<label>Who ran it<input name="operator" placeholder="initials" autocomplete="off" spellcheck="false"></label>
+<label>Date<input name="run_date" placeholder="2026-12-26" autocomplete="off" spellcheck="false"></label>
+<label>Unit you sampled<input name="biological_unit" placeholder="mouse" autocomplete="off" spellcheck="false"></label>
+<label>Input manifest<input name="input_manifest" placeholder="manifest.csv" autocomplete="off" spellcheck="false"></label>
+<label>Code commit<input name="code_commit" placeholder="git rev-parse HEAD" autocomplete="off" spellcheck="false"></label>
+<label>Environment file<input name="environment_manifest" placeholder="environment.yml" autocomplete="off" spellcheck="false"></label>
+<label>Settings file<input name="parameter_file" placeholder="settings.json" autocomplete="off" spellcheck="false"></label>
+<label>Exact command<input name="command" placeholder="sbatch ..." autocomplete="off" spellcheck="false"></label>
+<label>Slurm job numbers<input name="slurm_job_ids" placeholder="1234567" autocomplete="off" spellcheck="false"></label>
+<label>Job status<input name="job_status" placeholder="COMPLETED" autocomplete="off" spellcheck="false"></label>
+<label>Executed notebook<input name="executed_notebook" placeholder="executed.ipynb" autocomplete="off" spellcheck="false"></label>
+<label>Output folder<input name="output_directory" placeholder="output/pilot" autocomplete="off" spellcheck="false"></label>
+<label>Quality decision<input name="qc_decision" placeholder="kept 5 of 6 slides" autocomplete="off" spellcheck="false"></label>
+<label>Still open<input name="unresolved_items" placeholder="slide 4 is blurred" autocomplete="off" spellcheck="false"></label>
+<label>Figure sources<input name="figure_sources" placeholder="fig2.py, cells.csv" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="run-text"><pre tabindex="0" aria-label="Run record"></pre><p role="status"></p><button type="button">Copy the record</button></div>
+</div>
+<p>Save it as <code>run-record.yml</code> beside the results.</p>
 </section>
 <section id="verify-the-handoff" class="level2">
 <h2 data-anchor-id="verify-the-handoff">Verify the handoff</h2>
 <ul>
-<li>Open the summary and trace one reported value to its input table and settings.</li>
-<li>Confirm actual completion from the scheduler and expected output files. If a job failed, retain the error and partial outputs so the next person can diagnose or resume it.</li>
-<li>Reproduce a small check on the receiving machine or compute node before repeating a full run.</li>
-<li>For a manuscript figure, check that the sample count uses the biological unit, that exclusions are documented, and that the figure’s data and code agree.</li>
-<li>For public tutorials, use shareable examples and check the exported files, metadata, captions, and thumbnails as well as the source text.</li>
+<li>Open the summary and trace one value back to its input table and settings.</li>
+<li>Check with the scheduler that the job really finished, and that the expected files exist. If a job failed, keep the error and the partial output. They help the next person to continue.</li>
+<li>Repeat one small check on the receiving computer before repeating the full run.</li>
+<li>For a figure in a paper, check that the sample count uses the biological unit, that exclusions are written down, and that the data and code agree with the figure.</li>
+<li>For a public tutorial, use an example you may share, and check the exported files, metadata, captions and thumbnails too.</li>
 </ul>
+<div class="check">
+<p><strong>The job failed after nine hours. What do you hand off?</strong></p>
+<ul>
+<li>Nothing, until it works <span class="why">Then the next person may lose the same nine hours.</span></li>
+<li><span class="yes">The record, the error message and the partial output</span> <span class="why">Yes. The error is a result too.</span></li>
+<li>Only the figure from the last good run <span class="why">Without its record nobody knows which run it belongs to.</span></li>
+</ul>
+</div>
+<div class="patoq">
+<p>Learn the idea in the PATOQ book: <a href="https://arashabadi.github.io/patoq/nextflow-run.html#history">A history of every run</a> · <a href="https://arashabadi.github.io/patoq/nextflow-run.html#pin-a-version">Pin a version</a> · <a href="https://arashabadi.github.io/patoq/nextflow-run.html#rehearse">Rehearse before the real run</a></p>
+</div>
 
 
 </section>
@@ -422,7 +425,6 @@ figure_sources: []</code></pre>
   <nav aria-label="Footer navigation">
     <a class="no-external" href="../publications.html" target="_self">Publications</a>
     <a class="no-external" href="../projects.html" target="_self">Projects</a>
-    <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
     <a class="no-external" href="../blog.html" target="_self">Blog</a>
     <a class="no-external" href="../connect.html" target="_self">Digital card</a>
     <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
@@ -478,7 +480,7 @@ figure_sources: []</code></pre>
   document.querySelectorAll('.site-nav a').forEach(function (link) {
     const path = new URL(link.href).pathname.replace(/index\.html$/, '');
     const home = link.textContent === 'Home';
-    if (!link.hash && (home ? here === path : here === path || (/\/lab\/$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
+    if (!link.hash && (home ? here === path : here === path || (/\/(projects\.html|lab\/)$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
   });
 
   document.addEventListener('keydown', function (event) {
@@ -916,6 +918,7 @@ figure_sources: []</code></pre>
   });
   </script>
 </div> <!-- /content -->
+<script type="module" src="../assets/protocols/lesson.js"></script>
 
 
 

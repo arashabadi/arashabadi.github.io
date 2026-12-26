@@ -75,7 +75,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e38020ce6f1776a13ccfea354d7fcd0e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cc8d91acb67516373eb8aea0c11df039.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -119,7 +119,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-sidebar docked protocol-page quarto-light">
+<body class="nav-sidebar docked protocol-page fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -143,7 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Lab protocol</a> 
+      <a href="../">Lab protocols</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -269,20 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul class="collapse">
-  <li><a href="#prepare-the-inputs" id="toc-prepare-the-inputs" class="nav-link active" data-scroll-target="#prepare-the-inputs">Prepare the inputs</a></li>
-  <li><a href="#choose-the-segmentation-channels" id="toc-choose-the-segmentation-channels" class="nav-link" data-scroll-target="#choose-the-segmentation-channels">Choose the segmentation channels</a></li>
-  <li><a href="#compare-workflows-with-the-same-cellpose-model" id="toc-compare-workflows-with-the-same-cellpose-model" class="nav-link" data-scroll-target="#compare-workflows-with-the-same-cellpose-model">Compare workflows with the same Cellpose model</a></li>
-  <li><a href="#submit-a-region-job-on-cheaha" id="toc-submit-a-region-job-on-cheaha" class="nav-link" data-scroll-target="#submit-a-region-job-on-cheaha">Submit a region job on Cheaha</a></li>
-  <li><a href="#review-the-masks-in-qupath" id="toc-review-the-masks-in-qupath" class="nav-link" data-scroll-target="#review-the-masks-in-qupath">Review the masks in QuPath</a></li>
-  <li><a href="#segment-a-whole-slide" id="toc-segment-a-whole-slide" class="nav-link" data-scroll-target="#segment-a-whole-slide">Segment a whole slide</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 <script type="application/ld+json">
@@ -339,8 +326,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="no-external" href="../index.html" target="_self">Home</a>
     <a class="no-external" href="../index.html#about" target="_self">About</a>
     <a class="no-external" href="../publications.html" target="_self">Publications</a>
-    <a class="no-external" href="../projects.html" target="_self">Projects</a>
-    <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
+    <span class="nav-group">
+      <a class="no-external" href="../projects.html" target="_self">Projects</a>
+      <span class="nav-more"><a class="no-external" href="../lab/index.html" target="_self">Lab protocols</a></span>
+    </span>
     <a class="no-external" href="../blog.html" target="_self">Blog</a>
     <a class="no-external" href="../connect.html" target="_self">Connect</a>
   </nav>
@@ -364,7 +353,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <a class="no-external" href="../index.html#practice" target="_self">What I do</a>
       <a class="no-external" href="../publications.html" target="_self">Publications</a>
       <a class="no-external" href="../projects.html" target="_self">Projects</a>
-      <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
+      <a class="no-external site-menu-child" href="../lab/index.html" target="_self">Lab protocols</a>
       <a class="no-external" href="../blog.html" target="_self">Blog</a>
       <a class="no-external" href="../connect.html" target="_self">Connect</a>
     </div>
@@ -375,7 +364,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </nav>
 </header>
-<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../lab/index.html">Lab protocol</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../comet/index.html">COMET</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>Cell segmentation with Cellpose</li></ol></nav>
+<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../projects.html">Projects</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../lab/index.html">Lab protocols</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../comet/index.html">COMET</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>Cell segmentation with Cellpose</li></ol></nav>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -401,7 +390,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Cellpose turns a nuclear stain and boundary stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use <a href="#segment-a-whole-slide">the whole-slide workflow</a> for tiled processing and reconciliation of overlapping masks.</p>
+<p>Segmentation answers one question for every pixel: which cell does it belong to? Cellpose uses a nuclear stain and boundary stains, and draws one mask for each cell it finds. Everything you measure later depends on these outlines.</p>
+<p>Cellpose turns the stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use <a href="#segment-a-whole-slide">the whole-slide workflow</a> for tiled processing and reconciliation of overlapping masks.</p>
 <section id="prepare-the-inputs" class="level2">
 <h2 data-anchor-id="prepare-the-inputs">Prepare the inputs</h2>
 <ol type="1">
@@ -459,6 +449,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="choose-the-segmentation-channels" class="level2">
 <h2 data-anchor-id="choose-the-segmentation-channels">Choose the segmentation channels</h2>
+<div class="scene">
+<section id="which-stains-draw-the-cell" class="level3 step" data-fig="channels">
+<h3 data-anchor-id="which-stains-draw-the-cell">Which stains draw the cell?</h3>
+<p>A nuclear stain says where a cell is. A boundary stain says where it ends. A marker says what kind of cell it may be, and only some cells carry it.</p>
+<p>Use the first two to draw. Keep the marker for measuring.</p>
+</section>
+</div>
 <p>Open the same <code>settings.json</code> used for the crop. Keep <code>image</code>, <code>series</code>, <code>roi_xywh_px</code>, <code>read_channels</code>, <code>tissue_geojson</code>, and <code>output_dir</code> matched to that crop. If you change the source image, channels read, crop, or tissue outline, create the crop again.</p>
 <table class="caption-top table">
 <colgroup>
@@ -595,6 +592,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="review-the-masks-in-qupath" class="level2">
 <h2 data-anchor-id="review-the-masks-in-qupath">Review the masks in QuPath</h2>
+<div class="scene">
+<section id="train-your-eye" class="level3 step" data-fig="masks">
+<h3 data-anchor-id="train-your-eye">Train your eye</h3>
+<p>No setting is right for every tissue. Learn the three common mistakes here, then look for them in your own slide.</p>
+<p>A merged mask mixes the signals of two cells. It can create a cell type that does not exist.</p>
+</section>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -630,6 +634,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="segment-a-whole-slide" class="level2">
 <h2 data-anchor-id="segment-a-whole-slide">Segment a whole slide</h2>
 <p><a href="https://github.com/WEHI-SODA-Hub/sp_segment">WEHI <code>sp_segment</code></a> splits the image into overlapping patches, runs Cellpose, and reconciles masks across the overlaps. It has its own input-channel and preprocessing settings. Review the resulting masks separately when moving between the region notebook and the whole-slide pipeline.</p>
+<div class="scene">
+<section id="why-patches-overlap" class="level3 step" data-fig="tiles" data-v=".05">
+<h3 data-anchor-id="why-patches-overlap">Why patches overlap</h3>
+<p>A whole slide is too large for one run. It is cut into patches, and cells on the cut would be broken. Shared pixels give every cell one patch that sees it whole.</p>
+</section>
+</div>
 <ol type="1">
 <li>Prepare the analysis-grade slide as described in <a href="#prepare-the-inputs">Prepare the inputs</a>. Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to <code>sp_segment</code>; use its documented input rules when applying tissue exclusions.</li>
 <li>Download <a href="../assets/comet-workshop/sp-segment-samples.csv" download="sp-segment-samples.csv"><code>sp-segment-samples.csv</code></a>. Edit the sample name, absolute TIFF path, and channel names. Leave <code>run_backsub=false</code> for an already-corrected TIFF. Set <code>run_backsub=true</code> for a supported raw COMET export if you want integrated background subtraction. Use <code>run_cellpose=true</code> to select Cellpose. Separate multiple boundary channel names with <code>:</code>. <a href="https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/usage.md">Samplesheet and pipeline parameters</a></li>
@@ -643,6 +653,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--chdir</span><span class="op">=</span><span class="st">"</span><span class="va">$RUN</span><span class="st">"</span> <span class="st">"</span><span class="va">$RUN</span><span class="st">/segment-slide.sbatch"</span> <span class="dt">\</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"</span><span class="va">$RUN</span><span class="st">/sp-segment-samples.csv"</span> <span class="st">"</span><span class="va">$PIXEL_SIZE_UM</span><span class="st">"</span> <span class="st">"</span><span class="va">$REVISION</span><span class="st">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>For repeated runs, record the commit printed by Nextflow and use it in <code>REVISION</code>. Check the Slurm log, <code>.nextflow.log</code>, and the execution report in <code>results/pipeline_info/</code>. Inspect the label TIFF and import the cell measurement GeoJSON into QuPath. Decompress it first if the pipeline writes <code>.geojson.gz</code>. Review overlaps as well as dense and sparse tissue. <a href="https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/output.md">Whole-slide outputs</a></p>
+<div class="patoq">
+<p>Learn the idea in the PATOQ book: <a href="https://arashabadi.github.io/patoq/spatial-python.html#near-is-not-contact">Near is not contact</a> · <a href="https://arashabadi.github.io/patoq/nextflow-run.html#pin-a-version">Pin a version</a> · <a href="https://arashabadi.github.io/patoq/nextflow-run.html#resume">Continue without repeating</a></p>
+</div>
 
 
 </section>
@@ -652,7 +665,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav aria-label="Footer navigation">
     <a class="no-external" href="../publications.html" target="_self">Publications</a>
     <a class="no-external" href="../projects.html" target="_self">Projects</a>
-    <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
     <a class="no-external" href="../blog.html" target="_self">Blog</a>
     <a class="no-external" href="../connect.html" target="_self">Digital card</a>
     <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
@@ -708,7 +720,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   document.querySelectorAll('.site-nav a').forEach(function (link) {
     const path = new URL(link.href).pathname.replace(/index\.html$/, '');
     const home = link.textContent === 'Home';
-    if (!link.hash && (home ? here === path : here === path || (/\/lab\/$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
+    if (!link.hash && (home ? here === path : here === path || (/\/(projects\.html|lab\/)$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
   });
 
   document.addEventListener('keydown', function (event) {
@@ -1146,6 +1158,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   });
   </script>
 </div> <!-- /content -->
+<script type="module" src="../assets/protocols/lesson.js"></script>
 
 
 

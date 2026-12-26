@@ -3,9 +3,21 @@ title: "QuPath on Cheaha"
 code-copy: true
 ---
 
+QuPath shows a slide of many gigabytes without copying it to your computer. You install it once on Cheaha, then open it with one icon.
+
+::::: {.scene}
+
+::: {.step fig="route"}
+
 ## Start HPC Desktop
 
 In Cheaha Open OnDemand, select **Interactive Apps → HPC Desktop**. Start a session and open its terminal. [UAB HPC Desktop guide](https://docs.rc.uab.edu/cheaha/open_ondemand/hpc_desktop/)
+
+A desktop is a job like any other: it has a number of cores, an amount of memory and an end time. Save your QuPath project before the time is over.
+
+:::
+
+:::::
 
 ## Install once with the UAB IT setup
 
@@ -97,6 +109,24 @@ Open **QuPath** from the Desktop or applications menu in each HPC Desktop sessio
 2. In **Brightness & Contrast**, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.
 3. If you import outlines, compare them with the image at several landmarks and inspect a few dense and sparse regions. [QuPath multiplex image workshop](https://qupath.github.io/workshop-intro/chapters/part3/how_do_i_handle_multichannel_images.html)
 
+::::: {.scene}
+
+::: {.step fig="display" v=".8"}
+
+### Looking and measuring
+
+Turn the brightness up and down. The picture changes, the stored values do not. Save your display settings if you share a picture, and use the same ones for every image you compare.
+
+:::
+
+:::::
+
 For masks and overlays, see [Cell segmentation on Cheaha](segmentation.qmd).
 
 [napari viewer](https://napari.org/stable/getting_started/installation.html#install-python-package) · Untested on Cheaha
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [High performance computing](https://arashabadi.github.io/patoq/integrated-platforms.html#high-performance-computing-hpc)
+
+:::

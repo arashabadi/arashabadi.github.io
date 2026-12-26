@@ -209,8 +209,10 @@ window.Quarto = {
     <a class="no-external" href="./index.html" target="_self">Home</a>
     <a class="no-external" href="./index.html#about" target="_self">About</a>
     <a class="no-external" href="./publications.html" target="_self">Publications</a>
-    <a class="no-external" href="./projects.html" target="_self">Projects</a>
-    <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
+    <span class="nav-group">
+      <a class="no-external" href="./projects.html" target="_self">Projects</a>
+      <span class="nav-more"><a class="no-external" href="./lab/index.html" target="_self">Lab protocols</a></span>
+    </span>
     <a class="no-external" href="./blog.html" target="_self">Blog</a>
     <a class="no-external" href="./connect.html" target="_self">Connect</a>
   </nav>
@@ -234,7 +236,7 @@ window.Quarto = {
       <a class="no-external" href="./index.html#practice" target="_self">What I do</a>
       <a class="no-external" href="./publications.html" target="_self">Publications</a>
       <a class="no-external" href="./projects.html" target="_self">Projects</a>
-      <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
+      <a class="no-external site-menu-child" href="./lab/index.html" target="_self">Lab protocols</a>
       <a class="no-external" href="./blog.html" target="_self">Blog</a>
       <a class="no-external" href="./connect.html" target="_self">Connect</a>
     </div>
@@ -298,7 +300,6 @@ window.Quarto = {
   <nav aria-label="Footer navigation">
     <a class="no-external" href="./publications.html" target="_self">Publications</a>
     <a class="no-external" href="./projects.html" target="_self">Projects</a>
-    <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
     <a class="no-external" href="./blog.html" target="_self">Blog</a>
     <a class="no-external" href="./connect.html" target="_self">Digital card</a>
     <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
@@ -354,7 +355,7 @@ window.Quarto = {
   document.querySelectorAll('.site-nav a').forEach(function (link) {
     const path = new URL(link.href).pathname.replace(/index\.html$/, '');
     const home = link.textContent === 'Home';
-    if (!link.hash && (home ? here === path : here === path || (/\/lab\/$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
+    if (!link.hash && (home ? here === path : here === path || (/\/(projects\.html|lab\/)$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
   });
 
   document.addEventListener('keydown', function (event) {

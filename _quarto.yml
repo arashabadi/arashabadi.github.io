@@ -14,6 +14,8 @@ project:
     - assets/comet-workshop/
     - assets/line.js
     - assets/figures.js
+    - assets/scenes.js
+    - assets/games.js
     - assets/world.js
     - assets/mirza.js
     - assets/page.js
@@ -41,7 +43,7 @@ website:
   twitter-card: true
   sidebar:
     - id: protocols
-      title: "Lab protocol"
+      title: "Lab protocols"
       style: docked
       collapse-level: 2
       contents:

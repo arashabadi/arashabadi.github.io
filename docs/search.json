@@ -4,14 +4,25 @@
     "href": "publications.html",
     "title": "Publications",
     "section": "",
-    "text": "Home\n    About\n    Publications\n    Projects\n    Lab protocol\n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Publications\n\n\n\n\n\n\n\n  \n    \n      \n    \n    \n      Clinical Epigenetics · 2025\n      DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics\n      Read publication \n    \n  \n\n  \n    \n      \n    \n    \n      Genes · 2023\n      CCND1 Overexpression in Idiopathic Dilated Cardiomyopathy: A Promising Biomarker?\n      Read publication \n    \n  \n\n  \n    \n      \n    \n    \n      Genes · 2022\n      Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis\n      Read publication \n    \n  \n\n  \n    \n      \n    \n    \n      Pharmaceutics · 2022\n      Targeting Protein Kinases and Epigenetic Control as Combinatorial Therapy Options for Advanced Prostate Cancer Treatment\n      Read publication"
+    "text": "Home\n    About\n    Publications\n    \n      Projects\n      Lab protocols\n    \n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocols\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Publications\n\n\n\n\n\n\n\n  \n    \n      \n    \n    \n      Clinical Epigenetics · 2025\n      DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics\n      Read publication \n    \n  \n\n  \n    \n      \n    \n    \n      Genes · 2023\n      CCND1 Overexpression in Idiopathic Dilated Cardiomyopathy: A Promising Biomarker?\n      Read publication \n    \n  \n\n  \n    \n      \n    \n    \n      Genes · 2022\n      Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis\n      Read publication \n    \n  \n\n  \n    \n      \n    \n    \n      Pharmaceutics · 2022\n      Targeting Protein Kinases and Epigenetic Control as Combinatorial Therapy Options for Advanced Prostate Cancer Treatment\n      Read publication"
   },
   {
     "objectID": "lab/single-cell.html",
     "href": "lab/single-cell.html",
     "title": "Single-cell analysis",
     "section": "",
-    "text": "Start with a gene-by-cell count matrix and sample metadata. Record which cells came from each specimen so you can inspect quality by sample and use the correct biological replicates in downstream comparisons.",
+    "text": "Single-cell RNA-seq counts RNA molecules in one cell at a time. You start with two tables: the counts, and a description of each cell that says which specimen it came from.",
+    "crumbs": [
+      "Single-cell analysis",
+      "Single-cell overview"
+    ]
+  },
+  {
+    "objectID": "lab/single-cell.html#before-you-start",
+    "href": "lab/single-cell.html#before-you-start",
+    "title": "Single-cell analysis",
+    "section": "Before you start",
+    "text": "Before you start\n\n\nRead the table\nEach row is a cell and each column is a gene. Most entries are zero. A zero can mean that the gene was silent, or that its few molecules were missed.\nKeep the raw counts. Later steps change the numbers, and some comparisons need the originals.\n\n\nKnow your samples\nRecord which cells came from each specimen. Look at quality for each specimen, not only for all cells together.\nWhen you compare conditions, the donors or animals are the samples. A thousand cells of one mouse are still one mouse.",
     "crumbs": [
       "Single-cell analysis",
       "Single-cell overview"
@@ -22,7 +33,7 @@
     "href": "lab/single-cell.html#protocols",
     "title": "Single-cell analysis",
     "section": "Protocols",
-    "text": "Protocols\n\nRNA-seq QC and clustering with Scanpy — Load public PBMC counts, inspect per-cell metrics, cluster cells, and review marker expression.",
+    "text": "Protocols\n\nRNA-seq QC and clustering with Scanpy. Load public blood cells, set quality limits, group the cells, and check marker genes.",
     "crumbs": [
       "Single-cell analysis",
       "Single-cell overview"
@@ -33,10 +44,21 @@
     "href": "lab/single-cell.html#before-and-after-the-analysis",
     "title": "Single-cell analysis",
     "section": "Before and after the analysis",
-    "text": "Before and after the analysis\n\nReproducible computing — Save the Python environment and record the input files.\nAnalysis handoff — Share the annotated object, QC decisions, and a run record.",
+    "text": "Before and after the analysis\n\nReproducible computing. Save the Python environment and record the input files.\nAnalysis handoff. Share the annotated object, the quality decisions and a run record.\n\n\nLearn the idea in the PATOQ book: Transcriptomics · From letters to protein · Cells or animals?",
     "crumbs": [
       "Single-cell analysis",
       "Single-cell overview"
+    ]
+  },
+  {
+    "objectID": "lab/reproducible-computing.html",
+    "href": "lab/reproducible-computing.html",
+    "title": "Reproducible computing",
+    "section": "",
+    "text": "An analysis is reproducible when another person can take your files, run them on another computer, and get the same answer. Four habits do most of the work.",
+    "crumbs": [
+      "Computing",
+      "Reproducibility"
     ]
   },
   {
@@ -44,7 +66,7 @@
     "href": "lab/reproducible-computing.html#set-up-the-project",
     "title": "Reproducible computing",
     "section": "Set up the project",
-    "text": "Set up the project\n\nWrite down the biological question and the unit you sampled, such as a donor, an animal, or an independent culture. Agree on an identifier for each specimen, image, and run. Use a manifest to map identifiers back to source files in the approved storage location.\nKeep code, settings, input references, intermediate artifacts, and final results in distinct folders. Track code, settings, and environment files with Git. Keep credentials, private inputs, and large outputs outside public repositories.\nSave the Python environment or dependency file. When using Jupyter, check that the active kernel comes from that environment.",
+    "text": "Set up the project\n\n\nName what you sampled\nWrite the biological question in one sentence. Then write the unit you sampled: a donor, an animal, or an independent culture.\nGive every specimen, image and run its own name, and keep a small table, called a manifest, that connects each name to its source file. If you change a name later, change it there.\n\n\nGive every file a place\nKeep code, settings, inputs and results in different folders. Put code, settings and environment files under Git, so every change has a date and a reason.\nKeep passwords, private inputs and large outputs out of public repositories. Deleting a file later does not remove it from the history.\n\n\nSave the versions\nThe same code can give another answer with another version of a package. Save the environment next to the code.\npython -m pip freeze &gt; requirements.txt   # with pip\nconda env export &gt; environment.yml        # with conda\nIn Jupyter, check that the notebook really uses that environment:\nimport sys\nprint(sys.executable)\n\n\nTry a small piece first\nChoose an input that is small but still passes through every step. Write down one number you expect, such as how many samples come out, and check it.\nThen grow. Use a compute session, not a login node, for large files and GPU jobs.",
     "crumbs": [
       "Computing",
       "Reproducibility"
@@ -55,10 +77,21 @@
     "href": "lab/reproducible-computing.html#verify-before-scaling-up",
     "title": "Reproducible computing",
     "section": "Verify before scaling up",
-    "text": "Verify before scaling up\nRun a small representative input in the intended environment. Check an expected dimension, count or figure and note how you checked it. Use an appropriate compute session for large files or GPU jobs. Keep the command, software versions, job status, and output location together.\nIf you are reviewing completed results, ask for the run record and use the exported tables in Python. Use the analysis handoff checklist when sharing a completed run.",
+    "text": "Verify before scaling up\n\nThe small run finished in the environment you will really use.\nOne count, size or figure matches what you expected, and you wrote down how you checked it.\nThe command, software versions, job status and output folder are written in one place.\n\n\nA colleague gets a different number with your code. What do you compare first?\n\nThe colour of the figure Colours do not change the numbers. Start with what went in.\nThe input file, the settings and the package versions Yes. If these three agree, the code has little room to differ.\nHow fast the two computers are Speed changes the waiting time, not the answer.\n\n\nIf you are reviewing completed results, ask for the run record and open the exported tables in Python. When you share a run, use the analysis handoff.\n\nLearn the idea in the PATOQ book: Git, step by step · One pipeline, many places · Why cells are not animals",
     "crumbs": [
       "Computing",
       "Reproducibility"
+    ]
+  },
+  {
+    "objectID": "lab/analysis-handoff.html",
+    "href": "lab/analysis-handoff.html",
+    "title": "Analysis handoff",
+    "section": "",
+    "text": "A good handoff answers questions before anyone asks them. The next person should be able to pick one number in a figure and walk back to the file it came from.",
+    "crumbs": [
+      "Computing",
+      "Analysis handoff"
     ]
   },
   {
@@ -66,7 +99,7 @@
     "href": "lab/analysis-handoff.html#what-to-hand-off",
     "title": "Analysis handoff",
     "section": "What to hand off",
-    "text": "What to hand off\n\nInputs. The manifest and approved storage location, stable specimen IDs, and the smallest example needed to verify the workflow.\nExecution. The commit, environment file, settings, exact invocation, and job IDs. Point to the executed notebook and the log.\nResults. The QC decision, report or figure source, and output location. Explain any exclusions, unresolved inputs, or comparisons with insufficient support.",
+    "text": "What to hand off\n\n\nKeep the whole chain\n\nInputs. The manifest, the approved storage place, fixed specimen names, and the smallest example that tests the workflow.\nExecution. The commit, environment file, settings, exact command and job numbers. Point to the executed notebook and its log.\nResults. The quality decision, the source of each figure, and the output folder.\n\nSay what you left out and why. An honest gap is easier to repair than a hidden one.",
     "crumbs": [
       "Computing",
       "Analysis handoff"
@@ -77,7 +110,7 @@
     "href": "lab/analysis-handoff.html#copy-a-run-record",
     "title": "Analysis handoff",
     "section": "Copy a run record",
-    "text": "Copy a run record\nrun_id:\noperator:\nrun_date:\nbiological_unit:\ninput_manifest:\ncode_commit:\nenvironment_manifest:\nparameter_file:\ncommand:\nslurm_job_ids: []\njob_status:\nexecuted_notebook:\noutput_directory:\nqc_decision:\nunresolved_items: []\nfigure_sources: []",
+    "text": "Copy a run record\nFill in what you know. The text is made in your browser and is not sent anywhere.\n\n\nRun name\nWho ran it\nDate\nUnit you sampled\nInput manifest\nCode commit\nEnvironment file\nSettings file\nExact command\nSlurm job numbers\nJob status\nExecuted notebook\nOutput folder\nQuality decision\nStill open\nFigure sources\n\nCopy the record\n\nSave it as run-record.yml beside the results.",
     "crumbs": [
       "Computing",
       "Analysis handoff"
@@ -88,7 +121,7 @@
     "href": "lab/analysis-handoff.html#verify-the-handoff",
     "title": "Analysis handoff",
     "section": "Verify the handoff",
-    "text": "Verify the handoff\n\nOpen the summary and trace one reported value to its input table and settings.\nConfirm actual completion from the scheduler and expected output files. If a job failed, retain the error and partial outputs so the next person can diagnose or resume it.\nReproduce a small check on the receiving machine or compute node before repeating a full run.\nFor a manuscript figure, check that the sample count uses the biological unit, that exclusions are documented, and that the figure’s data and code agree.\nFor public tutorials, use shareable examples and check the exported files, metadata, captions, and thumbnails as well as the source text.",
+    "text": "Verify the handoff\n\nOpen the summary and trace one value back to its input table and settings.\nCheck with the scheduler that the job really finished, and that the expected files exist. If a job failed, keep the error and the partial output. They help the next person to continue.\nRepeat one small check on the receiving computer before repeating the full run.\nFor a figure in a paper, check that the sample count uses the biological unit, that exclusions are written down, and that the data and code agree with the figure.\nFor a public tutorial, use an example you may share, and check the exported files, metadata, captions and thumbnails too.\n\n\nThe job failed after nine hours. What do you hand off?\n\nNothing, until it works Then the next person may lose the same nine hours.\nThe record, the error message and the partial output Yes. The error is a result too.\nOnly the figure from the last good run Without its record nobody knows which run it belongs to.\n\n\n\nLearn the idea in the PATOQ book: A history of every run · Pin a version · Rehearse before the real run",
     "crumbs": [
       "Computing",
       "Analysis handoff"
@@ -99,14 +132,14 @@
     "href": "connect.html",
     "title": "Connect with Arash Bagherabadi",
     "section": "",
-    "text": "Home\n    About\n    Publications\n    Projects\n    Lab protocol\n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Connect\n\n\n\n\n\n\n\n\n  \n    \n    Arash Bagherabadi\n    (Arash B. Abadi)\n    \n    \n    PhD studentUniversity of Alabama at Birmingham\n    \n      Write to Arash\n      Save contact\n    \n    \n    \n      Email: arash.bagherabadi@gmail.com\n      UAB email: abaghera@uab.edu\n      LinkedIn: arashbagherabadi\n      GitHub: arashabadi\n      Google Scholar\n      ORCID: 0000-0003-3036-5687\n      X: @arash_b_abadi\n    \n  \n\n  \n    \n    Arash Bagherabadi\n    PhD student, UAB\n    Save contact"
+    "text": "Home\n    About\n    Publications\n    \n      Projects\n      Lab protocols\n    \n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocols\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Connect\n\n\n\n\n\n\n\n\n  \n    \n    Arash Bagherabadi\n    (Arash B. Abadi)\n    \n    \n    PhD studentUniversity of Alabama at Birmingham\n    \n      Write to Arash\n      Save contact\n    \n    \n    \n      Email: arash.bagherabadi@gmail.com\n      UAB email: abaghera@uab.edu\n      LinkedIn: arashbagherabadi\n      GitHub: arashabadi\n      Google Scholar\n      ORCID: 0000-0003-3036-5687\n      X: @arash_b_abadi\n    \n  \n\n  \n    \n    Arash Bagherabadi\n    PhD student, UAB\n    Save contact"
   },
   {
     "objectID": "comet/regional.html",
     "href": "comet/regional.html",
     "title": "Regional marker analysis",
     "section": "",
-    "text": "Home\n    About\n    Publications\n    Projects\n    Lab protocol\n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Regional marker analysis\n\n\n\n\nWork in progress",
+    "text": "Home\n    About\n    Publications\n    \n      Projects\n      Lab protocols\n    \n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocols\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Projects›Lab protocols›COMET›Regional signals\n\n\n\n\nWork in progress. This protocol will compare marker signals between parts of a tissue. It is not ready. Until then, segment the cells, check the masks, and keep the region of every cell in your table.\n\nLearn the idea in the PATOQ book: Near is not contact · A good average can hide a story · Cells or animals?",
     "crumbs": [
       "COMET",
       "Regional signals"
@@ -117,7 +150,7 @@
     "href": "comet/pilot.html",
     "title": "COMET pilot kit",
     "section": "",
-    "text": "Home\n    About\n    Publications\n    Projects\n    Lab protocol\n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Pilot kit\n\n\n\n\nWork in progress",
+    "text": "Home\n    About\n    Publications\n    \n      Projects\n      Lab protocols\n    \n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocols\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Projects›Lab protocols›COMET›Pilot kit\n\n\n\n\nWork in progress. This page will walk one small region from the raw image to a checked table. The parts already work one by one:\n\nChoose a piece of the slide\nChoose the stains and run Cellpose\nFollow the job\nReview the masks\n\nDownload the segmentation kit (.zip)",
     "crumbs": [
       "COMET",
       "Pilot kit"
@@ -128,7 +161,51 @@
     "href": "comet/intake.html",
     "title": "Image preparation for COMET",
     "section": "",
-    "text": "Home\n    About\n    Publications\n    Projects\n    Lab protocol\n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Image preparation for COMET\n\n\n\n\nWork in progress",
+    "text": "Before a computer finds cells, you decide which image, which channels and which piece of tissue it will see. Most later surprises begin here.",
+    "crumbs": [
+      "COMET",
+      "Image preparation"
+    ]
+  },
+  {
+    "objectID": "comet/intake.html#check-the-file",
+    "href": "comet/intake.html#check-the-file",
+    "title": "Image preparation for COMET",
+    "section": "Check the file",
+    "text": "Check the file\nOpen the OME-TIFF in QuPath and write down four things:\n\nChannel names, exactly as they are stored. DAPI and Dapi are two different names to a program.\nPixel size, in µm. Without it, an area has no unit.\nAlignment. Look at the same nuclei in an early and a late staining round. They should lie on top of each other.\nBackground. Was it already subtracted? Doing it twice changes the measurements.",
+    "crumbs": [
+      "COMET",
+      "Image preparation"
+    ]
+  },
+  {
+    "objectID": "comet/intake.html#choose-a-piece-of-tissue",
+    "href": "comet/intake.html#choose-a-piece-of-tissue",
+    "title": "Image preparation for COMET",
+    "section": "Choose a piece of tissue",
+    "text": "Choose a piece of tissue\n\n\nPlace the frame\nStart with one small region. It runs in minutes, and you can look at every cell.\nThe four numbers under the picture are what the settings file needs: left, top, width and height, in full-resolution pixels. Each side must be between 128 and 1,536 pixels.\n\n\nDo not measure with your eyes\nBrightness on the screen is a choice of display. It helps you look, and it changes nothing in the file. Decide a threshold from the measured values, not from what the screen shows.",
+    "crumbs": [
+      "COMET",
+      "Image preparation"
+    ]
+  },
+  {
+    "objectID": "comet/intake.html#fill-in-the-settings",
+    "href": "comet/intake.html#fill-in-the-settings",
+    "title": "Image preparation for COMET",
+    "section": "Fill in the settings",
+    "text": "Fill in the settings\nDownload the segmentation kit (.zip) and open settings.json. For this page you need these lines:\n{\n  \"image\": \"/absolute/path/to/your_image.ome.tif\",\n  \"series\": 0,\n  \"output_dir\": \"output/pilot\",\n  \"roi_xywh_px\": [2600, 700, 1024, 1024],\n  \"read_channels\": [\"Nuclear stain\", \"Boundary stain\", \"Marker A\"],\n  \"nuclear_channel\": \"Nuclear stain\",\n  \"tissue_geojson\": \"\"\n}\nThen run 01-tissue-and-crop.ipynb. It stops with a clear message if a channel name is wrong, the pixel size is missing, or the frame leaves the image. All settings are explained in Set up the region notebook.",
+    "crumbs": [
+      "COMET",
+      "Image preparation"
+    ]
+  },
+  {
+    "objectID": "comet/intake.html#look-at-the-result",
+    "href": "comet/intake.html#look-at-the-result",
+    "title": "Image preparation for COMET",
+    "section": "Look at the result",
+    "text": "Look at the result\nThe notebook shows the nuclear stain beside the tissue mask. If you gave no outline, it guesses the tissue from a blurred nuclear image. That guess can miss dim tissue and fill small holes. When they disagree, draw the tissue in QuPath, export it as GeoJSON, and set tissue_geojson.\nIt saves crop.npz, the pixels and the mask, and crop.json, a record of where they came from.\n\nYou moved the frame to another place. What must you run again?\n\nOnly the segmentation It would read the old crop.\nThe crop notebook, then the segmentation Yes. The crop and the settings must describe the same place.\nNothing The saved crop still shows the old place.\n\n\nNext: choose the segmentation channels.",
     "crumbs": [
       "COMET",
       "Image preparation"
@@ -139,7 +216,7 @@
     "href": "comet/colocalization.html",
     "title": "Cell neighborhoods and colocalization",
     "section": "",
-    "text": "Home\n    About\n    Publications\n    Projects\n    Lab protocol\n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Cell neighborhoods and colocalization\n\n\n\n\nWork in progress",
+    "text": "Home\n    About\n    Publications\n    \n      Projects\n      Lab protocols\n    \n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocols\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Projects›Lab protocols›COMET›Neighborhoods\n\n\n\n\nWork in progress. This protocol will ask which cells sit side by side more often than chance would explain. It is not ready. The answer depends on good outlines, so review the masks first.\n\nLearn the idea in the PATOQ book: Near is not contact · A good average can hide a story · Cells or animals?",
     "crumbs": [
       "COMET",
       "Neighborhoods"
@@ -150,14 +227,14 @@
     "href": "blog.html",
     "title": "Small Worlds, Large Systems",
     "section": "",
-    "text": "Home\n    About\n    Publications\n    Projects\n    Lab protocol\n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Blog\n\n\n\n\n\n  \n\n\n\n  Exploring living systems, computational systems, and things we build.\n  \n     RSS\n     LinkedIn\n     X\n     PATOQ Book\n  \n\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "Home\n    About\n    Publications\n    \n      Projects\n      Lab protocols\n    \n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocols\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Blog\n\n\n\n\n\n  \n\n\n\n  Exploring living systems, computational systems, and things we build.\n  \n     RSS\n     LinkedIn\n     X\n     PATOQ Book\n  \n\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "comet/index.html",
     "href": "comet/index.html",
     "title": "COMET image analysis",
     "section": "",
-    "text": "Use this guide to go from a COMET OME-TIFF to cell masks you can inspect in QuPath. The protocols follow the order you would use them on your first slide.",
+    "text": "COMET stains one slide again and again, and photographs it each time. You get one large image with many channels, saved as an OME-TIFF. This guide takes you from that file to cell outlines you have checked with your own eyes. Follow the order below for your first slide.",
     "crumbs": [
       "COMET",
       "Overview"
@@ -186,6 +263,17 @@
     ]
   },
   {
+    "objectID": "comet/index.html#get-the-computer-ready",
+    "href": "comet/index.html#get-the-computer-ready",
+    "title": "COMET image analysis",
+    "section": "Get the computer ready",
+    "text": "Get the computer ready\nChoose a piece of the slide, then ask Cheaha for a computer that fits the work.\n\nImage preparation for COMET\nRun notebooks with Slurm",
+    "crumbs": [
+      "COMET",
+      "Overview"
+    ]
+  },
+  {
     "objectID": "comet/index.html#compare-cellpose-workflows",
     "href": "comet/index.html#compare-cellpose-workflows",
     "title": "COMET image analysis",
@@ -201,7 +289,7 @@
     "href": "comet/index.html#work-in-progress",
     "title": "COMET image analysis",
     "section": "Work in progress",
-    "text": "Work in progress\n\nImage preparation for COMET\nRun notebooks with Slurm\nCOMET pilot kit\nCell neighborhoods and colocalization\nRegional marker analysis\nWorkflows and packages",
+    "text": "Work in progress\n\nCOMET pilot kit\nCell neighborhoods and colocalization\nRegional marker analysis\n\n\nLearn the idea in the PATOQ book: Near is not contact · A spot can hold several cells · Proteomics",
     "crumbs": [
       "COMET",
       "Overview"
@@ -212,10 +300,65 @@
     "href": "comet/jobs.html",
     "title": "Run notebooks with Slurm",
     "section": "",
-    "text": "Home\n    About\n    Publications\n    Projects\n    Lab protocol\n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\nHome›Lab protocol›COMET›Slurm jobs\n\n\n\n\nWork in progress",
+    "text": "Cheaha is shared by many people. Slurm is the program that decides who gets which computer, and when. You write what you need, and your job waits for its turn. You can close your laptop.",
     "crumbs": [
       "COMET",
       "Slurm jobs"
+    ]
+  },
+  {
+    "objectID": "comet/jobs.html#ask-for-the-right-computer",
+    "href": "comet/jobs.html#ask-for-the-right-computer",
+    "title": "Run notebooks with Slurm",
+    "section": "Ask for the right computer",
+    "text": "Ask for the right computer\n\n\nMemory\nIf a job needs more memory than you asked for, Slurm stops it. If you ask for far more, you may wait longer.\nStart with a guess, look at the real use, and adjust. The kit asks for 4 cores, 16 GB and 2 hours.\n\n\nTime\nA job ends when its time is over, finished or not. Run a small piece first and measure it. Then ask for somewhat more than you expect.",
+    "crumbs": [
+      "COMET",
+      "Slurm jobs"
+    ]
+  },
+  {
+    "objectID": "comet/jobs.html#submit-a-notebook",
+    "href": "comet/jobs.html#submit-a-notebook",
+    "title": "Run notebooks with Slurm",
+    "section": "Submit a notebook",
+    "text": "Submit a notebook\nThe kit has a script that runs a whole notebook without a screen. This example runs the crop notebook on the short partition.\nmodule load Miniforge3\nconda activate comet-workshop\nWORK=\"$HOME/comet-workshop\"\n\nsbatch --partition=short --chdir=\"$WORK\" \"$WORK/run-notebook.sbatch\" \\\n  \"$WORK/01-tissue-and-crop.ipynb\" \"$WORK/settings.json\" \"$CONDA_PREFIX/bin/python\"\nIt takes three things: the notebook, the settings, and the Python of your environment. Slurm answers with a job number. For the segmentation itself, use the region job.",
+    "crumbs": [
+      "COMET",
+      "Slurm jobs"
+    ]
+  },
+  {
+    "objectID": "comet/jobs.html#follow-the-job",
+    "href": "comet/jobs.html#follow-the-job",
+    "title": "Run notebooks with Slurm",
+    "section": "Follow the job",
+    "text": "Follow the job\n\n\n\n\n\n\n\nQuestion\nCommand\n\n\n\n\nIs it waiting or running?\nsqueue --me\n\n\nWhat is it saying now?\ntail -f comet-notebook-&lt;job-id&gt;.log\n\n\nHow did it end, and what did it use?\nsacct -j &lt;job-id&gt; --format=JobID,State,Elapsed,MaxRSS\n\n\nStop it\nscancel &lt;job-id&gt;\n\n\n\nPENDING means it waits. COMPLETED means the script ended well. It does not mean that the result is right.\nEach run gets its own folder in output_dir, named after the notebook and the job number. Inside are a copy of the notebook and settings, progress.json with the current cell, and executed.ipynb with all the output. A second job cannot write to the same output_dir at the same time.",
+    "crumbs": [
+      "COMET",
+      "Slurm jobs"
+    ]
+  },
+  {
+    "objectID": "comet/jobs.html#when-it-fails",
+    "href": "comet/jobs.html#when-it-fails",
+    "title": "Run notebooks with Slurm",
+    "section": "When it fails",
+    "text": "When it fails\n\n\n\n\n\n\n\nYou see\nLook here\n\n\n\n\nOUT_OF_MEMORY\nCompare MaxRSS with what you asked for. Ask for more, or use a smaller frame.\n\n\nTIMEOUT\nSee which cell was running in progress.json. Ask for more time.\n\n\nFAILED\nRead the end of the log, then the last cell of executed.ipynb.\n\n\nAnother batch notebook is using this output directory\nWait for the other job, or choose another output_dir.\n\n\n\n\nWhere do you run a two-hour notebook?\n\nOn the login node, it is quicker to start Everybody shares the login node. Use it to edit and submit.\nIn a Slurm job Yes. It gets its own cores and memory, and it survives a lost connection.\nOn your laptop, with the lid open Possible for a small crop. A slide is often too large to copy.\n\n\nCheaha Slurm guide · Cheaha hardware and partitions\n\nLearn the idea in the PATOQ book: High performance computing · Where to run each step · Continue without repeating",
+    "crumbs": [
+      "COMET",
+      "Slurm jobs"
+    ]
+  },
+  {
+    "objectID": "comet/qupath.html",
+    "href": "comet/qupath.html",
+    "title": "QuPath on Cheaha",
+    "section": "",
+    "text": "QuPath shows a slide of many gigabytes without copying it to your computer. You install it once on Cheaha, then open it with one icon.",
+    "crumbs": [
+      "COMET",
+      "QuPath setup"
     ]
   },
   {
@@ -223,7 +366,7 @@
     "href": "comet/qupath.html#start-hpc-desktop",
     "title": "QuPath on Cheaha",
     "section": "Start HPC Desktop",
-    "text": "Start HPC Desktop\nIn Cheaha Open OnDemand, select Interactive Apps → HPC Desktop. Start a session and open its terminal. UAB HPC Desktop guide",
+    "text": "Start HPC Desktop\nIn Cheaha Open OnDemand, select Interactive Apps → HPC Desktop. Start a session and open its terminal. UAB HPC Desktop guide\nA desktop is a job like any other: it has a number of cores, an amount of memory and an end time. Save your QuPath project before the time is over.",
     "crumbs": [
       "COMET",
       "QuPath setup"
@@ -256,7 +399,7 @@
     "href": "comet/qupath.html#open-the-image-and-choose-what-to-do-next",
     "title": "QuPath on Cheaha",
     "section": "Open the image and choose what to do next",
-    "text": "Open the image and choose what to do next\n\nAdd the OME-TIFF to a QuPath project. Confirm the image type, channel names, and physical pixel size.\nIn Brightness & Contrast, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.\nIf you import outlines, compare them with the image at several landmarks and inspect a few dense and sparse regions. QuPath multiplex image workshop\n\nFor masks and overlays, see Cell segmentation on Cheaha.\nnapari viewer · Untested on Cheaha",
+    "text": "Open the image and choose what to do next\n\nAdd the OME-TIFF to a QuPath project. Confirm the image type, channel names, and physical pixel size.\nIn Brightness & Contrast, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.\nIf you import outlines, compare them with the image at several landmarks and inspect a few dense and sparse regions. QuPath multiplex image workshop\n\n\n\nLooking and measuring\nTurn the brightness up and down. The picture changes, the stored values do not. Save your display settings if you share a picture, and use the same ones for every image you compare.\n\n\nFor masks and overlays, see Cell segmentation on Cheaha.\nnapari viewer · Untested on Cheaha\n\nLearn the idea in the PATOQ book: High performance computing",
     "crumbs": [
       "COMET",
       "QuPath setup"
@@ -267,7 +410,7 @@
     "href": "comet/segmentation.html",
     "title": "Cell segmentation with Cellpose",
     "section": "",
-    "text": "Cellpose turns a nuclear stain and boundary stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use the whole-slide workflow for tiled processing and reconciliation of overlapping masks.",
+    "text": "Segmentation answers one question for every pixel: which cell does it belong to? Cellpose uses a nuclear stain and boundary stains, and draws one mask for each cell it finds. Everything you measure later depends on these outlines.\nCellpose turns the stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use the whole-slide workflow for tiled processing and reconciliation of overlapping masks.",
     "crumbs": [
       "COMET",
       "Segmentation"
@@ -289,7 +432,7 @@
     "href": "comet/segmentation.html#choose-the-segmentation-channels",
     "title": "Cell segmentation with Cellpose",
     "section": "Choose the segmentation channels",
-    "text": "Choose the segmentation channels\nOpen the same settings.json used for the crop. Keep image, series, roi_xywh_px, read_channels, tissue_geojson, and output_dir matched to that crop. If you change the source image, channels read, crop, or tissue outline, create the crop again.\n\n\n\n\n\n\n\nSetting\nWhat to enter\n\n\n\n\nsegmentation_planes\nOne to three groups of exact channel names from read_channels. Use a nuclear stain in one group and boundary stains in another.\n\n\ncellpose_model\nStart with the kit’s cpsam_v2. Record the model and package version with the run.\n\n\nnuclear_expansion_um\nKeep 0 for direct segmentation. For expanded nuclei, use only the nuclear stain as input and choose a distance in µm in a separate run.\n\n\nuse_gpu, batch_size\nUse false for the CPU job and true for the GPU job. If GPU memory is tight, try batch size 2 or 1.\n\n\n\nFor example, [[\"DAPI\"], [\"BoundaryA\", \"BoundaryB\"]] creates two planes: DAPI and the maximum of the two boundary channels at each pixel. Replace the example names with those in your file. Keep markers you plan to compare out of the segmentation input and include them in read_channels for measurement.\nThe notebook scales each input plane between its 1st and 99th percentiles within tissue. It measures marker intensity from the source crop, using the values before this scaling.\nplane = np.maximum.reduce(raw[[names.index(marker) for marker in group]])\nlow, high = np.percentile(plane[tissue], [1, 99])\nplane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)",
+    "text": "Choose the segmentation channels\n\n\nWhich stains draw the cell?\nA nuclear stain says where a cell is. A boundary stain says where it ends. A marker says what kind of cell it may be, and only some cells carry it.\nUse the first two to draw. Keep the marker for measuring.\n\n\nOpen the same settings.json used for the crop. Keep image, series, roi_xywh_px, read_channels, tissue_geojson, and output_dir matched to that crop. If you change the source image, channels read, crop, or tissue outline, create the crop again.\n\n\n\n\n\n\n\nSetting\nWhat to enter\n\n\n\n\nsegmentation_planes\nOne to three groups of exact channel names from read_channels. Use a nuclear stain in one group and boundary stains in another.\n\n\ncellpose_model\nStart with the kit’s cpsam_v2. Record the model and package version with the run.\n\n\nnuclear_expansion_um\nKeep 0 for direct segmentation. For expanded nuclei, use only the nuclear stain as input and choose a distance in µm in a separate run.\n\n\nuse_gpu, batch_size\nUse false for the CPU job and true for the GPU job. If GPU memory is tight, try batch size 2 or 1.\n\n\n\nFor example, [[\"DAPI\"], [\"BoundaryA\", \"BoundaryB\"]] creates two planes: DAPI and the maximum of the two boundary channels at each pixel. Replace the example names with those in your file. Keep markers you plan to compare out of the segmentation input and include them in read_channels for measurement.\nThe notebook scales each input plane between its 1st and 99th percentiles within tissue. It measures marker intensity from the source crop, using the values before this scaling.\nplane = np.maximum.reduce(raw[[names.index(marker) for marker in group]])\nlow, high = np.percentile(plane[tissue], [1, 99])\nplane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)",
     "crumbs": [
       "COMET",
       "Segmentation"
@@ -322,7 +465,7 @@
     "href": "comet/segmentation.html#review-the-masks-in-qupath",
     "title": "Cell segmentation with Cellpose",
     "section": "Review the masks in QuPath",
-    "text": "Review the masks in QuPath\n\n\n\n\n\n\n\nFile in output_dir\nUse\n\n\n\n\ncells.geojson\nCell outlines in the full-resolution coordinate system of the input image.\n\n\ncells.csv\nOne row per accepted mask with a centroid, area in µm², and mean intensity for each channel read.\n\n\nsegmentation.json\nModel, channels, package versions, and counts of predicted and accepted masks.\n\n\n\n\nOpen the same image series you used for the crop. Choose File → Import objects from file and select cells.geojson. QuPath import command\nCheck alignment at several landmarks. Compare the outlines with the nuclear and boundary channels in dense, sparse, dim, and bright tissue. Look for missed cells, merged neighbors, fragments, and background objects.\nCheck which cell owns the marker signal before assigning cell types. This run excludes masks that touch the crop edge or cross the tissue mask. Save the reviewed regions and decisions with the parameters so you can repeat the check.",
+    "text": "Review the masks in QuPath\n\n\nTrain your eye\nNo setting is right for every tissue. Learn the three common mistakes here, then look for them in your own slide.\nA merged mask mixes the signals of two cells. It can create a cell type that does not exist.\n\n\n\n\n\n\n\n\n\nFile in output_dir\nUse\n\n\n\n\ncells.geojson\nCell outlines in the full-resolution coordinate system of the input image.\n\n\ncells.csv\nOne row per accepted mask with a centroid, area in µm², and mean intensity for each channel read.\n\n\nsegmentation.json\nModel, channels, package versions, and counts of predicted and accepted masks.\n\n\n\n\nOpen the same image series you used for the crop. Choose File → Import objects from file and select cells.geojson. QuPath import command\nCheck alignment at several landmarks. Compare the outlines with the nuclear and boundary channels in dense, sparse, dim, and bright tissue. Look for missed cells, merged neighbors, fragments, and background objects.\nCheck which cell owns the marker signal before assigning cell types. This run excludes masks that touch the crop edge or cross the tissue mask. Save the reviewed regions and decisions with the parameters so you can repeat the check.",
     "crumbs": [
       "COMET",
       "Segmentation"
@@ -333,7 +476,7 @@
     "href": "comet/segmentation.html#segment-a-whole-slide",
     "title": "Cell segmentation with Cellpose",
     "section": "Segment a whole slide",
-    "text": "Segment a whole slide\nWEHI sp_segment splits the image into overlapping patches, runs Cellpose, and reconciles masks across the overlaps. It has its own input-channel and preprocessing settings. Review the resulting masks separately when moving between the region notebook and the whole-slide pipeline.\n\nPrepare the analysis-grade slide as described in Prepare the inputs. Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to sp_segment; use its documented input rules when applying tissue exclusions.\nDownload sp-segment-samples.csv. Edit the sample name, absolute TIFF path, and channel names. Leave run_backsub=false for an already-corrected TIFF. Set run_backsub=true for a supported raw COMET export if you want integrated background subtraction. Use run_cellpose=true to select Cellpose. Separate multiple boundary channel names with :. Samplesheet and pipeline parameters\nDownload segment-slide.sbatch and sp-segment-local.config. Place them with your samplesheet in one writable Cheaha run directory with enough space for containers, scratch files, and outputs. Use paths without spaces for the TIFF and run directory. On the login node, check java -version, nextflow -version, and apptainer --version before submitting. The template runs tasks within one A100 allocation. For larger runs, size the allocation and Nextflow limits together, or use a site-specific Slurm executor profile. Cheaha compute partitions\n\nSet RUN to your run directory. The template takes one pixel size. Confirm that the X and Y pixel sizes match and replace PIXEL_SIZE_UM with that value. Supply the pipeline revision you want to run. Use the same revision, run directory, and inputs to resume an interrupted run. Use a new run directory for different images or settings.\nRUN=\"/absolute/path/to/slide-run\"\nPIXEL_SIZE_UM=0.30\nREVISION=main\n\nsbatch --chdir=\"$RUN\" \"$RUN/segment-slide.sbatch\" \\\n  \"$RUN/sp-segment-samples.csv\" \"$PIXEL_SIZE_UM\" \"$REVISION\"\nFor repeated runs, record the commit printed by Nextflow and use it in REVISION. Check the Slurm log, .nextflow.log, and the execution report in results/pipeline_info/. Inspect the label TIFF and import the cell measurement GeoJSON into QuPath. Decompress it first if the pipeline writes .geojson.gz. Review overlaps as well as dense and sparse tissue. Whole-slide outputs",
+    "text": "Segment a whole slide\nWEHI sp_segment splits the image into overlapping patches, runs Cellpose, and reconciles masks across the overlaps. It has its own input-channel and preprocessing settings. Review the resulting masks separately when moving between the region notebook and the whole-slide pipeline.\n\n\nWhy patches overlap\nA whole slide is too large for one run. It is cut into patches, and cells on the cut would be broken. Shared pixels give every cell one patch that sees it whole.\n\n\n\nPrepare the analysis-grade slide as described in Prepare the inputs. Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to sp_segment; use its documented input rules when applying tissue exclusions.\nDownload sp-segment-samples.csv. Edit the sample name, absolute TIFF path, and channel names. Leave run_backsub=false for an already-corrected TIFF. Set run_backsub=true for a supported raw COMET export if you want integrated background subtraction. Use run_cellpose=true to select Cellpose. Separate multiple boundary channel names with :. Samplesheet and pipeline parameters\nDownload segment-slide.sbatch and sp-segment-local.config. Place them with your samplesheet in one writable Cheaha run directory with enough space for containers, scratch files, and outputs. Use paths without spaces for the TIFF and run directory. On the login node, check java -version, nextflow -version, and apptainer --version before submitting. The template runs tasks within one A100 allocation. For larger runs, size the allocation and Nextflow limits together, or use a site-specific Slurm executor profile. Cheaha compute partitions\n\nSet RUN to your run directory. The template takes one pixel size. Confirm that the X and Y pixel sizes match and replace PIXEL_SIZE_UM with that value. Supply the pipeline revision you want to run. Use the same revision, run directory, and inputs to resume an interrupted run. Use a new run directory for different images or settings.\nRUN=\"/absolute/path/to/slide-run\"\nPIXEL_SIZE_UM=0.30\nREVISION=main\n\nsbatch --chdir=\"$RUN\" \"$RUN/segment-slide.sbatch\" \\\n  \"$RUN/sp-segment-samples.csv\" \"$PIXEL_SIZE_UM\" \"$REVISION\"\nFor repeated runs, record the commit printed by Nextflow and use it in REVISION. Check the Slurm log, .nextflow.log, and the execution report in results/pipeline_info/. Inspect the label TIFF and import the cell measurement GeoJSON into QuPath. Decompress it first if the pipeline writes .geojson.gz. Review overlaps as well as dense and sparse tissue. Whole-slide outputs\n\nLearn the idea in the PATOQ book: Near is not contact · Pin a version · Continue without repeating",
     "crumbs": [
       "COMET",
       "Segmentation"
@@ -344,14 +487,14 @@
     "href": "index.html",
     "title": "Arash Bagherabadi",
     "section": "",
-    "text": "Home\n    About\n    Publications\n    Projects\n    Lab protocol\n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocol\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\n\n\n\n\n\n\n\n\n\n\n\n\nArash Bagherabadi\n(Arash B. Abadi)\n\n\nSimplified drawing after Randall 2016, Fig. 1. An illustration, not data.\n\n\n\nSmall Worlds, Large Systems\nI am Arash. I studied molecular and cellular biology at the University of Mohaghegh Ardabili in Iran, and I am now a PhD student at the University of Alabama at Birmingham. One question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?\nWhat I do\nAfter influenza, some B cells enter the lung. They gather around follicular dendritic cells (FDCs), with T cells close by, and form tertiary lymphoid structures (TLSs). In the lung these are called iBALT. I study how they are organized, and how regulatory T cells use energy in cancer and obesity.\nSingle-cell and spatial methods, including Xenium, show which cells are there and who their neighbors are. Reproducible bioinformatics, machine learning, and agentic AI help me read the rest.\nPublications\n\nDNA methylation and machine learning, Clinical Epigenetics, 2025\nCCND1 in idiopathic dilated cardiomyopathy, Genes, 2023\nNTRK1 and tumor-infiltrating immune cells in prostate cancer, Genes, 2022\nProtein kinases and epigenetic control in advanced prostate cancer, Pharmaceutics, 2022\n\nAll publications\nProjects\nPATOQ Book, a place to start with bioinformatics, data science, and machine learning.\nCellRank 2 Learning Lab, an app about the possible futures of a cell.\nMouse Lung Explorer, a 3D lung you can slice.\nLab protocols for reproducible computing, single-cell analysis, and COMET imaging.\nAll projects\nLife beyond the lab\nI run, spend time in nature, play pickleball, and make miniature worlds by hand. My notes will appear in Small Worlds, Large Systems.\nWrite to me or find me elsewhere."
+    "text": "Home\n    About\n    Publications\n    \n      Projects\n      Lab protocols\n    \n    Blog\n    Connect\n  \n  \n    \n    \n    \n    \n    \n      \n    \n  \n  \n  \n    \n      \n    \n    \n      Home\n      About\n      What I do\n      Publications\n      Projects\n      Lab protocols\n      Blog\n      Connect\n    \n    \n      \n      \n      \n    \n  \n\n\n\n\n\n\n\n\n\n\n\n\n\nArash Bagherabadi\n(Arash B. Abadi)\n\n\nSimplified drawing after Randall 2016, Fig. 1. An illustration, not data.\n\n\n\nSmall Worlds, Large Systems\nI am Arash. I studied molecular and cellular biology at the University of Mohaghegh Ardabili in Iran, and I am now a PhD student at the University of Alabama at Birmingham. One question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?\nWhat I do\nA lymph node is like a wedding. It is planned and clean, and every immune cell has a seat. After influenza, the lung holds something closer to a party. Nobody planned it and it is messier, but it can do the job.\nIt begins when some B cells enter the lung. They gather around follicular dendritic cells (FDCs), with T cells close by, and form tertiary lymphoid structures (TLSs). In the lung these are called iBALT. I study how they are organized, and how regulatory T cells use energy in cancer and obesity.\nSingle-cell and spatial methods, including Xenium, show which cells are there and who their neighbors are. Reproducible bioinformatics, machine learning, and agentic AI help me read the rest.\nPublications\n\nDNA methylation and machine learning, Clinical Epigenetics, 2025\nCCND1 in idiopathic dilated cardiomyopathy, Genes, 2023\nNTRK1 and tumor-infiltrating immune cells in prostate cancer, Genes, 2022\nProtein kinases and epigenetic control in advanced prostate cancer, Pharmaceutics, 2022\n\nAll publications\nProjects\nPATOQ Book, a place to start with bioinformatics, data science, and machine learning.\nCellRank 2 Learning Lab, an app about the possible futures of a cell.\nMouse Lung Explorer, a 3D lung you can slice.\nLab protocols for reproducible computing, single-cell analysis, and COMET imaging.\nAll projects\nLife beyond the lab\nI run, spend time in nature, play pickleball, and make miniature worlds by hand. My notes will appear in Small Worlds, Large Systems.\nWrite to me or find me elsewhere."
   },
   {
     "objectID": "lab/index.html",
     "href": "lab/index.html",
     "title": "Lab protocols",
     "section": "",
-    "text": "Methods for setting up reproducible analyses, working with single-cell RNA-seq, and processing multiplex tissue images.",
+    "text": "Three short paths. Read a step, try it in the picture beside it, then copy the command. The pictures use invented data, so nothing can break.",
     "crumbs": [
       "Lab overview"
     ]
@@ -361,7 +504,7 @@
     "href": "lab/index.html#computing",
     "title": "Lab protocols",
     "section": "Computing",
-    "text": "Computing\nUse these guides to organize a project so you or a collaborator can rerun it and check the results.\n\nReproducible computing — Organize inputs, code, and environments. Verify a small run before scaling up.\nAnalysis handoff — Use the run-record template to share settings, logs, QC decisions, and outputs.",
+    "text": "Computing\nFor any project that somebody else must be able to repeat. That somebody is often you, six months later.\n\nReproducible computing. Name the samples, sort the files, save the versions, and test small.\nAnalysis handoff. Fill in one run record, so the next person can start without asking you.",
     "crumbs": [
       "Lab overview"
     ]
@@ -371,7 +514,7 @@
     "href": "lab/index.html#single-cell-analysis",
     "title": "Lab protocols",
     "section": "Single-cell analysis",
-    "text": "Single-cell analysis\nStart with a count matrix and explore cell populations with Python and Scanpy.\n\nSingle-cell overview — Choose a protocol and identify the inputs you need.\nRNA-seq QC and clustering with Scanpy — Follow the walkthrough using public human PBMC data.",
+    "text": "Single-cell analysis\nFrom a table of counts to groups of cells with careful names.\n\nSingle-cell overview. What the table holds, and what counts as a sample.\nRNA-seq QC and clustering with Scanpy. Move the quality limits yourself, then run the same steps on public blood cells.",
     "crumbs": [
       "Lab overview"
     ]
@@ -381,7 +524,17 @@
     "href": "lab/index.html#comet-image-analysis",
     "title": "Lab protocols",
     "section": "COMET image analysis",
-    "text": "COMET image analysis\nStart here for multiplex fluorescence slides on Cheaha.\n\nCOMET overview — Find the protocols in workflow order.\nQuPath on Cheaha — Install QuPath, inspect a slide, and create a desktop shortcut.\nCell segmentation on Cheaha — Prepare an image, run Cellpose, and review masks in QuPath.",
+    "text": "COMET image analysis\nFrom a multiplex fluorescence slide to cell outlines you have checked, on UAB’s Cheaha cluster.\n\nCOMET overview. All the steps, in the order of a first slide.\nQuPath on Cheaha. Install it once, then open slides with one icon.\nImage preparation. Choose a piece of tissue and write its settings.\nCell segmentation. Choose the stains, run Cellpose, and look for wrong masks.\nSlurm jobs. Ask for the right computer and read what happened.",
+    "crumbs": [
+      "Lab overview"
+    ]
+  },
+  {
+    "objectID": "lab/index.html#new-to-all-of-this",
+    "href": "lab/index.html#new-to-all-of-this",
+    "title": "Lab protocols",
+    "section": "New to all of this?",
+    "text": "New to all of this?\nThe PATOQ book teaches the ideas behind these protocols from the beginning, in English and Persian. Good places to start: Git and Python, omics data, spatial biology with Python, and Nextflow.",
     "crumbs": [
       "Lab overview"
     ]
@@ -391,7 +544,7 @@
     "href": "lab/single-cell-scanpy.html",
     "title": "RNA-seq QC and clustering with Scanpy",
     "section": "",
-    "text": "Use this protocol to explore a single-cell RNA-seq count matrix and identify candidate cell populations. The walkthrough uses the public 10x PBMC teaching dataset. Prepare a count matrix and per-cell sample metadata for your own analysis. Public PBMC teaching dataset",
+    "text": "You will go from a table of RNA counts to groups of cells with careful names. The code uses a public teaching set of human blood cells from 10x Genomics, called PBMC 3k. For your own data you need a count matrix and a table that says which specimen each cell came from.",
     "crumbs": [
       "Single-cell analysis",
       "RNA-seq QC and clustering"
@@ -402,7 +555,7 @@
     "href": "lab/single-cell-scanpy.html#set-up-scanpy",
     "title": "RNA-seq QC and clustering with Scanpy",
     "section": "1. Set up Scanpy",
-    "text": "1. Set up Scanpy\nCreate a separate Python environment and install Scanpy with its clustering dependencies. If you are using a notebook, select that environment’s kernel. Scanpy installation\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install 'scanpy[leiden]'",
+    "text": "1. Set up Scanpy\nMake a separate Python environment, so this project does not disturb another one. In a notebook, choose the kernel of this environment. Scanpy installation\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install 'scanpy[leiden]'",
     "crumbs": [
       "Single-cell analysis",
       "RNA-seq QC and clustering"
@@ -413,7 +566,7 @@
     "href": "lab/single-cell-scanpy.html#read-counts-and-inspect-quality",
     "title": "RNA-seq QC and clustering with Scanpy",
     "section": "2. Read counts and inspect quality",
-    "text": "2. Read counts and inspect quality\nimport scanpy as sc\n\nadata = sc.datasets.pbmc3k()\nadata.var_names_make_unique()\nadata.var[\"mt\"] = adata.var_names.str.startswith(\"MT-\")\nsc.pp.calculate_qc_metrics(\n    adata, qc_vars=[\"mt\"], percent_top=None, log1p=False, inplace=True\n)\nsc.pl.violin(adata, [\"n_genes_by_counts\", \"total_counts\", \"pct_counts_mt\"])\nInspect the number of detected genes, total counts, and mitochondrial fraction. In a multi-sample study, inspect them by sample and flag possible doublets before interpreting clusters. The uppercase mitochondrial prefix here applies to this human gene-symbol example.",
+    "text": "2. Read counts and inspect quality\nimport scanpy as sc\n\nadata = sc.datasets.pbmc3k()\nadata.var_names_make_unique()\nadata.var[\"mt\"] = adata.var_names.str.startswith(\"MT-\")\nsc.pp.calculate_qc_metrics(\n    adata, qc_vars=[\"mt\"], percent_top=None, log1p=False, inplace=True\n)\nsc.pl.violin(adata, [\"n_genes_by_counts\", \"total_counts\", \"pct_counts_mt\"])\nThree numbers describe each cell: how many genes were found, how many molecules were counted, and what share of them is mitochondrial. The prefix MT- fits human gene symbols. Mouse symbols begin with mt-.\n\n\nDraw the limits yourself\nA broken cell often loses its RNA but keeps its mitochondria. It shows few genes and a high mitochondrial share: the orange points.\nBut a high share is not always damage. The gold cells here are healthy and busy. A strict limit removes a real population, and you will never see that it was there.\nDrag the orange corner. Find limits that remove the orange points and keep the gold ones.\n\n\nLook at each sample alone\nOne bad sample can hide inside a good average. Draw the same plots for each specimen.\nTwo cells can also share one droplet. They look like one cell with too many genes. Mark likely doublets before you believe a new group.",
     "crumbs": [
       "Single-cell analysis",
       "RNA-seq QC and clustering"
@@ -424,7 +577,7 @@
     "href": "lab/single-cell-scanpy.html#build-a-cell-map",
     "title": "RNA-seq QC and clustering with Scanpy",
     "section": "3. Build a cell map",
-    "text": "3. Build a cell map\nThese filters match the teaching example. Choose cutoffs for your own assay after reviewing the distributions. Keep raw counts before normalizing. Scanpy PBMC walkthrough\nkeep = (\n    adata.obs[\"n_genes_by_counts\"].between(200, 2500, inclusive=\"left\")\n    & (adata.obs[\"pct_counts_mt\"] &lt; 5)\n)\nadata = adata[keep].copy()\nadata.layers[\"counts\"] = adata.X.copy()\n\nsc.pp.normalize_total(adata, target_sum=10_000)\nsc.pp.log1p(adata)\nsc.pp.highly_variable_genes(adata, n_top_genes=2_000)\nsc.pp.pca(adata, n_comps=30, mask_var=\"highly_variable\", random_state=0)\nsc.pp.neighbors(adata, n_neighbors=15, n_pcs=25, random_state=0)\nsc.tl.umap(adata, random_state=0)\nsc.tl.leiden(adata, flavor=\"igraph\", n_iterations=2, random_state=0)\nsc.pl.umap(adata, color=[\"leiden\", \"MS4A1\", \"NKG7\", \"LST1\"])",
+    "text": "3. Build a cell map\nThese limits fit the teaching data. For your own assay, look at the distributions first. The code keeps a copy of the raw counts before it changes them. Scanpy PBMC walkthrough\nkeep = (\n    adata.obs[\"n_genes_by_counts\"].between(200, 2500, inclusive=\"left\")\n    & (adata.obs[\"pct_counts_mt\"] &lt; 5)\n)\nadata = adata[keep].copy()\nadata.layers[\"counts\"] = adata.X.copy()\n\nsc.pp.normalize_total(adata, target_sum=10_000)\nsc.pp.log1p(adata)\nsc.pp.highly_variable_genes(adata, n_top_genes=2_000)\nsc.pp.pca(adata, n_comps=30, mask_var=\"highly_variable\", random_state=0)\nsc.pp.neighbors(adata, n_neighbors=15, n_pcs=25, random_state=0)\nsc.tl.umap(adata, random_state=0)\nsc.tl.leiden(adata, flavor=\"igraph\", n_iterations=2, random_state=0)\nsc.pl.umap(adata, color=[\"leiden\", \"MS4A1\", \"NKG7\", \"LST1\"])\nWhat each part does:\n\n\n\n\n\n\n\nStep\nWhy\n\n\n\n\nnormalize_total, log1p\nCells were not counted equally deeply. This makes them comparable and calms the few very large numbers.\n\n\nhighly_variable_genes\nKeeps the genes that differ between cells.\n\n\npca\nWrites thousands of genes as a few main directions.\n\n\nneighbors, umap\nFinds similar cells, then draws them close together.\n\n\nleiden\nCuts the network of similar cells into groups.\n\n\n\n\n\nChoose how finely to cut\nresolution decides how many groups you get. No single value is true. Try a few, and ask whether a new group has its own marker genes in more than one sample.\nDo not read distances on a UMAP as measurements. Islands that are far apart are not twice as different.\n\n\nAsk the genes\nColour the map by a gene you know. A name needs several genes that agree, and also the absence of genes that should not be there.",
     "crumbs": [
       "Single-cell analysis",
       "RNA-seq QC and clustering"
@@ -435,7 +588,7 @@
     "href": "lab/single-cell-scanpy.html#review-before-naming-a-population",
     "title": "RNA-seq QC and clustering with Scanpy",
     "section": "4. Review before naming a population",
-    "text": "4. Review before naming a population\nUse multiple markers, inspect conflicting signals, and check whether a cluster is dominated by one sample or by QC metrics. Keep uncertain labels provisional. For condition comparisons, use the independent biological samples as replicates and retain raw counts for appropriate sample-level analysis.\nSave the annotated object, the QC decisions and an environment record when you hand off the analysis. Run record and handoff",
+    "text": "4. Review before naming a population\n\nUse several markers, and look at the signals that disagree.\nCheck whether a group comes mostly from one sample or from cells of poor quality.\nKeep an uncertain name uncertain: T cell, unclear is better than a wrong subtype.\nTo compare conditions, use the independent samples as replicates, and start from the raw counts.\n\n\nA new group appears only in one of six donors. What now?\n\nAnnounce a new cell type It may be real, or it may be one unusual sample. One donor cannot tell.\nCheck that donor for quality and doublets, and keep the name provisional Yes. Report it as seen in one donor.\nDelete the group Do not hide it. Explain it, or say that you cannot yet.\n\n\nSave the annotated object, the quality decisions and the environment. Run record and handoff\n\nLearn the idea in the PATOQ book: PCA · Signal and noise · Many tests · A flat picture of many dimensions",
     "crumbs": [
       "Single-cell analysis",
       "RNA-seq QC and clustering"
@@ -446,7 +599,7 @@
     "href": "projects.html#education",
     "title": "Projects",
     "section": "Education",
-    "text": "Education\n\n\nLab protocol\nReproducible computing, single-cell analysis, and COMET imaging.\nOpen protocols\n\n\n\n\n\n\n\nPATOQ Book\nA comprehensive Quarto-based online HTML book for the PATOQ project, providing curated resources for learning Bioinformatics, Data Science, and Machine Learning.\nView Project"
+    "text": "Education\n\n\nLab protocols\nStep-by-step guides you can try on the page before you run them. Move a quality limit, choose the stains, find the wrong masks, then copy the command.\nAll protocols\nReproducible computing\nSingle-cell analysis\nCOMET imaging\n\n\n\n\n\n\n\nPATOQ Book\nA comprehensive Quarto-based online HTML book for the PATOQ project, providing curated resources for learning Bioinformatics, Data Science, and Machine Learning.\nView Project"
   },
   {
     "objectID": "projects.html#apps",

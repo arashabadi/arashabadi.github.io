@@ -58,6 +58,11 @@ img { display: block; max-width: 100%; }
 .site-nav a { font-weight: 500; padding: 0.4rem 0; }
 .site-nav a[aria-current] { box-shadow: 0 2px var(--mirza); }
 .site-nav a:hover, .site-nav a:focus-visible { color: var(--accent); }
+.site-nav { align-items: center; }
+.nav-group { display: inline-flex; position: relative; }
+.nav-more { background: var(--ground); left: -0.9rem; opacity: 0; padding: 0.5rem 0.9rem 0.8rem; position: absolute; top: 100%; transition: opacity 140ms ease, visibility 140ms; visibility: hidden; white-space: nowrap; }
+.nav-group:hover .nav-more, .nav-group:focus-within .nav-more { opacity: 1; visibility: visible; }
+.site-menu-links a.site-menu-child { color: var(--soft); font-size: 1.35rem; padding: 0.2rem 0 0.7rem 1.1rem; }
 .site-header-actions { display: flex; gap: 0.6rem; margin-left: auto; }
 .icon-button { align-items: center; appearance: none; background: transparent; border: 0; border-radius: 50%; color: var(--text); cursor: pointer; display: inline-flex; font-size: 1.25rem; height: 2.75rem; justify-content: center; line-height: 1; padding: 0; width: 2.75rem; }
 .icon-button:hover { color: var(--accent); }

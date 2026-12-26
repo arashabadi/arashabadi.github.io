@@ -17,8 +17,9 @@ function Meta(meta)
     table.insert(parts, '<li>' .. separator .. '<a href="' .. href .. '">' .. label .. '</a></li>')
   end
 
-  if page:match('^comet/') or (page:match('^lab/') and page ~= 'lab/index.qmd') then
-    parent('Lab protocol', '/lab/index.html')
+  if page:match('^comet/') or page:match('^lab/') then
+    parent('Projects', '/projects.html')
+    if page ~= 'lab/index.qmd' then parent('Lab protocols', '/lab/index.html') end
   end
   if page:match('^comet/') and page ~= 'comet/index.qmd' then
     parent('COMET', '/comet/index.html')

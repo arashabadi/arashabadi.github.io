@@ -4,26 +4,32 @@ breadcrumb-title: "Lab protocols"
 body-classes: "protocol-page protocol-hub"
 ---
 
-Methods for setting up reproducible analyses, working with single-cell RNA-seq, and processing multiplex tissue images.
+Three short paths. Read a step, try it in the picture beside it, then copy the command. The pictures use invented data, so nothing can break.
 
 ## Computing
 
-Use these guides to organize a project so you or a collaborator can rerun it and check the results.
+For any project that somebody else must be able to repeat. That somebody is often you, six months later.
 
-- [Reproducible computing](reproducible-computing.qmd) — Organize inputs, code, and environments. Verify a small run before scaling up.
-- [Analysis handoff](analysis-handoff.qmd) — Use the run-record template to share settings, logs, QC decisions, and outputs.
+- [Reproducible computing](reproducible-computing.qmd). Name the samples, sort the files, save the versions, and test small.
+- [Analysis handoff](analysis-handoff.qmd). Fill in one run record, so the next person can start without asking you.
 
 ## Single-cell analysis
 
-Start with a count matrix and explore cell populations with Python and Scanpy.
+From a table of counts to groups of cells with careful names.
 
-- [Single-cell overview](single-cell.qmd) — Choose a protocol and identify the inputs you need.
-- [RNA-seq QC and clustering with Scanpy](single-cell-scanpy.qmd) — Follow the walkthrough using public human PBMC data.
+- [Single-cell overview](single-cell.qmd). What the table holds, and what counts as a sample.
+- [RNA-seq QC and clustering with Scanpy](single-cell-scanpy.qmd). Move the quality limits yourself, then run the same steps on public blood cells.
 
 ## COMET image analysis
 
-Start here for multiplex fluorescence slides on Cheaha.
+From a multiplex fluorescence slide to cell outlines you have checked, on UAB's Cheaha cluster.
 
-- [COMET overview](../comet/index.qmd) — Find the protocols in workflow order.
-- [QuPath on Cheaha](../comet/qupath.qmd) — Install QuPath, inspect a slide, and create a desktop shortcut.
-- [Cell segmentation on Cheaha](../comet/segmentation.qmd) — Prepare an image, run Cellpose, and review masks in QuPath.
+- [COMET overview](../comet/index.qmd). All the steps, in the order of a first slide.
+- [QuPath on Cheaha](../comet/qupath.qmd). Install it once, then open slides with one icon.
+- [Image preparation](../comet/intake.qmd). Choose a piece of tissue and write its settings.
+- [Cell segmentation](../comet/segmentation.qmd). Choose the stains, run Cellpose, and look for wrong masks.
+- [Slurm jobs](../comet/jobs.qmd). Ask for the right computer and read what happened.
+
+## New to all of this?
+
+The [PATOQ book](https://arashabadi.github.io/patoq/) teaches the ideas behind these protocols from the beginning, in English and Persian. Good places to start: [Git and Python](https://arashabadi.github.io/patoq/computer_science_fundamentals.html), [omics data](https://arashabadi.github.io/patoq/omics-data.html), [spatial biology with Python](https://arashabadi.github.io/patoq/spatial-python.html), and [Nextflow](https://arashabadi.github.io/patoq/nextflow-intro.html).

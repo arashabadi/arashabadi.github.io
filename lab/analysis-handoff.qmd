@@ -3,55 +3,76 @@ title: "Analysis handoff"
 description: "Record inputs, software, job status, and QC so another lab member can verify the result."
 ---
 
-::: {.protocol-flow aria-label="Analysis handoff workflow"}
-::: {}
-**Inputs**
-
-Identify files and biological units.
-:::
-::: {}
-**Execution**
-
-Record the command and environment.
-:::
-::: {}
-**Results**
-
-Connect the figure to its inputs and QC.
-:::
-:::
+A good handoff answers questions before anyone asks them. The next person should be able to pick one number in a figure and walk back to the file it came from.
 
 ## What to hand off
 
-1. **Inputs.** The manifest and approved storage location, stable specimen IDs, and the smallest example needed to verify the workflow.
-2. **Execution.** The commit, environment file, settings, exact invocation, and job IDs. Point to the executed notebook and the log.
-3. **Results.** The QC decision, report or figure source, and output location. Explain any exclusions, unresolved inputs, or comparisons with insufficient support.
+::::: {.scene}
+
+::: {.step fig="chain"}
+
+### Keep the whole chain
+
+1. **Inputs.** The manifest, the approved storage place, fixed specimen names, and the smallest example that tests the workflow.
+2. **Execution.** The commit, environment file, settings, exact command and job numbers. Point to the executed notebook and its log.
+3. **Results.** The quality decision, the source of each figure, and the output folder.
+
+Say what you left out and why. An honest gap is easier to repair than a hidden one.
+
+:::
+
+:::::
 
 ## Copy a run record
 
-```text
-run_id:
-operator:
-run_date:
-biological_unit:
-input_manifest:
-code_commit:
-environment_manifest:
-parameter_file:
-command:
-slurm_job_ids: []
-job_status:
-executed_notebook:
-output_directory:
-qc_decision:
-unresolved_items: []
-figure_sources: []
+Fill in what you know. The text is made in your browser and is not sent anywhere.
+
+```{=html}
+<div class="run-record" data-run-record>
+<div class="run-fields">
+<label>Run name<input name="run_id" placeholder="lung-pilot-03" autocomplete="off" spellcheck="false"></label>
+<label>Who ran it<input name="operator" placeholder="initials" autocomplete="off" spellcheck="false"></label>
+<label>Date<input name="run_date" placeholder="2026-12-26" autocomplete="off" spellcheck="false"></label>
+<label>Unit you sampled<input name="biological_unit" placeholder="mouse" autocomplete="off" spellcheck="false"></label>
+<label>Input manifest<input name="input_manifest" placeholder="manifest.csv" autocomplete="off" spellcheck="false"></label>
+<label>Code commit<input name="code_commit" placeholder="git rev-parse HEAD" autocomplete="off" spellcheck="false"></label>
+<label>Environment file<input name="environment_manifest" placeholder="environment.yml" autocomplete="off" spellcheck="false"></label>
+<label>Settings file<input name="parameter_file" placeholder="settings.json" autocomplete="off" spellcheck="false"></label>
+<label>Exact command<input name="command" placeholder="sbatch ..." autocomplete="off" spellcheck="false"></label>
+<label>Slurm job numbers<input name="slurm_job_ids" placeholder="1234567" autocomplete="off" spellcheck="false"></label>
+<label>Job status<input name="job_status" placeholder="COMPLETED" autocomplete="off" spellcheck="false"></label>
+<label>Executed notebook<input name="executed_notebook" placeholder="executed.ipynb" autocomplete="off" spellcheck="false"></label>
+<label>Output folder<input name="output_directory" placeholder="output/pilot" autocomplete="off" spellcheck="false"></label>
+<label>Quality decision<input name="qc_decision" placeholder="kept 5 of 6 slides" autocomplete="off" spellcheck="false"></label>
+<label>Still open<input name="unresolved_items" placeholder="slide 4 is blurred" autocomplete="off" spellcheck="false"></label>
+<label>Figure sources<input name="figure_sources" placeholder="fig2.py, cells.csv" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="run-text"><pre tabindex="0" aria-label="Run record"></pre><p role="status"></p><button type="button">Copy the record</button></div>
+</div>
 ```
+
+Save it as `run-record.yml` beside the results.
 
 ## Verify the handoff
 
-- Open the summary and trace one reported value to its input table and settings.
-- Confirm actual completion from the scheduler and expected output files. If a job failed, retain the error and partial outputs so the next person can diagnose or resume it.
-- Reproduce a small check on the receiving machine or compute node before repeating a full run.
-- For a manuscript figure, check that the sample count uses the biological unit, that exclusions are documented, and that the figure’s data and code agree.
-- For public tutorials, use shareable examples and check the exported files, metadata, captions, and thumbnails as well as the source text.
+- Open the summary and trace one value back to its input table and settings.
+- Check with the scheduler that the job really finished, and that the expected files exist. If a job failed, keep the error and the partial output. They help the next person to continue.
+- Repeat one small check on the receiving computer before repeating the full run.
+- For a figure in a paper, check that the sample count uses the biological unit, that exclusions are written down, and that the data and code agree with the figure.
+- For a public tutorial, use an example you may share, and check the exported files, metadata, captions and thumbnails too.
+
+::: {.check}
+
+**The job failed after nine hours. What do you hand off?**
+
+- Nothing, until it works [Then the next person may lose the same nine hours.]{.why}
+- [The record, the error message and the partial output]{.yes} [Yes. The error is a result too.]{.why}
+- Only the figure from the last good run [Without its record nobody knows which run it belongs to.]{.why}
+
+:::
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [A history of every run](https://arashabadi.github.io/patoq/nextflow-run.html#history) · [Pin a version](https://arashabadi.github.io/patoq/nextflow-run.html#pin-a-version) · [Rehearse before the real run](https://arashabadi.github.io/patoq/nextflow-run.html#rehearse)
+
+:::

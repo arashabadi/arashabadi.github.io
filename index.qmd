@@ -22,7 +22,7 @@ format:
   "name": "Arash Bagherabadi (Arash B. Abadi)",
   "description": "Spatial biology, computational immunology, scientific machine learning, laboratory robotics, and educational making.",
   "inLanguage": "en",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-26",
   "isPartOf": { "@id": "https://arashabadi.github.io/#website" },
   "mainEntity": { "@id": "https://arashabadi.github.io/#person" }
 }
@@ -42,7 +42,8 @@ format:
 <h2>Small Worlds, Large Systems</h2>
 <p>I am Arash. I studied molecular and cellular biology at the University of Mohaghegh Ardabili in Iran, and I am now a PhD student at the University of Alabama at Birmingham. One question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?</p>
 <h2>What I do</h2>
-<p>After influenza, some B cells enter the lung. They gather around follicular dendritic cells (FDCs), with T cells close by, and form tertiary lymphoid structures (TLSs). In the lung these are called iBALT. I study how they are organized, and how regulatory T cells use energy in cancer and obesity.</p>
+<p>A lymph node is like a wedding. It is planned and clean, and every immune cell has a seat. After influenza, the lung holds something closer to a party. Nobody planned it and it is messier, but it can do the job.</p>
+<p>It begins when some B cells enter the lung. They gather around follicular dendritic cells (FDCs), with T cells close by, and form tertiary lymphoid structures (TLSs). In the lung these are called iBALT. I study how they are organized, and how regulatory T cells use energy in cancer and obesity.</p>
 <p>Single-cell and spatial methods, including Xenium, show which cells are there and who their neighbors are. Reproducible bioinformatics, machine learning, and agentic AI help me read the rest.</p>
 <h2>Publications</h2>
 <ul>

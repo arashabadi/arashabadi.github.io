@@ -5,4 +5,11 @@ aliases:
   - vignette.html
 ---
 
-Work in progress
+**Work in progress.** This page will walk one small region from the raw image to a checked table. The parts already work one by one:
+
+1. [Choose a piece of the slide](intake.qmd)
+2. [Choose the stains and run Cellpose](segmentation.qmd#choose-the-segmentation-channels)
+3. [Follow the job](jobs.qmd#follow-the-job)
+4. [Review the masks](segmentation.qmd#review-the-masks-in-qupath)
+
+[Download the segmentation kit (.zip)](../assets/comet-workshop/comet-segmentation-kit.zip){.protocol-download download="comet-segmentation-kit.zip"}

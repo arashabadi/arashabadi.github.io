@@ -3,7 +3,9 @@ title: "Cell segmentation with Cellpose"
 description: "Prepare a COMET image, submit Cellpose on Cheaha, and inspect cell masks in QuPath."
 ---
 
-Cellpose turns a nuclear stain and boundary stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use [the whole-slide workflow](#segment-a-whole-slide) for tiled processing and reconciliation of overlapping masks.
+Segmentation answers one question for every pixel: which cell does it belong to? Cellpose uses a nuclear stain and boundary stains, and draws one mask for each cell it finds. Everything you measure later depends on these outlines.
+
+Cellpose turns the stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use [the whole-slide workflow](#segment-a-whole-slide) for tiled processing and reconciliation of overlapping masks.
 
 ## Prepare the inputs
 
@@ -39,6 +41,20 @@ Edit [`settings.json`](../assets/comet-workshop/settings.json){download="setting
 Open [`01-tissue-and-crop.ipynb`](../assets/comet-workshop/01-tissue-and-crop.ipynb){download="01-tissue-and-crop.ipynb"} in an allocated Cheaha JupyterLab session. Select **Python (COMET workshop)** and choose **Run → Run All Cells**. Compare the crop with the tissue mask shown in the notebook. The segmentation job reads `crop.npz` and `crop.json` from `output_dir`.
 
 ## Choose the segmentation channels
+
+::::: {.scene}
+
+::: {.step fig="channels"}
+
+### Which stains draw the cell?
+
+A nuclear stain says where a cell is. A boundary stain says where it ends. A marker says what kind of cell it may be, and only some cells carry it.
+
+Use the first two to draw. Keep the marker for measuring.
+
+:::
+
+:::::
 
 Open the same `settings.json` used for the crop. Keep `image`, `series`, `roi_xywh_px`, `read_channels`, `tissue_geojson`, and `output_dir` matched to that crop. If you change the source image, channels read, crop, or tissue outline, create the crop again.
 
@@ -141,6 +157,20 @@ Copy the job ID printed by `sbatch`. Use `squeue --me` to see queued and running
 
 ## Review the masks in QuPath
 
+::::: {.scene}
+
+::: {.step fig="masks"}
+
+### Train your eye
+
+No setting is right for every tissue. Learn the three common mistakes here, then look for them in your own slide.
+
+A merged mask mixes the signals of two cells. It can create a cell type that does not exist.
+
+:::
+
+:::::
+
 | File in `output_dir` | Use |
 |---|---|
 | `cells.geojson` | Cell outlines in the full-resolution coordinate system of the input image. |
@@ -154,6 +184,18 @@ Copy the job ID printed by `sbatch`. Use `squeue --me` to see queued and running
 ## Segment a whole slide
 
 [WEHI `sp_segment`](https://github.com/WEHI-SODA-Hub/sp_segment) splits the image into overlapping patches, runs Cellpose, and reconciles masks across the overlaps. It has its own input-channel and preprocessing settings. Review the resulting masks separately when moving between the region notebook and the whole-slide pipeline.
+
+::::: {.scene}
+
+::: {.step fig="tiles" v=".05"}
+
+### Why patches overlap
+
+A whole slide is too large for one run. It is cut into patches, and cells on the cut would be broken. Shared pixels give every cell one patch that sees it whole.
+
+:::
+
+:::::
 
 1. Prepare the analysis-grade slide as described in [Prepare the inputs](#prepare-the-inputs). Use the whole-slide OME-TIFF and record its pixel size. Keep tissue annotations for review and downstream filtering. The examples below pass a TIFF to `sp_segment`; use its documented input rules when applying tissue exclusions.
 2. Download [`sp-segment-samples.csv`](../assets/comet-workshop/sp-segment-samples.csv){download="sp-segment-samples.csv"}. Edit the sample name, absolute TIFF path, and channel names. Leave `run_backsub=false` for an already-corrected TIFF. Set `run_backsub=true` for a supported raw COMET export if you want integrated background subtraction. Use `run_cellpose=true` to select Cellpose. Separate multiple boundary channel names with `:`. [Samplesheet and pipeline parameters](https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/usage.md)
@@ -171,3 +213,9 @@ sbatch --chdir="$RUN" "$RUN/segment-slide.sbatch" \
 ~~~
 
 For repeated runs, record the commit printed by Nextflow and use it in `REVISION`. Check the Slurm log, `.nextflow.log`, and the execution report in `results/pipeline_info/`. Inspect the label TIFF and import the cell measurement GeoJSON into QuPath. Decompress it first if the pipeline writes `.geojson.gz`. Review overlaps as well as dense and sparse tissue. [Whole-slide outputs](https://github.com/WEHI-SODA-Hub/sp_segment/blob/main/docs/output.md)
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/spatial-python.html#near-is-not-contact) · [Pin a version](https://arashabadi.github.io/patoq/nextflow-run.html#pin-a-version) · [Continue without repeating](https://arashabadi.github.io/patoq/nextflow-run.html#resume)
+
+:::

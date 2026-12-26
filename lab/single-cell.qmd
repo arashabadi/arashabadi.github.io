@@ -3,13 +3,45 @@ title: "Single-cell analysis"
 description: "Choose a protocol for exploring single-cell RNA-seq data with Python and Scanpy."
 ---
 
-Start with a gene-by-cell count matrix and sample metadata. Record which cells came from each specimen so you can inspect quality by sample and use the correct biological replicates in downstream comparisons.
+Single-cell RNA-seq counts RNA molecules in one cell at a time. You start with two tables: the counts, and a description of each cell that says which specimen it came from.
+
+## Before you start
+
+::::: {.scene}
+
+::: {.step fig="matrix"}
+
+### Read the table
+
+Each row is a cell and each column is a gene. Most entries are zero. A zero can mean that the gene was silent, or that its few molecules were missed.
+
+Keep the raw counts. Later steps change the numbers, and some comparisons need the originals.
+
+:::
+
+::: {.step fig="unit"}
+
+### Know your samples
+
+Record which cells came from each specimen. Look at quality for each specimen, not only for all cells together.
+
+When you compare conditions, the donors or animals are the samples. A thousand cells of one mouse are still one mouse.
+
+:::
+
+:::::
 
 ## Protocols
 
-- [RNA-seq QC and clustering with Scanpy](single-cell-scanpy.qmd) — Load public PBMC counts, inspect per-cell metrics, cluster cells, and review marker expression.
+- [RNA-seq QC and clustering with Scanpy](single-cell-scanpy.qmd). Load public blood cells, set quality limits, group the cells, and check marker genes.
 
 ## Before and after the analysis
 
-- [Reproducible computing](reproducible-computing.qmd) — Save the Python environment and record the input files.
-- [Analysis handoff](analysis-handoff.qmd) — Share the annotated object, QC decisions, and a run record.
+- [Reproducible computing](reproducible-computing.qmd). Save the Python environment and record the input files.
+- [Analysis handoff](analysis-handoff.qmd). Share the annotated object, the quality decisions and a run record.
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [Transcriptomics](https://arashabadi.github.io/patoq/omics-data.html#transcriptomics) · [From letters to protein](https://arashabadi.github.io/patoq/biology_fundamentals.html#from-letters-to-protein) · [Cells or animals?](https://arashabadi.github.io/patoq/spatial-python.html#cells-or-animals)
+
+:::

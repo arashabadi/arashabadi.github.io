@@ -6,7 +6,7 @@ aliases:
   - tools.html
 ---
 
-Use this guide to go from a COMET OME-TIFF to cell masks you can inspect in QuPath. The protocols follow the order you would use them on your first slide.
+COMET stains one slide again and again, and photographs it each time. You get one large image with many channels, saved as an OME-TIFF. This guide takes you from that file to cell outlines you have checked with your own eyes. Follow the order below for your first slide.
 
 ## Open and inspect the slide
 
@@ -28,6 +28,13 @@ Start by preparing the OME-TIFF and selecting the stains Cellpose will use to fi
 | Review the output | [Review the masks in QuPath](segmentation.qmd#review-the-masks-in-qupath) |
 :::
 
+## Get the computer ready
+
+Choose a piece of the slide, then ask Cheaha for a computer that fits the work.
+
+- [Image preparation for COMET](intake.qmd)
+- [Run notebooks with Slurm](jobs.qmd)
+
 ## Compare Cellpose workflows
 
 Model weights can stay fixed while channel grouping, intensity scaling, and handling of tile boundaries change the masks. Use the comparison to see which choices differ between workflows, then try those rules on the same example in the interactive demo.
@@ -37,9 +44,12 @@ Model weights can stay fixed while channel grouping, intensity scaling, and hand
 
 ## Work in progress
 
-- [Image preparation for COMET](intake.qmd)
-- [Run notebooks with Slurm](jobs.qmd)
 - [COMET pilot kit](pilot.qmd)
 - [Cell neighborhoods and colocalization](colocalization.qmd)
 - [Regional marker analysis](regional.qmd)
-- Workflows and packages
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/spatial-python.html#near-is-not-contact) · [A spot can hold several cells](https://arashabadi.github.io/patoq/spatial-python.html#mixed-spots) · [Proteomics](https://arashabadi.github.io/patoq/omics-data.html#proteomics)
+
+:::

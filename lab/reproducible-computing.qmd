@@ -3,32 +3,84 @@ title: "Reproducible computing"
 description: "Organize an analysis so a collaborator can repeat it on another machine."
 ---
 
-::: {.protocol-flow aria-label="Reproducible computing workflow"}
-::: {}
-**Question and inputs**
-
-Identify the biological unit and source files.
-:::
-::: {}
-**Code and environment**
-
-Record the revision, package versions and settings.
-:::
-::: {}
-**Small test**
-
-Check one known output before scaling up.
-:::
-:::
+An analysis is reproducible when another person can take your files, run them on another computer, and get the same answer. Four habits do most of the work.
 
 ## Set up the project
 
-1. Write down the biological question and the unit you sampled, such as a donor, an animal, or an independent culture. Agree on an identifier for each specimen, image, and run. Use a manifest to map identifiers back to source files in the approved storage location.
-2. Keep code, settings, input references, intermediate artifacts, and final results in distinct folders. Track code, settings, and environment files with Git. Keep credentials, private inputs, and large outputs outside public repositories.
-3. Save the Python environment or dependency file. When using Jupyter, check that the active kernel comes from that environment.
+::::: {.scene}
+
+::: {.step fig="unit"}
+
+### Name what you sampled
+
+Write the biological question in one sentence. Then write the unit you sampled: a donor, an animal, or an independent culture.
+
+Give every specimen, image and run its own name, and keep a small table, called a manifest, that connects each name to its source file. If you change a name later, change it there.
+
+:::
+
+::: {.step fig="files"}
+
+### Give every file a place
+
+Keep code, settings, inputs and results in different folders. Put code, settings and environment files under Git, so every change has a date and a reason.
+
+Keep passwords, private inputs and large outputs out of public repositories. Deleting a file later does not remove it from the history.
+
+:::
+
+::: {.step fig="environment"}
+
+### Save the versions
+
+The same code can give another answer with another version of a package. Save the environment next to the code.
+
+~~~bash
+python -m pip freeze > requirements.txt   # with pip
+conda env export > environment.yml        # with conda
+~~~
+
+In Jupyter, check that the notebook really uses that environment:
+
+~~~python
+import sys
+print(sys.executable)
+~~~
+
+:::
+
+::: {.step fig="small" v=".7"}
+
+### Try a small piece first
+
+Choose an input that is small but still passes through every step. Write down one number you expect, such as how many samples come out, and check it.
+
+Then grow. Use a compute session, not a login node, for large files and GPU jobs.
+
+:::
+
+:::::
 
 ## Verify before scaling up
 
-Run a small representative input in the intended environment. Check an expected dimension, count or figure and note how you checked it. Use an appropriate compute session for large files or GPU jobs. Keep the command, software versions, job status, and output location together.
+- The small run finished in the environment you will really use.
+- One count, size or figure matches what you expected, and you wrote down how you checked it.
+- The command, software versions, job status and output folder are written in one place.
 
-If you are reviewing completed results, ask for the run record and use the exported tables in Python. Use the [analysis handoff checklist](analysis-handoff.qmd) when sharing a completed run.
+::: {.check}
+
+**A colleague gets a different number with your code. What do you compare first?**
+
+- The colour of the figure [Colours do not change the numbers. Start with what went in.]{.why}
+- [The input file, the settings and the package versions]{.yes} [Yes. If these three agree, the code has little room to differ.]{.why}
+- How fast the two computers are [Speed changes the waiting time, not the answer.]{.why}
+
+:::
+
+If you are reviewing completed results, ask for the run record and open the exported tables in Python. When you share a run, use the [analysis handoff](analysis-handoff.qmd).
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [Git, step by step](https://arashabadi.github.io/patoq/computer_science_fundamentals.html#git) · [One pipeline, many places](https://arashabadi.github.io/patoq/nextflow-intro.html#one-pipeline-many-places) · [Why cells are not animals](https://arashabadi.github.io/patoq/spatial-python.html#cells-or-animals)
+
+:::

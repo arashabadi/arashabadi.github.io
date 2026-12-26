@@ -6,13 +6,19 @@ title: "Projects"
 
 ## Education {.section-heading}
 
-::: {.project-card}
+::: {.project-card #lab-protocols}
 ::: {.project-card-copy}
-### Lab protocol
+### Lab protocols
 
-Reproducible computing, single-cell analysis, and COMET imaging.
+Step-by-step guides you can try on the page before you run them. Move a quality limit, choose the stains, find the wrong masks, then copy the command.
 
-[Open protocols](lab/index.qmd)
+[All protocols](lab/index.qmd)
+
+[Reproducible computing](lab/reproducible-computing.qmd)
+
+[Single-cell analysis](lab/single-cell.qmd)
+
+[COMET imaging](comet/index.qmd)
 :::
 :::
 
