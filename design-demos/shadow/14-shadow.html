@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Arash Bagherabadi</title><meta name="theme-color" content="#c3c8c9">
+<style>
+:root{--ink:#14181a}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#c9cdce;color:var(--ink);font:400 1.06rem/1.45 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-6px}canvas#c:active{cursor:grabbing}
+header,.say,.finds{position:fixed;left:4vw;z-index:1}header,.say{pointer-events:none}header a,.say a,.say button{pointer-events:auto}
+header{top:1.8rem;right:4vw;display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;align-items:baseline}
+h1{font-size:1.35rem;letter-spacing:-.015em;margin:0;font-weight:700}header p{margin:0}nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}nav a{padding:.3rem 0}
+.say{bottom:9rem;width:min(33rem,40vw)}.say h2{font-size:clamp(2.6rem,4.9vw,4.8rem);line-height:.98;letter-spacing:-.045em;font-weight:700;margin:0 0 .9rem;text-wrap:balance}.say p{margin:0;font-size:1.16rem;max-width:34ch;min-height:4.4em}
+.say.in>*{animation:in .55s cubic-bezier(.2,.8,.2,1) both}.say.in p{animation-delay:.07s}@keyframes in{from{transform:translateY(14px);opacity:0}}
+.finds{bottom:1.8rem;right:4vw;display:flex;gap:.7rem;align-items:stretch}
+.finds button{font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation;border:0}
+.f{width:5.4rem;height:5.4rem;padding:.55rem;background:#ffffff40;display:grid;place-items:center;transition:background-color .2s}.f:hover{background:#ffffff8c}.f b{font-size:1.7rem;grid-area:1/1}.f canvas{width:100%;height:100%;grid-area:1/1;opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.f.got canvas{opacity:1;transform:none}.f.got b{visibility:hidden}.f[aria-pressed=true]{background:#fff}
+.finds #swap{margin-left:auto;align-self:end;background:var(--ink);color:#fff;padding:1rem 1.3rem;font-weight:600}.finds #swap:hover{background:#343c40}#swap[hidden]{display:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){header{top:max(.9rem,env(safe-area-inset-top));left:1.2rem;right:1.2rem}header p{display:none}nav{gap:.1rem 1.05rem;font-size:.98rem;width:100%;margin:0}
+.say{left:1.2rem;width:auto;right:1.2rem;bottom:6.6rem}.say h2{font-size:2.35rem;margin-bottom:.45rem}.say p{font-size:1.04rem;min-height:4.35em}.finds{left:1.2rem;right:1.2rem;bottom:max(1rem,env(safe-area-inset-bottom));gap:.45rem}.f{width:4.3rem;height:4.3rem;padding:.4rem}.finds #swap{padding:.8rem .9rem;align-self:stretch;line-height:1.15;max-width:7.4rem;font-size:1rem}}
+@media(max-height:620px) and (min-width:761px){.say h2{font-size:2.4rem}.f{width:4rem;height:4rem}.say{bottom:6.6rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="application" aria-label="A smooth carved object and its shadow on a wall. Turn it with a drag, the scroll wheel or the arrow keys. It has three hidden shadows."></canvas>
+<header><h1>Arash Bagherabadi</h1><p>Computational Immunology. Spatial Biology.</p><nav aria-label="Site"><a href="https://arashabadi.github.io/publications.html">Publications</a><a href="https://arashabadi.github.io/projects.html">Projects</a><a href="https://arashabadi.github.io/lab/">Lab</a><a href="https://arashabadi.github.io/blog.html">Blog</a><a href="https://arashabadi.github.io/connect.html">Contact</a></nav></header>
+<main class="say" id="say" aria-live="polite"><h2 id="h">Turn it.</h2><p id="m">This object hides three shadows. The edge gets sharper when you are close.</p></main>
+<div class="finds" role="group" aria-label="Shadows found"><button class="f" data-k="0" aria-label="Show me the first shadow"><b>?</b><canvas width="160" height="160"></canvas></button><button class="f" data-k="1" aria-label="Show me the second shadow"><b>?</b><canvas width="160" height="160"></canvas></button><button class="f" data-k="2" aria-label="Show me the third shadow"><b>?</b><canvas width="160" height="160"></canvas></button><button id="swap" hidden>Change the object</button></div>
+<script>
+const $=q=>document.getElementById(q),S='https://arashabadi.github.io/',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
+/* Three outlines made of simple parts: capsules (c) and boxes (b). A minus sign cuts. The object is all the space that fits inside the three of them. */
+const P=[[["c",0.5,0.13,0.5,0.33,0.0985,0.0985],["c",0.5,0.33,0.5,0.5744,0.0788,0.0788],["c",0.45,0.6044,0.1346,0.7557,0.0784,0.0911],["c",0.55,0.6044,0.8654,0.7557,0.0784,0.0911]],[["c",0.6496,0.7403,0.4779,0.474,0.0952,0.0762],["c",0.6496,0.7603,0.6844,0.8629,0.04,0.04],["c",0.6844,0.8629,0.6844,0.8729,0.0842,0.0842],["c",0.6596,0.7303,0.7183,0.5503,0.0533,0.0463],["c",0.7183,0.5503,0.8064,0.6648,0.0463,0.0394],["c",0.6296,0.7403,0.3812,0.6552,0.0533,0.0463],["c",0.3812,0.6552,0.2354,0.5222,0.0463,0.0394],["c",0.4779,0.474,0.7604,0.4064,0.1025,0.0769],["c",0.7604,0.4064,0.6683,0.12,0.0769,0.0564],["c",0.6683,0.085,0.7633,0.075,0.053,0.0427],["c",0.4779,0.474,0.3701,0.2479,0.1025,0.0769],["c",0.3701,0.2479,0.1097,0.2397,0.0769,0.0564],["c",0.0997,0.2397,0.0747,0.1547,0.053,0.0427],["c",0.62,0.55,0.66,0.55,0.036,0.036]],[["b",0.04,0.96,0.04,0.4711],["b",0.04,0.2868,0.04,0.6902],["b",0.04,0.0894,0.6602,0.7602],["b",0.1387,0.1881,0.6602,0.7602],["b",0.2375,0.2868,0.6602,0.7602],["b",0.7132,0.96,0.04,0.6902],["b",0.7132,0.7625,0.6602,0.7602],["b",0.8119,0.8613,0.6602,0.7602],["b",0.9106,0.96,0.6602,0.7602],["b",0.348,0.652,0.04,0.8844],["b",0.348,0.4088,0.8544,0.9544],["b",0.4696,0.5304,0.8544,0.9544],["b",0.5912,0.652,0.8544,0.9544],["-b",0.4323,0.5677,-0.2,0.1776],["-c",0.5,0.1776,0.5,0.1276,0.0677,0.0677]]],SM=[.05,.035,0];
+const flat=(f,u,v)=>{let d=9,cut=9;const k=SM[f];for(const p of P[f]){let e;const t=p[0];if(t==='c'||t==='-c'){const ex=p[3]-p[1],ey=p[4]-p[2],qx=u-p[1],qy=v-p[2];let h=(qx*ex+qy*ey)/(ex*ex+ey*ey+1e-9);h=h<0?0:h>1?1:h;const a=qx-h*ex,b=qy-h*ey;e=Math.sqrt(a*a+b*b)-p[5]-(p[6]-p[5])*h}else{const a=Math.abs(u-(p[1]+p[2])/2)-(p[2]-p[1])/2,b=Math.abs(v-(p[3]+p[4])/2)-(p[4]-p[3])/2,m=Math.max(a,0),n=Math.max(b,0);e=Math.sqrt(m*m+n*n)+Math.min(Math.max(a,b),0)}
+ if(t[0]==='-'){if(e<cut)cut=e}else if(k&&d<9){const h=Math.max(k-Math.abs(d-e),0)/k;d=Math.min(d,e)-h*h*k/4}else d=Math.min(d,e)}return cut<9?Math.max(d,-cut):d};
+const RD=.016,smax=(a,b)=>{const h=Math.max(RD-Math.abs(a-b),0)/RD;return Math.max(a,b)+h*h*RD/4},F=(x,y,z)=>smax(smax(flat(0,x,y),flat(1,y,1-z)),flat(2,z,1-x));
+/* Surface nets: one point per boundary cell, then pull each point onto the true surface */
+function carve(G){const n=G+1,lo=-.02,st=1.04/G,T=[0,1,2].map(()=>new Float32Array(n*n));for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=lo+i*st,b=lo+j*st;T[0][i*n+j]=flat(0,a,b);T[1][i*n+j]=flat(1,b,1-a);T[2][i*n+j]=flat(2,b,1-a)}
+ const V=new Float32Array(n*n*n);for(let x=0;x<n;x++)for(let y=0;y<n;y++){const a=T[0][x*n+y];for(let z=0;z<n;z++)V[(x*n+y)*n+z]=smax(smax(a,T[1][z*n+y]),T[2][x*n+z])}
+ const id=new Int32Array(n*n*n).fill(-1),pos=[],nor=[],idx=[],D=[n*n,n,1],E=[];for(let a=0;a<8;a++)for(let b=0;b<3;b++)if(!(a>>b&1))E.push([a,a|1<<b]);const off=[...Array(8)].map((_,a)=>(a&1)*D[0]+(a>>1&1)*D[1]+(a>>2&1)*D[2]);
+ for(let x=0;x<G;x++)for(let y=0;y<G;y++)for(let z=0;z<G;z++){const c=(x*n+y)*n+z;let m=0;for(let a=0;a<8;a++)if(V[c+off[a]]<0)m|=1<<a;if(!m||m===255)continue;let s=[0,0,0],k=0;for(const[a,b]of E){if((m>>a&1)===(m>>b&1))continue;const p=V[c+off[a]],q=V[c+off[b]],t=p/(p-q);for(let i=0;i<3;i++)s[i]+=(a>>i&1)+((b>>i&1)-(a>>i&1))*t;k++}
+  let p=[x,y,z].map((v,i)=>lo+(v+s[i]/k)*st),g;const e=.003;for(let r=0;r<2;r++){const f=F(...p);g=[F(p[0]+e,p[1],p[2])-f,F(p[0],p[1]+e,p[2])-f,F(p[0],p[1],p[2]+e)-f];const l=Math.hypot(...g)||1;g=g.map(v=>v/l);if(r)break;const w=Math.max(-st*.6,Math.min(st*.6,f));p=p.map((v,i)=>v-g[i]*w)}
+  let o=0;for(const d of[.03,.075,.14])o+=Math.max(0,d-F(p[0]+g[0]*d,p[1]+g[1]*d,p[2]+g[2]*d))/d;id[c]=pos.length/4;pos.push(p[0]-.5,p[1]-.5,p[2]-.5,1-o/3);nor.push(...g)}
+ for(let x=1;x<G;x++)for(let y=1;y<G;y++)for(let z=1;z<G;z++){const c=(x*n+y)*n+z,a=V[c]<0;for(let i=0;i<3;i++){if(a===(V[c+D[i]]<0))continue;const u=D[(i+1)%3],v=D[(i+2)%3],q=[id[c],id[c-u],id[c-u-v],id[c-v]];if(Math.min(...q)<0)continue;a?idx.push(q[0],q[1],q[2],q[0],q[2],q[3]):idx.push(q[0],q[2],q[1],q[0],q[3],q[2])}}
+ return{pos:new Float32Array(pos),nor:new Float32Array(nor),idx:new Uint32Array(idx)}}
+/* quaternions, x y z w */
+const mul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]],unit=q=>{const l=Math.hypot(...q);return q.map(v=>v/l)},turn=(x,y,z,a)=>{const s=Math.sin(a/2)/Math.hypot(x,y,z);return[x*s,y*s,z*s,Math.cos(a/2)]};
+const slerp=(a,b,t)=>{let d=a.reduce((s,v,i)=>s+v*b[i],0);if(d<0){b=b.map(v=>-v);d=-d}if(d>.9995)return unit(a.map((v,i)=>v+(b[i]-v)*t));const w=Math.acos(d),s=Math.sin(w);return a.map((v,i)=>(Math.sin((1-t)*w)*v+Math.sin(t*w)*b[i])/s)};
+const rows=q=>{const[x,y,z,w]=q;return[[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]]},fromRows=m=>{const t=m[0][0]+m[1][1]+m[2][2];let q;if(t>1e-6){const s=2*Math.sqrt(t+1);q=[(m[2][1]-m[1][2])/s,(m[0][2]-m[2][0])/s,(m[1][0]-m[0][1])/s,s/4]}else{const i=m[0][0]>m[1][1]&&m[0][0]>m[2][2]?0:m[1][1]>m[2][2]?1:2,j=(i+1)%3,k=(i+2)%3,s=2*Math.sqrt(1+m[i][i]-m[j][j]-m[k][k]);q=[0,0,0,(m[k][j]-m[j][k])/s];q[i]=s/4;q[j]=(m[j][i]+m[i][j])/s;q[k]=(m[k][i]+m[i][k])/s}return unit(q)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+/* which way is right and up on the wall, in the object's own axes. back = seen from behind, so mirrored */
+const face=[[[1,0,0],[0,1,0]],[[0,1,0],[0,0,-1]],[[0,0,1],[-1,0,0]]],axis=[2,0,1],pose=(k,back)=>{const r=face[k][0].map(v=>back?-v:v),u=face[k][1];return fromRows([r,u,cross(r,u)])};
+const A=(t,p)=>`<a href="${S}${p}">${t}</a>`,T=[
+ {n:'an antibody',t:`I study immune biology with spatial and computational methods. ${A('Read the publications','publications.html')}`},
+ {n:'a runner',t:`Running, time in nature, pickleball, miniature art. ${A('Get in touch','connect.html')}`},
+ {n:'a castle',t:`I build lab robots, 3D prints and tools for learning. ${A('See the projects','projects.html')}`}],Cap=s=>s[0].toUpperCase()+s.slice(1);
+/* state */
+let q=mul(turn(.62,1,.2,1.12),pose(0)),at=-1,got=[0,0,0],anim=null,raf=0,last=0,look=[0,0],lookTo=[0,0],spin=[0,0],told='',held=null,flash=0;
+/* The change: every point slides along the light by an amount that depends only on where it is on the wall, so the shadow cannot move. */
+let cut=0,count=1,waves=[[0,0,0,0],[0,0,0,0],[0,0,0,0]],amt=0,amtTo=0,thin=1;
+const newWaves=()=>{const r=Math.random;waves=[0,1,2].map(i=>{const a=r()*6.283,k=[3.2,6.4,10.5][i]*(.8+r()*.5);return[Math.cos(a)*k,Math.sin(a)*k,r()*6.283,[.34,.17,.06][i]]});thin=.32+r()*.55};
+const near=()=>{const n=rows(q)[2];let b={k:0,d:0};for(const k of[0,1,2]){const a=cross(...face[k]),d=a[0]*n[0]+a[1]*n[1]+a[2]*n[2];if(Math.abs(d)>Math.abs(b.d))b={k,d}}return b},bent=()=>amt>.02||amtTo>0;
+/* drawing */
+const c=$('c'),gl=c.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'low-power'});let draw=()=>{};
+if(gl){
+ const TX=1024,EX=1.12,prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);const u={};return[p,n=>u[n]??=gl.getUniformLocation(p,n)]};
+ const V=`layout(location=0)in vec4 p;layout(location=1)in vec3 n;uniform mat3 Q;uniform mat3 L;uniform vec3 ax,uu,vv;uniform vec4 wv[3];uniform float am,th;uniform vec4 box;out vec3 lp;out vec3 ln;out float ao;
+ void main(){float a=dot(p.xyz,uu),b=dot(p.xyz,vv),w=dot(p.xyz,ax),f=0.;vec2 g=vec2(0.);for(int i=0;i<3;i++){float t=wv[i].x*a+wv[i].y*b+wv[i].z;f+=wv[i].w*sin(t);g+=wv[i].w*cos(t)*wv[i].xy;}
+ float s=mix(1.,th,am);vec3 o=uu*a+vv*b+ax*(w*s+f*am);float nw=dot(n,ax)/s;vec3 m=uu*(dot(n,uu)-nw*g.x*am)+vv*(dot(n,vv)-nw*g.y*am)+ax*nw;lp=Q*o;ln=Q*normalize(m);ao=mix(p.w,1.,am*.6);`;
+ const A=prog(V+`gl_Position=vec4(lp.xy/${EX},-lp.z/2.,1.);}`,`in vec3 lp;out vec4 o;void main(){float d=clamp(lp.z/4.+.5,0.,.999)*255.;o=vec4(floor(d)/255.,fract(d),0.,1.);}`);
+ const B=prog(V+`vec3 v=L*lp;gl_Position=vec4(box.xy+v.xy*box.zw,-v.z/2.6,1.);}`,`in vec3 lp;in vec3 ln;in float ao;uniform sampler2D sh;uniform mat3 L;uniform float fl;out vec4 o;
+ float lit(vec2 a,float z){vec2 t=texelFetch(sh,ivec2(clamp(a,0.,${TX-1}.)),0).rg;return smoothstep(-.0009,.0009,z-(t.r*255.+t.g)/255.);}
+ void main(){vec3 n=normalize(ln);float nz=max(n.z,0.);vec2 a=(lp.xy/${EX}*.5+.5)*${TX}.;float z=lp.z/4.+.5+.0022+.004*(1.-nz),s=0.;float r0=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*6.283;for(int i=0;i<16;i++){float r=sqrt((float(i)+.5)/16.)*4.6,g=float(i)*2.39996+r0;s+=lit(a+r*vec2(cos(g),sin(g)),z);}s=s/16.*smoothstep(0.,.12,nz);
+ vec3 v=L*n;vec3 h=normalize(L*vec3(0.,0.,1.)+vec3(0.,0.,1.));float spec=pow(max(dot(v,h),0.),42.)*s,rim=pow(1.-max(v.z,0.),3.);
+ vec3 sky=mix(vec3(.060,.070,.078),vec3(.25,.285,.31),.5+.5*v.y)+vec3(.17,.175,.17)*max(v.x,0.);float k=ao*ao*.8+.2;
+ vec3 base=vec3(.93,.925,.905);vec3 col=base*(sky*k+vec3(.86,.845,.81)*nz*s*(.55+.45*ao))+spec*.13+rim*.07*k;col+=fl*.12*nz*s;col=col/(1.+.12*col);o=vec4(pow(col,vec3(.80)),1.);}`);
+ const full=`out vec2 t;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);t=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
+ const G=prog(full,`in vec2 t;uniform sampler2D sh;uniform vec2 dir;out vec4 o;void main(){float s=0.,w=0.;for(int i=-8;i<=8;i++){float x=float(i)/8.,k=exp(-x*x*3.2);s+=k*texture(sh,t+dir*x).a;w+=k;}o=vec4(0.,0.,0.,s/w);}`);
+ const W=prog(full,`uniform sampler2D a,b,d;uniform vec2 res;uniform vec4 at;uniform float fz,fl,top;out vec4 o;
+ void main(){vec2 p=gl_FragCoord.xy,u=(p-at.xy)/at.z/${2*EX}+.5;float A=smoothstep(.36,.64,texture(a,u).a),B=texture(b,u).a,C=texture(d,u).a;float s=mix(mix(A,B,smoothstep(0.,.35,fz)),C,smoothstep(.2,1.,fz)*.8);s=max(s*.95,C*.42)*smoothstep(res.y-top*.55,res.y-top*1.25,p.y);
+ vec2 g=(p-at.xy)/res.y;float pool=exp(-dot(g,g)*(1.15-fl*.5));vec3 w=mix(vec3(.545,.575,.592),vec3(.90,.903,.89),pool)+fl*.05;vec3 k=mix(vec3(.066,.078,.09),vec3(.12,.135,.15),pool);
+ float gr=fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453)-.5;o=vec4(mix(w,k,s)+gr*.014,1.);}`);
+ const mesh=carve(touch?84:112),vao=gl.createVertexArray(),bare=gl.createVertexArray();gl.bindVertexArray(vao);for(const[i,d,n]of[[0,mesh.pos,4],[1,mesh.nor,3]]){gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.idx,gl.STATIC_DRAW);const many=mesh.idx.length;c.many=many;
+ const tex=(n,deep)=>{const t=gl.createTexture(),f=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,n,n);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);if(deep){const r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,r);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,n,n);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,r)}return{t,f,n}};
+ const raw=tex(TX,true),t1=tex(TX),a1=tex(TX),t2=tex(256),b2=tex(256),c2=tex(256),col=m=>[m[0][0],m[1][0],m[2][0],m[0][1],m[1][1],m[2][1],m[0][2],m[1][2],m[2][2]],use=(i,t)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t.t)};
+ const blur=(s,d,x,y)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,d.f);gl.viewport(0,0,d.n,d.n);use(0,s);gl.uniform2f(G[1]('dir'),x,y);gl.drawArrays(gl.TRIANGLES,0,3)};
+ const set=([p,u])=>{gl.useProgram(p);gl.uniformMatrix3fv(u('Q'),false,col(rows(q)));const e=i=>[0,1,2].map(j=>+(j===i));gl.uniform3fv(u('ax'),e(axis[cut]));gl.uniform3fv(u('uu'),e((axis[cut]+1)%3));gl.uniform3fv(u('vv'),e((axis[cut]+2)%3));gl.uniform4fv(u('wv'),waves.flat());gl.uniform1f(u('am'),amt);gl.uniform1f(u('th'),thin);gl.bindVertexArray(vao);gl.drawElements(gl.TRIANGLES,many,gl.UNSIGNED_INT,0)};
+ draw=()=>{const w=c.width,h=c.height,small=c.clientWidth<=760,big=small?Math.min(w*.78,h*.40):Math.min(w*.43,h*.66),lil=big*(small?.50:.50),sx=small?w*.575:w*.69,sy=small?h*.665:h*.515,ox=small?w*.235:w*.225,oy=small?h*.43:h*.655,n=near(),fz=Math.min(1,Math.max(0,(Math.acos(Math.min(1,Math.abs(n.d)))-.03)/.62));
+  gl.bindFramebuffer(gl.FRAMEBUFFER,raw.f);gl.viewport(0,0,TX,TX);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);set(A);
+  gl.disable(gl.DEPTH_TEST);gl.useProgram(G[0]);gl.bindVertexArray(bare);gl.uniform1i(G[1]('sh'),0);blur(raw,t1,.0034,0);blur(t1,a1,0,.0034);blur(a1,t2,.022,0);blur(t2,b2,0,.022);blur(b2,t2,.055,0);blur(t2,c2,0,.055);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(W[0]);use(0,a1);use(1,b2);use(2,c2);gl.uniform1i(W[1]('a'),0);gl.uniform1i(W[1]('b'),1);gl.uniform1i(W[1]('d'),2);gl.uniform2f(W[1]('res'),w,h);gl.uniform4f(W[1]('at'),sx,sy,big,0);gl.uniform1f(W[1]('fz'),fz);gl.uniform1f(W[1]('top'),(small?84:78)*w/c.clientWidth);gl.uniform1f(W[1]('fl'),flash);gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.enable(gl.DEPTH_TEST);use(0,raw);gl.useProgram(B[0]);const cam=mul(turn(1,0,0,.34+look[1]*.12),turn(0,1,0,.80+look[0]*.22));gl.uniformMatrix3fv(B[1]('L'),false,col(rows(cam)));gl.uniform4f(B[1]('box'),ox/w*2-1,oy/h*2-1,lil/w*2,lil/h*2);gl.uniform1f(B[1]('fl'),flash);gl.uniform1i(B[1]('sh'),0);set(B)};
+}else c.style.display='none';
+/* little pictures for the found shadows */
+document.querySelectorAll('.f').forEach(b=>{const k=+b.dataset.k,x=b.querySelector('canvas').getContext('2d'),d=x.createImageData(160,160);for(let j=0;j<160;j++)for(let i=0;i<160;i++){const v=flat(k,(i+.5)/160,1-(j+.5)/160)*160;const o=(j*160+i)*4;d.data[o]=20;d.data[o+1]=24;d.data[o+2]=26;d.data[o+3]=255*Math.min(1,Math.max(0,.5-v))}x.putImageData(d,0,0);b.onclick=()=>pick(k)});
+/* words */
+function say(){const n=got.filter(Boolean).length;let h,m;if(at>=0&&amtTo){h=`Still ${T[at].n}.`;m=`This is object ${count}. The shadow cannot tell you which one made it.`}else if(at>=0){h=`${Cap(T[at].n)}.`;m=T[at].t}else if(bent()){h='Not from here.';m='This one only works from one side.'}else if(!n){h='Turn it.';m='This object hides three shadows. The edge gets sharper when you are close.'}else if(n<3){h=n===1?'Two more.':'One more.';m='Same object. Keep turning.'}else{h='One object.';m='You have seen all three of its shadows.'}
+ if(told!==h+m){told=h+m;$('h').textContent=h;$('m').innerHTML=m;$('say').classList.remove('in');void $('say').offsetWidth;$('say').classList.add('in')}
+ document.querySelectorAll('.f').forEach((b,k)=>{b.classList.toggle('got',!!got[k]);b.setAttribute('aria-pressed',k===at);if(got[k])b.setAttribute('aria-label',Cap(T[k].n))});
+ $('swap').hidden=n<3||at<0;$('swap').textContent=amtTo?'Another object':'Change the object'}
+/* motion: frames are drawn only while something moves */
+const ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2,out=t=>1-(1-t)**3;let next=null;
+function frame(ms){raf=0;const dt=Math.min(.05,Math.max(0,(ms-last)/1000));last=ms;let more=false;
+ if(anim){anim.t=Math.min(1,anim.t+dt/anim.s);q=slerp(anim.a,anim.b,(anim.soft?out:ease)(anim.t));if(anim.t>=1){const f=anim.end;anim=null;f()}more=true}
+ else if(!held&&Math.hypot(...spin)>.02){rot(spin[0]*dt,spin[1]*dt);const f=Math.exp(-dt*3.2);spin=spin.map(v=>v*f);if(Math.hypot(...spin)<=.02||(Math.hypot(...spin)<1.1&&Math.abs(near().d)>.88))settle();more=true}
+ if(amt!==amtTo){const d=amtTo-amt;amt=Math.abs(d)<.004?amtTo:amt+d*(1-Math.exp(-dt*6));if(amt===amtTo&&next){const f=next;next=null;f()}more=true}
+ if(flash>0){flash=Math.max(0,flash-dt*1.5);more=true}
+ look=look.map((v,i)=>{const d=lookTo[i]-v;if(Math.abs(d)<.003)return lookTo[i];more=true;return v+d*(1-Math.exp(-dt*6))});draw();if(more)wake()}
+const wake=()=>{if(!raf){if(performance.now()-last>100)last=performance.now()-16;raf=requestAnimationFrame(frame)}};
+const rot=(x,y)=>{q=unit(mul(mul([Math.sin(y/2),0,0,Math.cos(y/2)],[0,Math.sin(x/2),0,Math.cos(x/2)]),q))};
+function land(k){const first=!got[k];at=k;if(amt<.01)cut=k;got[k]=1;if(first){flash=calm?0:1;if(navigator.userActivation?.hasBeenActive)navigator.vibrate?.(12)}say();wake()}
+function to(k,back,s,soft){spin=[0,0];if(calm){q=pose(k,back);land(k)}else{anim={a:q,b:pose(k,back),t:0,s,soft,end:()=>land(k)};wake()}}
+/* let go near a shadow and it clicks into place */
+const free=()=>{if(at>=0||!told){at=-1}say()},ok=n=>!bent()||n.k===cut;
+function settle(min=.88){spin=[0,0];const n=near();if(Math.abs(n.d)>min&&ok(n))to(n.k,n.d<0,.55,true);else free()}
+function flatten(f){if(amtTo||amt){amtTo=0;if(calm){amt=0;f()}else{next=f;wake()}}else f()}
+function pick(k){spin=[0,0];if(at===k&&!amtTo)return;at=-1;flatten(()=>to(k,false,1.3))}
+$('swap').onclick=()=>{if(at<0)return;const k=at,make=()=>{cut=k;newWaves();count++;amtTo=1;if(calm)amt=1;say();wake()};if(amtTo){amtTo=0;if(calm){amt=0;make()}else{next=make;wake()}}else{count=1;make()}};
+c.onpointerdown=e=>{held=[e.clientX,e.clientY,performance.now()];anim=null;spin=[0,0];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(held){const n0=performance.now(),x=e.clientX-held[0],y=e.clientY-held[1],dt=Math.max(.004,(n0-held[2])/1000);held=[e.clientX,e.clientY,n0];if(!x&&!y)return;const k=c.clientWidth<=760?.0098:.0066;rot(x*k,y*k);spin=[spin[0]*.6+.4*x*k/dt,spin[1]*.6+.4*y*k/dt];if(at>=0&&Math.abs(near().d)<.985)free();wake()}else if(e.pointerType==='mouse'&&!calm){lookTo=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1];wake()}};
+c.onpointerup=c.onpointercancel=()=>{if(!held)return;const idle=performance.now()-held[2]>90,v=Math.hypot(...spin);held=null;if(calm||idle||v<.5||(Math.abs(near().d)>.93&&v<3))settle();else{if(v>9)spin=spin.map(s=>s*9/v);wake()}};
+/* scrolling and arrow keys turn it too */
+let rest=0;const nudge=(x,y)=>{if(anim)return;spin=[0,0];const was=Math.abs(near().d);rot(x,y);const closer=Math.abs(near().d)>was;if(at>=0&&Math.abs(near().d)<.985)free();wake();clearTimeout(rest);rest=setTimeout(()=>{if(!held&&!anim&&closer)settle(.96)},260)};
+addEventListener('wheel',e=>{if(e.ctrlKey)return;const m=e.deltaMode?18:1,f=v=>Math.max(-.16,Math.min(.16,v*m*.0022));nudge(f(e.deltaY),f(e.deltaX))},{passive:true});
+c.addEventListener('keydown',e=>{const d={ArrowRight:[.14,0],ArrowLeft:[-.14,0],ArrowDown:[0,.14],ArrowUp:[0,-.14]}[e.key];if(d){e.preventDefault();nudge(...d)}});
+const size=()=>{const d=Math.min(devicePixelRatio||1,touch?1.75:2);c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);draw()};addEventListener('resize',size);size();
+/* one small turn at the start, to show that it can be turned */
+if(!calm){const b=q;q=mul(turn(0,1,0,-.5),q);anim={a:q,b,t:0,s:1.8,soft:true,end:()=>{}};wake()}
+</script></body></html>

@@ -21,6 +21,7 @@ Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io
 | 11. What is running? | A shape that crosses the field while no square moves | HTML and canvas, quick demo |
 | 12. The map | Shape the ground, let it rain, then find a tissue | HTML and canvas, quick demo |
 | 13. The missing panel | Two different stories fit the same comic | HTML and canvas, quick demo |
+| 14. Shadow | One object, three hidden shadows to find, and other objects that cast the same one | WebGL, no libraries |
 
 ## Use one as a template
 
@@ -49,6 +50,8 @@ python3 design-demos/export.py . design-demos/src/8-seven-blocks.html my-page.ht
 ```
 
 Designs 9 to 13 are quick demos in `small/`, about 8 KB each with no libraries. Edit a file in `small/parts/`, then run `python3 design-demos/small/build.py`.
+
+Design 14 is in `shadow/`, about 24 KB with no libraries. Edit `shadow/page.html`, then run `python3 design-demos/shadow/build.py`. To cast other shapes, change `parts` in `shadow/find_object.py`; it looks for outlines that one solid can cast, needs numpy, and uses every processor core for a few seconds.
 
 ## License
 
