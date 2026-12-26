@@ -9,7 +9,8 @@ body.home-page main.content { margin: 0; max-width: none; padding: 0 !important;
 .opening .page-title { font-size: clamp(2.9rem, 8.6vw, 8.4rem); line-height: 0.98; }
 .opening .other-name { font-size: 1.25rem; letter-spacing: 0; margin: 1rem 0 0 0.1em; }
 .says { background: var(--text); border-radius: 0.9rem; color: var(--ground); font-size: 1.2rem; font-weight: 500; left: 0; line-height: 1.35; max-width: 25rem; opacity: 0; padding: 0.65rem 0.95rem; pointer-events: none; position: fixed; text-wrap: balance; top: 0; width: max-content; z-index: 4; }
-.says.big { border-radius: 1.2rem; font-size: clamp(1.35rem, 2.1vw, 1.9rem); max-width: 34rem; padding: 1rem 1.4rem; }
+.says.big { text-align: center; border-radius: 1.2rem; font-size: clamp(1.35rem, 2.1vw, 1.9rem); max-width: 34rem; padding: 1rem 1.4rem; }
+.says.big a { display: inline-block; font-size: .84em; margin: .26em .18em 0; }
 .says a { border-bottom: 2px solid var(--mirza); pointer-events: auto; white-space: nowrap; }
 .says a, .says a:hover { color: inherit; }
 .says a:hover { border-bottom-width: 4px; }
