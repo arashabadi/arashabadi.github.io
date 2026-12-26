@@ -2,21 +2,18 @@
 title: "Connect with Arash Bagherabadi"
 breadcrumb-title: "Connect"
 description: "Contact Arash Bagherabadi and find his email, ORCID, Google Scholar, GitHub, LinkedIn, X, and downloadable digital contact card."
-image: images/share-memo.png
+image: images/share.png
 page-layout: full
 title-block-style: none
 body-classes: connect-page
 ---
 
 ```{=html}
-<div class="digital-card-shell">
+<div class="content">
   <section class="digital-card" aria-labelledby="digital-card-title">
-    <img class="digital-card-memo" src="images/memo.svg" alt="MEMO, a small orange robot">
-    <p class="eyebrow">Digital contact card</p>
-    <h1 id="digital-card-title">Arash Bagherabadi <span class="alternate-name">(Arash B. Abadi)</span></h1>
-    <p class="digital-card-focus">Spatial Biology <span aria-hidden="true">·</span> Immunology <span aria-hidden="true">·</span> Computation</p>
-    <p class="digital-card-role">PhD student at the University of Alabama at Birmingham</p>
-
+    <h1 class="page-title" id="digital-card-title">Arash Bagherabadi <span class="other-name">(Arash B. Abadi)</span></h1>
+    <div>
+    <p class="digital-card-role">PhD student at the University of Alabama at Birmingham. Spatial biology, immunology, and computation.</p>
     <div class="digital-card-actions">
       <a class="dark-action" href="assets/arash-bagherabadi.vcf">
         <i class="bi bi-person-plus" aria-hidden="true"></i>
@@ -26,58 +23,47 @@ body-classes: connect-page
         <i class="bi bi-envelope" aria-hidden="true"></i>
         <span>Email</span>
       </a>
-      <a class="outline-action digital-card-home-action no-external" href="index.html" target="_self">
-        <span class="digital-card-home-label"><i class="bi bi-compass" aria-hidden="true"></i>Explore my work</span>
-        <i class="bi bi-arrow-right" aria-hidden="true"></i>
-      </a>
     </div>
 
+    </div>
     <div class="digital-link-list" aria-label="Contact details and profiles">
       <a href="mailto:abaghera@uab.edu">
         <span>UAB email</span>
         <strong>abaghera@uab.edu</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="mailto:arash.bagherabadi@gmail.com">
         <span>Personal email</span>
         <strong>arash.bagherabadi@gmail.com</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me">
         <span>LinkedIn</span>
         <strong>arashbagherabadi</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me">
         <span>Google Scholar</span>
         <strong>Arash Bagherabadi</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://orcid.org/0000-0003-3036-5687" rel="me">
         <span>ORCID</span>
         <strong>0000-0003-3036-5687</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://github.com/arashabadi" rel="me">
         <span>GitHub</span>
         <strong>arashabadi</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://x.com/arash_b_abadi" rel="me">
         <span>X</span>
         <strong>@arash_b_abadi</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
     </div>
   </section>
 
   <dialog class="contact-save-dialog" id="save-contact-dialog" aria-labelledby="save-dialog-title">
-    <button class="dialog-close" type="button" data-dialog-close aria-label="Close save contact prompt" title="Close">
+    <button class="icon-button dialog-close" type="button" data-dialog-close aria-label="Close save contact prompt" title="Close">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
-    <img src="images/memo.svg" alt="" aria-hidden="true">
-    <p class="eyebrow">Contact card</p>
-    <h2 id="save-dialog-title">Save Arash to your contacts?</h2>
+    <svg viewBox="0 0 44 50" aria-hidden="true"><path d="M16.5 34v13.6M27.5 34v13.6" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"/><circle cx="22" cy="4.4" r="3" fill="var(--cell)"/><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"/><rect x="11.5" y="16.5" width="21" height="11.5" rx="5.75" fill="#10171c"/><g fill="#f4efe6"><rect x="16.6" y="19.6" width="2.9" height="5.2" rx="1.45"/><rect x="24.5" y="19.6" width="2.9" height="5.2" rx="1.45"/></g></svg>
+    <h2 id="save-dialog-title">Shall I save Arash to your contacts?</h2>
     <p>The contact file includes this website and Telegram. No phone number is included.</p>
     <a class="dark-action" href="assets/arash-bagherabadi.vcf" autofocus>
       <i class="bi bi-person-plus" aria-hidden="true"></i>

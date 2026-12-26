@@ -1,0 +1,15 @@
+/* Every word in the game, and where each of the seven places is.
+   c: centre x, y, z and radius. at: where MEMO lands, then the camera's direction and height. */
+const site = 'https://arashabadi.github.io/';
+export const TITLE = ['Arash Bagherabadi', 'Computational Immunology. Spatial Biology.', 'It is 22:10 and Arash is asleep. A flu virus came in through the window. The only one awake is MEMO, who is one centimetre tall.'];
+export const PLACES = [
+  { name: 'B cells', title: 'The ones who remember', text: 'Three memory B cells are hiding in this room. They have met this flu before. Touch them and they will follow you.', after: 'Memory cells stay near the airways long after an infection, in case it comes back. It came back.', link: ['Publications', site + 'publications.html'], c: [7.8, 0, 9.7, 2.7], at: [7.4, .1, 9.75, .55] },
+  { name: 'Running', title: 'Keep moving', text: 'Arash’s running shoe is still warm. Get in. One lap around the house, seventeen seconds.', after: 'Arash runs, plays pickleball and goes outside whenever the data lets go.', link: ['Say hello', site + 'connect.html'], c: [12.7, 0, 9.4, 1.9], at: [12.9, 0, 10.15, .5] },
+  { name: 'Spatial biology', title: 'Every cell has an address', text: 'Someone left a tissue slide on the desk. Step on a cell to see what it is. Eight are B cells, and they live together.', after: 'Grind the tissue up and you know who was there. Keep it whole and you know who they lived next to.', link: ['Lab notes', site + 'lab/'], c: [7, -1.1, 15.4, 6.6], at: [2.0, -1.12, 17.3, .25, .78], dist: 8.5 },
+  { name: 'Bioinformatics', title: 'Noise, then a pattern', text: 'Thirty books on the floor. Put like with like and they become something you can climb.', after: 'Nothing was added. The stairs were in the pile the whole time.', link: ['Publications', site + 'publications.html'], c: [10.9, .8, 3, 3.1], at: [13, 0, 4.7, -.25, .5] },
+  { name: 'Robotics', title: 'Give it hands', text: 'By day the arm moves liquid from plate to plate. Tonight it takes passengers. Next stop, the top of the bookcase.', after: 'Arash builds lab robots, so that nobody has to pipette plate number nine.', link: ['Projects', site + 'projects.html'], c: [7.9, 2.6, 6, 2.6], at: [8.6, 2.3, 6.6, .5, .4] },
+  { name: 'Cancer', title: 'Bad neighbours', text: 'The lump on the sofa has guards, and they keep the T cells out. Jump on their heads.', after: 'The T cells knew what to do. They only needed the guards out of the way.', link: ['Publications', site + 'publications.html'], c: [3.2, 1.6, 6.3, 3.5], at: [5.1, .09, 7.9, 1.15, .5] },
+  { name: 'Dioramas', title: 'The small room', text: 'Arash builds these by hand. Look closely: somebody very small is copying you. Do not turn around.', after: 'There is a room inside the room. Nobody has checked how far up it goes.', link: ['Say hello', site + 'connect.html'], c: [23.4, -1.3, 8.6, 5.5], at: [23.6, -1.3, 11.2, .12, .34] },
+];
+export const WIN = 'Seven blocks make an antibody';
+export const END = ['The whole room is 15 centimetres wide.', 'By morning everything was back in its place. Almost everything.'];

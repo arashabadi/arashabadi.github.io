@@ -13,10 +13,13 @@ project:
     - assets/protocols/
     - assets/comet-workshop/
     - assets/home.js
+    - assets/world.js
+    - assets/mirza.js
+    - assets/page.js
     - assets/home.css
     - images/contact-qr.svg
-    - images/memo.svg
-    - images/share-memo.png
+    - images/mirza.svg
+    - images/share.png
     - images/favicon.svg
     - images/small-worlds-large-systems.webp
     - images/publication-dna-methylation-ml.webp
@@ -83,6 +86,7 @@ format:
       - scripts/site-breadcrumbs.lua
     include-in-header:
       text: |
+        <script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||"dark"</script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">

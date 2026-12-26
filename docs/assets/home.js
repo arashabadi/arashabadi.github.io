@@ -1,20 +1,16 @@
-// One world of cells. The same few thousand points become every scene on the page.
-const $ = (s, r = document) => r.querySelector(s);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const mix = (a, b, t) => a + (b - a) * t;
-const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
+// The homepage. One field of cells becomes every scene; Mirza asks for a word and keeps what you catch.
+import { still, clamp, mix, smooth, color, tint, life, openField, fit, run } from './world.js';
+import { wakeMirza } from './mirza.js';
 
-const small = innerWidth <= 800;
-const N = small ? 3400 : 5800;
-const INK = '#10171c', BLUE = '#1a3cff', WARM = '#d9481c';
+const $ = (q, r = document) => r.querySelector(q);
+const small = innerWidth <= 800, N = small ? 3400 : 5800;
 let seed = 7;
 const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const G = () => Math.sqrt(-2 * Math.log(R() + 1e-6)) * Math.cos(6.283 * R());
 
-const cv = $('#world'), x = cv.getContext('2d');
+const cv = $('#world');
 const steps = [...document.querySelectorAll('.scene')], last = steps.length - 1;
-let W, H, field = { x0: 0, y0: 0, x1: 1, y1: 1 };
+let x, W, H, mirza;
 
 /* ---------- Scenes: p holds x, y, z, size for every point ---------- */
 function form(list, o = {}) {
@@ -29,63 +25,19 @@ const seg = (L, a, b, st, s) => {
   for (let i = 0; i <= n; i++) L.push([mix(a[0], b[0], i / n), mix(a[1], b[1], i / n), mix(a[2], b[2], i / n), s]);
 };
 
-// Conway's Life with two colours: a newborn cell takes the colour most of its parents had.
-function life(c, r) {
-  let a = new Uint8Array(c * r), b = new Uint8Array(c * r);
-  const at = (i, j) => ((j + r) % r) * c + (i + c) % c;
-  return {
-    get cells() { return a; },
-    fill(d) { for (let i = 0; i < a.length; i++) a[i] = R() < d ? 1 : 0; },
-    wake(i, j, k = 2) { for (const [u, v] of [[0, 0], [0, -1], [1, -1], [-1, 0], [0, 1]]) a[at(i + u, j + v)] = k; },
-    step() {
-      for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) {
-        let n = 0, w = 0;
-        for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) if (u || v) { const k = a[at(i + u, j + v)]; if (k) { n++; if (k === 2) w++; } }
-        const me = a[j * c + i];
-        b[j * c + i] = n === 3 ? (me || (w > 1 ? 2 : 1)) : n === 2 ? me : 0;
-      }
-      [a, b] = [b, a];
-    }
-  };
-}
-
+const world = openField(() => mirza ? mirza.head() : [0, 0]);
 function openWorld() {
-  const f = blank({ sway: 0, warm: new Uint8Array(N), mark: [0, 0, 0, .04] });
-  let c, r, L, clock = 0, quiet = 2.5, cell;
-  f.build = () => {
-    const w = field.x1 - field.x0, h = field.y1 - field.y0, u = h / 2;
-    cell = Math.max(Math.sqrt(w * h / N) * 1.005, 7);
-    c = Math.ceil(w / cell); r = Math.floor(h / cell);
-    while (c * r > N) { cell *= 1.01; c = Math.ceil(w / cell); r = Math.floor(h / cell); }
-    L = life(c, r); L.fill(.24); for (let k = 0; k < 40; k++) L.step();
-    for (const [a, b] of [[.08, .7], [.2, .35], [.34, .6]]) L.wake(Math.floor(c * a), Math.floor(r * b));
-    for (let k = 0; k < 7; k++) L.step();
-    f.p.fill(0);
-    for (let n = 0; n < N; n++) {
-      const i = n % c, j = Math.floor(n / c);
-      if (j < r) f.p.set([((i + .5) * cell - w / 2) / u, ((j + .5) * cell - r * cell / 2) / u, 0, 0], n * 4);
-      else f.p.set([0, 0, 0, 0], n * 4);
-    }
-    paint(1);
+  const f = blank({ sway: 0, mark: [0, 0, 0, .04] });
+  let drift = 0;
+  const copy = () => { const u = world.h / 2; for (let n = 0; n < world.size.length; n++) f.p[n * 4 + 3] = world.size[n] / u; };
+  f.build = (x0, y0, x1, y1) => {
+    world.build(x0, y0, x1, y1, N); const u = world.h / 2, { c, r, cell } = world; f.p.fill(0);
+    for (let n = 0; n < c * r; n++) f.p.set([((n % c + .5) * cell - world.w / 2) / u, ((Math.floor(n / c) + .5) * cell - r * cell / 2) / u, 0, 0], n * 4);
+    copy();
   };
-  const paint = (e) => {
-    const u = (field.y1 - field.y0) / 2, on = cell * .4 / u, off = .85 / u, a = L.cells;
-    for (let n = 0; n < c * r; n++) { const j = n * 4 + 3, k = a[n]; f.p[j] += ((k ? on : off) - f.p[j]) * e; if (k) f.warm[n] = k - 1; }
-  };
-  f.tick = (t, dt) => {
-    clock += dt; quiet += dt;
-    if (clock > .13) { clock = 0; L.step(); }
-    if (quiet > 4) { // MEMO adds an orange cell or two; the world adds its own.
-      quiet = 0; L.wake(Math.floor(R() * c), Math.floor(R() * r), 1);
-      L.wake(Math.floor((M.x / W + .04 + R() * .3) * c), Math.floor(r * (.35 + R() * .5)));
-    }
-    paint(1 - Math.exp(-dt * 14));
-  };
-  f.wake = (px, py) => {
-    if (px < field.x0 || px > field.x1 || py < field.y0 || py > field.y1) return false;
-    L.wake(Math.floor((px - field.x0) / cell), Math.floor((py - field.y0) / cell)); return true;
-  };
-  f.run = (t) => [Math.sin(t * .11) * .8 * (field.x1 - field.x0) / (field.y1 - field.y0), Math.sin(t * .23) * .7, 0, small ? .045 : .035];
+  f.tick = (t, dt) => { drift += ((world.alive ? 1 : 0) - drift) * (1 - Math.exp(-dt * .8)); world.tick(dt); copy(); };
+  // The blue cell waits above Mirza until the world begins, then wanders.
+  f.run = (t) => { const u = world.h / 2, k = world.w / world.h, wx = (mirza.head()[0] - world.w / 2) / u; return [mix(wx, Math.sin(t * .13 - 1) * .82 * k, drift), mix(.86, Math.sin(t * .23) * .7, drift), 0, small ? .045 : .035]; };
   return f;
 }
 
@@ -247,24 +199,9 @@ async function code() {
 }
 
 const F = [openWorld(), ruleWorld(), follicle(), scales(), vase(), terrain(), network(), dish(), girih(), fates(), lung(), await code()];
-const says = [
-  () => touched ? 'You started the orange ones. Nobody steers them now.' : 'I am MEMO. Scroll, or drag me along.',
-  () => `Rule ${F[1].rule}. One cell, one rule, row after row.`,
-  'No cell in here has seen the whole tissue.',
-  'One world, seen from four distances.',
-  'One thin layer. Then another.',
-  'Some paths exist because someone ran them.',
-  'A gene means little without its neighbors.',
-  'Repeat the same small step. The pattern comes back.',
-  'One line, turned and repeated.',
-  'The same start. Several futures.',
-  'One instruction: split in two. Repeat.',
-  'Scan it. This is a grid of cells, too.'
-];
-let touched = false;
 
 /* ---------- Scroll position as a continuous scene number ---------- */
-const mids = () => steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
+const mids = () => steps.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
 function track() {
   if (scrollY <= 0) return 0;
   const m = mids(), probe = innerHeight / 2;
@@ -276,98 +213,101 @@ function goTo(v, behavior = still ? 'instant' : 'smooth') {
   scrollTo({ top: Math.max(0, scrollY + mix(m[i], m[i + 1], v - i) - innerHeight / 2), behavior });
 }
 
-/* ---------- The ground: a map of the page, with MEMO walking on it ---------- */
-const names = steps.map((s) => s.dataset.name);
-const ground = document.createElement('div');
-ground.className = 'ground';
-ground.innerHTML = `<div class="ground-line"></div><nav aria-label="Places on this page">${steps.map((s, i) => `<a href="#${s.id}" data-i="${i}" ${s.dataset.stop ? '' : 'class="minor"'} aria-label="${names[i]}"><span>${s.dataset.stop || names[i]}</span></a>`).join('')}</nav>
-<p class="memo-says" aria-hidden="true"></p>
-<div class="memo" role="slider" tabindex="0" aria-label="MEMO. Move to another part of the page" aria-orientation="horizontal" aria-valuemin="1" aria-valuemax="${steps.length}" aria-valuenow="1">
-<svg viewBox="0 0 44 50" aria-hidden="true"><g class="legs" stroke="${INK}" stroke-width="3.6" stroke-linecap="round" fill="none"><path/><path/></g>
-<g class="top"><path d="M22 12V6" stroke="${INK}" stroke-width="2.2"/><circle cx="22" cy="4.4" r="3" fill="${BLUE}"/><rect x="7" y="11" width="30" height="26" rx="7" fill="${WARM}"/><rect x="11.5" y="16.5" width="21" height="11.5" rx="5.75" fill="${INK}"/><g class="eyes" fill="#f4efe6"><rect x="16.6" y="19.6" width="2.9" height="5.2" rx="1.45"/><rect x="24.5" y="19.6" width="2.9" height="5.2" rx="1.45"/></g></g></svg></div>`;
-$('.home-world').append(ground);
-document.body.classList.add('has-memo');
-const memo = $('.memo', ground), legs = [...ground.querySelectorAll('.legs path')], topG = $('.top', ground), eyes = $('.eyes', ground), say = $('.memo-says', ground), stops = [...ground.querySelectorAll('nav a')];
-const M = { x: 0, lift: 0, vy: 0, dx: 0, phase: 0, face: 1, mode: 'walk', idle: 0, off: 0 };
-let pad, lineY, sayW = 0, sayText = '', sayH = 0, now = -1;
-const spot = (v) => pad + v / last * (W2 - 2 * pad);
-let W2 = innerWidth;
-
-function talk(q) {
-  const i = Math.round(q), s = says[i], t = M.mode === 'held' && M.lift > 50 ? 'Drop me in. The shape will find its way back.' : typeof s === 'function' ? s() : s;
-  if (t !== sayText) { sayText = t; say.textContent = t; sayW = say.offsetWidth; sayH = say.offsetHeight; }
-  if (i !== now) {
-    now = i; memo.setAttribute('aria-valuenow', i + 1); memo.setAttribute('aria-valuetext', names[i]);
-    stops.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  }
-}
-
-memo.addEventListener('pointerdown', (e) => {
-  e.preventDefault(); memo.focus({ preventScroll: true }); memo.setPointerCapture(e.pointerId);
-  M.mode = 'held'; M.moved = 0; M.vy = 0; M.from = [e.clientX, e.clientY]; M.off = e.clientX - M.x;
-});
-memo.addEventListener('pointermove', (e) => {
-  if (M.mode !== 'held') return;
-  M.moved = Math.max(M.moved, Math.hypot(e.clientX - M.from[0], e.clientY - M.from[1]));
-  if (M.moved < 5) return;
-  const nx = clamp(e.clientX - M.off, 24, W2 - 24); M.phase += Math.abs(nx - M.x) / 7; if (nx !== M.x) M.face = Math.sign(nx - M.x); M.x = nx;
-  M.lift = clamp(M.from[1] - e.clientY - 14, 0, lineY - 60);
-  if (M.lift < 50) goTo(clamp((M.x - pad) / (W2 - 2 * pad)) * last, 'instant');
-});
-const release = () => {
-  if (M.mode !== 'held') return;
-  if (M.moved < 5) return jump();
-  M.mode = M.lift > 0 ? 'fall' : 'walk'; M.vy = 0;
-  if (M.lift > 50) shock(M.x, lineY - M.lift - 25);
+/* ---------- What Mirza says ---------- */
+const wide = innerWidth > 1100;
+let T = 0, q = 0, word = '';
+const quote = () => `“${word}”`;
+const opening = () => {
+  if (!world.alive) return wide ? 'I am Mirza, Arash’s assistant. Give me a word and I will grow a world.' : T < 3.2 && !still ? 'I am Mirza, Arash’s assistant.' : 'Give me a word and I will grow a world.';
+  return world.age < 5 ? `${quote()}. Now watch.` : world.age < 13 ? `Law ${world.L.law}. Nobody drew this.` : 'The same word will never do that twice.';
 };
-memo.addEventListener('pointerup', release);
-memo.addEventListener('pointercancel', release);
-function jump() { M.mode = 'fall'; M.vy = 430; M.idle = 0; if (still) { M.mode = 'walk'; return; } M.pop = true; }
-const pace = (d) => goTo(clamp(Math.round(track()) + d, 0, last));
-addEventListener('keydown', (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input,textarea,select,[contenteditable]') || document.body.classList.contains('menu-open')) return;
-  const on = e.target === memo;
-  if (e.key === 'ArrowRight') pace(1); else if (e.key === 'ArrowLeft') pace(-1);
-  else if (on && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowUp')) jump();
-  else if (on && e.key === 'Home') goTo(0); else if (on && e.key === 'End') goTo(last);
-  else return;
-  e.preventDefault();
-});
-stops.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); goTo(i); history.replaceState(null, '', i ? a.hash : location.pathname); }));
+const says = [
+  opening,
+  () => word ? `You gave me ${quote()}. This one began with a single cell. Rule ${F[1].rule}.` : `One cell and one rule. This is rule ${F[1].rule}.`,
+  'No cell in here has seen the whole tissue.',
+  'One world, seen from four distances.',
+  'One thin layer. Then another.',
+  'Some paths exist because someone ran them.',
+  'A gene means little without its neighbors.',
+  'Repeat the same small step. The pattern comes back.',
+  'One line, turned and repeated.',
+  'The same start. Several futures.',
+  'One instruction: split in two. Repeat.',
+  () => word ? `It began with ${quote()}. Scan this to keep going.` : 'Scan it. This is a grid of cells, too.'
+];
 
-/* ---------- Touching the world ---------- */
-const P = { x: -999, y: -999, sx: -999, sy: -999, nx: 0, ny: 0, k: 0, wx: 0, wy: 0 }, waves = [];
-function shock(a, b) {
-  waves.push({ x: a, y: b, r: 0 });
-  if (q < .6 && F[0].wake(a, b)) { touched = true; F[0].wake(a + 60, b - 20); F[0].wake(a - 60, b + 10); }
-  if (Math.round(q) === 1) F[1].next(); if (Math.round(q) === 7) F[7].poke();
+/* ---------- The small game: every scene hides one blue cell, and Mirza keeps the ones you catch ---------- */
+const KEY = 'mirza-cells';
+let kept = new Set(); try { kept = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch { /* storage is off */ }
+const mark = { x: -999, y: -999, dx: 0, dy: 0 }, gifts = [];
+const all = () => kept.size >= steps.length;
+function keep(byKey) {
+  const i = Math.round(q); if (kept.has(i) || Math.abs(q - i) > .3) return false;
+  kept.add(i); try { localStorage.setItem(KEY, JSON.stringify([...kept])); } catch { /* storage is off */ }
+  gifts.push({ x: mark.x, y: mark.y, t: 0 }); mirza.jump(520); mirza.mark(i); mirza.setLight(kept.size / steps.length);
+  const n = kept.size, t = n === 1 ? 'You caught a blue cell. There is one in every scene.' : all() ? 'All twelve! Go back to the start and give me one more word.' : `${n} of ${steps.length}. I will remember this one.`;
+  mirza.speak(t, all() ? 9 : 4); mirza.announce(t); if (byKey) mirza.el.focus({ preventScroll: true }); return true;
 }
+
+mirza = wakeMirza({
+  settle: true,
+  arrows: true,
+  stops: steps.map((e, i) => ({ name: e.dataset.name, label: e.dataset.stop, href: '#' + e.id, at: () => i / last })),
+  progress: () => track() / last,
+  goTo: (p, b) => goTo(p * last, b),
+  says: (m) => { if (m.mode === 'held' && m.lift > 50) return q < .5 ? 'Every place I touch becomes a cell.' : 'Drop me in. The shape will find its way back.'; const s = says[Math.round(q)]; return typeof s === 'function' ? s() : s; },
+  drop: (a, b) => { if (Math.hypot(a - mark.x, b - mark.y) < 70 && keep()) return; shock(a, b); },
+  lift: (a, b) => { if (q < .5 && Math.hypot(a - trail[0], b - trail[1]) > 34) { trail[0] = a; trail[1] = b; if (!world.alive) begin(''); world.plant(a, b); } },
+  tap: (byKey) => { if (byKey && keep(true)) return; if (q < .4 && !world.alive) return begin(''); if (!kept.has(Math.round(q))) mirza.speak('Can you catch the blue cell for me?', 3.5); }
+});
+const trail = [0, 0];
+kept.forEach((i) => mirza.mark(i)); mirza.setLight(kept.size / steps.length);
+
+// The question that starts the world. The word stays in this browser tab.
+const ask = document.createElement('form'); ask.className = 'ask';
+ask.innerHTML = '<label class="sr" for="seed-word">A word for Mirza</label><input id="seed-word" type="text" maxlength="12" placeholder="any word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="submit">Start</button>';
+mirza.ground.append(ask); const box = $('input', ask), press = $('button', ask);
+const own = ['memory', 'neighbor', 'tissue', 'river', 'lung', 'signal', 'city', 'seed'];
+function begin(t) {
+  word = t.trim().slice(0, 12); if (!word) { word = own[Math.floor(Math.random() * own.length)]; mirza.speak(`Then I will choose: ${quote()}.`, 2.6); }
+  mirza.jump(); world.start(word, all()); box.value = ''; press.textContent = 'Again'; box.placeholder = 'another word';
+}
+ask.addEventListener('submit', (e) => { e.preventDefault(); box.blur(); begin(box.value); });
+function placeAsk() {
+  const on = q < .4 && mirza.mode === 'walk' && (!world.alive || world.age > 5) && (wide || still || T > 3.2 || world.alive);
+  if (ask.hidden === on) ask.hidden = !on;
+  if (on) ask.style.transform = `translateX(${(small ? mirza.x + 36 : mirza.sayX + mirza.sayW + 18).toFixed(1)}px)`;
+}
+
+/* ---------- Touching the scenes ---------- */
+const P = { x: -999, y: -999, sx: -999, sy: -999, nx: 0, ny: 0, k: 0 }, waves = [];
+function shock(a, b) {
+  if (q < .6) { if (!world.alive) begin(''); else world.plant(a, b); return; }
+  waves.push({ x: a, y: b, r: 0 }); if (Math.round(q) === 1) F[1].next(); if (Math.round(q) === 7) F[7].poke();
+}
+const close = (a, b, d) => !kept.has(Math.round(q)) && Math.hypot(a - mark.x, b - mark.y) < d;
 addEventListener('pointermove', (e) => {
-  P.nx = e.clientX / innerWidth - .5; P.ny = e.clientY / innerHeight - .5;
-  if (e.pointerType === 'touch') return;
-  P.x = e.clientX; P.y = e.clientY;
-  if (q < .3 && Math.hypot(P.x - P.wx, P.y - P.wy) > 38 && !ground.contains(e.target)) { P.wx = P.x; P.wy = P.y; if (F[0].wake(P.x, P.y)) touched = true; }
+  P.nx = e.clientX / innerWidth - .5; P.ny = e.clientY / innerHeight - .5; if (e.pointerType === 'touch') return;
+  P.x = e.clientX; P.y = e.clientY; document.documentElement.classList.toggle('near-cell', close(P.x, P.y, 34));
 }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => { P.x = P.y = -999; });
-addEventListener('click', (e) => { if (!e.target.closest('a,button,[role=slider],.site-menu,.ground,p,h1,h2')) shock(e.clientX, e.clientY); });
+addEventListener('click', (e) => {
+  if (e.target.closest('a,button,[role=slider],.site-menu,.ground')) return;
+  if (close(e.clientX, e.clientY, small ? 46 : 36) && keep()) return;
+  if (!e.target.closest('p,h1,h2') && (!small || e.clientY < H)) shock(e.clientX, e.clientY);
+});
 
 /* ---------- Drawing ---------- */
 const rnd = new Float32Array(N * 3).map(() => R() * 2 - 1);
 function size() {
-  const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight, first = W !== w || H !== h;
-  W2 = document.documentElement.clientWidth; W = w; H = h;
-  pad = Math.max(30, W2 * .05); const g = ground.getBoundingClientRect(); lineY = g.top + $('.ground-line', ground).offsetTop;
-  stops.forEach((a, i) => { a.style.left = spot(i) + 'px'; });
-  sayText = '';
-  if (!first) return;
-  cv.width = w * d; cv.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
-  const top = $('.site-header').offsetHeight + (small ? 0 : 10);
-  field = { x0: 0, x1: W, y0: top, y1: small ? H - 6 : Math.max(top + 160, $('.scene-open h1').getBoundingClientRect().top + scrollY - 26) };
-  F[0].build();
+  const w = cv.clientWidth, h = cv.clientHeight; mirza.layout();
+  if (w === W && h === H) return;
+  [x, W, H] = fit(cv); const top = $('.site-header').offsetHeight + (small ? 0 : 10);
+  F[0].build(0, top, W, small ? H - 6 : Math.max(top + 160, $('.scene-open h1').getBoundingClientRect().top + scrollY - 26));
 }
-let q = 0, sway = [0, 0], T = 0, then = 0;
+const sway = [0, 0];
 const place = (i) => {
-  if (i === 0) return [W / 2, (field.y0 + field.y1) / 2, (field.y1 - field.y0) / 2];
+  if (i === 0) return [world.x + world.w / 2, world.y + world.r * world.cell / 2, world.h / 2];
   const s = small ? [.5, .56, .38] : steps[i].classList.contains('right') ? [.27, .48, .355] : [.71, .48, .355];
   return [s[0] * W, s[1] * H, Math.min(s[2] * H, W * (small ? .42 : .25))];
 };
@@ -381,7 +321,7 @@ function cells(dt) {
   // Whatever touches the cells pushes them aside; they return on their own.
   const push = [];
   if (q > .35 && !sq && P.k > .01) push.push([P.sx, P.sy, 70, 30 * P.k]);
-  if (M.lift > 50 && q > .35) push.push([M.x, lineY - M.lift - 22, 105, 70]);
+  if (mirza.lift > 50 && q > .35) push.push([mirza.x, mirza.head()[1] + 24, 105, 70]);
   const O = [0, 0, 0];
   const dot = (ax, ay, az, as, bx, by, bz, bs, k, n1, n2, n3) => {
     let X = ax * ra[0] + az * ra[1], Z = az * ra[0] - ax * ra[1], Y = ay * ra[2] - Z * ra[3]; Z = ay * ra[3] + Z * ra[2];
@@ -393,11 +333,14 @@ function cells(dt) {
     O[0] = px; O[1] = py; O[2] = mix(as, bs, k) * r * f * (1 - s * .6);
   };
   x.clearRect(0, 0, W, H);
-  const warm = A.warm && m < .6 ? A.warm : null;
-  for (let pass = 0; pass < (warm ? 2 : 1); pass++) {
-    x.fillStyle = pass ? WARM : INK; x.beginPath();
+  // A code reads best dark on light, so the QR scene gets a pale sheet in the dark theme.
+  const sheet = color.light ? 0 : B.square ? smooth((m - .5) / .22) : A.square ? smooth((.5 - m) / .22) : 0;
+  if (sheet > 0) { const w = r * 1.0; x.globalAlpha = sheet; x.fillStyle = '#dde2e4'; x.fillRect(cx - w, cy - w, w * 2, w * 2); x.globalAlpha = 1; }
+  const live = i === 0 && m < .6 ? world.L.cells : null, ink = sheet > .5 ? '#10171c' : color.text;
+  for (let pass = 1; pass < (live ? 4 : 2); pass++) {
+    x.fillStyle = pass > 1 ? tint(pass) : ink; x.beginPath();
     for (let n = 0; n < N; n++) {
-      const j = n * 4; if (warm && (warm[n] && a[j + 3] * r > 1.2 ? 1 : 0) !== pass) continue;
+      const j = n * 4; if (live && (n < live.length && live[n] > 1 ? live[n] : 1) !== pass) continue;
       const k = still ? Math.round(m) : smooth(m * 1.45 - (rnd[n * 3] * .5 + .5) * .45);
       dot(a[j], a[j + 1], a[j + 2], a[j + 3], b[j], b[j + 1], b[j + 2], b[j + 3], k, rnd[n * 3], rnd[n * 3 + 1], rnd[n * 3 + 2]);
       const s = O[2], X = O[0], Y = O[1]; if (s < .16) continue;
@@ -405,43 +348,28 @@ function cells(dt) {
     }
     x.fill();
   }
+  if (live && m < .2) world.flying(x);
+  // The blue cell. It shies away from the pointer a little, and stays as a ring once caught.
   const ma = A.run?.(T) || A.mark, mb = B.run?.(T) || B.mark; dot(...ma, ...mb, e, 0, 0, 0);
-  x.fillStyle = BLUE; x.beginPath(); const s = O[2]; sq ? x.rect(O[0] - s, O[1] - s, s * 2, s * 2) : x.arc(O[0], O[1], s * (1 + .12 * Math.sin(T * 2.4)), 0, 6.284); x.fill();
-}
-
-function walk(dt) {
-  const goal = spot(track()), before = M.x;
-  if (M.mode === 'fall') {
-    M.vy -= 1500 * dt; M.lift += M.vy * dt;
-    if (M.lift <= 0) { M.lift = 0; M.land = 1; M.mode = 'walk'; if (M.pop || M.vy < -500) shock(M.x, lineY - 30); M.pop = false; }
+  const near = Math.round(q), had = kept.has(near), px = O[0] + mark.dx - P.x, py = O[1] + mark.dy - P.y, d = Math.hypot(px, py), run = !had && !sq && !still && d < 85 && d > 1 ? (1 - d / 85) * 330 * dt : 0;
+  mark.dx = clamp((mark.dx + px / (d || 1) * run) * Math.exp(-dt * 1.4), -60, 60); mark.dy = clamp((mark.dy + py / (d || 1) * run) * Math.exp(-dt * 1.4), -60, 60);
+  mark.x = O[0] + mark.dx; mark.y = O[1] + mark.dy;
+  const s = O[2], z = s * (1 + .12 * Math.sin(T * 2.4)); x.fillStyle = x.strokeStyle = color.cell; x.beginPath();
+  if (sq) x.rect(mark.x - s, mark.y - s, s * 2, s * 2); else x.arc(mark.x, mark.y, had ? Math.max(3, z * .8) : z, 0, 6.284);
+  if (had && !sq) { x.lineWidth = 2; x.stroke(); } else x.fill();
+  for (let k = gifts.length; k--;) {
+    const g = gifts[k], h = mirza.head(), t = smooth((g.t += dt) / .75); if (g.t > .75) { gifts.splice(k, 1); continue; }
+    x.beginPath(); x.arc(mix(g.x, h[0], t), Math.min(mix(g.y, h[1], t) - Math.sin(Math.PI * t) * 70, H - 4), 8 - t * 4, 0, 6.284); x.fill();
   }
-  if (M.mode === 'walk') M.x += clamp((goal - M.x) * (still ? 1 : 1 - Math.exp(-dt * 8)), -1500 * dt - (still ? 1e4 : 0), 1500 * dt + (still ? 1e4 : 0));
-  const v = M.x - before; if (M.mode === 'walk' && Math.abs(v) > .05) { M.phase += Math.abs(v) / 6.5; M.face = Math.sign(v); }
-  const go = M.mode === 'walk' ? clamp(Math.abs(v) / dt / 90) : 0; M.go = mix(M.go || 0, go, .3);
-  M.idle = go > .05 || M.mode !== 'walk' ? 0 : M.idle + dt; M.land = (M.land || 0) * Math.exp(-dt * 9);
-  const sit = smooth((M.idle - 14) / .8) * 6, air = M.lift > 2, bob = Math.abs(Math.sin(M.phase)) * 1.8 * M.go, low = sit + M.land * 5;
-  legs.forEach((l, k) => {
-    const a = M.phase + k * Math.PI, hx = k ? 27.5 : 16.5, fx = air ? Math.sin(T * 9 + k * 2) * 2.5 : Math.sin(a) * 6 * M.go * M.face + (k ? 1 : -1) * low * .6, fy = air ? 1.5 : -Math.max(0, Math.cos(a)) * 4 * M.go;
-    l.setAttribute('d', `M${hx} ${34 + low - bob}L${(hx + fx).toFixed(1)} ${(47.6 + fy).toFixed(1)}`);
-  });
-  topG.setAttribute('transform', `translate(0 ${(low - bob).toFixed(1)}) rotate(${(M.go * M.face * 5).toFixed(1)} 22 37)`);
-  const near = M.go < .1 && P.x > -900, ex = near ? clamp((P.x - M.x) / 160, -1, 1) * 3.4 : M.face * 3.2 * clamp(M.go + .3), ey = near ? clamp((P.y - lineY + M.lift) / 300, -1, 0) * 1.6 : 0, blink = T % 4.1 < .12 ? .12 : 1;
-  eyes.setAttribute('transform', `translate(${ex.toFixed(1)} ${(ey + 22.2 * (1 - blink)).toFixed(1)}) scale(1 ${blink})`);
-  memo.style.transform = `translate(${M.x.toFixed(1)}px,${(-M.lift).toFixed(1)}px)`;
-  const right = M.x < W2 * .52, sx = right ? M.x + 36 : M.x - 36 - sayW;
-  say.style.transform = `translate(${clamp(sx, 12, W2 - sayW - 12).toFixed(1)}px,${(-sayH / 2).toFixed(1)}px)`;
-  if (q < .5 && M.lift > 50 && Math.hypot(M.x - P.wx, M.lift - P.wy) > 34) { P.wx = M.x; P.wy = M.lift; if (F[0].wake(M.x, lineY - M.lift - 22)) touched = true; }
 }
 
-function frame(ms) {
-  const dt = clamp((ms - then) / 1000, .001, .05); then = ms; T = still ? 0 : T + dt;
+function frame(dt) {
+  if (!still) T += dt;
   q += (track() - q) * (still ? 1 : 1 - Math.exp(-dt * 7));
   sway[0] += (P.nx - sway[0]) * .05; sway[1] += (P.ny - sway[1]) * .05;
   if (P.sx < -900) { P.sx = P.x; P.sy = P.y; } P.sx += (P.x - P.sx) * .2; P.sy += (P.y - P.sy) * .2; P.k += ((P.x > -900 ? 1 : 0) - P.k) * .1;
-  for (let i = waves.length; i--;) if ((waves[i].r += dt * 900) > 900) waves.splice(i, 1);
-  talk(q); walk(dt); cells(dt);
+  if (still) waves.length = 0; for (let i = waves.length; i--;) if ((waves[i].r += dt * 900) > 900) waves.splice(i, 1);
+  mirza.update(dt, T); placeAsk(); cells(dt);
 }
-size(); q = track(); M.x = spot(q);
-if (still) { let due = 0; const once = () => { if (!due) due = requestAnimationFrame((t) => { due = 0; waves.length = 0; frame(t); }); }; ['scroll', 'pointermove', 'pointerup', 'keydown'].forEach((n) => addEventListener(n, once, { passive: true })); addEventListener('resize', () => { size(); once(); }); once(); }
-else { addEventListener('resize', size); const loop = (t) => { frame(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
-document.fonts?.ready.then(() => { W = 0; size(); if (still) frame(0); });
+await document.fonts?.ready; size(); q = track();
+addEventListener('resize', size); run(frame);

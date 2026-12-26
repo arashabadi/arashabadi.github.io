@@ -1,6 +1,7 @@
 /* Lab and COMET protocols */
 body.protocol-page {
-  --protocol-header-height: 5.25rem;
+  --protocol-header-height: 4.75rem;
+  --ground-h: 5.2rem;
 }
 
 .protocol-page .site-header.is-scrolled {
@@ -26,9 +27,11 @@ body.protocol-page #title-block-header {
 
 body.protocol-page:not(.home-page):not(.connect-page) #title-block-header .title {
   font-family: var(--sans);
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
-  font-weight: 650;
-  line-height: 1.15;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin-left: 0;
 }
 
 .protocol-page #quarto-sidebar {
@@ -324,12 +327,12 @@ body.protocol-page:not(.home-page):not(.connect-page) #title-block-header .title
 
 .protocol-page pre code.sourceCode .kw,
 .protocol-page pre code.sourceCode .cf {
-  color: #a8330f;
+  color: var(--code-key);
 }
 
 .protocol-page pre code.sourceCode .st,
 .protocol-page pre code.sourceCode .ss {
-  color: #1430c4;
+  color: var(--code-text);
 }
 
 .protocol-page .quarto-title-block .description,
@@ -339,7 +342,7 @@ body.protocol-page:not(.home-page):not(.connect-page) #title-block-header .title
 
 .protocol-page #quarto-margin-sidebar {
   top: var(--protocol-header-height) !important;
-  max-height: calc(100vh - var(--protocol-header-height)) !important;
+  max-height: calc(100vh - var(--protocol-header-height) - var(--ground-h)) !important;
   overflow-y: auto;
   padding-top: 1rem;
 }
@@ -356,7 +359,7 @@ body.protocol-page:not(.home-page):not(.connect-page) #title-block-header .title
 .protocol-page :not(pre) > code:not(.sourceCode) {
   background: var(--surface);
   border-radius: 3px;
-  color: #1430c4;
+  color: var(--code-text);
   padding: 0.12em 0.25em;
 }
 
@@ -379,7 +382,7 @@ body.protocol-page:not(.home-page):not(.connect-page) #title-block-header .title
 @media (min-width: 992px) {
   .protocol-page #quarto-sidebar {
     top: var(--protocol-header-height) !important;
-    max-height: calc(100vh - var(--protocol-header-height)) !important;
+    max-height: calc(100vh - var(--protocol-header-height) - var(--ground-h)) !important;
   }
 }
 
@@ -399,7 +402,7 @@ body.protocol-page:not(.home-page):not(.connect-page) #title-block-header .title
 
   .protocol-page #quarto-sidebar {
     top: 6.5rem !important;
-    max-height: calc(100vh - 6.5rem) !important;
+    max-height: calc(100vh - 6.5rem - var(--ground-h)) !important;
     padding: 0.7rem;
   }
 

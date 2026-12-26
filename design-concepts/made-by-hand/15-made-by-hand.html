@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Arash Bagherabadi</title><meta name="theme-color" content="#0f0c0a">
+<style>
+:root{--bg:#0f0c0a;--ink:#fff8ee;--soft:#dccfbe}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--ink);font:400 1.06rem/1.45 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%}body{margin:0}
+#day{height:760vh}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#c{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;z-index:3;top:1.7rem;left:4vw;right:4vw;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:baseline}header h1{font-size:1.3rem;letter-spacing:-.015em;margin:0}nav{margin-left:auto;display:flex;gap:1.5rem;background:#0f0c0acc;padding:.45rem 1rem}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+.say{position:absolute;z-index:2;left:4vw;top:50%;transform:translateY(-54%);width:min(27rem,33vw)}.say h2{font-size:clamp(2.5rem,4.6vw,4.7rem);line-height:.99;letter-spacing:-.042em;font-weight:700;margin:0 0 1.1rem;text-wrap:balance}.say p{margin:0 0 1rem;font-size:1.2rem;color:var(--soft);max-width:30ch}.say p a{color:var(--ink);font-weight:600}
+.ch{position:absolute;left:0;top:50%;width:100%;transform:translateY(calc(-50% + 18px));opacity:0;visibility:hidden;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}.ch.on{opacity:1;visibility:visible;transform:translateY(-50%);transition-delay:.12s,.12s,0s}
+.note{font-size:1rem!important}
+.time{position:absolute;z-index:3;left:4vw;right:4vw;bottom:1.7rem;display:flex;gap:1.4rem;align-items:center}.time output{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:4.2rem}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;max-width:26rem;height:2.8rem;background:none;margin:0;cursor:pointer}input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#e58a3c,#fff3d8 35%,#fff3d8 50%,#e0662c 74%,#46619a 86%)}input::-moz-range-track{height:3px;background:linear-gradient(90deg,#e58a3c,#fff3d8 35%,#fff3d8 50%,#e0662c 74%,#46619a 86%)}input::-webkit-slider-thumb{-webkit-appearance:none;width:1.4rem;height:1.4rem;margin-top:-.64rem;border-radius:50%;background:var(--ink)}input::-moz-range-thumb{width:1.4rem;height:1.4rem;border:0;border-radius:50%;background:var(--ink)}
+.time button{margin-left:auto;font:inherit;font-weight:600;color:#17110c;background:var(--ink);border:0;padding:.8rem 1.2rem;cursor:pointer;touch-action:manipulation}.time button:hover{background:#ffd89a}.time button[aria-pressed=true]{background:#ffc766}
+/* places in the room */
+.spot{position:absolute;z-index:2;width:2.9rem;height:2.9rem;margin:-1.45rem 0 0 -1.45rem;display:grid;place-items:center;text-decoration:none;transition:opacity .3s}.spot i{width:.85rem;height:.85rem;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .32rem #0f0c0a8c;transition:transform .25s}.spot:hover i,.spot:focus-visible i,.spot.on i{transform:scale(1.35)}
+.spot span{position:absolute;right:calc(50% + 1.3rem);top:50%;transform:translateY(-50%);white-space:nowrap;background:#0f0c0ae6;padding:.35rem .75rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}.spot:hover span,.spot:focus-visible span,.spot.on span{opacity:1}.away .spot{opacity:0;pointer-events:none;visibility:hidden}
+:focus-visible{outline:3px solid #ffc766;outline-offset:3px}
+@media(max-width:800px){header{top:max(.8rem,env(safe-area-inset-top));left:1.1rem;right:1.1rem}header h1{font-size:1.2rem}nav{gap:.95rem;margin:0;padding:0;background:none;width:100%;font-size:.97rem}
+.say{left:1.1rem;right:1.1rem;width:auto;top:calc(5rem + 97vw);bottom:5.2rem;transform:none}.say h2{font-size:clamp(1.9rem,8.6vw,2.6rem);margin-bottom:.5rem}.say p{font-size:1.06rem;margin-bottom:.45rem;max-width:36ch}.ch{top:0;transform:translateY(14px)}.ch.on{transform:none}.note{font-size:.94rem!important}
+.time{left:1.1rem;right:1.1rem;bottom:max(.8rem,env(safe-area-inset-bottom));gap:.9rem}.time output{font-size:1.2rem;min-width:3.3rem}.time button{padding:.75rem .85rem}.spot span{right:auto;left:50%;top:auto;bottom:calc(50% + 1.15rem);transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="day"><div class="stage" id="stage"><canvas id="c" role="img" aria-label="A furnished room seen from the open side: a green sofa, a bookcase, a table on a red rug, a lamp and a pair of running shoes. The light changes from morning to night as you scroll."></canvas>
+<header><h1>Arash Bagherabadi</h1><nav aria-label="Site"><a href="https://arashabadi.github.io/publications.html">Publications</a><a href="https://arashabadi.github.io/projects.html">Projects</a><a href="https://arashabadi.github.io/lab/">Lab</a><a href="https://arashabadi.github.io/blog.html">Blog</a><a href="https://arashabadi.github.io/connect.html">Contact</a></nav></header>
+<main class="say" id="say">
+<section class="ch on"><h2>Good morning.</h2><p>Computational Immunology. Spatial Biology.</p><p>Scroll to spend a day in this room.</p></section>
+<section class="ch"><h2>The bookcase.</h2><p>I study immune biology with spatial and computational methods. <a href="https://arashabadi.github.io/publications.html">Read the publications</a></p></section>
+<section class="ch"><h2>The table.</h2><p>Lab robots, 3D prints and tools for learning all start on one like this. <a href="https://arashabadi.github.io/projects.html">See the projects</a></p></section>
+<section class="ch"><h2>The shoes.</h2><p>Running, time in nature, pickleball, miniature art.</p></section>
+<section class="ch"><h2>The wall.</h2><p>Two pictures of an antibody, and one that could be a cell. <a href="https://arashabadi.github.io/lab/">Open the lab notes</a></p></section>
+<section class="ch"><h2>Someone left the lamp on.</h2><p>You can turn it off.</p></section>
+<section class="ch"><h2>The whole room is 15 centimetres wide.</h2><p>Every book was put on that shelf by someone. <a href="https://arashabadi.github.io/connect.html">Say hello</a></p><p class="note" id="note" hidden>This one is a computer-drawn stand-in. The handmade room will take its place.</p></section>
+</main>
+<a class="spot" data-c="1" href="https://arashabadi.github.io/publications.html"><i></i><span>Publications</span></a><a class="spot" data-c="2" href="https://arashabadi.github.io/projects.html"><i></i><span>Projects</span></a><a class="spot" data-c="3" href="https://arashabadi.github.io/connect.html"><i></i><span>Contact</span></a><a class="spot" data-c="4" href="https://arashabadi.github.io/lab/"><i></i><span>Lab</span></a>
+<div class="time"><output id="clock" for="hour">06:40</output><input id="hour" type="range" min="0" max="1000" value="0" aria-label="Time of day"><button id="lamp" aria-pressed="false">Lamp</button></div>
+</div></div>
+<noscript><img src="photos/large/day-10.webp" alt="A furnished miniature room" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover"></noscript>
+<script src="photos/scene.js"></script>
+<script>
+const $=q=>document.getElementById(q),R=window.ROOM,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,c=$('c'),x=c.getContext('2d',{alpha:false}),N=R.frames,END=.84;
+const phone=innerWidth<=800,dir=`photos/${phone?'small':'large'}/`,part=phone?R.small:[0,0,1,1];
+/* pictures arrive coarse to fine: a few hours first, the ones in between later */
+const pics=Array(N).fill(null),more={},load=(name,put)=>{const i=new Image;i.decoding='async';i.src=dir+name+'.webp';return i.decode().then(()=>{put(i);wake()}).catch(()=>console.warn('missing picture',name))};
+(async()=>{const day=k=>load('day-'+String(k).padStart(2,'0'),i=>pics[k]=i);await day(0);await Promise.all([load('lamp',i=>more.lamp=i),load('desk',i=>more.desk=i),load('desk-lamp',i=>more.deskLamp=i),day(N-1)]);const seen=new Set([0,N-1]);for(let s=(N-1)/2;s>=.5;s/=2){const g=[];for(let k=0;k<N;k+=s){const r=Math.min(N-1,Math.round(k));if(!seen.has(r)){seen.add(r);g.push(day(r))}}await Promise.all(g)}for(let k=0;k<N;k++)if(!seen.has(k))await day(k)})();
+let W,H,D,p=0,to=0,raf=0,last=0,glow=0,lampOn=null,ch=0,auto=false;
+const [rx,ry,rw]=R.room,A=R.deskAspect,mix=(a,b,t)=>a+(b-a)*t,clamp=v=>Math.max(0,Math.min(1,v)),ease=t=>t*t*(3-2*t);
+/* s = how many pixels wide the opening picture is. ox, oy = its top left corner */
+function view(z){const small=W<=800,top=small?84:0;let a,b;
+ if(small){const s=W/(part[2]-part[0]);a=[s,-part[0]*s,top];const S=rw*W/.86,h=S/rw/A,left=clamp((R.centre[0]-.43)/.14)*.14;b=[S,-left*S/rw+rx/rw*S,top+Math.max(0,(a[0]*.5625-h)/2)+ry/rw*S/A];}
+ else{const fit=H*16/9,s=Math.min(Math.max(W,fit),fit*1.07);a=[s,Math.min(0,W-s)+Math.max(0,W-s),(H-s*.5625)/2];if(s>W)a[1]=(W-s)*.88;const dw=Math.max(W,H*A),S=rw*dw;b=[S,(W-dw)/2+rx*dw,(H-dw/A)/2+ry*dw/A];}
+ const s=a[0]*Math.pow(b[0]/a[0],z),k=a[0]===b[0]?z:(a[0]-s)/(a[0]-b[0]);return[s,mix(a[1],b[1],k),mix(a[2],b[2],k)]}
+function draw(){const d=clamp(p/END),z=ease(clamp((p-END)/(1-END-.03))),[s,ox,oy]=view(z),small=W<=800;x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#0f0c0a';x.fillRect(0,0,W,H);
+ const crop=(i,a)=>{if(!i||a<=0)return;x.globalAlpha=a;x.drawImage(i,ox+part[0]*s,oy+part[1]*s*.5625,(part[2]-part[0])*s,(part[3]-part[1])*s*.5625)},whole=(i,a)=>{if(!i||a<=0)return;x.globalAlpha=a;x.drawImage(i,ox-rx/rw*s,oy-ry/rw*s/A,s/rw,s/rw/A)};
+ const near=clamp(1-z/.3);if(z>0){whole(more.desk,1);x.globalCompositeOperation='lighter';whole(more.deskLamp,glow);x.globalCompositeOperation='source-over'}
+ if(near>0){const f=d*(N-1);let a=Math.floor(f),b=Math.min(N-1,a+1);while(a>0&&!pics[a])a--;while(b<N-1&&!pics[b])b++;crop(pics[a]||pics[b],near);if(pics[b]&&b>a)crop(pics[b],near*clamp((f-a)/(b-a)));x.globalCompositeOperation='lighter';crop(more.lamp,glow*near);x.globalCompositeOperation='source-over'}
+ x.globalAlpha=1;let g;if(small){const e=oy+s*.5625;{g=x.createLinearGradient(0,0,0,120);g.addColorStop(0,'#0f0c0a');g.addColorStop(.66,'#0f0c0a');g.addColorStop(1,'#0f0c0a00');x.fillStyle=g;x.fillRect(0,0,W,120);const y=84+W*.97;g=x.createLinearGradient(0,y-70,0,y);g.addColorStop(0,'#0f0c0a00');g.addColorStop(1,'#0f0c0a');x.fillStyle=g;x.fillRect(0,y-70,W,H)}}
+ else{const l=Math.max(0,ox);g=x.createLinearGradient(l,0,l+W*.52,0);const v=1-.3*z;g.addColorStop(0,`rgba(15,12,10,${.92*v})`);g.addColorStop(.55,`rgba(15,12,10,${.66*v})`);g.addColorStop(1,'#0f0c0a00');x.fillStyle=g;x.fillRect(0,0,l+W*.52,H);g=x.createLinearGradient(0,H-150,0,H);g.addColorStop(0,'#0f0c0a00');g.addColorStop(1,'#0f0c0ab0');x.fillStyle=g;x.fillRect(0,H-150,W,150)}
+ $('stage').classList.toggle('away',z>.04);document.querySelectorAll('.spot').forEach((e,i)=>{const q=R.spots[i];e.style.left=ox+q[0]*s+'px';e.style.top=oy+q[1]*s*.5625+'px'});
+ const m=Math.round(400+d*930);$('clock').textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ const n=p>END+.05?6:d>.86?5:d>.70?4:d>.52?3:d>.34?2:d>.13?1:0;if(n!==ch){ch=n;document.querySelectorAll('.ch').forEach((e,i)=>e.classList.toggle('on',i===n));document.querySelectorAll('.spot').forEach(e=>e.classList.toggle('on',+e.dataset.c===n))}}
+const lit=()=>lampOn===null?p/END>.74:lampOn;
+function frame(ms){raf=0;const dt=Math.min(.05,Math.max(0,(ms-last)/1000));last=ms;let again=false;p=calm||Math.abs(to-p)<.0004?to:p+(to-p)*(1-Math.exp(-dt*9));if(p!==to)again=true;
+ const L=lit();if(L!==auto){auto=L;$('lamp').setAttribute('aria-pressed',L)}const g=L?1:0;if(glow!==g){glow=calm||Math.abs(g-glow)<.01?g:glow+(g-glow)*(1-Math.exp(-dt*(L?7:14)));again=true}draw();if(again)wake()}
+const wake=()=>{if(!raf){if(performance.now()-last>100)last=performance.now()-16;raf=requestAnimationFrame(frame)}},span=()=>$('day').offsetHeight-innerHeight;
+const read=()=>{to=clamp(scrollY/span());if(document.activeElement!==$('hour')||!held)$('hour').value=Math.round(to*1000);wake()};let held=false;
+addEventListener('scroll',read,{passive:true});$('hour').oninput=e=>{held=true;scrollTo({top:e.target.value/1000*span(),behavior:'instant'})};$('hour').onchange=()=>held=false;
+$('lamp').onclick=()=>{lampOn=!lit();wake()};$('note').hidden=!R.standIn;
+const size=()=>{D=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);x.imageSmoothingQuality='high';draw()};addEventListener('resize',()=>{size();read()});size();read();
+/* Add ?edit to the address, then click the photo to read the numbers for `spots` */
+if(location.search==='?edit')$('stage').addEventListener('click',e=>{const[s,ox,oy]=view(0),v=[(e.clientX-ox)/s,(e.clientY-oy)/s/.5625].map(n=>+n.toFixed(3));e.preventDefault();$('clock').textContent=v.join(', ');console.log('spot',v)},true);
+</script></body></html>

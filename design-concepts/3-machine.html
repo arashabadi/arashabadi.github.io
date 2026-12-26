@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3. The machine</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#f7f8f8;--ink:#15181a;--mut:#565e63;--ac:#f04a00}
+*{box-sizing:border-box}html{background:var(--g);color:var(--ink);font:400 1.1rem/1.5 Archivo,sans-serif}body{margin:0}a{color:inherit;text-decoration:none}h1,h2,p{margin:0}
+canvas{position:fixed;inset:0;width:100%!important;height:100%!important}main{position:relative}
+section{min-height:130vh;padding:0 4vw;display:flex;align-items:center}section>div{width:min(30rem,34vw)}
+section.r{justify-content:flex-end}.hero{min-height:100vh;align-items:flex-start;padding-top:3rem}.hero>div{width:auto}
+h1,h2{font-stretch:118%;font-weight:700;letter-spacing:-.035em;line-height:.93}
+h1{font-size:clamp(2.9rem,6.4vw,7.2rem)}h2{font-size:clamp(2.1rem,3.5vw,3.9rem);margin-bottom:1.2rem;text-wrap:balance}.hero p{margin-top:1.2rem;font-size:1.25rem;color:var(--mut)}
+.item{display:block;padding:.9rem 0}.item b{display:block;font-size:1.2rem;line-height:1.25}.item small,.item span{color:var(--mut);font-size:1rem}.item:hover b{color:var(--ac)}
+.links a{display:block;font-size:1.9rem;font-weight:700;font-stretch:118%;letter-spacing:-.02em;padding:.3rem 0}.links a:hover{color:var(--ac)}
+@media(max-width:800px){section,section.r{padding:0 1.25rem 5rem;align-items:flex-end;justify-content:flex-start;min-height:115vh}section>div{width:100%}.hero{align-items:flex-start;padding-top:1.5rem;min-height:100svh}canvas{height:52svh!important;z-index:2}.hero>div{margin-top:54svh}h1{font-size:12vw}}
+</style></head><body><canvas aria-hidden="true"></canvas><main></main>
+<script type="module">
+import * as T from '../assets/vendor/three.module.min.js';
+import {verbs,about,linkRow,paperList,projectList,still,clamp,mix,smooth,track} from './shared.js';
+const S=(h,c='')=>`<section class="${c}"><div>${h}</div></section>`;
+document.querySelector('main').innerHTML=S(`<h1>Arash<br>Bagherabadi</h1><p>Computational Immunology. Spatial Biology</p>`,'hero')+S(`<h2>Small Worlds, Large Systems</h2><p>${about}</p>`)+verbs.map(([v,o,t],i)=>S(`<h2>${v} ${o}</h2><p>${t}</p>`,i%2?'':'r')).join('')+S(`<h2>Publications</h2>${paperList()}`)+S(`<h2>Projects</h2>${projectList()}`,'r')+S(`<h2>Contact</h2>${linkRow()}`);
+const steps=[...document.querySelectorAll('section')],cv=document.querySelector('canvas'),small=innerWidth<=800;
+const ren=new T.WebGLRenderer({canvas:cv,antialias:true}),sc=new T.Scene(),cam=new T.PerspectiveCamera(24,1,.1,100);sc.background=new T.Color('#f7f8f8');
+const face=new T.MeshBasicMaterial({color:'#f7f8f8',polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),shade=new T.MeshBasicMaterial({color:'#e3e7e8',polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),dark=new T.MeshBasicMaterial({color:'#15181a'}),hot=new T.MeshBasicMaterial({color:'#f04a00'}),line=new T.LineBasicMaterial({color:'#15181a'});
+// Parts drawn as a hidden-line technical drawing; "out" is where each one goes in the exploded view.
+const parts=[];const part=(out)=>{const g=new T.Group;g.userData.out=out;g.userData.home=new T.Vector3;sc.add(g);parts.push(g);return g};
+const add=(g,geo,x,y,z,m=face,rx=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);if(m!==dark&&m!==hot)o.add(new T.LineSegments(new T.EdgesGeometry(geo,24),line));g.add(o);return o};
+const box=(a,b,c)=>new T.BoxGeometry(a,b,c),cyl=(r,h,n=28)=>new T.CylinderGeometry(r,r,h,n);
+const base=part([0,-1.1,0]);add(base,box(5,.28,3.4),0,-.14,0);add(base,box(4.6,.05,3),0,.025,0,shade);for(const a of[-2.2,2.2])for(const b of[-1.4,1.4])add(base,cyl(.16,.16),a,-.36,b,dark);
+for(const s of[-1,1]){const g=part([s*1.5,0,0]);add(g,box(.22,2.5,.5),s*2.25,1.25,-1.1);add(g,box(.22,.22,3),s*2.25,2.4,0);add(g,box(.22,2.5,.22),s*2.25,1.25,1.35);add(g,cyl(.05,2.8,12),s*2.25,2.58,0,shade,Math.PI/2)}
+const plate=part([0,-.45,.6]);add(plate,box(2.7,.24,1.8),0,.17,0);const wells=[];for(let r=0;r<8;r++)for(let c=0;c<12;c++){const x=(c-5.5)*.21,z=(r-3.5)*.21;const o=add(plate,cyl(.08,.02,20),x,.3,z);const f=new T.Mesh(cyl(.072,.022,20),hot);f.position.set(x,.303,z);f.scale.setScalar(.001);plate.add(f);wells.push({x,z,f,v:0})}
+const bridge=part([0,1.5,0]);add(bridge,box(4.28,.34,.2),0,2.62,0);for(const y of[2.52,2.72])add(bridge,cyl(.035,4.2,12),0,y,.14,shade,0,Math.PI/2);add(bridge,cyl(.2,.4),-1.9,2.98,0,dark);
+const head=part([0,.7,1.3]);add(head,box(.62,.8,.3),0,2.62,.32);add(head,cyl(.13,.3),0,3.17,.32,dark);
+const tool=part([0,-.25,1.3]);add(tool,box(.42,.5,.34),0,1.95,.4);add(tool,cyl(.17,.12),0,1.64,.4,dark);add(tool,cyl(.05,.46,16),0,1.36,.4,shade);add(tool,new T.ConeGeometry(.05,.26,16),0,1.0,.4,hot,Math.PI);
+// azimuth, elevation, distance, look-at height, explode, horizontal placement, fill all wells
+const K=[[.62,.42,14,1.1,0,.17,0],[-.55,.12,8.5,1.7,0,.17,0],[.02,1.35,10.5,.2,0,-.17,1],[.8,.62,11,.9,.45,.17,.5],[.95,.3,18,1.25,1,-.17,0],[2.5,.1,13,1.3,.12,.17,0],[3.14,.02,14.5,1.35,0,.17,0],[4.1,.5,15,1.1,.3,-.17,.6],[6.9,.42,12.5,1.1,0,.17,1]];
+const size=()=>{ren.setPixelRatio(Math.min(devicePixelRatio,2));const w=innerWidth,h=small?innerHeight*.52:innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+let q=track(steps),mx=0,my=0,px=0,py=0,X=0,Z=0,D=0,n=0,wait=0,last=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const order=[...wells.keys()].sort((a,b)=>(a*37%96)-(b*37%96));
+function draw(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;q+=(track(steps)-q)*(still?1:.09);px+=(mx-px)*.05;py+=(my-py)*.05;
+ const i=Math.min(K.length-2,Math.floor(q)),e=smooth((q-i-.1)/.8),k=K[i].map((v,j)=>mix(v,K[i+1][j],e)),ex=k[4];
+ const w=wells[order[n%96]];if(!still){X+=(w.x-X)*Math.min(1,dt*4.5);Z+=(w.z-Z)*Math.min(1,dt*4.5);const there=Math.hypot(w.x-X,w.z-Z)<.02;if(there)wait+=dt;D+=((there&&wait<.55?1:0)-D)*Math.min(1,dt*9);if(wait>.35)w.v=1;if(wait>.95){n++;wait=0}}
+ wells.forEach((a,j)=>{if(!still)a.v*=Math.exp(-dt*.055);const v=Math.max(a.v,smooth(k[6]*1.6-(j*37%96)/96*.6));a.f.scale.set(Math.max(.001,v),1,Math.max(.001,v))});
+ parts.forEach(p=>{const o=p.userData.out;p.position.set(o[0]*ex,o[1]*ex,o[2]*ex)});
+ bridge.position.z+=Z-.4+.0;head.position.x+=X;head.position.z+=Z-.4;tool.position.x+=X;tool.position.z+=Z-.4;tool.position.y-=D*.5*(1-ex);
+ const az=k[0]+px*.35+(still?0:Math.sin(ms/4200)*.05),el=clamp(k[1]+py*.15,.01,1.5),dist=k[2]*(small?1.25:1.14);
+ cam.position.set(Math.sin(az)*Math.cos(el)*dist,k[3]+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);cam.lookAt(0,k[3],0);
+ const vw=innerWidth,vh=small?innerHeight*.52:innerHeight;cam.setViewOffset(vw,vh,small?0:-k[5]*1.2*vw,small?0:(i==0?(1-e)*-.07*vh:0),vw,vh);ren.render(sc,cam);requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script></body></html>

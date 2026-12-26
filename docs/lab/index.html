@@ -67,6 +67,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||"dark"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap">
@@ -295,8 +296,8 @@ ul.task-list li input[type="checkbox"] {
 <link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
 
 <header class="site-header" data-site-header="">
-  <a class="site-wordmark no-external" href="../index.html" target="_self" aria-label="Arash Bagherabadi home">Arash</a>
   <nav class="site-nav" aria-label="Main">
+    <a class="no-external" href="../index.html" target="_self">Home</a>
     <a class="no-external" href="../index.html#about" target="_self">About</a>
     <a class="no-external" href="../publications.html" target="_self">Publications</a>
     <a class="no-external" href="../projects.html" target="_self">Projects</a>
@@ -305,20 +306,22 @@ ul.task-list li input[type="checkbox"] {
     <a class="no-external" href="../connect.html" target="_self">Connect</a>
   </nav>
   <div class="site-header-actions">
-    <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" title="Menu">
+    <button class="icon-button" type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><i class="bi bi-sun" aria-hidden="true"></i><i class="bi bi-moon" aria-hidden="true"></i></button>
+    <button class="icon-button site-menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" title="Menu">
       <i class="bi bi-list" aria-hidden="true"></i>
     </button>
   </div>
   <div class="site-menu-backdrop" data-menu-close=""></div>
   <nav class="site-menu" id="site-menu" aria-label="Primary navigation" aria-hidden="true">
-    <button class="site-menu-close" type="button" data-menu-close="" aria-label="Close navigation" title="Close">
+    <button class="icon-button site-menu-close" type="button" data-menu-close="" aria-label="Close navigation" title="Close">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
     <div class="site-menu-links">
+      <a class="no-external" href="../index.html" target="_self">Home</a>
       <a class="no-external" href="../index.html#about" target="_self">About</a>
       <a class="no-external" href="../index.html#practice" target="_self">What I do</a>
-      <a class="no-external" href="../index.html#publications" target="_self">Publications</a>
-      <a class="no-external" href="../index.html#projects" target="_self">Projects</a>
+      <a class="no-external" href="../publications.html" target="_self">Publications</a>
+      <a class="no-external" href="../projects.html" target="_self">Projects</a>
       <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
       <a class="no-external" href="../blog.html" target="_self">Blog</a>
       <a class="no-external" href="../connect.html" target="_self">Connect</a>
@@ -382,10 +385,9 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <footer class="site-footer">
-  <a class="site-footer-mark no-external" href="../index.html" target="_self">Arash</a>
   <nav aria-label="Footer navigation">
-    <a class="no-external" href="../index.html#publications" target="_self">Publications</a>
-    <a class="no-external" href="../index.html#projects" target="_self">Projects</a>
+    <a class="no-external" href="../publications.html" target="_self">Publications</a>
+    <a class="no-external" href="../projects.html" target="_self">Projects</a>
     <a class="no-external" href="../lab/index.html" target="_self">Lab protocol</a>
     <a class="no-external" href="../blog.html" target="_self">Blog</a>
     <a class="no-external" href="../connect.html" target="_self">Digital card</a>
@@ -431,6 +433,20 @@ ul.task-list li input[type="checkbox"] {
     header && header.classList.toggle('is-scrolled', window.scrollY > 24);
   }, { passive: true });
 
+  const root = document.documentElement;
+  document.querySelector('[data-theme-switch]').addEventListener('click', function () {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (error) { /* storage is off */ }
+    window.dispatchEvent(new Event('themechange'));
+  });
+  const here = location.pathname.replace(/index\.html$/, '');
+  document.querySelectorAll('.site-nav a').forEach(function (link) {
+    const path = new URL(link.href).pathname.replace(/index\.html$/, '');
+    const home = link.textContent === 'Home';
+    if (!link.hash && (home ? here === path : here === path || (/\/lab\/$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
+  });
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
       setMenu(false);
@@ -467,6 +483,7 @@ ul.task-list li input[type="checkbox"] {
 
 })();
 </script>
+<script type="module" src="../assets/page.js"></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {

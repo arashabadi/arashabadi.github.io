@@ -67,6 +67,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||"dark"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap">
@@ -143,8 +144,8 @@ ul.task-list li input[type="checkbox"] {
 <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM site summary">
 
 <header class="site-header" data-site-header="">
-  <a class="site-wordmark no-external" href="./index.html" target="_self" aria-label="Arash Bagherabadi home">Arash</a>
   <nav class="site-nav" aria-label="Main">
+    <a class="no-external" href="./index.html" target="_self">Home</a>
     <a class="no-external" href="./index.html#about" target="_self">About</a>
     <a class="no-external" href="./publications.html" target="_self">Publications</a>
     <a class="no-external" href="./projects.html" target="_self">Projects</a>
@@ -153,20 +154,22 @@ ul.task-list li input[type="checkbox"] {
     <a class="no-external" href="./connect.html" target="_self">Connect</a>
   </nav>
   <div class="site-header-actions">
-    <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" title="Menu">
+    <button class="icon-button" type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><i class="bi bi-sun" aria-hidden="true"></i><i class="bi bi-moon" aria-hidden="true"></i></button>
+    <button class="icon-button site-menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" title="Menu">
       <i class="bi bi-list" aria-hidden="true"></i>
     </button>
   </div>
   <div class="site-menu-backdrop" data-menu-close=""></div>
   <nav class="site-menu" id="site-menu" aria-label="Primary navigation" aria-hidden="true">
-    <button class="site-menu-close" type="button" data-menu-close="" aria-label="Close navigation" title="Close">
+    <button class="icon-button site-menu-close" type="button" data-menu-close="" aria-label="Close navigation" title="Close">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
     <div class="site-menu-links">
+      <a class="no-external" href="./index.html" target="_self">Home</a>
       <a class="no-external" href="./index.html#about" target="_self">About</a>
       <a class="no-external" href="./index.html#practice" target="_self">What I do</a>
-      <a class="no-external" href="./index.html#publications" target="_self">Publications</a>
-      <a class="no-external" href="./index.html#projects" target="_self">Projects</a>
+      <a class="no-external" href="./publications.html" target="_self">Publications</a>
+      <a class="no-external" href="./projects.html" target="_self">Projects</a>
       <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
       <a class="no-external" href="./blog.html" target="_self">Blog</a>
       <a class="no-external" href="./connect.html" target="_self">Connect</a>
@@ -200,65 +203,65 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="content">
-<section id="educational-resources" class="level2 section-heading">
-<h2 class="section-heading" data-anchor-id="educational-resources">Educational Resources</h2>
-<div class="card project-card">
+<section id="education" class="level2 section-heading">
+<h2 class="section-heading" data-anchor-id="education">Education</h2>
+<div class="project-card">
 <section id="lab-protocol" class="level3 project-card-copy">
 <h3 data-anchor-id="lab-protocol">Lab protocol</h3>
 <p>Reproducible computing, single-cell analysis, and COMET imaging.</p>
 <p><a href="./lab/index.html">Open protocols</a></p>
 </section>
 </div>
-<div class="card project-card">
-<div class="project-card-media project-card-media-contain">
+<div class="project-card">
+<div class="project-card-media">
 <p><img src="images/project-patoq-book.webp" class="img-fluid" loading="lazy" decoding="async" alt="PATOQ book cover combining Persian heritage with bioinformatics and machine learning"></p>
 </div>
 <section id="patoq-book" class="level3 project-card-copy">
 <h3 data-anchor-id="patoq-book">PATOQ Book</h3>
 <p>A comprehensive Quarto-based online HTML book for the PATOQ project, providing curated resources for learning Bioinformatics, Data Science, and Machine Learning.</p>
-<p><a href="https://arashabadi.github.io/patoq/">View Project →</a></p>
+<p><a href="https://arashabadi.github.io/patoq/">View Project</a></p>
 </section>
 </div>
 </section>
 <section id="apps" class="level2 section-heading">
 <h2 class="section-heading" data-anchor-id="apps">Apps</h2>
-<div class="card project-card">
-<div class="project-card-media project-card-media-contain">
+<div class="project-card">
+<div class="project-card-media">
 <p><img src="images/project-cellrank-learning-lab.webp" class="img-fluid" loading="lazy" decoding="async" alt="CellRank 2 Learning Lab branching trajectory graphic"></p>
 </div>
 <section id="cellrank-2-learning-lab" class="level3 project-card-copy">
 <h3 data-anchor-id="cellrank-2-learning-lab">CellRank 2 Learning Lab</h3>
 <p>An interactive educational app for learning how CellRank 2 turns neighborhood graphs into directional transitions, macrostates, and fate probabilities. The lab combines a high-contrast 3D explorer, kernel intuition and formulas, Python input maps, slides, papers, notes, and runnable notebooks.</p>
-<p><a href="https://arashabadi.github.io/cellrank2-learning-lab/">Launch App →</a></p>
-<p><a href="https://github.com/arashabadi/cellrank2-learning-lab">View Repository →</a></p>
+<p><a href="https://arashabadi.github.io/cellrank2-learning-lab/">Launch App</a></p>
+<p><a href="https://github.com/arashabadi/cellrank2-learning-lab">View Repository</a></p>
 </section>
 </div>
-<div class="card project-card">
+<div class="project-card">
 <section id="mouse-lung-explorer" class="level3 project-card-copy">
 <h3 data-anchor-id="mouse-lung-explorer">Mouse Lung Explorer</h3>
 <p>An interactive 3D mouse-lung anatomy reference built from the M07 lung and airway meshes. The lighter online preview supports rotation and anatomical plane positioning; the full viewer adds accurate two-dimensional mesh intersections and labeled PNG, GIF, or video exports. Both distinguish source geometry from schematic airspaces and exploratory planes from specimen-specific registration.</p>
-<p><a href="https://arashabadi.github.io/mlung3d/">Explore Interactive Lite →</a></p>
-<p><a href="https://arashabadi.github.io/mlung3d/">Download Full Viewer →</a></p>
-<p><a href="https://github.com/arashabadi/mlung3d">View Repository →</a></p>
+<p><a href="https://arashabadi.github.io/mlung3d/">Explore Interactive Lite</a></p>
+<p><a href="https://arashabadi.github.io/mlung3d/">Download Full Viewer</a></p>
+<p><a href="https://github.com/arashabadi/mlung3d">View Repository</a></p>
 </section>
 </div>
 </section>
 <section id="hackathons" class="level2 section-heading">
 <h2 class="section-heading" data-anchor-id="hackathons">Hackathons</h2>
-<div class="card project-card">
-<div class="project-card-media project-card-media-contain">
+<div class="project-card">
+<div class="project-card-media">
 <p><img src="images/project-codefest-embedding-mafia.webp" class="img-fluid" loading="lazy" decoding="async" alt="Embedding Mafia graphic for the CM4AI CodeFest 2025 project"></p>
 </div>
 <section id="cm4ai-codefest-2025" class="level3 project-card-copy">
 <h3 data-anchor-id="cm4ai-codefest-2025">CM4AI CodeFest 2025</h3>
 <p>Team project from the 2025 CM4AI Hackathon at UAB focused on alternative image-embedding workflows for immunofluorescence data. The work explored cell segmentation, per-cell cropping and preprocessing, and SubCell-based inference to generate embeddings, attention maps, and class probabilities for downstream comparison with the CM4AI pipeline.</p>
-<p><a href="https://github.com/arashabadi/cm4ai_codefest2025">View Repository →</a></p>
+<p><a href="https://github.com/arashabadi/cm4ai_codefest2025">View Repository</a></p>
 </section>
 </div>
 </section>
 <section id="robotics" class="level2 section-heading">
 <h2 class="section-heading" data-anchor-id="robotics">Robotics</h2>
-<div class="card project-card">
+<div class="project-card">
 <div class="project-card-media">
 <p><img src="images/project-elispot-reader.webp" class="img-fluid" loading="lazy" decoding="async" alt="OpenSpotScope ELISPOT plate reader with annotated hardware components"></p>
 </div>
@@ -275,10 +278,9 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <footer class="site-footer">
-  <a class="site-footer-mark no-external" href="./index.html" target="_self">Arash</a>
   <nav aria-label="Footer navigation">
-    <a class="no-external" href="./index.html#publications" target="_self">Publications</a>
-    <a class="no-external" href="./index.html#projects" target="_self">Projects</a>
+    <a class="no-external" href="./publications.html" target="_self">Publications</a>
+    <a class="no-external" href="./projects.html" target="_self">Projects</a>
     <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
     <a class="no-external" href="./blog.html" target="_self">Blog</a>
     <a class="no-external" href="./connect.html" target="_self">Digital card</a>
@@ -324,6 +326,20 @@ ul.task-list li input[type="checkbox"] {
     header && header.classList.toggle('is-scrolled', window.scrollY > 24);
   }, { passive: true });
 
+  const root = document.documentElement;
+  document.querySelector('[data-theme-switch]').addEventListener('click', function () {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (error) { /* storage is off */ }
+    window.dispatchEvent(new Event('themechange'));
+  });
+  const here = location.pathname.replace(/index\.html$/, '');
+  document.querySelectorAll('.site-nav a').forEach(function (link) {
+    const path = new URL(link.href).pathname.replace(/index\.html$/, '');
+    const home = link.textContent === 'Home';
+    if (!link.hash && (home ? here === path : here === path || (/\/lab\/$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
+  });
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
       setMenu(false);
@@ -360,6 +376,7 @@ ul.task-list li input[type="checkbox"] {
 
 })();
 </script>
+<script type="module" src="./assets/page.js"></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {

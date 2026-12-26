@@ -1,8 +1,7 @@
 <footer class="site-footer">
-  <a class="site-footer-mark no-external" href="/index.html" target="_self">Arash</a>
   <nav aria-label="Footer navigation">
-    <a class="no-external" href="/index.html#publications" target="_self">Publications</a>
-    <a class="no-external" href="/index.html#projects" target="_self">Projects</a>
+    <a class="no-external" href="/publications.html" target="_self">Publications</a>
+    <a class="no-external" href="/projects.html" target="_self">Projects</a>
     <a class="no-external" href="/lab/index.html" target="_self">Lab protocol</a>
     <a class="no-external" href="/blog.html" target="_self">Blog</a>
     <a class="no-external" href="/connect.html" target="_self">Digital card</a>
@@ -48,6 +47,20 @@
     header && header.classList.toggle('is-scrolled', window.scrollY > 24);
   }, { passive: true });
 
+  const root = document.documentElement;
+  document.querySelector('[data-theme-switch]').addEventListener('click', function () {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (error) { /* storage is off */ }
+    window.dispatchEvent(new Event('themechange'));
+  });
+  const here = location.pathname.replace(/index\.html$/, '');
+  document.querySelectorAll('.site-nav a').forEach(function (link) {
+    const path = new URL(link.href).pathname.replace(/index\.html$/, '');
+    const home = link.textContent === 'Home';
+    if (!link.hash && (home ? here === path : here === path || (/\/lab\/$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
+  });
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
       setMenu(false);
@@ -84,3 +97,4 @@
 
 })();
 </script>
+<script type="module" src="/assets/page.js"></script>

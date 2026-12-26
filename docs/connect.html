@@ -68,6 +68,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||"dark"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap">
@@ -76,13 +77,13 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Connect with Arash Bagherabadi – Arash Bagherabadi">
 <meta property="og:description" content="Contact Arash Bagherabadi and find his email, ORCID, Google Scholar, GitHub, LinkedIn, X, and downloadable digital contact card.">
-<meta property="og:image" content="https://arashabadi.github.io/images/share-memo.png">
+<meta property="og:image" content="https://arashabadi.github.io/images/share.png">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Connect with Arash Bagherabadi – Arash Bagherabadi">
 <meta name="twitter:description" content="Contact Arash Bagherabadi and find his email, ORCID, Google Scholar, GitHub, LinkedIn, X, and downloadable digital contact card.">
-<meta name="twitter:image" content="https://arashabadi.github.io/images/share-memo.png">
+<meta name="twitter:image" content="https://arashabadi.github.io/images/share.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
@@ -148,8 +149,8 @@ ul.task-list li input[type="checkbox"] {
 <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM site summary">
 
 <header class="site-header" data-site-header="">
-  <a class="site-wordmark no-external" href="./index.html" target="_self" aria-label="Arash Bagherabadi home">Arash</a>
   <nav class="site-nav" aria-label="Main">
+    <a class="no-external" href="./index.html" target="_self">Home</a>
     <a class="no-external" href="./index.html#about" target="_self">About</a>
     <a class="no-external" href="./publications.html" target="_self">Publications</a>
     <a class="no-external" href="./projects.html" target="_self">Projects</a>
@@ -158,20 +159,22 @@ ul.task-list li input[type="checkbox"] {
     <a class="no-external" href="./connect.html" target="_self">Connect</a>
   </nav>
   <div class="site-header-actions">
-    <button class="site-menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" title="Menu">
+    <button class="icon-button" type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><i class="bi bi-sun" aria-hidden="true"></i><i class="bi bi-moon" aria-hidden="true"></i></button>
+    <button class="icon-button site-menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" title="Menu">
       <i class="bi bi-list" aria-hidden="true"></i>
     </button>
   </div>
   <div class="site-menu-backdrop" data-menu-close=""></div>
   <nav class="site-menu" id="site-menu" aria-label="Primary navigation" aria-hidden="true">
-    <button class="site-menu-close" type="button" data-menu-close="" aria-label="Close navigation" title="Close">
+    <button class="icon-button site-menu-close" type="button" data-menu-close="" aria-label="Close navigation" title="Close">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
     <div class="site-menu-links">
+      <a class="no-external" href="./index.html" target="_self">Home</a>
       <a class="no-external" href="./index.html#about" target="_self">About</a>
       <a class="no-external" href="./index.html#practice" target="_self">What I do</a>
-      <a class="no-external" href="./index.html#publications" target="_self">Publications</a>
-      <a class="no-external" href="./index.html#projects" target="_self">Projects</a>
+      <a class="no-external" href="./publications.html" target="_self">Publications</a>
+      <a class="no-external" href="./projects.html" target="_self">Projects</a>
       <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
       <a class="no-external" href="./blog.html" target="_self">Blog</a>
       <a class="no-external" href="./connect.html" target="_self">Connect</a>
@@ -191,14 +194,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="digital-card-shell">
+<div class="content">
   <section class="digital-card" aria-labelledby="digital-card-title">
-    <img class="digital-card-memo" src="images/memo.svg" alt="MEMO, a small orange robot">
-    <p class="eyebrow">Digital contact card</p>
-    <h1 id="digital-card-title">Arash Bagherabadi <span class="alternate-name">(Arash B. Abadi)</span></h1>
-    <p class="digital-card-focus">Spatial Biology <span aria-hidden="true">·</span> Immunology <span aria-hidden="true">·</span> Computation</p>
-    <p class="digital-card-role">PhD student at the University of Alabama at Birmingham</p>
-
+    <h1 class="page-title" id="digital-card-title">Arash Bagherabadi <span class="other-name">(Arash B. Abadi)</span></h1>
+    <div>
+    <p class="digital-card-role">PhD student at the University of Alabama at Birmingham. Spatial biology, immunology, and computation.</p>
     <div class="digital-card-actions">
       <a class="dark-action" href="assets/arash-bagherabadi.vcf">
         <i class="bi bi-person-plus" aria-hidden="true"></i>
@@ -208,58 +208,47 @@ ul.task-list li input[type="checkbox"] {
         <i class="bi bi-envelope" aria-hidden="true"></i>
         <span>Email</span>
       </a>
-      <a class="outline-action digital-card-home-action no-external" href="index.html" target="_self">
-        <span class="digital-card-home-label"><i class="bi bi-compass" aria-hidden="true"></i>Explore my work</span>
-        <i class="bi bi-arrow-right" aria-hidden="true"></i>
-      </a>
     </div>
 
+    </div>
     <div class="digital-link-list" aria-label="Contact details and profiles">
       <a href="mailto:abaghera@uab.edu">
         <span>UAB email</span>
         <strong>abaghera@uab.edu</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="mailto:arash.bagherabadi@gmail.com">
         <span>Personal email</span>
         <strong>arash.bagherabadi@gmail.com</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me">
         <span>LinkedIn</span>
         <strong>arashbagherabadi</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me">
         <span>Google Scholar</span>
         <strong>Arash Bagherabadi</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://orcid.org/0000-0003-3036-5687" rel="me">
         <span>ORCID</span>
         <strong>0000-0003-3036-5687</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://github.com/arashabadi" rel="me">
         <span>GitHub</span>
         <strong>arashabadi</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
       <a href="https://x.com/arash_b_abadi" rel="me">
         <span>X</span>
         <strong>@arash_b_abadi</strong>
-        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
       </a>
     </div>
   </section>
 
   <dialog class="contact-save-dialog" id="save-contact-dialog" aria-labelledby="save-dialog-title">
-    <button class="dialog-close" type="button" data-dialog-close="" aria-label="Close save contact prompt" title="Close">
+    <button class="icon-button dialog-close" type="button" data-dialog-close="" aria-label="Close save contact prompt" title="Close">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
-    <img src="images/memo.svg" alt="" aria-hidden="true">
-    <p class="eyebrow">Contact card</p>
-    <h2 id="save-dialog-title">Save Arash to your contacts?</h2>
+    <svg viewbox="0 0 44 50" aria-hidden="true"><path d="M16.5 34v13.6M27.5 34v13.6" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"></path><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="4.4" r="3" fill="var(--cell)"></circle><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"></rect><rect x="11.5" y="16.5" width="21" height="11.5" rx="5.75" fill="#10171c"></rect><g fill="#f4efe6"><rect x="16.6" y="19.6" width="2.9" height="5.2" rx="1.45"></rect><rect x="24.5" y="19.6" width="2.9" height="5.2" rx="1.45"></rect></g></svg>
+    <h2 id="save-dialog-title">Shall I save Arash to your contacts?</h2>
     <p>The contact file includes this website and Telegram. No phone number is included.</p>
     <a class="dark-action" href="assets/arash-bagherabadi.vcf" autofocus="">
       <i class="bi bi-person-plus" aria-hidden="true"></i>
@@ -273,10 +262,9 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <footer class="site-footer">
-  <a class="site-footer-mark no-external" href="./index.html" target="_self">Arash</a>
   <nav aria-label="Footer navigation">
-    <a class="no-external" href="./index.html#publications" target="_self">Publications</a>
-    <a class="no-external" href="./index.html#projects" target="_self">Projects</a>
+    <a class="no-external" href="./publications.html" target="_self">Publications</a>
+    <a class="no-external" href="./projects.html" target="_self">Projects</a>
     <a class="no-external" href="./lab/index.html" target="_self">Lab protocol</a>
     <a class="no-external" href="./blog.html" target="_self">Blog</a>
     <a class="no-external" href="./connect.html" target="_self">Digital card</a>
@@ -322,6 +310,20 @@ ul.task-list li input[type="checkbox"] {
     header && header.classList.toggle('is-scrolled', window.scrollY > 24);
   }, { passive: true });
 
+  const root = document.documentElement;
+  document.querySelector('[data-theme-switch]').addEventListener('click', function () {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (error) { /* storage is off */ }
+    window.dispatchEvent(new Event('themechange'));
+  });
+  const here = location.pathname.replace(/index\.html$/, '');
+  document.querySelectorAll('.site-nav a').forEach(function (link) {
+    const path = new URL(link.href).pathname.replace(/index\.html$/, '');
+    const home = link.textContent === 'Home';
+    if (!link.hash && (home ? here === path : here === path || (/\/lab\/$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
+  });
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
       setMenu(false);
@@ -358,6 +360,7 @@ ul.task-list li input[type="checkbox"] {
 
 })();
 </script>
+<script type="module" src="./assets/page.js"></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
