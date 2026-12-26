@@ -2,11 +2,11 @@
 
 ## Evidence
 
-- Source visual truth: `/Users/ashi/.codex/generated_images/019e45f4-72ae-7a63-9f6c-5dceb1876269/exec-54a30e6e-0ae9-463f-a84c-fadc440c2022.png`
-- Desktop implementation: `/private/tmp/arash-home-animated-desktop-1440x1024.jpg`
-- Mobile implementation: `/private/tmp/arash-home-animated-mobile-390x844.jpg`
-- Assembled animation state: `/private/tmp/arash-home-assembled-1440x1024.jpg`
-- Mobile menu state: `/private/tmp/arash-menu-mobile-390x844.jpg`
+- Source visual truth: `exec-54a30e6e-0ae9-463f-a84c-fadc440c2022.png`
+- Desktop implementation: `arash-home-animated-desktop-1440x1024.jpg`
+- Mobile implementation: `arash-home-animated-mobile-390x844.jpg`
+- Assembled animation state: `arash-home-assembled-1440x1024.jpg`
+- Mobile menu state: `arash-menu-mobile-390x844.jpg`
 - Desktop viewport: 1440 x 1024 CSS px at density 1
 - Mobile viewport: 390 x 844 CSS px at density 1
 - Source pixels: 1487 x 1058; desktop implementation viewport: 1440 x 1024.
