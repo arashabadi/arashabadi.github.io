@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>17. One world. Arash Bagherabadi</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
+<style>
+:root { --ground: #dde2e4; --text: #10171c; --soft: #2f3b43; --muted: #4a5760; --accent: #1a3cff; }
+* { box-sizing: border-box; }
+html { background: var(--ground); scroll-behavior: smooth; }
+body { background: var(--ground); color: var(--text); font: 400 1rem/1.65 'Host Grotesk', system-ui, sans-serif; margin: 0; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-header { align-items: center; background: var(--ground); display: flex; justify-content: space-between; left: 0; padding: 1.1rem 5vw; position: fixed; right: 0; top: 0; z-index: 100; }
+.site-wordmark { font-size: 1.5rem; line-height: 1.6; }
+.site-nav { display: none; gap: 1.75rem; }
+.site-nav a { font-weight: 500; padding: 0.4rem 0; }
+.site-nav a:hover { color: var(--accent); }
+@media (min-width: 1000px) { .site-nav { display: flex; } }
+@media (max-width: 800px) { .site-header { padding: 0.85rem 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<link rel="stylesheet" href="home.css">
+</head><body class="home-page">
+<header class="site-header"><a class="site-wordmark" href="#top">Arash</a>
+<nav class="site-nav" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="https://arashabadi.github.io/publications.html">Publications</a>
+    <a href="https://arashabadi.github.io/projects.html">Projects</a>
+    <a href="https://arashabadi.github.io/lab/index.html">Lab protocol</a>
+    <a href="https://arashabadi.github.io/blog.html">Blog</a>
+    <a href="https://arashabadi.github.io/connect.html">Connect</a>
+  </nav>
+</header>
+<div class="home-world">
+<canvas id="world" aria-hidden="true"></canvas>
+
+<section class="scene scene-open" id="top" data-name="Start"><div>
+<h1>Arash Bagherabadi</h1>
+<div class="open-row">
+<p>Computational Immunology. Spatial Biology.</p>
+<nav class="quick" aria-label="Quick links">
+<span class="pages"><a href="#about">About</a><a href="https://arashabadi.github.io/publications.html">Publications</a><a href="https://arashabadi.github.io/projects.html">Projects</a><a href="https://arashabadi.github.io/lab/index.html">Lab protocol</a><a href="https://arashabadi.github.io/blog.html">Blog</a><a href="https://arashabadi.github.io/connect.html">Connect</a></span>
+<a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener">Scholar</a><a href="https://github.com/arashabadi" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
+</nav>
+</div>
+</div></section>
+
+<section class="scene" id="about" data-name="About" data-stop="About"><div>
+<h2>Small Worlds, Large Systems</h2>
+<p>Many small parts follow simple rules, and together they become something none of them planned.</p>
+<p>I am a PhD student at UAB studying immune biology with spatial and computational methods, especially where the work can inform vaccines and immunotherapy.</p>
+</div></section>
+
+<section class="scene" id="practice" data-name="Study immune systems" data-stop="What I do"><div>
+<h2>Study immune systems</h2>
+<p>Resident-memory B cells and iBALT in influenza, plus regulatory T-cell metabolism in cancer and obesity.</p>
+</div></section>
+
+<section class="scene" id="compute" data-name="Compute across scales"><div>
+<h2>Compute across scales</h2>
+<p>Single-cell and spatial biology, including Xenium, supported by reproducible bioinformatics, machine learning, and agentic AI.</p>
+</div></section>
+
+<section class="scene" id="build" data-name="Build and communicate"><div>
+<h2>Build and communicate</h2>
+<p>Lab robotics, 3D printing, educational tools, scientific writing, and visual design.</p>
+</div></section>
+
+<section class="scene" id="explore" data-name="Life beyond the lab"><div>
+<h2>Life beyond the lab</h2>
+<p>Running, time in nature, pickleball, miniature art, mathematics, and hands-on experiments.</p>
+</div></section>
+
+<section class="scene right" id="publications" data-name="Publications" data-stop="Publications"><div>
+<h2>Publications</h2>
+<a class="item" href="https://link.springer.com/article/10.1186/s13148-025-01967-0"><small>Clinical Epigenetics, 2025</small><b>DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics</b></a>
+<a class="item" href="https://www.mdpi.com/2073-4425/13/5/840"><small>Genes, 2022</small><b>Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis</b></a>
+<a class="go" href="https://arashabadi.github.io/publications.html">All publications</a>
+</div></section>
+
+<section class="scene" id="projects" data-name="Lab protocol" data-stop="Projects"><div>
+<h2>Lab protocol</h2>
+<p>Reproducible computing, single-cell analysis, and COMET imaging.</p>
+<a class="go" href="https://arashabadi.github.io/lab/index.html">Open protocols</a><a class="go" href="https://arashabadi.github.io/projects.html">All projects</a>
+</div></section>
+
+<section class="scene" id="patoq" data-name="PATOQ Book"><div>
+<h2>PATOQ Book</h2>
+<p>A learning resource across bioinformatics, data science, and machine learning.</p>
+<a class="go" href="https://arashabadi.github.io/patoq/">Open book</a><a class="go" href="https://arashabadi.github.io/projects.html">All projects</a>
+</div></section>
+
+<section class="scene" id="cellrank" data-name="CellRank 2 Learning Lab"><div>
+<h2>CellRank 2 Learning Lab</h2>
+<p>How neighborhood graphs become directional transitions, macrostates, and fate probabilities.</p>
+<a class="go" href="https://arashabadi.github.io/cellrank2-learning-lab/">Launch app</a><a class="go" href="https://arashabadi.github.io/projects.html">All projects</a>
+</div></section>
+
+<section class="scene" id="mouse-lung" data-name="Mouse Lung Explorer"><div>
+<h2>Mouse Lung Explorer</h2>
+<p>A 3D mouse lung reference with a section plane you can position.</p>
+<a class="go" href="https://arashabadi.github.io/mlung3d/">Explore the lung</a><a class="go" href="https://arashabadi.github.io/projects.html">All projects</a>
+</div></section>
+
+<section class="scene" id="connect" data-name="Connect" data-stop="Connect"><div>
+<h2>Connect</h2>
+<p>Email, profiles, and a card you can save to your phone.</p>
+<a class="go" href="https://arashabadi.github.io/connect.html">Open contact card</a><a class="go" href="https://github.com/arashabadi" rel="me noopener">GitHub</a><a class="go" href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
+</div></section>
+</div>
+<script type="module" src="home.js"></script>
+</body></html>
