@@ -8,7 +8,7 @@ says: "He builds. I wear the hat."
 ## To learn {mirza="He explains things until I understand them. It takes a while."}
 
 ::: {.card}
-![](images/project-patoq-book.webp){fig-alt="PATOQ book cover combining Persian heritage with bioinformatics and machine learning" loading="lazy"}
+![](images/project-patoq-book.webp){fig-alt="PATOQ book cover combining Persian heritage with bioinformatics and machine learning"}
 
 ### PATOQ
 

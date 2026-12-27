@@ -97,7 +97,8 @@ strong { font-weight: 650; }
 .card > * { grid-column: 2; max-width: 44rem; }
 .card > :first-child { grid-column: 1; grid-row: 1 / span 12; margin: 0; max-width: none; }
 .card :is(img, canvas) { border-radius: 8px; width: 100%; }
-.card img { background: #fff; }
+.card img { background: var(--ground-soft); }
+.publications-page .card img { background: #fff; }
 .projects-page .card img { aspect-ratio: 990 / 600; object-fit: cover; object-position: 50% 22%; }
 .card canvas { aspect-ratio: 990 / 600; background: var(--ground-soft); height: auto; }
 .card figure { margin: 0; }
