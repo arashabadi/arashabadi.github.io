@@ -1,6 +1,9 @@
 ---
 title: "Publications"
+description: "Four papers: one on DNA and machine learning, one on the heart, two on prostate cancer."
 image: images/publication-dna-methylation-ml.webp
+mirza: papers
+says: "I read them all. With my good glasses."
 ---
 
 ```{=html}
@@ -69,50 +72,50 @@ image: images/publication-dna-methylation-ml.webp
   ]
 }
 </script>
-
-<div class="publication-archive">
-  <article class="publication-feature">
-    <figure class="publication-figure">
-      <img src="images/publication-dna-methylation-ml.webp" alt="Circular machine-learning workflow from problem definition and data collection through clinical application" loading="eager">
-    </figure>
-    <div class="publication-feature-copy">
-      <p class="publication-meta">Clinical Epigenetics <span aria-hidden="true">·</span> 2025</p>
-      <h2>DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics</h2>
-      <a class="publication-open" href="https://link.springer.com/article/10.1186/s13148-025-01967-0">Read publication <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-    </div>
-  </article>
-
-  <article class="publication-feature">
-    <figure class="publication-figure">
-      <img src="images/publication-ccnd1-idcm.webp" alt="Protein-protein interaction network showing CCND1 and other hub genes in idiopathic dilated cardiomyopathy" loading="lazy">
-    </figure>
-    <div class="publication-feature-copy">
-      <p class="publication-meta">Genes <span aria-hidden="true">·</span> 2023</p>
-      <h2>CCND1 Overexpression in Idiopathic Dilated Cardiomyopathy: A Promising Biomarker?</h2>
-      <a class="publication-open" href="https://www.mdpi.com/2073-4425/14/6/1243">Read publication <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-    </div>
-  </article>
-
-  <article class="publication-feature">
-    <figure class="publication-figure publication-figure-wide">
-      <img src="images/publication-ntrk1-prostate.webp" alt="Graphical abstract showing the NTRK1 prostate cancer gene-network analysis workflow" loading="lazy">
-    </figure>
-    <div class="publication-feature-copy">
-      <p class="publication-meta">Genes <span aria-hidden="true">·</span> 2022</p>
-      <h2>Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis</h2>
-      <a class="publication-open" href="https://www.mdpi.com/2073-4425/13/5/840">Read publication <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-    </div>
-  </article>
-
-  <article class="publication-feature">
-    <figure class="publication-figure">
-      <img src="images/publication-kinase-epigenetic.webp" alt="Diagram of DNA and histone modifications and microRNAs as epigenetic modulators" loading="lazy">
-    </figure>
-    <div class="publication-feature-copy">
-      <p class="publication-meta">Pharmaceutics <span aria-hidden="true">·</span> 2022</p>
-      <h2>Targeting Protein Kinases and Epigenetic Control as Combinatorial Therapy Options for Advanced Prostate Cancer Treatment</h2>
-      <a class="publication-open" href="https://www.mdpi.com/1999-4923/14/3/515">Read publication <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-    </div>
-  </article>
-</div>
 ```
+
+## 2025 {mirza="Machines that read DNA. I like this one."}
+
+::: {.card}
+![](images/publication-dna-methylation-ml.webp){fig-alt="Circular machine-learning workflow from problem definition and data collection through clinical application" loading="eager"}
+
+### DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics
+
+Clinical Epigenetics
+
+[Read the paper](https://link.springer.com/article/10.1186/s13148-025-01967-0)
+:::
+
+## 2023 {mirza="This one is about the heart."}
+
+::: {.card}
+![](images/publication-ccnd1-idcm.webp){fig-alt="Protein-protein interaction network showing CCND1 and other hub genes in idiopathic dilated cardiomyopathy" loading="lazy"}
+
+### CCND1 Overexpression in Idiopathic Dilated Cardiomyopathy: A Promising Biomarker?
+
+Genes
+
+[Read the paper](https://www.mdpi.com/2073-4425/14/6/1243)
+:::
+
+## 2022 {mirza="Two in one year. My printer still remembers."}
+
+::: {.card}
+![](images/publication-ntrk1-prostate.webp){fig-alt="Graphical abstract showing the NTRK1 prostate cancer gene-network analysis workflow" loading="lazy"}
+
+### Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis
+
+Genes
+
+[Read the paper](https://www.mdpi.com/2073-4425/13/5/840)
+:::
+
+::: {.card}
+![](images/publication-kinase-epigenetic.webp){fig-alt="Diagram of DNA and histone modifications and microRNAs as epigenetic modulators" loading="lazy"}
+
+### Targeting Protein Kinases and Epigenetic Control as Combinatorial Therapy Options for Advanced Prostate Cancer Treatment
+
+Pharmaceutics
+
+[Read the paper](https://www.mdpi.com/1999-4923/14/3/515)
+:::

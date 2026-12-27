@@ -1,15 +1,6 @@
 ---
 title: "Arash Bagherabadi"
 description: "Arash Bagherabadi (Arash B. Abadi) explores spatial biology, immunology, computation, scientific machine learning, robotics, and educational making."
-image: images/share.png
-page-layout: full
-title-block-style: none
-body-classes: home-page
-format:
-  html:
-    css:
-      - styles.css
-      - assets/home.css
 ---
 
 ```{=html}
@@ -22,7 +13,7 @@ format:
   "name": "Arash Bagherabadi (Arash B. Abadi)",
   "description": "Spatial biology, computational immunology, scientific machine learning, laboratory robotics, and educational making.",
   "inLanguage": "en",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-27",
   "isPartOf": { "@id": "https://arashabadi.github.io/#website" },
   "mainEntity": { "@id": "https://arashabadi.github.io/#person" }
 }
@@ -30,10 +21,10 @@ format:
 
 <canvas id="world" aria-hidden="true"></canvas>
 <div class="spots" aria-hidden="true"></div>
-<div class="opening">
+<header class="opening quarto-title-block">
 <h1 class="page-title">Arash Bagherabadi</h1>
 <p class="other-name">(Arash B. Abadi)</p>
-</div>
+</header>
 <div class="says" aria-hidden="true"></div>
 <p class="source" aria-hidden="true">Simplified drawing after Randall 2016, Fig. 1. An illustration, not data.</p>
 <div class="play"><p role="status"></p><button type="button"></button><button type="button" hidden>Back to the story</button></div>
@@ -53,18 +44,18 @@ format:
 <li><a href="https://www.mdpi.com/2073-4425/13/5/840">NTRK1 and tumor-infiltrating immune cells in prostate cancer</a>, Genes, 2022</li>
 <li><a href="https://www.mdpi.com/1999-4923/14/3/515">Protein kinases and epigenetic control in advanced prostate cancer</a>, Pharmaceutics, 2022</li>
 </ul>
-<p><a class="no-external" href="publications.html" target="_self">All publications</a></p>
+<p><a href="publications.html">All publications</a></p>
 <h2>Projects</h2>
 <p><a href="https://arashabadi.github.io/patoq/">PATOQ Book</a>, a place to start with bioinformatics, data science, and machine learning.</p>
 <p><a href="https://arashabadi.github.io/cellrank2-learning-lab/">CellRank 2 Learning Lab</a>, an app about the possible futures of a cell.</p>
 <p><a href="https://arashabadi.github.io/mlung3d/">Mouse Lung Explorer</a>, a 3D lung you can slice.</p>
-<p><a class="no-external" href="lab/index.html" target="_self">Lab protocols</a> for reproducible computing, single-cell analysis, and COMET imaging.</p>
-<p><a class="no-external" href="projects.html" target="_self">All projects</a></p>
+<p><a href="lab/index.html">Lab protocols</a> for reproducible computing, single-cell analysis, and COMET imaging.</p>
+<p><a href="projects.html">All projects</a></p>
 <h2>Life beyond the lab</h2>
-<p>I run, spend time in nature, play pickleball, and make miniature worlds by hand. My notes will appear in <a class="no-external" href="blog.html" target="_self">Small Worlds, Large Systems</a>.</p>
-<p><a href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash">Write to me</a> or <a class="no-external" href="connect.html" target="_self">find me elsewhere</a>.</p>
+<p>I run, spend time in nature, play pickleball, and make miniature worlds by hand. My notes will appear in <a href="blog.html">Small Worlds, Large Systems</a>.</p>
+<p><a href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash">Write to me</a> or <a href="connect.html">find me elsewhere</a>.</p>
 </section>
 <noscript><style>.words { clip-path: none; height: auto; margin: 55vh var(--edge) 4rem; position: relative; width: auto; }</style></noscript>
 <div class="road"></div>
-<script type="module" src="assets/line.js"></script>
+<script type="module" src="js/home/line.js"></script>
 ```

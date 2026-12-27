@@ -1,12 +1,13 @@
 ---
 title: "Run notebooks with Slurm"
-breadcrumb-title: "Slurm jobs"
-code-copy: true
+description: "Ask the cluster for the right computer, and read what happened."
+mirza: laptop
+says: "Take a number, please. Everybody waits here."
 ---
 
 Cheaha is shared by many people. Slurm is the program that decides who gets which computer, and when. You write what you need, and your job waits for its turn. You can close your laptop.
 
-## Ask for the right computer
+## Ask for the right computer {mirza="Not too little. Not everything."}
 
 ::::: {.scene}
 
@@ -30,7 +31,15 @@ A job ends when its time is over, finished or not. Run a small piece first and m
 
 :::::
 
-## Submit a notebook
+::: {.plain}
+
+Slurm is the host of a full restaurant.
+
+Say how many you are and how long you stay. A table for two comes sooner than a table for forty.
+
+:::
+
+## Submit a notebook {mirza="Now you may close the laptop."}
 
 The kit has a script that runs a whole notebook without a screen. This example runs the crop notebook on the `short` partition.
 
@@ -45,7 +54,7 @@ sbatch --partition=short --chdir="$WORK" "$WORK/run-notebook.sbatch" \
 
 It takes three things: the notebook, the settings, and the Python of your environment. Slurm answers with a job number. For the segmentation itself, use [the region job](segmentation.qmd#submit-a-region-job-on-cheaha).
 
-## Follow the job
+## Follow the job {mirza="PENDING means: have some tea."}
 
 | Question | Command |
 |---|---|
@@ -58,7 +67,7 @@ It takes three things: the notebook, the settings, and the Python of your enviro
 
 Each run gets its own folder in `output_dir`, named after the notebook and the job number. Inside are a copy of the notebook and settings, `progress.json` with the current cell, and `executed.ipynb` with all the output. A second job cannot write to the same `output_dir` at the same time.
 
-## When it fails
+## When it fails {mirza="It failed? Read the end of the log first."}
 
 | You see | Look here |
 |---|---|
@@ -81,6 +90,6 @@ Each run gets its own folder in `output_dir`, named after the notebook and the j
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [High performance computing](https://arashabadi.github.io/patoq/integrated-platforms.html#high-performance-computing-hpc) · [Where to run each step](https://arashabadi.github.io/patoq/nextflow-build.html#where-to-run) · [Continue without repeating](https://arashabadi.github.io/patoq/nextflow-run.html#resume)
+Learn the idea in the PATOQ book: [High performance computing](https://arashabadi.github.io/patoq/en/integrated-platforms.html#high-performance-computing-hpc) · [Where to run each step](https://arashabadi.github.io/patoq/en/nextflow-build.html#where-to-run) · [Continue without repeating](https://arashabadi.github.io/patoq/en/nextflow-run.html#resume)
 
 :::

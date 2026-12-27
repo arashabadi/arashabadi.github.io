@@ -1,11 +1,13 @@
 ---
 title: "Analysis handoff"
 description: "Record inputs, software, job status, and QC so another lab member can verify the result."
+mirza: checklist
+says: "Leave a note. Future you forgets everything."
 ---
 
 A good handoff answers questions before anyone asks them. The next person should be able to pick one number in a figure and walk back to the file it came from.
 
-## What to hand off
+## What to hand off {mirza="Every number needs a way home."}
 
 ::::: {.scene}
 
@@ -23,7 +25,15 @@ Say what you left out and why. An honest gap is easier to repair than a hidden o
 
 :::::
 
-## Copy a run record
+::: {.plain}
+
+A result without its record is a photo without a name on the back.
+
+In ten years somebody will hold it up and ask: who is this?
+
+:::
+
+## Copy a run record {mirza="Fill it in. I will not read it. Promise."}
 
 Fill in what you know. The text is made in your browser and is not sent anywhere.
 
@@ -53,7 +63,7 @@ Fill in what you know. The text is made in your browser and is not sent anywhere
 
 Save it as `run-record.yml` beside the results.
 
-## Verify the handoff
+## Verify the handoff {mirza="Pick one number and walk back with it."}
 
 - Open the summary and trace one value back to its input table and settings.
 - Check with the scheduler that the job really finished, and that the expected files exist. If a job failed, keep the error and the partial output. They help the next person to continue.
@@ -73,6 +83,6 @@ Save it as `run-record.yml` beside the results.
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [A history of every run](https://arashabadi.github.io/patoq/nextflow-run.html#history) · [Pin a version](https://arashabadi.github.io/patoq/nextflow-run.html#pin-a-version) · [Rehearse before the real run](https://arashabadi.github.io/patoq/nextflow-run.html#rehearse)
+Learn the idea in the PATOQ book: [A history of every run](https://arashabadi.github.io/patoq/en/nextflow-run.html#history) · [Pin a version](https://arashabadi.github.io/patoq/en/nextflow-run.html#pin-a-version) · [Rehearse before the real run](https://arashabadi.github.io/patoq/en/nextflow-run.html#rehearse)
 
 :::

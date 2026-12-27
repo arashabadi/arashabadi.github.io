@@ -1,926 +1,113 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
-<meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
+<html lang="en" data-theme="dark"><head>
+<link href="../images/favicon.svg" rel="icon" type="image/svg+xml"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COMET image analysis – Arash Bagherabadi</title>
-<style>
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-  vertical-align: middle;
-}
-</style>
-
-
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<link href="../images/favicon.svg" rel="icon" type="image/svg+xml">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-cc8d91acb67516373eb8aea0c11df039.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}</script>
-<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||"dark"</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap">
-
-
-<link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="../assets/protocols/protocols.css">
+<meta name="description" content="From a stained slide to cell outlines you have checked with your own eyes, on UAB’s Cheaha cluster.">
+<meta name="author" content="Arash Bagherabadi">
+<link rel="canonical" href="https://arashabadi.github.io/comet/">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch { /* storage is off */ }</script>
+<link rel="preload" href="../styles/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="modulepreload" href="../js/helpers.js">
+<link rel="modulepreload" href="../js/lesson/pictures.js">
+<link rel="stylesheet" href="../styles/lesson.css">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
 <meta property="og:title" content="COMET image analysis – Arash Bagherabadi">
-<meta property="og:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
+<meta property="og:description" content="From a stained slide to cell outlines you have checked with your own eyes, on UAB’s Cheaha cluster.">
+<meta property="og:image" content="https://arashabadi.github.io/comet/images/share.png">
 <meta property="og:site_name" content="Arash Bagherabadi">
 <meta name="twitter:title" content="COMET image analysis – Arash Bagherabadi">
-<meta name="twitter:description" content="Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:description" content="From a stained slide to cell outlines you have checked with your own eyes, on UAB’s Cheaha cluster.">
+<meta name="twitter:image" content="https://arashabadi.github.io/comet/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-
-<body class="nav-sidebar docked protocol-page protocol-hub fullcontent quarto-light">
-
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <h1 class="quarto-secondary-nav-title no-breadcrumbs">COMET image analysis</h1>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
-<!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">Lab protocols</a> 
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lab/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lab overview</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Computing</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lab/reproducible-computing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reproducibility</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lab/analysis-handoff.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Analysis handoff</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Single-cell analysis</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lab/single-cell.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Single-cell overview</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lab/single-cell-scanpy.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RNA-seq QC and clustering</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">COMET</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../comet/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Overview</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../comet/qupath.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">QuPath setup</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../comet/intake.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Image preparation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../comet/segmentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Segmentation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../comet/colocalization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Neighborhoods</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../comet/regional.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Regional signals</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../comet/jobs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Slurm jobs</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../comet/pilot.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Pilot kit</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    
-<!-- main -->
-<main class="content" id="quarto-document-content">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://arashabadi.github.io/#person",
-      "name": "Arash Bagherabadi",
-      "alternateName": "Arash B. Abadi",
-      "url": "https://arashabadi.github.io/",
-      "jobTitle": "PhD Student",
-      "affiliation": {
-        "@type": "CollegeOrUniversity",
-        "name": "University of Alabama at Birmingham",
-        "url": "https://www.uab.edu/"
-      },
-      "sameAs": [
-        "https://orcid.org/0000-0003-3036-5687",
-        "https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&hl=en",
-        "https://www.linkedin.com/in/arashbagherabadi",
-        "https://github.com/arashabadi",
-        "https://x.com/arash_b_abadi"
-      ],
-      "knowsAbout": [
-        "Spatial biology",
-        "Computational immunology",
-        "Single-cell bioinformatics",
-        "Machine learning",
-        "Agentic AI",
-        "Laboratory robotics",
-        "3D printing",
-        "Science education"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://arashabadi.github.io/#website",
-      "url": "https://arashabadi.github.io/",
-      "name": "Arash Bagherabadi",
-      "alternateName": "Small Worlds, Large Systems",
-      "description": "Spatial biology, computational immunology, scientific machine learning, laboratory robotics, and educational making.",
-      "inLanguage": "en",
-      "author": { "@id": "https://arashabadi.github.io/#person" }
-    }
-  ]
-}
-</script>
-<link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
-
-<header class="site-header" data-site-header="">
+<body class="lesson-page">
+<a class="skip" href="#main">Skip to the text</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-scholar" viewbox="0 0 24 24"><path d="M5.2 13.8 0 9.5 12 0l12 9.5-5.2 4.3a7.5 7.5 0 0 0-13.6 0zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></symbol>
+  <symbol id="i-github" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></symbol>
+  <symbol id="i-linkedin" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></symbol>
+  <symbol id="i-orcid" viewbox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 4.4a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm-.8 3h1.5v10.1H6.6zm3.6 0h3.9c3.7 0 5.3 2.7 5.3 5 0 2.6-2 5.1-5.3 5.1h-3.9zm1.4 1.3v7.5H14c3.2 0 4-2.5 4-3.8 0-2-1.3-3.7-4.1-3.7z"></path></symbol>
+  <symbol id="i-x" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 15.5 6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.5 5.9zm-1.1 18.1h1.7L8.3 3.8H6.4z"></path></symbol>
+  <symbol id="i-mail" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"></path></symbol>
+  <symbol id="i-card" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20.5c0-3.6 3-5.5 7-5.5s7 1.9 7 5.5M19 8v6M16 11h6"></path></symbol>
+  <symbol id="i-sun" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
+  <symbol id="i-moon" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></symbol>
+</svg>
+<header class="site-header">
   <nav class="site-nav" aria-label="Main">
-    <a class="no-external" href="../index.html" target="_self">Home</a>
-    <a class="no-external" href="../index.html#about" target="_self">About</a>
-    <a class="no-external" href="../publications.html" target="_self">Publications</a>
-    <span class="nav-group">
-      <a class="no-external" href="../projects.html" target="_self">Projects</a>
-      <span class="nav-more"><a class="no-external" href="../lab/index.html" target="_self">Lab protocols</a></span>
-    </span>
-    <a class="no-external" href="../blog.html" target="_self">Blog</a>
-    <a class="no-external" href="../connect.html" target="_self">Connect</a>
+    <a href="../index.html">Home</a>
+    <a href="../index.html#about">About</a>
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../connect.html">Connect</a>
   </nav>
-  <div class="site-header-actions">
-    <a class="icon-button" href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg class="icon" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></svg></a>
-    <a class="icon-button" href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
-    <a class="icon-button" href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-    <button class="icon-button" type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><i class="bi bi-sun" aria-hidden="true"></i><i class="bi bi-moon" aria-hidden="true"></i></button>
-    <button class="icon-button site-menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" title="Menu">
-      <i class="bi bi-list" aria-hidden="true"></i>
-    </button>
+  <div class="site-icons">
+    <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#i-scholar"></use></svg></a>
+    <a href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"></use></svg></a>
+    <button type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><svg class="sun"><use href="#i-sun"></use></svg><svg class="moon"><use href="#i-moon"></use></svg></button>
   </div>
-  <div class="site-menu-backdrop" data-menu-close=""></div>
-  <nav class="site-menu" id="site-menu" aria-label="Primary navigation" aria-hidden="true">
-    <button class="icon-button site-menu-close" type="button" data-menu-close="" aria-label="Close navigation" title="Close">
-      <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-    <div class="site-menu-links">
-      <a class="no-external" href="../index.html" target="_self">Home</a>
-      <a class="no-external" href="../index.html#about" target="_self">About</a>
-      <a class="no-external" href="../index.html#practice" target="_self">What I do</a>
-      <a class="no-external" href="../publications.html" target="_self">Publications</a>
-      <a class="no-external" href="../projects.html" target="_self">Projects</a>
-      <a class="no-external site-menu-child" href="../lab/index.html" target="_self">Lab protocols</a>
-      <a class="no-external" href="../blog.html" target="_self">Blog</a>
-      <a class="no-external" href="../connect.html" target="_self">Connect</a>
-    </div>
-    <div class="site-menu-social">
-      <a href="https://github.com/arashabadi" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
-      <a href="https://www.linkedin.com/in/arashbagherabadi" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-      <a href="https://x.com/arash_b_abadi" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
-    </div>
-  </nav>
 </header>
-<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../projects.html">Projects</a></li><li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="../lab/index.html">Lab protocols</a></li><li aria-current="page"><span class="breadcrumb-separator" aria-hidden="true">›</span>COMET</li></ol></nav>
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title d-none d-lg-block">COMET image analysis</h1>
-</div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
-<p>COMET stains one slide again and again, and photographs it each time. You get one large image with many channels, saved as an OME-TIFF. This guide takes you from that file to cell outlines you have checked with your own eyes. Follow the order below for your first slide.</p>
-<section id="open-and-inspect-the-slide" class="level2">
-<h2 data-anchor-id="open-and-inspect-the-slide">Open and inspect the slide</h2>
-<p>Install QuPath in Cheaha’s HPC Desktop and create a shortcut for future sessions. Check the slide’s channel names and pixel size before choosing how to segment it.</p>
+<main id="main">
+<header class="page-head quarto-title-block"><nav class="path" aria-label="Lab protocols"><a href="../projects.html">Projects</a><a href="../lab/index.html">Lab protocols</a><b>COMET</b><a href="../comet/index.html" aria-current="page">Overview</a><a href="../comet/qupath.html">QuPath</a><a href="../comet/intake.html">Prepare</a><a href="../comet/jobs.html">Slurm</a><a href="../comet/segmentation.html">Segment</a></nav><h1>COMET image analysis</h1><p class="lead">From a stained slide to cell outlines you have checked with your own eyes, on UAB’s Cheaha cluster.</p><div class="page-line"><svg class="mirza" viewbox="0 0 70 50" aria-hidden="true"><g class="m-legs" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M16.5 34v13.4"></path><path d="M27.5 34v13.4"></path></g>
+<g class="m-top"><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="4.4" r="3" fill="currentColor"></circle><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"></rect><rect x="11.5" y="14.5" width="21" height="10.5" rx="5.25" fill="#10171c"></rect><g class="m-eyes" fill="#f4efe6"><rect x="16.6" y="17.2" width="2.9" height="5.2" rx="1.45"></rect><rect x="24.5" y="17.2" width="2.9" height="5.2" rx="1.45"></rect></g><path class="m-lip" d="M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z" fill="#f4efe6" stroke="#10171c" stroke-width=".8"></path></g>
+<g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M45 46.5h20" stroke-width="2.8"></path><path d="M59 46a13 13 0 0 0 0-19" stroke-width="2.6"></path><path d="m53.5 14 6 14" stroke-width="6"></path></g><path d="M47 37.5h11" stroke="var(--tee)" stroke-width="2.6" stroke-linecap="round"></path><path d="m52 10.5 1.8 4" stroke="var(--gold)" stroke-width="7"></path>
+</svg><p class="bubble">One slide, many colours, a lot of patience.</p></div></header>
+<p>COMET stains one slide again and again, and photographs it each time. You get one large image with many channels, saved as an OME-TIFF. Follow the steps in this order for your first slide.</p>
+<section id="look" class="shelf" data-mirza="First, just look.">
+<h2 data-mirza="First, just look.">Look</h2>
+<p>Open the slide where it lies, and check its channel names and pixel size.</p>
 <ul>
 <li><a href="../comet/qupath.html">QuPath on Cheaha</a></li>
-<li><a href="../comet/qupath.html#add-a-permanent-qupath-icon">Create the desktop shortcut</a></li>
+<li><a href="../comet/intake.html">Prepare the image</a></li>
 </ul>
 </section>
-<section id="segment-cells-and-review-the-masks" class="level2">
-<h2 data-anchor-id="segment-cells-and-review-the-masks">Segment cells and review the masks</h2>
-<p>Start by preparing the OME-TIFF and selecting the stains Cellpose will use to find boundaries. Use the region notebook for a selected area or the WEHI <code>sp_segment</code> workflow for a whole slide. Inspect the resulting masks in QuPath before interpreting cell measurements.</p>
-<div class="table-responsive protocol-table">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Task</th>
-<th>Instructions</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Prepare the image and choose the inputs</td>
-<td><a href="../comet/segmentation.html#prepare-the-inputs">Prepare the inputs</a></td>
-</tr>
-<tr class="even">
-<td>Segment one region</td>
-<td><a href="../comet/segmentation.html#set-up-the-region-notebook">Set up the region notebook and download the kit</a></td>
-</tr>
-<tr class="odd">
-<td>Segment a whole slide</td>
-<td><a href="../comet/segmentation.html#segment-a-whole-slide">Run the whole-slide job with Nextflow</a></td>
-</tr>
-<tr class="even">
-<td>Review the output</td>
-<td><a href="../comet/segmentation.html#review-the-masks-in-qupath">Review the masks in QuPath</a></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="get-the-computer-ready" class="level2">
-<h2 data-anchor-id="get-the-computer-ready">Get the computer ready</h2>
-<p>Choose a piece of the slide, then ask Cheaha for a computer that fits the work.</p>
+<section id="run" class="shelf" data-mirza="Then let the big computer sweat.">
+<h2 data-mirza="Then let the big computer sweat.">Run</h2>
+<p>Ask Cheaha for a computer that fits the work, then find the cells.</p>
 <ul>
-<li><a href="../comet/intake.html">Image preparation for COMET</a></li>
 <li><a href="../comet/jobs.html">Run notebooks with Slurm</a></li>
+<li><a href="../comet/segmentation.html#set-up-the-region-notebook">Segment one region</a></li>
+<li><a href="../comet/segmentation.html#segment-a-whole-slide">Segment a whole slide</a></li>
 </ul>
 </section>
-<section id="compare-cellpose-workflows" class="level2">
-<h2 data-anchor-id="compare-cellpose-workflows">Compare Cellpose workflows</h2>
-<p>Model weights can stay fixed while channel grouping, intensity scaling, and handling of tile boundaries change the masks. Use the comparison to see which choices differ between workflows, then try those rules on the same example in the interactive demo.</p>
+<section id="check" class="shelf" data-mirza="Trust, but look twice.">
+<h2 data-mirza="Trust, but look twice.">Check</h2>
+<p>An outline is a claim. Look at it before you count anything.</p>
 <ul>
-<li><a href="../comet/segmentation.html#compare-workflows-with-the-same-cellpose-model">Workflow comparison</a></li>
-<li><a href="../comet/segmentation.html#explore-what-changes">Interactive demo</a></li>
+<li><a href="../comet/segmentation.html#review-the-masks-in-qupath">Review the masks</a></li>
+<li><a href="../comet/segmentation.html#compare-workflows-with-the-same-cellpose-model">Compare workflows with the same model</a></li>
 </ul>
 </section>
-<section id="work-in-progress" class="level2">
-<h2 data-anchor-id="work-in-progress">Work in progress</h2>
+<section id="later" class="shelf" data-mirza="These are not ready. I checked.">
+<h2 data-mirza="These are not ready. I checked.">Later</h2>
+<p>Not ready yet.</p>
 <ul>
-<li><a href="../comet/pilot.html">COMET pilot kit</a></li>
-<li><a href="../comet/colocalization.html">Cell neighborhoods and colocalization</a></li>
-<li><a href="../comet/regional.html">Regional marker analysis</a></li>
+<li><a href="../comet/pilot.html">Pilot kit</a></li>
+<li><a href="../comet/colocalization.html">Neighborhoods</a></li>
+<li><a href="../comet/regional.html">Regional signals</a></li>
 </ul>
+</section>
 <div class="patoq">
-<p>Learn the idea in the PATOQ book: <a href="https://arashabadi.github.io/patoq/spatial-python.html#near-is-not-contact">Near is not contact</a> · <a href="https://arashabadi.github.io/patoq/spatial-python.html#mixed-spots">A spot can hold several cells</a> · <a href="https://arashabadi.github.io/patoq/omics-data.html#proteomics">Proteomics</a></p>
+<p>Learn the idea in the PATOQ book: <a href="https://arashabadi.github.io/patoq/en/spatial-intro.html#why-space" target="_blank" rel="noopener">Why the place of a cell matters</a> · <a href="https://arashabadi.github.io/patoq/en/spatial-intro.html#picture-to-cells" target="_blank" rel="noopener">From picture to cells</a> · <a href="https://arashabadi.github.io/patoq/en/spatial-python.html#near-is-not-contact" target="_blank" rel="noopener">Near is not contact</a></p>
 </div>
 
-
-</section>
-
-</main> <!-- /main -->
+<nav class="onward" aria-label="Next protocol"><a class="before" href="../lab/single-cell-scanpy.html"><small>Before</small>Clean and group</a><a class="after" href="../comet/qupath.html"><small>Next</small>QuPath</a></nav>
+</main>
 <footer class="site-footer">
-  <nav aria-label="Footer navigation">
-    <a class="no-external" href="../publications.html" target="_self">Publications</a>
-    <a class="no-external" href="../projects.html" target="_self">Projects</a>
-    <a class="no-external" href="../blog.html" target="_self">Blog</a>
-    <a class="no-external" href="../connect.html" target="_self">Digital card</a>
-    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener">LinkedIn</a>
+  <nav aria-label="Footer">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../lab/index.html">Lab protocols</a>
+    <a href="../connect.html">Connect</a>
   </nav>
   <p>© 2026 Arash Bagherabadi</p>
 </footer>
-
-<script>
-(function () {
-  const body = document.body;
-  const header = document.querySelector('[data-site-header]');
-  const menu = document.getElementById('site-menu');
-  const menuButton = document.querySelector('.site-menu-button');
-  const menuClosers = document.querySelectorAll('[data-menu-close]');
-
-  function setMenu(open) {
-    if (!menu || !menuButton) return;
-    body.classList.toggle('menu-open', open);
-    menu.classList.toggle('is-open', open);
-    menu.setAttribute('aria-hidden', String(!open));
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    if (open) {
-      const firstLink = menu.querySelector('a');
-      window.setTimeout(function () { firstLink && firstLink.focus(); }, 150);
-    } else {
-      menuButton.focus({ preventScroll: true });
-    }
-  }
-
-  menuButton && menuButton.addEventListener('click', function () {
-    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
-  });
-  menuClosers.forEach(function (closer) {
-    closer.addEventListener('click', function () { setMenu(false); });
-  });
-  menu && menu.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () { setMenu(false); });
-  });
-
-  window.addEventListener('scroll', function () {
-    header && header.classList.toggle('is-scrolled', window.scrollY > 24);
-  }, { passive: true });
-
-  const root = document.documentElement;
-  document.querySelector('[data-theme-switch]').addEventListener('click', function () {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (error) { /* storage is off */ }
-    window.dispatchEvent(new Event('themechange'));
-  });
-  const here = location.pathname.replace(/index\.html$/, '');
-  document.querySelectorAll('.site-nav a').forEach(function (link) {
-    const path = new URL(link.href).pathname.replace(/index\.html$/, '');
-    const home = link.textContent === 'Home';
-    if (!link.hash && (home ? here === path : here === path || (/\/(projects\.html|lab\/)$/.test(path) && /\/(lab|comet)\//.test(here)))) link.setAttribute('aria-current', 'page');
-  });
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-      setMenu(false);
-      const dialog = document.getElementById('save-contact-dialog');
-      if (dialog && dialog.open) dialog.close();
-    }
-  });
-
-  const dialog = document.getElementById('save-contact-dialog');
-  if (dialog) {
-    let promptScrollY = window.scrollY;
-    dialog.querySelectorAll('[data-dialog-close]').forEach(function (button) {
-      button.addEventListener('click', function () { dialog.close(); });
-    });
-    dialog.addEventListener('click', function (event) {
-      if (event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener('close', function () {
-      window.scrollTo(0, promptScrollY);
-    });
-
-    const mobileLike = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 900;
-    const forcePrompt = new URLSearchParams(window.location.search).get('prompt') === '1';
-    if (mobileLike && (forcePrompt || !window.sessionStorage.getItem('arash-contact-prompt-seen'))) {
-      if (!forcePrompt) window.sessionStorage.setItem('arash-contact-prompt-seen', 'true');
-      window.setTimeout(function () {
-        promptScrollY = window.scrollY;
-        dialog.showModal();
-        const saveAction = dialog.querySelector('.dark-action');
-        saveAction && saveAction.focus({ preventScroll: true });
-      }, 550);
-    }
-  }
-
-})();
-</script>
-<script type="module" src="../assets/page.js"></script>
-<script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
-        }
-        return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/arashabadi\.github\.io");
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
-            // target, if specified
-            link.setAttribute("target", "_blank");
-            if (link.getAttribute("rel") === null) {
-              link.setAttribute("rel", "noopener");
-            }
-        }
-      }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
-    }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
-    }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
-        }
-      } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
-        }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(note);
-        }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
-      }
-    }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
-          }
-        } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
-          .then(res => res.text())
-          .then(html => {
-            const parser = new DOMParser();
-            const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
-            if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
-              instance.setContent(html);
-            } 
-          }).finally(() => {
-            instance.enable();
-            instance.show();
-          });
-        }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          let top = null;
-          let height = null;
-          let parent = null;
-          if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
-            }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
-            }
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
-      } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
-            }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
-        });
-      }
-    }
-  });
-  </script>
-</div> <!-- /content -->
-<script type="module" src="../assets/protocols/lesson.js"></script>
-
-
+<script type="module" src="../js/page.js"></script>
+<script type="module" src="../js/lesson/lesson.js"></script>
 
 
 </body></html>

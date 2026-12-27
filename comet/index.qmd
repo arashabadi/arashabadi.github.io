@@ -1,55 +1,62 @@
 ---
 title: "COMET image analysis"
-breadcrumb-title: "COMET"
-body-classes: "protocol-page protocol-hub"
+description: "From a stained slide to cell outlines you have checked with your own eyes, on UAB’s Cheaha cluster."
+mirza: microscope
+says: "One slide, many colours, a lot of patience."
 aliases:
   - tools.html
 ---
 
-COMET stains one slide again and again, and photographs it each time. You get one large image with many channels, saved as an OME-TIFF. This guide takes you from that file to cell outlines you have checked with your own eyes. Follow the order below for your first slide.
+COMET stains one slide again and again, and photographs it each time. You get one large image with many channels, saved as an OME-TIFF. Follow the steps in this order for your first slide.
 
-## Open and inspect the slide
+:::: {.shelf}
 
-Install QuPath in Cheaha’s HPC Desktop and create a shortcut for future sessions. Check the slide’s channel names and pixel size before choosing how to segment it.
+## Look {mirza="First, just look."}
+
+Open the slide where it lies, and check its channel names and pixel size.
 
 - [QuPath on Cheaha](qupath.qmd)
-- [Create the desktop shortcut](qupath.qmd#add-a-permanent-qupath-icon)
+- [Prepare the image](intake.qmd)
 
-## Segment cells and review the masks
+::::
 
-Start by preparing the OME-TIFF and selecting the stains Cellpose will use to find boundaries. Use the region notebook for a selected area or the WEHI `sp_segment` workflow for a whole slide. Inspect the resulting masks in QuPath before interpreting cell measurements.
+:::: {.shelf}
 
-::: {.table-responsive .protocol-table}
-| Task | Instructions |
-|---|---|
-| Prepare the image and choose the inputs | [Prepare the inputs](segmentation.qmd#prepare-the-inputs) |
-| Segment one region | [Set up the region notebook and download the kit](segmentation.qmd#set-up-the-region-notebook) |
-| Segment a whole slide | [Run the whole-slide job with Nextflow](segmentation.qmd#segment-a-whole-slide) |
-| Review the output | [Review the masks in QuPath](segmentation.qmd#review-the-masks-in-qupath) |
-:::
+## Run {mirza="Then let the big computer sweat."}
 
-## Get the computer ready
+Ask Cheaha for a computer that fits the work, then find the cells.
 
-Choose a piece of the slide, then ask Cheaha for a computer that fits the work.
-
-- [Image preparation for COMET](intake.qmd)
 - [Run notebooks with Slurm](jobs.qmd)
+- [Segment one region](segmentation.qmd#set-up-the-region-notebook)
+- [Segment a whole slide](segmentation.qmd#segment-a-whole-slide)
 
-## Compare Cellpose workflows
+::::
 
-Model weights can stay fixed while channel grouping, intensity scaling, and handling of tile boundaries change the masks. Use the comparison to see which choices differ between workflows, then try those rules on the same example in the interactive demo.
+:::: {.shelf}
 
-- [Workflow comparison](segmentation.qmd#compare-workflows-with-the-same-cellpose-model)
-- [Interactive demo](segmentation.qmd#explore-what-changes)
+## Check {mirza="Trust, but look twice."}
 
-## Work in progress
+An outline is a claim. Look at it before you count anything.
 
-- [COMET pilot kit](pilot.qmd)
-- [Cell neighborhoods and colocalization](colocalization.qmd)
-- [Regional marker analysis](regional.qmd)
+- [Review the masks](segmentation.qmd#review-the-masks-in-qupath)
+- [Compare workflows with the same model](segmentation.qmd#compare-workflows-with-the-same-cellpose-model)
+
+::::
+
+:::: {.shelf}
+
+## Later {mirza="These are not ready. I checked."}
+
+Not ready yet.
+
+- [Pilot kit](pilot.qmd)
+- [Neighborhoods](colocalization.qmd)
+- [Regional signals](regional.qmd)
+
+::::
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/spatial-python.html#near-is-not-contact) · [A spot can hold several cells](https://arashabadi.github.io/patoq/spatial-python.html#mixed-spots) · [Proteomics](https://arashabadi.github.io/patoq/omics-data.html#proteomics)
+Learn the idea in the PATOQ book: [Why the place of a cell matters](https://arashabadi.github.io/patoq/en/spatial-intro.html#why-space) · [From picture to cells](https://arashabadi.github.io/patoq/en/spatial-intro.html#picture-to-cells) · [Near is not contact](https://arashabadi.github.io/patoq/en/spatial-python.html#near-is-not-contact)
 
 :::

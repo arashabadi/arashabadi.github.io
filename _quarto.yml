@@ -9,99 +9,34 @@ project:
   resources:
     - robots.txt
     - llms.txt
+    - js/
+    - styles/
     - assets/arash-bagherabadi.vcf
-    - assets/protocols/
     - assets/comet-workshop/
-    - assets/line.js
-    - assets/figures.js
-    - assets/scenes.js
-    - assets/games.js
-    - assets/world.js
-    - assets/mirza.js
-    - assets/page.js
-    - assets/home.css
-    - images/contact-qr.svg
-    - images/mirza.svg
-    - images/share.png
     - images/favicon.svg
-    - images/small-worlds-large-systems.webp
-    - images/publication-dna-methylation-ml.webp
-    - images/publication-ccnd1-idcm.webp
-    - images/publication-ntrk1-prostate.webp
-    - images/publication-kinase-epigenetic.webp
-    - images/project-elispot-reader.webp
-    - images/project-cellrank-learning-lab.jpg
-    - images/project-patoq-book.webp
-    - images/project-codefest-embedding-mafia.webp
+    - images/share.png
+    - images/contact-qr.svg
 
 website:
   title: "Arash Bagherabadi"
   favicon: images/favicon.svg
   site-url: "https://arashabadi.github.io"
   description: "Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making."
+  image: images/share.png
   open-graph: true
   twitter-card: true
-  sidebar:
-    - id: protocols
-      title: "Lab protocols"
-      style: docked
-      collapse-level: 2
-      contents:
-        - text: "Lab overview"
-          href: lab/index.qmd
-        - section: "Computing"
-          contents:
-            - text: "Reproducibility"
-              href: lab/reproducible-computing.qmd
-            - lab/analysis-handoff.qmd
-        - section: "Single-cell analysis"
-          contents:
-            - text: "Single-cell overview"
-              href: lab/single-cell.qmd
-            - text: "RNA-seq QC and clustering"
-              href: lab/single-cell-scanpy.qmd
-        - section: "COMET"
-          contents:
-            - text: "Overview"
-              href: comet/index.qmd
-            - text: "QuPath setup"
-              href: comet/qupath.qmd
-            - text: "Image preparation"
-              href: comet/intake.qmd
-            - text: "Segmentation"
-              href: comet/segmentation.qmd
-            - text: "Neighborhoods"
-              href: comet/colocalization.qmd
-            - text: "Regional signals"
-              href: comet/regional.qmd
-            - text: "Slurm jobs"
-              href: comet/jobs.qmd
-            - text: "Pilot kit"
-              href: comet/pilot.qmd
+  search: false
 
 lang: en
 
+# Our own frame, without Bootstrap. The frame is in site/, the looks in styles/, the behaviour in js/
 format:
   html:
-    theme: cosmo
-    css: styles.css
+    minimal: true
+    template: site/template.html
     filters:
-      - scripts/site-breadcrumbs.lua
-    include-in-header:
-      text: |
-        <script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||"dark"</script>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
-    include-before-body: site-header.html
-    include-after-body: site-after-body.html
-    toc: false
-    code-fold: false
-    code-tools: false
-    self-contained: false
-    anchor-sections: false
-    link-external-icon: false
-    link-external-newwindow: true
+      - site/page.lua
+    link-external-newwindow: false
 
 execute:
   freeze: auto

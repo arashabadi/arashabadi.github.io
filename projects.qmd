@@ -1,100 +1,70 @@
 ---
 title: "Projects"
+description: "Books, apps, guides, and one robot. Most of them are free to use."
+mirza: tools
+says: "He builds. I wear the hat."
 ---
 
-::: {.content}
+## To learn {mirza="He explains things until I understand them. It takes a while."}
 
-## Education {.section-heading}
+::: {.card}
+![](images/project-patoq-book.webp){fig-alt="PATOQ book cover combining Persian heritage with bioinformatics and machine learning" loading="lazy"}
 
-::: {.project-card #lab-protocols}
-::: {.project-card-copy}
+### PATOQ
+
+A free book that teaches bioinformatics from zero, in English and Persian. Pictures you can move, a practice terminal, and real code.
+
+[Open the book](https://arashabadi.github.io/patoq/) [Source](https://github.com/arashabadi/patoq)
+:::
+
+::: {.card #lab-protocols}
+[tubes]{.art}
+
 ### Lab protocols
 
-Step-by-step guides you can try on the page before you run them. Move a quality limit, choose the stains, find the wrong masks, then copy the command.
+Step-by-step guides to reproducible computing, single-cell analysis, and COMET imaging. Try each step in a picture, then copy the command.
 
-[All protocols](lab/index.qmd)
-
-[Reproducible computing](lab/reproducible-computing.qmd)
-
-[Single-cell analysis](lab/single-cell.qmd)
-
-[COMET imaging](comet/index.qmd)
-:::
+[Open the protocols](lab/index.qmd)
 :::
 
-::: {.project-card}
-::: {.project-card-media}
-![](images/project-patoq-book.webp){fig-alt="PATOQ book cover combining Persian heritage with bioinformatics and machine learning" loading="lazy" decoding="async"}
-:::
-::: {.project-card-copy}
-### PATOQ Book
+::: {.card}
+![](images/project-cellrank-learning-lab.webp){fig-alt="CellRank 2 Learning Lab branching trajectory graphic" loading="lazy"}
 
-A comprehensive Quarto-based online HTML book for the PATOQ project, providing curated resources for learning Bioinformatics, Data Science, and Machine Learning.
-
-[View Project](https://arashabadi.github.io/patoq/)
-:::
-:::
-
-## Apps {.section-heading}
-
-::: {.project-card}
-::: {.project-card-media}
-![](images/project-cellrank-learning-lab.webp){fig-alt="CellRank 2 Learning Lab branching trajectory graphic" loading="lazy" decoding="async"}
-:::
-::: {.project-card-copy}
 ### CellRank 2 Learning Lab
 
-An interactive educational app for learning how CellRank 2 turns neighborhood graphs into directional transitions, macrostates, and fate probabilities. The lab combines a high-contrast 3D explorer, kernel intuition and formulas, Python input maps, slides, papers, notes, and runnable notebooks.
+An app about the possible futures of a cell. It shows how CellRank 2 turns neighborhoods into directions, stable states, and fate probabilities, with a 3D explorer and notebooks.
 
-[Launch App](https://arashabadi.github.io/cellrank2-learning-lab/)
-
-[View Repository](https://github.com/arashabadi/cellrank2-learning-lab)
-:::
+[Open the app](https://arashabadi.github.io/cellrank2-learning-lab/) [Source](https://github.com/arashabadi/cellrank2-learning-lab)
 :::
 
-::: {.project-card}
-::: {.project-card-copy}
+## To look closer {mirza="Turn the lung. It does not bite."}
+
+::: {.card}
+[lung]{.art}
+
 ### Mouse Lung Explorer
 
-An interactive 3D mouse-lung anatomy reference built from the M07 lung and airway meshes. The lighter online preview supports rotation and anatomical plane positioning; the full viewer adds accurate two-dimensional mesh intersections and labeled PNG, GIF, or video exports. Both distinguish source geometry from schematic airspaces and exploratory planes from specimen-specific registration.
+A 3D mouse lung, built from lung and airway meshes. Turn it, and place an anatomical plane through it. The full viewer adds exact 2D sections and exports.
 
-[Explore Interactive Lite](https://arashabadi.github.io/mlung3d/)
-
-[Download Full Viewer](https://arashabadi.github.io/mlung3d/)
-
-[View Repository](https://github.com/arashabadi/mlung3d)
-:::
+[Open the lung](https://arashabadi.github.io/mlung3d/) [Source and full viewer](https://github.com/arashabadi/mlung3d)
 :::
 
-## Hackathons {.section-heading}
+::: {.card}
+![](images/project-codefest-embedding-mafia.webp){fig-alt="Embedding Mafia graphic for the CM4AI CodeFest 2025 project" loading="lazy"}
 
-::: {.project-card}
-::: {.project-card-media}
-![](images/project-codefest-embedding-mafia.webp){fig-alt="Embedding Mafia graphic for the CM4AI CodeFest 2025 project" loading="lazy" decoding="async"}
-:::
-::: {.project-card-copy}
 ### CM4AI CodeFest 2025
 
-Team project from the 2025 CM4AI Hackathon at UAB focused on alternative image-embedding workflows for immunofluorescence data. The work explored cell segmentation, per-cell cropping and preprocessing, and SubCell-based inference to generate embeddings, attention maps, and class probabilities for downstream comparison with the CM4AI pipeline.
+A team project from the hackathon at UAB: other ways to turn immunofluorescence images into embeddings, from cell segmentation to SubCell, compared with the CM4AI pipeline.
 
-[View Repository](https://github.com/arashabadi/cm4ai_codefest2025)
-:::
-:::
-
-## Robotics {.section-heading}
-
-::: {.project-card}
-::: {.project-card-media}
-![](images/project-elispot-reader.webp){fig-alt="OpenSpotScope ELISPOT plate reader with annotated hardware components" loading="lazy" decoding="async"}
-:::
-::: {.project-card-copy}
-### ELISPOT Plate Reader Robot
-
-An ongoing personal project developing a 3D-printed plate reader for ELISPOT assays with a vision language model (VLM) counter. The project is planned to be published open source and made available online in the future.
-
-**Status:** In progress<br>
-**Availability:** Private now; planned open source release
-:::
+[Source](https://github.com/arashabadi/cm4ai_codefest2025)
 :::
 
+## To build {mirza="This one is my cousin."}
+
+::: {.card}
+![](images/project-elispot-reader.webp){fig-alt="OpenSpotScope ELISPOT plate reader with annotated hardware components" loading="lazy"}
+
+### ELISPOT plate reader
+
+A 3D-printed robot that photographs ELISPOT plates, with a vision language model that counts the spots. In progress. It is private now and planned as open source.
 :::

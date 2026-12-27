@@ -1,11 +1,13 @@
 ---
 title: "Reproducible computing"
 description: "Organize an analysis so a collaborator can repeat it on another machine."
+mirza: laptop
+says: "“It works on my machine” is not a method."
 ---
 
 An analysis is reproducible when another person can take your files, run them on another computer, and get the same answer. Four habits do most of the work.
 
-## Set up the project
+## Set up the project {mirza="Four habits. None of them hurts."}
 
 ::::: {.scene}
 
@@ -61,7 +63,15 @@ Then grow. Use a compute session, not a login node, for large files and GPU jobs
 
 :::::
 
-## Verify before scaling up
+::: {.plain}
+
+A project is a kitchen: label the jars, and write down the recipe.
+
+If the salt is in a jar called “new_final_2”, dinner is a lottery. The same is true for data.
+
+:::
+
+## Verify before scaling up {mirza="Small first. Then the big machine."}
 
 - The small run finished in the environment you will really use.
 - One count, size or figure matches what you expected, and you wrote down how you checked it.
@@ -81,6 +91,6 @@ If you are reviewing completed results, ask for the run record and open the expo
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Git, step by step](https://arashabadi.github.io/patoq/computer_science_fundamentals.html#git) · [One pipeline, many places](https://arashabadi.github.io/patoq/nextflow-intro.html#one-pipeline-many-places) · [Why cells are not animals](https://arashabadi.github.io/patoq/spatial-python.html#cells-or-animals)
+Learn the idea in the PATOQ book: [Git, step by step](https://arashabadi.github.io/patoq/en/computer_science_fundamentals.html#git) · [One pipeline, many places](https://arashabadi.github.io/patoq/en/nextflow-intro.html#one-pipeline-many-places) · [Why cells are not animals](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
 
 :::

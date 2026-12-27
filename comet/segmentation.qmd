@@ -1,13 +1,15 @@
 ---
 title: "Cell segmentation with Cellpose"
-description: "Prepare a COMET image, submit Cellpose on Cheaha, and inspect cell masks in QuPath."
+description: "Prepare a COMET image, run Cellpose on Cheaha, and look for wrong outlines in QuPath."
+mirza: microscope
+says: "Where does a cell end? People argue about it."
 ---
 
 Segmentation answers one question for every pixel: which cell does it belong to? Cellpose uses a nuclear stain and boundary stains, and draws one mask for each cell it finds. Everything you measure later depends on these outlines.
 
-Cellpose turns the stains into one mask per candidate cell. Use the region workflow when you want measurements from one selected area. Use [the whole-slide workflow](#segment-a-whole-slide) for tiled processing and reconciliation of overlapping masks.
+Use the region workflow when you want measurements from one selected area. Use [the whole-slide workflow](#segment-a-whole-slide) for tiled processing and reconciliation of overlapping masks.
 
-## Prepare the inputs
+## Prepare the inputs {mirza="Good input, short tears."}
 
 1. Open the analysis-grade OME-TIFF in [QuPath](qupath.qmd). Check the image series, exact channel names, pixel size, channel alignment, and background correction history. Use the same image and series for tissue annotations, segmentation, and mask review.
 2. Identify usable tissue. Exclude blank slide, folds, and debris. For the region notebook, export only the tissue polygons as a GeoJSON FeatureCollection. QuPath uses full-resolution coordinates from the image’s top-left corner. [QuPath annotation export](https://qupath.readthedocs.io/en/stable/docs/advanced/exporting_annotations.html)
@@ -15,7 +17,7 @@ Cellpose turns the stains into one mask per candidate cell. Use the region workf
 
 ### Set up the region notebook
 
-[Download the segmentation kit (.zip)](../assets/comet-workshop/comet-segmentation-kit.zip){.protocol-download download="comet-segmentation-kit.zip"}
+[Download the segmentation kit (.zip)](../assets/comet-workshop/comet-segmentation-kit.zip){download="comet-segmentation-kit.zip"}
 
 Extract the files into a folder on Cheaha such as `$HOME/comet-workshop`. The ZIP contains the notebooks and job templates, plus the Python dependency list and example settings.
 
@@ -40,7 +42,7 @@ Edit [`settings.json`](../assets/comet-workshop/settings.json){download="setting
 
 Open [`01-tissue-and-crop.ipynb`](../assets/comet-workshop/01-tissue-and-crop.ipynb){download="01-tissue-and-crop.ipynb"} in an allocated Cheaha JupyterLab session. Select **Python (COMET workshop)** and choose **Run → Run All Cells**. Compare the crop with the tissue mask shown in the notebook. The segmentation job reads `crop.npz` and `crop.json` from `output_dir`.
 
-## Choose the segmentation channels
+## Choose the segmentation channels {mirza="Two stains to draw. The rest to measure."}
 
 ::::: {.scene}
 
@@ -75,7 +77,7 @@ low, high = np.percentile(plane[tissue], [1, 99])
 plane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)
 ~~~
 
-## Compare workflows with the same Cellpose model
+## Compare workflows with the same Cellpose model {mirza="Same model, other masks. It is the details."}
 
 **Image preparation** establishes what image and coordinates you will analyze. Check alignment, pixel size, channel names, whether background correction has already been applied, and which tissue is usable. **Model preprocessing** turns that prepared image into the pixel arrays Cellpose receives. It can combine channels, change the intensity scale, or resample pixels. After Cellpose predicts masks, **postprocessing** decides which masks to keep, how to handle overlaps, and which pixels contribute to each measurement. Preparing the same slide still leaves choices at all three stages. [Prepare the inputs](#prepare-the-inputs)
 
@@ -93,12 +95,12 @@ Both tiling workflows give the model surrounding pixels. **Cellpose internal til
 The diagrams use invented pixels and shapes to illustrate the rules. They run in your browser without Cellpose inference or microscopy data.
 
 ```{=html}
-<div class="protocol-demo segmentation-demo" data-segmentation-demo>
+<div class="demo" data-segmentation-demo>
   <fieldset>
     <legend>Which pixels set the intensity scale?</legend>
     <label for="seg-blank">Blank pixels in the patch <output id="seg-blank-value" for="seg-blank">60%</output></label>
     <input id="seg-blank" type="range" min="0" max="90" step="10" value="60">
-    <dl class="segmentation-comparison">
+    <dl>
       <div><dt>Tissue pixels only</dt><dd data-tissue-scale></dd></div>
       <div><dt>Whole patch</dt><dd data-patch-scale></dd></div>
     </dl>
@@ -119,7 +121,7 @@ The diagrams use invented pixels and shapes to illustrate the rules. They run in
   </fieldset>
   <noscript><p>JavaScript is needed for the interactive controls. The comparison table above explains each rule.</p></noscript>
 </div>
-<script src="../assets/protocols/segmentation-demo.js" defer></script>
+<script src="../js/lesson/segmentation-demo.js" defer></script>
 ```
 
 ### Match settings before comparing masks
@@ -131,9 +133,9 @@ The diagrams use invented pixels and shapes to illustrate the rules. They run in
 
 Another execution pattern is **distributed Cellpose**. Its Big Data workflow processes overlapping Zarr blocks and stitches them, with optional foreground-mask skipping. Its documentation targets larger-than-memory 3D data. [Cellpose Big Data guide](https://cellpose.readthedocs.io/en/latest/distributed.html)
 
-## Submit a region job on Cheaha
+## Submit a region job on Cheaha {mirza="The big computer does this part."}
 
-[Download `segment-roi.sbatch`](../assets/comet-workshop/segment-roi.sbatch){.protocol-download download="segment-roi.sbatch"}. Keep the job script, [`02-segment-and-review.ipynb`](../assets/comet-workshop/02-segment-and-review.ipynb){download="02-segment-and-review.ipynb"}, and [`run-notebook.sbatch`](../assets/comet-workshop/run-notebook.sbatch){download="run-notebook.sbatch"} together.
+[Download `segment-roi.sbatch`](../assets/comet-workshop/segment-roi.sbatch){download="segment-roi.sbatch"}. Keep the job script, [`02-segment-and-review.ipynb`](../assets/comet-workshop/02-segment-and-review.ipynb){download="02-segment-and-review.ipynb"}, and [`run-notebook.sbatch`](../assets/comet-workshop/run-notebook.sbatch){download="run-notebook.sbatch"} together.
 
 From a Cheaha login terminal, set `WORK` to the folder containing the extracted files. The job needs your `settings.json` and the Python executable from `comet-workshop`. It reads the two files produced by the crop notebook. Use the CPU command with `"use_gpu": false`.
 
@@ -155,7 +157,7 @@ sbatch --partition=amperenodes --gres=gpu:1 --chdir="$WORK" \
 
 Copy the job ID printed by `sbatch`. Use `squeue --me` to see queued and running jobs. Open `comet-segment-<job-id>.log` in `WORK` to see messages and the attempt folder. `progress.json` records status and `executed.ipynb` preserves the notebook output and any traceback. If the first run cannot download model weights, initialize the model in an allocation with network access or use an existing checkpoint path in `cellpose_model`. [Cheaha Slurm guide](https://docs.rc.uab.edu/cheaha/slurm/slurm_tutorial/)
 
-## Review the masks in QuPath
+## Review the masks in QuPath {mirza="Three are wrong. Can you find them?"}
 
 ::::: {.scene}
 
@@ -171,6 +173,14 @@ A merged mask mixes the signals of two cells. It can create a cell type that doe
 
 :::::
 
+::: {.plain}
+
+A merged mask is two people under one coat.
+
+You measure their weight together and wonder why this person is so heavy.
+
+:::
+
 | File in `output_dir` | Use |
 |---|---|
 | `cells.geojson` | Cell outlines in the full-resolution coordinate system of the input image. |
@@ -181,7 +191,7 @@ A merged mask mixes the signals of two cells. It can create a cell type that doe
 2. Check alignment at several landmarks. Compare the outlines with the nuclear and boundary channels in dense, sparse, dim, and bright tissue. Look for missed cells, merged neighbors, fragments, and background objects.
 3. Check which cell owns the marker signal before assigning cell types. This run excludes masks that touch the crop edge or cross the tissue mask. Save the reviewed regions and decisions with the parameters so you can repeat the check.
 
-## Segment a whole slide
+## Segment a whole slide {mirza="Many small pieces, one big picture."}
 
 [WEHI `sp_segment`](https://github.com/WEHI-SODA-Hub/sp_segment) splits the image into overlapping patches, runs Cellpose, and reconciles masks across the overlaps. It has its own input-channel and preprocessing settings. Review the resulting masks separately when moving between the region notebook and the whole-slide pipeline.
 
@@ -216,6 +226,6 @@ For repeated runs, record the commit printed by Nextflow and use it in `REVISION
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/spatial-python.html#near-is-not-contact) · [Pin a version](https://arashabadi.github.io/patoq/nextflow-run.html#pin-a-version) · [Continue without repeating](https://arashabadi.github.io/patoq/nextflow-run.html#resume)
+Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/en/spatial-python.html#near-is-not-contact) · [Pin a version](https://arashabadi.github.io/patoq/en/nextflow-run.html#pin-a-version) · [Continue without repeating](https://arashabadi.github.io/patoq/en/nextflow-run.html#resume)
 
 :::

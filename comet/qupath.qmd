@@ -1,6 +1,8 @@
 ---
 title: "QuPath on Cheaha"
-code-copy: true
+description: "Open very large slides on UAB’s Cheaha cluster, with one icon and no copying."
+mirza: microscope
+says: "The slide stays. We travel."
 ---
 
 QuPath shows a slide of many gigabytes without copying it to your computer. You install it once on Cheaha, then open it with one icon.
@@ -19,18 +21,10 @@ A desktop is a job like any other: it has a number of cores, an amount of memory
 
 :::::
 
-## Install once with the UAB IT setup
+## Install once with the UAB IT setup {mirza="Once. Then never again. Hopefully."}
 
 **December 7, 2026.** UAB IT recommended the HCC Conda package for the current stable QuPath (0.7.0). Cheaha’s built-in module reported 0.5.0. Verify with `QuPath --version`. [HCC QuPath package](https://anaconda.org/hcc/qupath) · [QuPath releases](https://github.com/qupath/qupath/releases/latest)
 
-```{=html}
-<div class="protocol-path" aria-label="QuPath installation and launch sequence">
-  <p><strong>Install once:</strong> <span>Miniforge</span><span class="path-arrow" aria-hidden="true">→</span><span>QuPath environment</span></p>
-  <p><strong>Each session:</strong> <span>HPC Desktop</span><span class="path-arrow" aria-hidden="true">→</span><span>QuPath icon</span></p>
-</div>
-```
-
-::: {.protocol-copy}
 ~~~bash
 module load Miniforge3
 conda create -n QuPath
@@ -38,15 +32,13 @@ conda activate QuPath
 conda install hcc::qupath
 QuPath
 ~~~
-:::
 
 If activation asks for initialization, run `eval "$(conda shell.bash hook)"` and retry. If `QuPath` already exists, skip `conda create`.
 
-## Add a permanent QuPath icon
+## Add a permanent QuPath icon {mirza="One long block, one small icon."}
 
 After installing QuPath, copy and run this block once in the HPC Desktop terminal. It creates a launcher in `~/.local/bin` and a shortcut in the applications menu and Desktop folder.
 
-::: {.protocol-copy}
 ~~~bash
 mkdir -p "$HOME/.local/bin" "${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 
@@ -97,13 +89,12 @@ if [[ -d "$desktop" && "$desktop" != "$HOME" ]]; then
     install -m 755 "$menu" "$desktop/QuPath.desktop"
 fi
 ~~~
-:::
 
 Open **QuPath** from the Desktop or applications menu in each HPC Desktop session. If XFCE prompts you, select **Allow Launching**. To see launch errors, run `"$HOME/.local/bin/qupath"` in the Desktop terminal.
 
-![Example Cheaha HPC Desktop with the QuPath shortcut below Home. Open it after starting your remote Desktop session.](../assets/protocols/qupath-hpc-desktop.png){width=560 fig-alt="Cheaha’s remote desktop with Trash, File System, Home, and the QuPath shortcut in the left column."}
+![Example Cheaha HPC Desktop with the QuPath shortcut below Home. Open it after starting your remote Desktop session.](../images/qupath-hpc-desktop.png){width=560 fig-alt="Cheaha’s remote desktop with Trash, File System, Home, and the QuPath shortcut in the left column."}
 
-## Open the image and choose what to do next
+## Open the image and choose what to do next {mirza="Look first. Measure later."}
 
 1. Add the OME-TIFF to a QuPath project. Confirm the image type, channel names, and physical pixel size.
 2. In **Brightness & Contrast**, inspect individual channels before viewing the composite. Display ranges control what you see on screen. Quantitative thresholds belong in the analysis settings.
@@ -121,12 +112,20 @@ Turn the brightness up and down. The picture changes, the stored values do not. 
 
 :::::
 
+::: {.plain}
+
+Brightness is the lamp in the room, not the painting on the wall.
+
+Turn the lamp up, and the painting stays the same.
+
+:::
+
 For masks and overlays, see [Cell segmentation on Cheaha](segmentation.qmd).
 
 [napari viewer](https://napari.org/stable/getting_started/installation.html#install-python-package) · Untested on Cheaha
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [High performance computing](https://arashabadi.github.io/patoq/integrated-platforms.html#high-performance-computing-hpc)
+Learn the idea in the PATOQ book: [High performance computing](https://arashabadi.github.io/patoq/en/integrated-platforms.html#high-performance-computing-hpc)
 
 :::

@@ -1,43 +1,30 @@
 ---
-title: "Connect with Arash Bagherabadi"
-breadcrumb-title: "Connect"
-description: "Contact Arash Bagherabadi and find his email, ORCID, Google Scholar, GitHub, LinkedIn, X, and downloadable digital contact card."
-image: images/share.png
-page-layout: full
-title-block-style: none
-body-classes: connect-page
+title: "Connect"
+heading: "Arash Bagherabadi"
+note: "(Arash B. Abadi)"
+description: "Contact Arash Bagherabadi: email, ORCID, Google Scholar, GitHub, LinkedIn, X, and a contact card."
+lead: "PhD student at the University of Alabama at Birmingham. Questions, ideas, and corrections are welcome."
+mirza: letter
+says: "He shaved. I keep the moustache for both of us."
 ---
 
 ```{=html}
-<div class="content">
-  <section class="digital-card" aria-labelledby="digital-card-title">
-    <header>
-    <h1 class="page-title" id="digital-card-title">Arash Bagherabadi</h1>
-    <p class="other-name">(Arash B. Abadi)</p>
-    </header>
-    <div>
-    <p class="digital-card-role">PhD student<br>University of Alabama at Birmingham</p>
-    <div class="digital-card-actions">
-      <a class="dark-action" href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash"><i class="bi bi-envelope" aria-hidden="true"></i><span>Write to Arash</span></a>
-      <a class="outline-action" href="assets/arash-bagherabadi.vcf"><i class="bi bi-person-plus" aria-hidden="true"></i><span>Save contact</span></a>
-    </div>
-    </div>
-    <nav class="digital-link-list" aria-label="Email and profiles">
-      <a href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash"><i class="bi bi-envelope" aria-hidden="true"></i><span class="sr">Email: </span><strong>arash.bagherabadi@gmail.com</strong></a>
-      <a href="mailto:abaghera@uab.edu"><i class="bi bi-envelope" aria-hidden="true"></i><span class="sr">UAB email: </span><strong>abaghera@uab.edu</strong></a>
-      <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me"><i class="bi bi-linkedin" aria-hidden="true"></i><span class="sr">LinkedIn: </span><strong>arashbagherabadi</strong></a>
-      <a href="https://github.com/arashabadi" rel="me"><i class="bi bi-github" aria-hidden="true"></i><span class="sr">GitHub: </span><strong>arashabadi</strong></a>
-      <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><strong>Google Scholar</strong></a>
-      <a href="https://orcid.org/0000-0003-3036-5687" rel="me"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg><span class="sr">ORCID: </span><strong>0000-0003-3036-5687</strong></a>
-      <a href="https://x.com/arash_b_abadi" rel="me"><i class="bi bi-twitter-x" aria-hidden="true"></i><span class="sr">X: </span><strong>@arash_b_abadi</strong></a>
+<div class="connect">
+  <img class="portrait" src="images/arash.webp" width="640" height="640" alt="Arash Bagherabadi, smiling, with curly dark hair, glasses and a black sweater">
+  <div>
+    <p class="actions">
+      <a class="button" href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash"><svg><use href="#i-mail"/></svg>Write to Arash</a>
+      <a class="button" href="assets/arash-bagherabadi.vcf"><svg><use href="#i-card"/></svg>Save contact</a>
+    </p>
+    <nav class="links" aria-label="Email and profiles">
+      <a href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash"><svg><use href="#i-mail"/></svg><span class="sr">Email: </span>arash.bagherabadi@gmail.com</a>
+      <a href="mailto:abaghera@uab.edu"><svg><use href="#i-mail"/></svg><span class="sr">UAB email: </span>abaghera@uab.edu</a>
+      <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me"><svg><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a href="https://github.com/arashabadi" rel="me"><svg><use href="#i-github"/></svg>GitHub</a>
+      <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me"><svg><use href="#i-scholar"/></svg>Google Scholar</a>
+      <a href="https://orcid.org/0000-0003-3036-5687" rel="me"><svg><use href="#i-orcid"/></svg>ORCID</a>
+      <a href="https://x.com/arash_b_abadi" rel="me"><svg><use href="#i-x"/></svg>X</a>
     </nav>
-  </section>
-
-  <dialog class="contact-save-dialog" id="save-contact-dialog" aria-labelledby="save-dialog-title">
-    <button class="icon-button dialog-close" type="button" data-dialog-close aria-label="Close" title="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <h2 id="save-dialog-title">Arash Bagherabadi</h2>
-    <p>PhD student, UAB</p>
-    <a class="dark-action" href="assets/arash-bagherabadi.vcf" autofocus><i class="bi bi-person-plus" aria-hidden="true"></i><span>Save contact</span></a>
-  </dialog>
+  </div>
 </div>
 ```

@@ -1,11 +1,13 @@
 ---
 title: "Single-cell analysis"
 description: "Choose a protocol for exploring single-cell RNA-seq data with Python and Scanpy."
+mirza: flask
+says: "Thousands of cells, and each has an opinion."
 ---
 
 Single-cell RNA-seq counts RNA molecules in one cell at a time. You start with two tables: the counts, and a description of each cell that says which specimen it came from.
 
-## Before you start
+## Before you start {mirza="Rows are cells. Columns are genes."}
 
 ::::: {.scene}
 
@@ -31,17 +33,21 @@ When you compare conditions, the donors or animals are the samples. A thousand c
 
 :::::
 
-## Protocols
+::: {.plain}
 
-- [RNA-seq QC and clustering with Scanpy](single-cell-scanpy.qmd). Load public blood cells, set quality limits, group the cells, and check marker genes.
+Asking one family ten thousand questions still gives you one family.
 
-## Before and after the analysis
+Cells of one mouse are that family. To learn about mice, you need more mice.
+
+:::
+
+## Before and after the analysis {mirza="The boring part saves you later."}
 
 - [Reproducible computing](reproducible-computing.qmd). Save the Python environment and record the input files.
 - [Analysis handoff](analysis-handoff.qmd). Share the annotated object, the quality decisions and a run record.
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Transcriptomics](https://arashabadi.github.io/patoq/omics-data.html#transcriptomics) · [From letters to protein](https://arashabadi.github.io/patoq/biology_fundamentals.html#from-letters-to-protein) · [Cells or animals?](https://arashabadi.github.io/patoq/spatial-python.html#cells-or-animals)
+Learn the idea in the PATOQ book: [Transcriptomics](https://arashabadi.github.io/patoq/en/omics-data.html#transcriptomics) · [From letters to protein](https://arashabadi.github.io/patoq/en/biology_fundamentals.html#from-letters-to-protein) · [Cells or animals?](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
 
 :::

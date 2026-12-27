@@ -1,35 +1,48 @@
 ---
 title: "Lab protocols"
-breadcrumb-title: "Lab protocols"
-body-classes: "protocol-page protocol-hub"
+description: "Step-by-step guides. Read a step, try it in the picture, then copy the command. The pictures use invented data."
+mirza: flask
+says: "Try it here first. Nothing explodes."
 ---
 
-Three short paths. Read a step, try it in the picture beside it, then copy the command. The pictures use invented data, so nothing can break.
+:::: {.shelf}
 
-## Computing
+## Computing {mirza="For anybody who has lost a file."}
 
-For any project that somebody else must be able to repeat. That somebody is often you, six months later.
+For work that somebody else must be able to repeat. That somebody is often you, six months later.
 
-- [Reproducible computing](reproducible-computing.qmd). Name the samples, sort the files, save the versions, and test small.
-- [Analysis handoff](analysis-handoff.qmd). Fill in one run record, so the next person can start without asking you.
+- [Reproducible computing](reproducible-computing.qmd)
+- [Analysis handoff](analysis-handoff.qmd)
 
-## Single-cell analysis
+::::
+
+:::: {.shelf}
+
+## Single cell {mirza="Small cells, big tables."}
 
 From a table of counts to groups of cells with careful names.
 
-- [Single-cell overview](single-cell.qmd). What the table holds, and what counts as a sample.
-- [RNA-seq QC and clustering with Scanpy](single-cell-scanpy.qmd). Move the quality limits yourself, then run the same steps on public blood cells.
+- [Know the table](single-cell.qmd)
+- [Quality and clustering with Scanpy](single-cell-scanpy.qmd)
 
-## COMET image analysis
+::::
 
-From a multiplex fluorescence slide to cell outlines you have checked, on UAB's Cheaha cluster.
+:::: {.shelf}
 
-- [COMET overview](../comet/index.qmd). All the steps, in the order of a first slide.
-- [QuPath on Cheaha](../comet/qupath.qmd). Install it once, then open slides with one icon.
-- [Image preparation](../comet/intake.qmd). Choose a piece of tissue and write its settings.
-- [Cell segmentation](../comet/segmentation.qmd). Choose the stains, run Cellpose, and look for wrong masks.
-- [Slurm jobs](../comet/jobs.qmd). Ask for the right computer and read what happened.
+## COMET imaging {mirza="Many colours. One slide."}
 
-## New to all of this?
+From a multiplex fluorescence slide to cell outlines you have checked, on UAB’s Cheaha cluster.
 
-The [PATOQ book](https://arashabadi.github.io/patoq/) teaches the ideas behind these protocols from the beginning, in English and Persian. Good places to start: [Git and Python](https://arashabadi.github.io/patoq/computer_science_fundamentals.html), [omics data](https://arashabadi.github.io/patoq/omics-data.html), [spatial biology with Python](https://arashabadi.github.io/patoq/spatial-python.html), and [Nextflow](https://arashabadi.github.io/patoq/nextflow-intro.html).
+- [Start here](../comet/index.qmd)
+- [QuPath on Cheaha](../comet/qupath.qmd)
+- [Prepare the image](../comet/intake.qmd)
+- [Run notebooks with Slurm](../comet/jobs.qmd)
+- [Cell segmentation with Cellpose](../comet/segmentation.qmd)
+
+::::
+
+::: {.patoq}
+
+New to all of this? The [PATOQ book](https://arashabadi.github.io/patoq/) teaches the ideas from the beginning, in English and Persian: [the terminal](https://arashabadi.github.io/patoq/en/terminal.html), [Git](https://arashabadi.github.io/patoq/en/git-github.html), [omics data](https://arashabadi.github.io/patoq/en/omics-data.html), [spatial biology](https://arashabadi.github.io/patoq/en/spatial-intro.html), [Nextflow](https://arashabadi.github.io/patoq/en/nextflow-intro.html).
+
+:::

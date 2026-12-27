@@ -1,11 +1,13 @@
 ---
 title: "RNA-seq QC and clustering with Scanpy"
 description: "A Python and Scanpy walkthrough from RNA count matrices to interpretable cell populations."
+mirza: flask
+says: "Throw out the broken ones. Carefully."
 ---
 
 You will go from a table of RNA counts to groups of cells with careful names. The code uses a public teaching set of human blood cells from 10x Genomics, called [PBMC 3k](https://scanpy.scverse.org/en/stable/api/generated/scanpy.datasets.pbmc3k.html). For your own data you need a count matrix and a table that says which specimen each cell came from.
 
-## 1. Set up Scanpy
+## 1. Set up Scanpy {mirza="A clean room for every project."}
 
 Make a separate Python environment, so this project does not disturb another one. In a notebook, choose the kernel of this environment. [Scanpy installation](https://scanpy.scverse.org/en/stable/installation.html)
 
@@ -15,7 +17,7 @@ source .venv/bin/activate
 python -m pip install 'scanpy[leiden]'
 ~~~
 
-## 2. Read counts and inspect quality
+## 2. Read counts and inspect quality {mirza="Too strict is also a mistake."}
 
 ~~~python
 import scanpy as sc
@@ -57,7 +59,15 @@ Two cells can also share one droplet. They look like one cell with too many gene
 
 :::::
 
-## 3. Build a cell map
+::: {.plain}
+
+Quality limits are the guard at the door of the party.
+
+Too kind, and trouble comes in. Too strict, and your best guests go home.
+
+:::
+
+## 3. Build a cell map {mirza="A map, not the country."}
 
 These limits fit the teaching data. For your own assay, look at the distributions first. The code keeps a copy of the raw counts before it changes them. [Scanpy PBMC walkthrough](https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html)
 
@@ -111,7 +121,15 @@ Colour the map by a gene you know. A name needs several genes that agree, and al
 
 :::::
 
-## 4. Review before naming a population
+::: {.plain}
+
+Resolution is how you cut a cake.
+
+Eight thin slices are not more cake than two thick ones.
+
+:::
+
+## 4. Review before naming a population {mirza="Names are easy. Being right is not."}
 
 - Use several markers, and look at the signals that disagree.
 - Check whether a group comes mostly from one sample or from cells of poor quality.
@@ -132,6 +150,6 @@ Save the annotated object, the quality decisions and the environment. [Run recor
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [PCA](https://arashabadi.github.io/patoq/mathematics_fundamentals.html#pca) · [Signal and noise](https://arashabadi.github.io/patoq/mathematics_fundamentals.html#signal-and-noise) · [Many tests](https://arashabadi.github.io/patoq/mathematics_fundamentals.html#many-tests) · [A flat picture of many dimensions](https://arashabadi.github.io/patoq/spatial-python.html#flat-pictures)
+Learn the idea in the PATOQ book: [PCA](https://arashabadi.github.io/patoq/en/mathematics_fundamentals.html#pca) · [Signal and noise](https://arashabadi.github.io/patoq/en/mathematics_fundamentals.html#signal-and-noise) · [Many tests](https://arashabadi.github.io/patoq/en/mathematics_fundamentals.html#many-tests) · [A flat picture of many dimensions](https://arashabadi.github.io/patoq/en/spatial-python.html#flat-pictures)
 
 :::

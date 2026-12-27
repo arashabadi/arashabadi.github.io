@@ -1,35 +1,10 @@
 ---
 title: "Small Worlds, Large Systems"
-breadcrumb-title: "Blog"
 description: "Notes on biology, computation, making, and useful detours."
-image: images/small-worlds-large-systems.webp
-body-classes: blog-page
-format:
-  html:
-    code-tools: false
-listing:
-  # Change to `posts` when the first article is ready to publish.
-  contents: []
-  sort: "date desc"
-  type: default
-  feed:
-    type: partial
-    items: 20
-  fields: [date, title, description]
+mirza: pencil
+says: "A blank page. Even robots are afraid of it."
 ---
 
-```{=html}
-<figure class="worlds-visual">
-  <img src="images/small-worlds-large-systems.webp" alt="A handcrafted miniature landscape transitioning from organic cellular structures into a computational and mechanical system">
-</figure>
+No notes yet. The first one goes here.
 
-<div class="blog-intro">
-  <p>Exploring living systems, computational systems, and things we build.</p>
-  <nav class="blog-actions" aria-label="Blog and social links">
-    <a href="blog.xml"><i class="bi bi-rss" aria-hidden="true"></i> RSS</a>
-    <a href="https://www.linkedin.com/in/arashbagherabadi"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
-    <a href="https://x.com/arash_b_abadi"><i class="bi bi-twitter-x" aria-hidden="true"></i> X</a>
-    <a href="https://arashabadi.github.io/patoq/"><i class="bi bi-book" aria-hidden="true"></i> PATOQ Book</a>
-  </nav>
-</div>
-```
+Until then, there is plenty to read in the [PATOQ book](https://arashabadi.github.io/patoq/) and in the [papers](publications.qmd).

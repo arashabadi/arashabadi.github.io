@@ -1,12 +1,14 @@
 ---
 title: "Cell neighborhoods and colocalization"
-breadcrumb-title: "Neighborhoods"
+description: "Ask which cells sit side by side more often than chance explains."
+mirza: cone
+says: "Still building. Mind the paint."
 ---
 
 **Work in progress.** This protocol will ask which cells sit side by side more often than chance would explain. It is not ready. The answer depends on good outlines, so [review the masks](segmentation.qmd#review-the-masks-in-qupath) first.
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/spatial-python.html#near-is-not-contact) · [A good average can hide a story](https://arashabadi.github.io/patoq/spatial-python.html#a-good-average) · [Cells or animals?](https://arashabadi.github.io/patoq/spatial-python.html#cells-or-animals)
+Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/en/spatial-python.html#near-is-not-contact) · [A good average can hide a story](https://arashabadi.github.io/patoq/en/spatial-python.html#a-good-average) · [Cells or animals?](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
 
 :::

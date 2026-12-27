@@ -1,12 +1,14 @@
 ---
 title: "Regional marker analysis"
-breadcrumb-title: "Regional signals"
+description: "Compare marker signals between parts of a tissue."
+mirza: cone
+says: "Still building. Mind the paint."
 ---
 
 **Work in progress.** This protocol will compare marker signals between parts of a tissue. It is not ready. Until then, [segment the cells](segmentation.qmd), check the masks, and keep the region of every cell in your table.
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/spatial-python.html#near-is-not-contact) · [A good average can hide a story](https://arashabadi.github.io/patoq/spatial-python.html#a-good-average) · [Cells or animals?](https://arashabadi.github.io/patoq/spatial-python.html#cells-or-animals)
+Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/en/spatial-python.html#near-is-not-contact) · [A good average can hide a story](https://arashabadi.github.io/patoq/en/spatial-python.html#a-good-average) · [Cells or animals?](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
 
 :::

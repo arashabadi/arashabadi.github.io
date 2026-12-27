@@ -1,12 +1,13 @@
 ---
 title: "Image preparation for COMET"
-breadcrumb-title: "Image preparation"
-code-copy: true
+description: "Check the file, choose a piece of tissue, and write its settings."
+mirza: microscope
+says: "Start with one slice. Even pizza works that way."
 ---
 
 Before a computer finds cells, you decide which image, which channels and which piece of tissue it will see. Most later surprises begin here.
 
-## Check the file
+## Check the file {mirza="Four things, one minute."}
 
 Open the OME-TIFF in [QuPath](qupath.qmd) and write down four things:
 
@@ -15,7 +16,7 @@ Open the OME-TIFF in [QuPath](qupath.qmd) and write down four things:
 3. **Alignment.** Look at the same nuclei in an early and a late staining round. They should lie on top of each other.
 4. **Background.** Was it already subtracted? Doing it twice changes the measurements.
 
-## Choose a piece of tissue
+## Choose a piece of tissue {mirza="Drag the frame. The glass is boring."}
 
 ::::: {.scene}
 
@@ -39,9 +40,9 @@ Brightness on the screen is a choice of display. It helps you look, and it chang
 
 :::::
 
-## Fill in the settings
+## Fill in the settings {mirza="Spelling counts here. DAPI is not Dapi."}
 
-[Download the segmentation kit (.zip)](../assets/comet-workshop/comet-segmentation-kit.zip){.protocol-download download="comet-segmentation-kit.zip"} and open `settings.json`. For this page you need these lines:
+[Download the segmentation kit (.zip)](../assets/comet-workshop/comet-segmentation-kit.zip){download="comet-segmentation-kit.zip"} and open `settings.json`. For this page you need these lines:
 
 ~~~json
 {
@@ -57,7 +58,7 @@ Brightness on the screen is a choice of display. It helps you look, and it chang
 
 Then run `01-tissue-and-crop.ipynb`. It stops with a clear message if a channel name is wrong, the pixel size is missing, or the frame leaves the image. All settings are explained in [Set up the region notebook](segmentation.qmd#set-up-the-region-notebook).
 
-## Look at the result
+## Look at the result {mirza="If the mask looks wrong, it is."}
 
 The notebook shows the nuclear stain beside the tissue mask. If you gave no outline, it guesses the tissue from a blurred nuclear image. That guess can miss dim tissue and fill small holes. When they disagree, draw the tissue in QuPath, export it as GeoJSON, and set `tissue_geojson`.
 
