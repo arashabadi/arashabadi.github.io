@@ -1,0 +1,41 @@
+@font-face { font-display: swap; font-family: 'Host Grotesk'; font-weight: 300 800; src: url(host-grotesk.woff2) format('woff2'); }
+:root { --ground: #0b0b0c; --ground-soft: #151517; --surface: #1d1d20; --mass: #2b2b2f; --stone: #77757a; --tee: #5fa39d; --gold: #e3b65f; --text: #f6f2ea; --soft: #cbc6bd; --line: rgba(246, 242, 234, .18); --accent: #ff7a47; --mirza: #ff5a1f; color-scheme: dark; }
+:root[data-theme='light'] { --ground: #e4e6e6; --ground-soft: #d8dcdc; --surface: #eef0f0; --mass: #c3c8c9; --stone: #7d8689; --tee: #2c8079; --gold: #8f610d; --text: #101214; --soft: #3a4145; --line: rgba(16, 18, 20, .2); --accent: #b03408; --mirza: #e0450f; color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--ground); color: var(--text); font: 400 1.0625rem/1.6 'Host Grotesk', system-ui, sans-serif; margin: 0; }
+.head, main, footer { margin: 0 auto; max-width: 68rem; padding: 0 1.25rem; }
+nav { align-items: center; display: flex; flex-wrap: wrap; font-weight: 500; gap: .3rem 1.5rem; padding: 1.2rem 0 3rem; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .25em; }
+button { background: var(--surface); border: 0; border-radius: 8px; color: var(--text); cursor: pointer; font: inherit; font-weight: 600; min-height: 2.75rem; padding: .4rem 1rem; }
+button:hover { background: var(--mirza); color: #10171c; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#theme { margin-left: auto; }
+h1 { font-size: clamp(2.8rem, 9vw, 6.5rem); font-weight: 500; letter-spacing: -.045em; line-height: 1; margin: 0; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.12; margin: 0 0 .8rem; }
+.lead { color: var(--soft); font-size: 1.3rem; }
+section { border-top: 3px solid var(--text); margin-top: 3.5rem; padding-top: 1.6rem; scroll-margin-top: 1rem; }
+section > p { max-width: 44rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0; }
+[aria-pressed='true'] { background: var(--text); color: var(--ground); }
+canvas { background: var(--ground-soft); border-radius: 12px; display: block; width: 100%; }
+#court { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bubble { background: var(--text); border-radius: .85rem; color: var(--ground); display: inline-block; font-weight: 600; margin: 1rem 0; min-height: 2.7rem; padding: .5rem 1rem; }
+.slider { display: block; font-weight: 600; }
+.slider input { accent-color: var(--mirza); display: block; height: 2.4rem; width: 100%; }
+.small { color: var(--soft); font-size: .98rem; }
+.big { background: var(--text); color: var(--ground); min-height: 3.1rem; padding: .5rem 1.4rem; }
+#lab { background: var(--ground-soft); border-radius: 12px; display: grid; gap: 1rem; min-height: 17rem; overflow: hidden; padding: 1.2rem clamp(.6rem, 3vw, 2rem); place-content: center stretch; }
+.row { display: grid; gap: 3px; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0 auto; max-width: 46rem; width: 100%; }
+.row > * { align-items: center; background: var(--mass); border-radius: 6px; color: var(--text); display: flex; font-size: clamp(.95rem, 3.6vw, 1.5rem); font-weight: 700; justify-content: center; min-height: 2.9rem; min-width: 0; padding: 0; }
+.row .good { background: var(--tee); color: #10171c; }
+.row .now { background: var(--text); color: var(--ground); }
+.row .bad { background: var(--mirza); color: #10171c; }
+.row .none { background: none; }
+.read { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.keys { display: flex; gap: .6rem; justify-content: center; }
+.keys button { font-size: 1.35rem; min-height: 3.4rem; min-width: 3.6rem; }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
+footer { color: var(--soft); padding-bottom: 3rem; padding-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shake { animation: none; } }

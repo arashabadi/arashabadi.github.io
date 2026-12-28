@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>22. Next ideas. Arash Bagherabadi</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="ideas.css">
+</head><body>
+<header class="head">
+  <nav><a href="../index.html">All designs</a><a href="#opening">Opening</a><a href="#pickleball">Pickleball</a><a href="#dna">DNA</a><button type="button" id="theme">Light</button></nav>
+  <h1>Next ideas</h1>
+  <p class="lead">Sketches for the homepage. Nothing here is on the site yet.</p>
+</header>
+<main>
+<section id="opening">
+  <h2>1. How should the story begin?</h2>
+  <p>Now the person, the mouse and the lung stand side by side. Each sketch below gives a reason to go from one to the next. Move the slider.</p>
+  <div class="tabs" role="group" aria-label="Openings">
+    <button type="button" data-opening="both">Microscope and virus</button>
+    <button type="button" data-opening="scope">Microscope</button>
+    <button type="button" data-opening="virus">Virus</button>
+    <button type="button" data-opening="room">Tiny room</button>
+  </div>
+  <canvas id="stage" role="img" aria-label="A sketch of the opening"></canvas>
+  <p class="bubble" id="line" role="status"></p>
+  <label class="slider">Walk through the story<input type="range" id="walk" min="0" max="1000" value="0"></label>
+  <p class="small" id="why"></p>
+</section>
+
+<section id="pickleball">
+  <h2>2. Pickleball with feet and force</h2>
+  <p><b>Move</b> left and right with the mouse, a finger or the arrow keys. <b>Hold</b> to load the shot, <b>let go</b> to hit. The mark on the floor shows where the ball will land.</p>
+  <canvas id="court" tabindex="0" role="application" aria-label="Pickleball. Arrow keys move, hold Space to load, let go to hit"></canvas>
+  <p class="bubble" id="calls" role="status">Press the button. I am warm.</p>
+  <p><button type="button" class="big" id="serve">Start the match</button></p>
+  <p class="small">The court is drawn to scale: 7 feet of kitchen and 22 feet to the baseline on each side. Standing behind the baseline is allowed. The ball must land inside. In the kitchen, let the ball bounce first.</p>
+</section>
+
+<section id="dna">
+  <h2>3. A game for the DNA part</h2>
+  <p>Three small steps, about half a minute. It is what a bioinformatician does, with ten billion letters fewer.</p>
+  <div id="lab"></div>
+  <p class="bubble" id="hint" role="status"></p>
+  <p><button type="button" class="big" id="again">Start the DNA game</button></p>
+</section>
+</main>
+<footer><p>Sketches by Arash Bagherabadi and Mirza. The drawings are illustrations, not data.</p></footer>
+<script type="module" src="ideas.js"></script>
+</body></html>
