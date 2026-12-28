@@ -17,8 +17,8 @@ export function step(dt) {
   g.t += dt; g.sw = Math.max(0, g.sw - dt * 4); if (g.fall) { g.fall += dt; if (g.fall > 1.5) { g.fall = 0; g.x = g.want = -16; } }
   if (!g.on) return; if (g.hold) g.hold += dt;
   if (!g.fall) { const d = clamp(g.want - g.x, -SPEED * dt, SPEED * dt) * (g.hold ? .6 : 1); g.x += d; g.walk = Math.abs(d) > .01 ? g.walk + Math.abs(d) * 1.6 : 0; if (g.x < -EDGE) { g.fall = .01; return point(false, 'Too far back. I fell off!'); } if (g.x > -1.6) g.x = -1.6; }
-  const b = g.ball; if (!b) { g.aw = 16; } else if (b.by === 'me' && !g.miss) g.aw = clamp(b.spot + 2.2, 2.5, 27);
-  const legs = Math.max(8, 19 - g.rally * 2.2), e = clamp(g.aw - g.ax, -legs * dt, legs * dt); /* he gets tired in a long rally */ g.ax += e; g.awalk = Math.abs(e) > .01 ? g.awalk + Math.abs(e) * 1.4 : 0;
+  const b = g.ball; if (!b) { g.aw = 16; } else if (b.by === 'me' && !g.miss) g.aw = b.bounces ? g.aw : clamp(b.spot + b.vx * .2 + .5, 2.5, 31); // where the ball is after its bounce
+  const legs = Math.max(3, 16 - g.rally * 3.4), e = clamp(g.aw - g.ax, -legs * dt, legs * dt); /* he gets tired in a long rally */ g.ax += e; g.awalk = Math.abs(e) > .01 ? g.awalk + Math.abs(e) * 1.4 : 0;
   if (!b) { if ((g.wait -= dt) < 0 && !g.fall) serve(); return; }
   const was = b.x; b.x += b.vx * dt; b.vy -= G * dt; b.y += b.vy * dt;
   if (was * b.x <= 0 && was !== b.x && b.y < NETH && b.by === 'me') return point(false, 'Into the net. More force!');
@@ -31,12 +31,12 @@ export function step(dt) {
     if (b.by === 'me' && b.x > BASE) return point(false, 'Out! That was too long.');
     b.vy = -b.vy * .7; b.vx *= .72;
   }
-  if (b.by === 'me' && b.bounces === 1 && b.vy < 2 && Math.abs(b.x - g.ax) < 3.1) { g.rally++; g.ball = shot(g.ax - 1.5, Math.max(1.6, b.y), -[4.5, 9, 13, 17, 20][Math.floor(Math.random() * 5)], 1.12 + Math.random() * .25, 'he'); }
+  if (b.by === 'me' && b.bounces === 1 && b.vy < 2 && Math.abs(b.x - g.ax) < (g.rally > 5 ? 0 : 3 - g.rally * .35)) { g.rally++; g.ball = shot(g.ax - 1.5, Math.max(1.6, b.y), -[4.5, 9, 13, 17, 20][Math.floor(Math.random() * 5)], 1.12 + Math.random() * .25, 'he'); }
 }
 const again = canvas($('#court'), (w) => Math.max(w * .42, 230), (x, W, H) => {
   const z = W / 63, X = (f) => W / 2 + (f + .5) * z, floor = H - Math.max(46, z * 4), Y = (f) => floor - f * z, small = Math.max(12, z * 1.15); x.font = `600 ${small}px 'Host Grotesk', sans-serif`; x.textAlign = 'center'; x.lineCap = 'round';
   const bar = (a, b, col, h) => { x.fillStyle = col; x.fillRect(X(a), floor, (b - a) * z, h); }; bar(-EDGE, 34, C.mass, z * 1.3); bar(-BASE, BASE, C.tee, z * 1.3); x.globalAlpha = .45; bar(-KITCHEN, KITCHEN, C.ground, z * 1.3); x.globalAlpha = 1;
-  x.fillStyle = C.text; for (const f of [-BASE, -KITCHEN, KITCHEN, BASE]) x.fillRect(X(f) - 1, floor, 2, z * 1.3 + 6); x.fillText('22 ft', X(-BASE), floor + z * 1.3 + 6 + small); x.fillText(W < 600 ? '7' : 'kitchen, 7 ft', X(-KITCHEN + (W < 600 ? 0 : 1.5)), floor + z * 1.3 + 6 + small); x.fillText('out', X(BASE + 4), floor + z * 1.3 + 6 + small); x.fillStyle = C.mirza; x.fillText('edge', X(-EDGE) + small, floor + z * 1.3 + 6 + small);
+  x.fillStyle = C.text; for (const f of [-BASE, -KITCHEN, KITCHEN, BASE]) x.fillRect(X(f) - 1, floor, 2, z * 1.3 + 6); x.fillText(W < 600 ? '22' : '22 ft', X(-BASE), floor + z * 1.3 + 6 + small); x.fillText(W < 600 ? '7' : 'kitchen, 7 ft', X(-KITCHEN + (W < 600 ? 0 : 1.5)), floor + z * 1.3 + 6 + small); x.fillText('out', X(BASE + 4), floor + z * 1.3 + 6 + small); x.fillStyle = C.mirza; x.fillText('edge', X(-EDGE) + small, floor + z * 1.3 + 6 + small);
   x.strokeStyle = C.text; x.lineWidth = Math.max(2, z * .25); x.beginPath(); x.moveTo(X(0), floor); x.lineTo(X(0), Y(NETH)); x.stroke(); x.fillStyle = C.text; x.fillRect(X(-.5), Y(NETH), z, z * .3);
   if (g.hold) { // where it would land
     const p = clamp(g.hold / FULL), a = aim(p), v = verdict(p), col = v === 'in' ? C.text : C.mirza, vy = G * a.t / 2 - 2.6 / a.t; x.fillStyle = col; for (let i = 1; i < 16; i++) { const s = a.t * i / 16; x.beginPath(); x.arc(X(g.x + 1.5 + (a.spot - g.x - 1.5) * i / 16), Y(2.6 + vy * s - G / 2 * s * s), Math.max(1.5, z * .16), 0, TAU); x.fill(); }

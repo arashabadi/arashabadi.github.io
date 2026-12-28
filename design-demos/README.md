@@ -29,6 +29,7 @@ Homepage designs I tried for [arashabadi.github.io](https://arashabadi.github.io
 | 19. One line | An earlier homepage: a small robot walks one line in every direction, and a jump changes the world | HTML and canvas, no libraries |
 | 20. Closed line | An earlier homepage: Mirza finds out who Arash is, and the line ends where it began | HTML and canvas, no libraries |
 | 21. The wedding and the party | The live homepage: a lymph node as a wedding, an iBALT as a party, and three short games beside the story | HTML and canvas, no libraries |
+| 22. Next ideas | Sketches, not on the site: four ways to begin the story, pickleball with movement and force, and a small DNA game | HTML and canvas, no libraries |
 
 ## Use one as a template
 
@@ -73,6 +74,8 @@ Design 19 is in `one-line/`, about 65 KB with no libraries. The path, the spoken
 Design 20 is in `closed-line/`, about 80 KB with no libraries. The path, the spoken lines and the robot are in `line.js`; the person, the mouse and the pictures on the cards are in `figures.js`. After a change run `python3 design-demos/closed-line/build.py`; it needs esbuild, which Quarto includes.
 
 Design 21 is in `wedding-and-party/`, about 160 KB with no libraries. The path, the spoken lines and the robot are in `line.js`, the pictures are in `scenes.js` and `figures.js`, and the three games are in `games.js`. After a change run `python3 design-demos/wedding-and-party/build.py`; it needs esbuild, which Quarto includes.
+
+Design 22 is in `next-ideas/`, about 85 KB with no libraries: the openings in `opening.js`, pickleball in `court.js`, the DNA game in `dna.js`. After a change run `python3 design-demos/next-ideas/build.py`; it needs esbuild, which Quarto includes.
 
 ## License
 
