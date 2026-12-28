@@ -1,30 +1,43 @@
 ---
 title: "Single-cell analysis"
-description: "Choose a protocol for exploring single-cell RNA-seq data with Python and Scanpy."
+heading: "What is in the table?"
+description: "Read a single-cell RNA-seq table with Python, and know your samples, before you use Scanpy."
 mirza: flask
 says: "Thousands of cells, and each has an opinion."
 short: "Know the table"
 ---
 
-Single-cell RNA-seq counts RNA molecules in one cell at a time. You start with two tables: the counts, and a description of each cell that says which specimen it came from.
+Single-cell RNA-seq counts RNA molecules in one cell at a time. You start with two tables: the counts, and a description of each cell that says which specimen it came from. Ten minutes with these tables prevent most later surprises.
 
-## Before you start {mirza="Rows are cells. Columns are genes."}
+## Read the table {#before-you-start mirza="Rows are cells. Columns are genes."}
 
 ::::: {.scene}
 
 ::: {.step fig="matrix"}
 
-### Read the table
+### One row, one cell
 
-Each row is a cell and each column is a gene. Most entries are zero. A zero can mean that the gene was silent, or that its few molecules were missed.
+Each row is a cell and each column is a gene. Most entries of a real table are zero. A zero can mean that the gene was silent, or that its few molecules were missed.
 
 Keep the raw counts. Later steps change the numbers, and some comparisons need the originals.
 
 :::
 
+:::::
+
+Here is the table of the picture as [AnnData](https://anndata.readthedocs.io/en/stable/), the box that Scanpy uses: the numbers in the middle, a table about the cells on one side, a table about the genes on the other. Ask these four questions of every file you receive.
+
+<!-- code: read-the-table.py -->
+
+Raw counts are whole numbers and never negative. If you see `2.31` or `-0.8`, somebody already changed the table. Find out what was done before you do it again.
+
+## Know your samples {#know-your-samples mirza="One mouse is one mouse. Also with 1000 cells."}
+
+::::: {.scene}
+
 ::: {.step fig="unit"}
 
-### Know your samples
+### Cells are not samples
 
 Record which cells came from each specimen. Look at quality for each specimen, not only for all cells together.
 
@@ -34,21 +47,20 @@ When you compare conditions, the donors or animals are the samples. A thousand c
 
 :::::
 
-::: {.plain}
+How bad is it to count cells instead of donors? Let us simulate a thousand studies in which **nothing** is different between two groups of three donors. An honest test should “find something” in about 5% of them.
 
-Asking one family ten thousand questions still gives you one family.
+<!-- code: one-donor.py -->
 
-Cells of one mouse are that family. To learn about mice, you need more mice.
+With cells as samples, three of four empty studies announce a discovery. The code runs without any warning. Real data showed the same: methods that ignore the differences between replicates report genes that did not change. [Squair and others, 2021](https://doi.org/10.1038/s41467-021-25960-2)
 
-:::
+## Before and after the analysis {#before-and-after-the-analysis mirza="The boring part saves you later."}
 
-## Before and after the analysis {mirza="The boring part saves you later."}
-
-- [Reproducible computing](reproducible-computing.qmd). Save the Python environment and record the input files.
-- [Analysis handoff](analysis-handoff.qmd). Share the annotated object, the quality decisions and a run record.
+- Before: [reproducible computing](reproducible-computing.qmd). Save the Python environment and record the input files.
+- Now: [clean and group the cells](single-cell-scanpy.qmd) with Scanpy.
+- After: [analysis handoff](analysis-handoff.qmd). Share the annotated object, the quality decisions and a run record.
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Transcriptomics](https://arashabadi.github.io/patoq/en/omics-data.html#transcriptomics) · [From letters to protein](https://arashabadi.github.io/patoq/en/biology_fundamentals.html#from-letters-to-protein) · [Cells or animals?](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
+Learn the idea in the PATOQ book: [Boxes for single-cell data](https://arashabadi.github.io/patoq/en/data-structures.html) · [Transcriptomics](https://arashabadi.github.io/patoq/en/omics-data.html#transcriptomics) · [Cells or animals?](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
 
 :::

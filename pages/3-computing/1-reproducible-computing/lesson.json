@@ -1,0 +1,173 @@
+{
+  "needs": "It needs NumPy and makes its own small files.",
+  "install": "numpy",
+  "cards": {
+    "set-up-the-project": {
+      "life": "A manifest is the guest list at the door. Without it, everybody at the party says they were invited.",
+      "what": "It ties every name to one file and one animal.",
+      "try": "Compare the table with the folder before you analyze anything.",
+      "know": "Nothing is missing, nothing is left over, and you can say your n without counting cells."
+    },
+    "give-every-file-a-place": {
+      "life": "Keys, bills and bread have their own place at home. In one big bag, you find only the bread.",
+      "what": "Anybody can guess where a thing is, also you in a year.",
+      "try": "Sort the five files in the picture.",
+      "know": "You could delete the results folder and make it again from the other three."
+    },
+    "save-the-versions": {
+      "life": "Grandmother’s recipe fails in your oven. She never wrote down which oven.",
+      "what": "It keeps the tools of today for the reader of tomorrow.",
+      "try": "Save the environment, set a seed, run twice.",
+      "know": "Both runs give the same fingerprint."
+    },
+    "verify-before-scaling-up": {
+      "life": "You taste one spoon before you serve soup to a hundred people.",
+      "what": "It finds the mistake in minutes instead of days.",
+      "try": "Run 1% of the data through every step.",
+      "know": "One number that you wrote down before the run comes out right."
+    }
+  },
+  "lines": {
+    "import csv": "csv reads tables that a spreadsheet can save. It comes with Python.",
+    "# Four invented images, and the table that should describe them": "This part only builds an example. With your own data you skip it.",
+    "images = Path(\"images\")": "A Path is an address on the disk that Python can work with.",
+    "images.mkdir(exist_ok=True)": "Make the folder. If it is already there, do not complain.",
+    "for name in [\"s1.tif\", \"s2.tif\", \"s3.tif\", \"s4_new.tif\"]:": "Somebody renamed the fourth file and told nobody.",
+    "Path(\"manifest.csv\").write_text(\"specimen,mouse,treatment,file\\n\"": "The manifest: one line for each image, with the mouse it came from.",
+    "rows = list(csv.DictReader(open(\"manifest.csv\")))": "Each row becomes a small dictionary, so we can ask for row[\"mouse\"] by name.",
+    "listed = [row[\"file\"] for row in rows]": "The files that the table promises.",
+    "found = {path.name for path in images.iterdir()}": "The files that are really there. A set, so comparing is one minus sign.",
+    "print(\"rows:\", len(rows), \" mice:\", len({row[\"mouse\"] for row in rows}))": "Rows are images. Mice are your samples. The two numbers should make you think.",
+    "print(\"a name stands twice:\", len(listed) != len(set(listed)))": "A set drops repeats. If it is shorter than the list, a name stands twice.",
+    "print(\"in the table, not in the folder:\", sorted(set(listed) - found))": "Promised, but missing. This list must be empty.",
+    "print(\"in the folder, not in the table:\", sorted(found - set(listed)))": "There, but unknown. This one must be empty too.",
+    "import hashlib": "hashlib makes fingerprints of data.",
+    "def analysis(seed=None):": "One analysis as one function. Without a seed, chance is different each time.",
+    "animals = np.array([4.1, 5.0, 3.6, 4.8, 4.4])": "Five invented animals, one number each.",
+    "rng = np.random.default_rng(seed)": "The dice. The same seed gives the same throws, in the same order.",
+    "means = rng.choice(animals, size=(1000, 5)).mean(axis=1)": "Draw five animals again, with repeats, a thousand times, and take each mean.",
+    "return np.percentile(means, [2.5, 97.5]).round(3)": "The middle 95% of those means.",
+    "def fingerprint(result):": "A long result becomes eight letters that are easy to compare.",
+    "first, second = analysis(seed=0), analysis(seed=0)": "Two complete runs with the same seed.",
+    "print(\"interval:\", first)": "First look at the result itself.",
+    "print(\"the same:\", fingerprint(first) == fingerprint(second))": "True means equal to the last digit, not only on the screen.",
+    "python -m pip freeze > requirements.txt   # with pip": "Writes every installed package with its version into a file.",
+    "conda env export > environment.yml        # with conda": "The same for a conda environment, with the packages that are not Python.",
+    "import sys": "sys knows things about the Python that is running now.",
+    "print(sys.executable)": "The address of this Python. It must lie inside your environment."
+  },
+  "tries": [
+    {
+      "file": "same-answer.py",
+      "swap": [
+        "analysis(seed=0), analysis(seed=0)",
+        "analysis(), analysis()"
+      ],
+      "expect": "the same: False",
+      "luck": true,
+      "do": "Take the seed away",
+      "see": "The code did not change, and the fingerprint did. Somebody who repeats your work sees another number and does not know why. One word would have told them."
+    },
+    {
+      "file": "manifest.py",
+      "swap": [
+        "\"s4_new.tif\"]",
+        "\"s4.tif\"]"
+      ],
+      "expect": "in the folder, not in the table: []",
+      "do": "Give the fourth image its old name back",
+      "see": "Both lists are empty. This is what a healthy manifest prints, and it is worth printing at the top of every run."
+    }
+  ],
+  "game": {
+    "name": "Will it run again?",
+    "start": "Your colleague opens your folder in one year. Can they repeat it? Six small decisions, about two minutes.",
+    "end": "A year from now, somebody will thank you. It may be you.",
+    "rounds": [
+      {
+        "at": "set-up-the-project",
+        "ask": "Six slides from three mice, 90 cells. What is n?",
+        "options": [
+          "3",
+          "6",
+          "90"
+        ],
+        "why": "The mice were sampled independently. The slides and cells only describe them better."
+      },
+      {
+        "kind": "sort",
+        "at": "give-every-file-a-place",
+        "ask": "Git, or not?",
+        "baskets": [
+          "Under Git",
+          "Never in Git"
+        ],
+        "items": [
+          [
+            "run.py",
+            0
+          ],
+          [
+            "settings.json",
+            0
+          ],
+          [
+            "password.txt",
+            1
+          ],
+          [
+            "slide_40GB.ome.tif",
+            1
+          ],
+          [
+            "environment.yml",
+            0
+          ]
+        ],
+        "why": "Small texts that decide the result go in. Secrets and giants stay out."
+      },
+      {
+        "at": "save-the-versions",
+        "ask": "A colleague gets a different number with your code. What do you compare first?",
+        "options": [
+          "The input, the settings and the package versions",
+          "The colours of the figure",
+          "The speed of the two computers"
+        ],
+        "why": "If input, settings and versions agree, the code has little room to differ."
+      },
+      {
+        "at": "save-the-versions",
+        "ask": "Two runs show 0.42 and 0.42 on the screen. Are they the same?",
+        "options": [
+          "Perhaps. Compare the fingerprints",
+          "Yes, both say 0.42",
+          "No, computers are never the same"
+        ],
+        "why": "The screen rounds. A fingerprint does not."
+      },
+      {
+        "kind": "order",
+        "at": "verify-before-scaling-up",
+        "ask": "In which order?",
+        "steps": [
+          "Write down the number you expect",
+          "Run 1% of the data",
+          "Compare it with your note",
+          "Run everything"
+        ],
+        "why": "The expectation comes first. Afterwards every number looks reasonable."
+      },
+      {
+        "at": "set-up-the-project",
+        "ask": "The folder has a file that the manifest does not know. What now?",
+        "options": [
+          "Stop, and find out where it came from",
+          "Analyze it, more data is better",
+          "Delete it, it is in the way"
+        ],
+        "why": "It may be a renamed file or a new sample. The table is where you find out."
+      }
+    ]
+  }
+}

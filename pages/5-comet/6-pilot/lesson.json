@@ -1,0 +1,100 @@
+{
+  "cards": {
+    "get-the-runnable-files": {
+      "life": "A lunch box: everything for the day in one place, packed the evening before.",
+      "what": "Four notebooks, their settings and their packages, made to fit each other.",
+      "try": "Press the four boxes in the picture.",
+      "know": "Jupyter shows the kernel Python (COMET workshop)."
+    },
+    "rehearse": {
+      "life": "Nobody plays the wedding song for the first time at the wedding.",
+      "what": "It separates problems of the software from problems of your slide.",
+      "try": "Make the practice slide and run the four notebooks.",
+      "know": "Tissue coverage says 86.5%, as on this page."
+    },
+    "set-the-image-and-crop": {
+      "life": "New shoes and a marathon on the same day: only one of them is a good idea.",
+      "what": "It moves you from the rehearsal to your own tissue, one change at a time.",
+      "try": "Copy the settings, and change the image, the names and the crop.",
+      "know": "Notebook 01 prints your channel names and your pixel size."
+    },
+    "choose-a-pilot-analysis": {
+      "life": "Before you paint the house, you paint one square and look at it in daylight.",
+      "what": "It decides whether more data would help or only cost.",
+      "try": "Answer the four questions with yes or no.",
+      "know": "For every yes you can show a picture."
+    }
+  },
+  "lines": {
+    "WORK=\"$HOME/comet-workshop\"": "A short name for the folder of the kit. Change it here if yours is another one.",
+    "module load Miniforge3": "Cheaha has many programs, but none is switched on. This switches conda on.",
+    "conda create -n comet-workshop python=3.12 pip": "A new, empty room for this project. Only the first time.",
+    "conda activate comet-workshop": "Walk into the room. In every new terminal.",
+    "python -m pip install -r \"$WORK/requirements.txt\"": "Install every package on the list, with its version.",
+    "python -m ipykernel install --user --name comet-workshop --display-name \"Python (COMET workshop)\"": "Tell Jupyter about this room. It then appears in the list of kernels.",
+    "cd \"$HOME/comet-workshop\"": "Go to the folder of the kit.",
+    "python practice-slide.py": "Draws the slide, and writes its outline and its settings.",
+    "export COMET_SETTINGS=\"$PWD/practice-settings.json\"": "Tells the notebooks which settings to read. Without it they take settings.json.",
+    "jupyter lab": "Opens the notebooks, which now know the practice slide."
+  },
+  "game": {
+    "name": "Go or stop?",
+    "start": "Your pilot is done. Do you send the whole slide? Five rounds, two minutes.",
+    "end": "A good pilot can say no. Yours just did, twice.",
+    "rounds": [
+      {
+        "kind": "order",
+        "at": "get-the-runnable-files",
+        "ask": "The way of a cell",
+        "steps": [
+          "Slide",
+          "Crop and tissue mask",
+          "Outlines",
+          "Table of cells",
+          "Neighbors"
+        ],
+        "why": "Each notebook reads what the last one wrote."
+      },
+      {
+        "at": "rehearse",
+        "ask": "On the practice slide everything works. On yours, notebook 01 stops. Where is the problem?",
+        "options": [
+          "In the file or its settings",
+          "In Python",
+          "In the kit"
+        ],
+        "why": "The software just proved itself."
+      },
+      {
+        "at": "choose-a-pilot-analysis",
+        "ask": "The mask misses the dim half of the tissue. Go or stop?",
+        "options": [
+          "Stop, and draw the tissue",
+          "Go, there are many cells left",
+          "Go, and mention it later"
+        ],
+        "why": "Everything after it would describe only bright tissue."
+      },
+      {
+        "at": "choose-a-pilot-analysis",
+        "ask": "One region, treated mouse, more B cells. What do you know?",
+        "options": [
+          "Something about this region",
+          "The treatment works",
+          "The treatment works in mice"
+        ],
+        "why": "One region of one mouse has no variation to compare with."
+      },
+      {
+        "at": "set-the-image-and-crop",
+        "ask": "Two crops, one output_dir. What happens?",
+        "options": [
+          "Their results get mixed up",
+          "They are averaged",
+          "It is twice as fast"
+        ],
+        "why": "The second run writes over the first."
+      }
+    ]
+  }
+}

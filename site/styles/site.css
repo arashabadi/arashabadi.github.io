@@ -153,7 +153,9 @@ strong { font-weight: 650; }
 .strip .where, .strip .left { bottom: 0.15rem; position: absolute; }
 .strip .where { left: var(--edge); }
 .strip .left { right: var(--edge); }
-.strip button { background: none; border: 0; bottom: calc(100% - 2px); height: 3.5rem; left: 0; padding: 0; pointer-events: auto; position: absolute; transform: translateX(calc(var(--x, 0px) - 1.55rem)); transition: transform 600ms ease-in-out; width: 3.1rem; }
+.strip .ask { background: none; border: 0; bottom: 0; color: var(--gold); font-weight: 600; height: 1.7rem; padding: 0 0.8rem; pointer-events: auto; position: absolute; right: calc(var(--edge) + 4.4rem); }
+.strip .ask:hover { color: var(--accent); }
+.strip .robot { background: none; border: 0; bottom: calc(100% - 2px); height: 3.5rem; left: 0; padding: 0; pointer-events: auto; position: absolute; transform: translateX(calc(var(--x, 0px) - 1.55rem)); transition: transform 600ms ease-in-out; width: 3.1rem; }
 .strip .mirza { color: var(--text); height: 100%; overflow: visible; transform: scaleX(var(--face, 1)); width: 4.9rem; }
 .strip .mirza > :nth-child(n + 3) { display: none; }
 .walks .m-legs path { animation: step 200ms ease-in-out 3; transform-box: fill-box; transform-origin: top; }
@@ -182,7 +184,7 @@ strong { font-weight: 650; }
   .card > *, .card > :first-child { grid-column: 1; grid-row: auto; }
   .card > :first-child { margin-bottom: 1rem; max-width: 26rem; }
   .connect .portrait { max-width: 15rem; }
-  .strip .where { max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .strip .where { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @media (max-width: 599px) {
   .site-header { flex-wrap: wrap; gap: 0; }
@@ -195,4 +197,4 @@ strong { font-weight: 650; }
   .page-line .bubble { font-size: 0.98rem; margin-bottom: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-@media print { .site-header, .strip, .copy, .site-footer { display: none; } }
+@media print { .site-header, .strip, .bar button, .site-footer { display: none; } }

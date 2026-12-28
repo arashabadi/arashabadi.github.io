@@ -23,7 +23,7 @@ for p in P.ALL:
         if name not in ART:
             say(f'there is no drawing called {name} in site/figures/figures.js')
     for name in re.findall(r'["(](?:\.\./)?files/([^")#]+)', p.text):
-        if name not in P.files():
+        if name not in P.files() and name != 'comet-workshop/comet-segmentation-kit.zip':  # assemble.py makes the kit
             say(f'files/{name} does not exist')
     if p.part not in ('0-home', '1-main', '2-lab') and not {'short', 'unfinished'} & set(p.head):
         say('a protocol needs "short" in its header, or "unfinished: true"')

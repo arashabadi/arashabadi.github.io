@@ -1,0 +1,186 @@
+{
+  "needs": "It downloads PBMC 3k, about 6 MB. Other versions of Scanpy can give slightly other groups; ours was 1.13.1.",
+  "install": "'scanpy[leiden]'",
+  "cards": {
+    "set-up-scanpy": {
+      "life": "You do not cook fish in the pan for the cake. Every project gets its own pan.",
+      "what": "It keeps the packages of this project away from the others.",
+      "try": "Make the environment, activate it, install.",
+      "know": "The prompt shows (.venv), and import scanpy gives no error."
+    },
+    "read-counts-and-inspect-quality": {
+      "life": "Quality limits are the guard at the door of the party. Too kind, and trouble comes in. Too strict, and your best guests go home.",
+      "what": "It removes broken cells without removing a real population.",
+      "try": "Look at the three numbers, then count what each limit removes.",
+      "know": "You can say how many cells each limit took, in each sample."
+    },
+    "build-a-cell-map": {
+      "life": "Resolution is how you cut a cake. Eight thin slices are not more cake than two thick ones.",
+      "what": "It puts similar cells together, so that you can ask who they are.",
+      "try": "Run three resolutions and compare.",
+      "know": "The groups you report stay together when you change the resolution a little."
+    },
+    "review-before-naming-a-population": {
+      "life": "A white coat does not make a doctor. The butcher has one too.",
+      "what": "It gives a group a name that a second gene supports.",
+      "try": "Find the two groups with NKG7. Which gene separates them?",
+      "know": "Two genes agree, and one that should be absent is absent."
+    }
+  },
+  "lines": {
+    "python3 -m venv .venv": "Makes an empty room for packages, in the folder .venv.",
+    "source .venv/bin/activate": "Walk into the room. Do this in every new terminal.",
+    "python -m pip install 'scanpy[leiden]'": "Scanpy, and with it the package that finds groups.",
+    "import scanpy as sc": "Everybody writes sc. You will see it in every example.",
+    "adata = sc.datasets.pbmc3k()": "Downloads the teaching set once, and keeps it in the folder data.",
+    "adata.var_names_make_unique()": "A few gene names stand twice. This gives the second one a number.",
+    "adata.var[\"mt\"] = adata.var_names.str.startswith(\"MT-\")": "Marks the mitochondrial genes. For mouse write mt- in small letters.",
+    "sc.pp.calculate_qc_metrics(": "Counts genes, molecules and the mitochondrial share for each cell.",
+    "print(\"cells, genes:\", adata.shape, \" mitochondrial genes:\", int(adata.var[\"mt\"].sum()))": "If this says 0 mitochondrial genes, the prefix is wrong.",
+    "three = [\"n_genes_by_counts\", \"total_counts\", \"pct_counts_mt\"]": "The three numbers to look at.",
+    "print(adata.obs[three].describe(percentiles=[0.05, 0.5, 0.95]).loc[[\"5%\", \"50%\", \"95%\", \"max\"]].round(1).to_string())": "The low end, the middle, the high end and the worst cell.",
+    "genes = adata.obs[\"n_genes_by_counts\"]": "A short name for a long column.",
+    "print(\"lost to each limit, alone:\")": "First count the loss, then decide.",
+    "print(\"  fewer than 200 genes:\", int((genes < 200).sum()))": "Nobody. This file was already cleaned at the low end.",
+    "print(\"  2500 genes or more:  \", int((genes >= 2500).sum()))": "Perhaps doublets, perhaps very busy cells.",
+    "print(\"  5% mitochondrial:    \", int((mito >= 5).sum()))": "Perhaps broken cells. This limit does most of the work here.",
+    "keep = genes.between(200, 2500, inclusive=\"left\") & (mito < 5)": "A cell stays only if it passes both rules.",
+    "adata = adata[keep].copy()": "copy() makes a table of its own, not a window into the old one.",
+    "adata.layers[\"counts\"] = adata.X.copy()": "The most useful line of the page: the raw counts are safe before anything changes.",
+    "print(\"kept:\", adata.n_obs, \"of\", len(keep), \"cells\")": "Write this sentence into your methods.",
+    "sc.pp.normalize_total(adata, target_sum=10_000)": "Every cell now has a total of 10,000.",
+    "sc.pp.log1p(adata)": "The logarithm of one plus the value. Large numbers shrink, and zero stays zero.",
+    "sc.pp.highly_variable_genes(adata, n_top_genes=2_000)": "Marks the 2,000 genes that differ most between cells.",
+    "sc.pp.pca(adata, n_comps=30, mask_var=\"highly_variable\", random_state=0)": "Those genes, written as 30 main directions.",
+    "sc.pp.neighbors(adata, n_neighbors=15, n_pcs=25, random_state=0)": "For each cell, the 15 most similar ones. Groups and map are both made from this network.",
+    "sc.tl.umap(adata, random_state=0)": "Draws the network flat. Good for looking, not for measuring.",
+    "for resolution in [0.2, 1.0, 3.0]:": "The same network, cut in three ways.",
+    "sc.tl.leiden(adata, resolution=resolution, key_added=name,": "Finds groups of cells that are more connected inside than outside.",
+    "print(f\"resolution {resolution}: {adata.obs[name].nunique()} groups\")": "Only the setting changed. The cells did not.",
+    "markers = {\"T\": \"CD3D\", \"B\": \"MS4A1\", \"NK\": \"NKG7\", \"monocyte\": \"LST1\", \"platelet\": \"PPBP\"}": "One well-known gene for each kind. Only a start, not a proof.",
+    "table = sc.get.obs_df(adata, keys=list(markers.values()) + [\"groups_1.0\"])": "A plain table: these genes and the group of each cell.",
+    "share = table.groupby(\"groups_1.0\", observed=True).agg(lambda x: (x > 0).mean())": "In what share of the cells of a group was the gene seen at all?",
+    "share.insert(0, \"cells\", table[\"groups_1.0\"].value_counts())": "The size of each group. A share of 100% means little in three cells.",
+    "print(\"share of cells in which the gene was seen\")": "1.00 is every cell, 0.00 is none."
+  },
+  "tries": [
+    {
+      "file": "quality.py",
+      "swap": [
+        "startswith(\"MT-\")",
+        "startswith(\"mt-\")"
+      ],
+      "expect": "mitochondrial genes: 0",
+      "do": "Use the mouse prefix on human data",
+      "see": "No error. Zero mitochondrial genes, so every cell looks healthy, and the limit that did most of the work removes nobody. Always print how many genes matched."
+    },
+    {
+      "file": "limits.py",
+      "swap": [
+        "(mito < 5)",
+        "(mito < 2)"
+      ],
+      "expect": "kept:",
+      "do": "Lower the mitochondrial limit from 5% to 2%",
+      "see": "More than half of the cells are gone. They did not break, the rule changed. The code did not complain. Strict is not the same as careful."
+    }
+  ],
+  "game": {
+    "name": "Who are you?",
+    "start": "Groups of cells come to the door and want a name. Give it only if they earned it. Seven rounds, three minutes.",
+    "end": "The cells have names, and you can defend every one of them.",
+    "rounds": [
+      {
+        "at": "read-counts-and-inspect-quality",
+        "ask": "Your mouse data show 0% mitochondrial genes in every cell. Wonderful?",
+        "options": [
+          "No. Check the prefix",
+          "Yes, perfect cells",
+          "Yes, mice have none"
+        ],
+        "why": "MT- is the human spelling. In mouse data it matches nothing."
+      },
+      {
+        "kind": "order",
+        "at": "build-a-cell-map",
+        "ask": "From counts to groups",
+        "steps": [
+          "Keep a copy of the raw counts",
+          "Normalize and take the logarithm",
+          "PCA",
+          "Find similar cells",
+          "Cut into groups"
+        ],
+        "why": "The copy comes first. After the second step the originals are gone."
+      },
+      {
+        "at": "build-a-cell-map",
+        "ask": "On the UMAP two islands are far apart. What does it mean?",
+        "options": [
+          "They are different. How much, the map cannot say",
+          "They are twice as different as two close islands",
+          "One of them is an error"
+        ],
+        "why": "The map keeps neighbors together. Long distances are not kept."
+      },
+      {
+        "at": "review-before-naming-a-population",
+        "ask": "A group has NKG7 and CD3D. Who is it?",
+        "options": [
+          "Killer T cells, most likely",
+          "NK cells",
+          "B cells"
+        ],
+        "why": "CD3D belongs to T cells. NKG7 alone would have said NK."
+      },
+      {
+        "at": "review-before-naming-a-population",
+        "ask": "A new group appears in one of six donors. What now?",
+        "options": [
+          "Check that donor, and keep the name provisional",
+          "Announce a new cell type",
+          "Delete the group quietly"
+        ],
+        "why": "One donor cannot tell a discovery from an accident."
+      },
+      {
+        "kind": "sort",
+        "at": "read-counts-and-inspect-quality",
+        "ask": "Broken, or perhaps healthy?",
+        "baskets": [
+          "Suspicious",
+          "Look twice"
+        ],
+        "items": [
+          [
+            "150 genes, 18% mitochondrial",
+            0
+          ],
+          [
+            "1,800 genes, 7% mitochondrial",
+            1
+          ],
+          [
+            "90 genes, 25% mitochondrial",
+            0
+          ],
+          [
+            "6,000 genes in a tumour cell",
+            1
+          ]
+        ],
+        "why": "Few genes and a high share together suggest damage. One sign alone can be biology."
+      },
+      {
+        "at": "set-up-scanpy",
+        "ask": "A new terminal says: No module named scanpy.",
+        "options": [
+          "Activate the environment first",
+          "Install everything again",
+          "Buy a new computer"
+        ],
+        "why": "The packages live in the room, not in the whole computer."
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "code": "ac86dc5bea42",
+ "printed": {
+  "bins.py": " 8 µm: 2672 bins, rho +0.10, with the grid moved +0.09\n16 µm:  648 bins, rho +0.14, with the grid moved +0.21\n32 µm:  164 bins, rho +0.49, with the grid moved +0.47\n64 µm:   32 bins, rho +0.77, with the grid moved +0.81\n",
+  "shift.py": "seen: +0.49\nafter sliding: -0.53 to +0.47\nas high as seen: 7 of 500\n"
+ },
+ "tries": [
+  " 8 µm: 2672 bins, rho -0.21, with the grid moved -0.22\n16 µm:  648 bins, rho -0.29, with the grid moved -0.30\n32 µm:  164 bins, rho -0.32, with the grid moved -0.43\n64 µm:   32 bins, rho -0.61, with the grid moved -0.39\n",
+  " 8 µm: 4096 bins, rho +0.26, with the grid moved +0.26\n16 µm: 1024 bins, rho +0.41, with the grid moved +0.44\n32 µm:  256 bins, rho +0.72, with the grid moved +0.65\n64 µm:   64 bins, rho +0.88, with the grid moved +0.83\n"
+ ]
+}

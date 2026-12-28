@@ -1,15 +1,69 @@
 ---
 title: "Regional marker analysis"
-description: "Compare marker signals between parts of a tissue."
-mirza: cone
-says: "Still building. Mind the paint."
-unfinished: true
+heading: "Do two stains share a place?"
+description: "Compare two marker signals across parts of a tissue, without outlines of single cells."
+mirza: microscope
+says: "Same district. Perhaps not the same house."
+short: "Regions"
 ---
 
-**Work in progress.** This protocol will compare marker signals between parts of a tissue. It is not ready. Until then, [segment the cells](segmentation.qmd), check the masks, and keep the region of every cell in your table.
+Sometimes cells are too crowded to outline, or the stain lies between them. You can still ask whether two signals tend to be strong in the same parts of the tissue. You cut the tissue into squares, measure both stains in each square, and compare.
+
+The answer depends on the size of the squares. That is not a flaw to hide. It is the result.
+
+## Choose the squares {#choose-what-to-measure mirza="Small squares, big squares. Two truths."}
+
+::::: {.scene}
+
+::: {.step fig="bins" v="0"}
+
+### Drag from small to large
+
+The teal and the gold dots like the same two places. No dot has both colours.
+
+With small squares, the two signals seem to have nothing in common. With large squares they agree well. Both are correct: they do not share a **cell**, and they do share a **district**.
+
+:::
+
+:::::
+
+So choose sizes with a meaning: about one cell, a few cells, a whole follicle. Write them down before you look. Then move the grid by half a square and measure again. If the result changes much, it came from the grid.
+
+## Measure at several scales {#compare-across-scales mirza="Four rulers. One tissue."}
+
+This invented tissue has 500 cells of each kind in the same two places. No cell carries both markers.
+
+<!-- code: bins.py -->
+
+At 8 µm there is almost nothing, at 64 µm a strong agreement. Only squares with at least 75% tissue were counted, because glass is dark in both stains and would create an agreement of its own.
+
+The comparison uses ranks (Spearman), so a few very bright squares cannot decide it alone.
+
+For your own slide:
+
+1. Check the [alignment](intake.qmd#check-the-file) and the background. A shift of 3 µm matters for squares of 8 µm.
+2. Give a tissue outline without holes, folds and dirt.
+3. Set `regional_channels` and `bin_sizes_um`, and run `04-regional-signals.ipynb` from the [kit](pilot.qmd). It writes one line for each size and each position of the grid into `regional-summary.csv`.
+4. Look at the squares that decide the result, in [QuPath](qupath.qmd). What tissue is it?
+
+## Compare with chance {#compare-with-chance mirza="Slide one over the other, like two maps on a window."}
+
+Neighboring squares are alike, so they are not independent, and an ordinary p-value would be far too small. The notebook leaves it out for this reason. A fairer question: how strong would the agreement be if both patterns kept their clumps, but lay on top of each other by accident?
+
+<!-- code: shift.py -->
+
+Two patterns with large clumps agree or disagree strongly by accident alone. That is why the range is so wide. What we saw lies just outside of it. With one tissue this is a hint, not a proof. [A practical guide to colocalization](https://doi.org/10.1152/ajpcell.00462.2010)
+
+## What may you say? {#interpret-the-result mirza="Say the size. Always say the size."}
+
+- Always name the scale: “at 32 µm the signals agree, at 8 µm they do not”.
+- A square can hold several cells. This says nothing about one cell that carries both markers. For that, [segment the cells](segmentation.qmd) and look at [their neighbors](colocalization.qmd).
+- One number for each specimen. Compare the specimens, not the squares.
+
+And the practice slide of the [pilot](pilot.qmd#rehearse)? Its B cells fill two nests, and its A cells stand in a ring around them. Your eye calls this a pattern at once. The agreement stayed near zero, because ring and nest are different squares. A number close to zero does not mean “no relation”. It means “not in the same squares”. So look at the picture as well.
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/en/spatial-python.html#near-is-not-contact) · [A good average can hide a story](https://arashabadi.github.io/patoq/en/spatial-python.html#a-good-average) · [Cells or animals?](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
+Learn the idea in the PATOQ book: [Resolution](https://arashabadi.github.io/patoq/en/spatial-intro.html#resolution) · [A good average can hide a story](https://arashabadi.github.io/patoq/en/spatial-python.html#a-good-average) · [Cells or animals?](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
 
 :::

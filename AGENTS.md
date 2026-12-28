@@ -60,7 +60,8 @@ When two good things pull against each other, the first one wins:
 | **Correct words** | `text.qmd` or `story.js` | the plain text of the homepage says the same as Mirza: change both |
 | **A new project** | `pages/1-main/2-projects/text.qmd` | a card with `[name]{.art}`, a heading, two or three sentences. If it is not finished: `[In progress]{.status}` |
 | **A new drawing** | `ART` in `site/figures/figures.js` | a function `name(x, C, T, still)` on a canvas of 11 by 6.7. Colours only from `C`. It is drawn at `T` = 2 and moves only under the pointer |
-| **A new lab protocol** | `pages/<part>/<number>-<address>/text.qmd` | copy a neighbour. `short` in the header is its name in the menu, `unfinished: true` keeps it out. Add a card in `pages/2-lab/1-index` |
+| **A new lab protocol** | `pages/<part>/<number>-<address>/` | copy a neighbour, then see “A lab protocol”. `short` in the header is its name in the menu, `unfinished: true` keeps it out. Add a line in `pages/2-lab/1-index` |
+| **Code of a protocol** | `code/x.py` of the page | change it, `tools/run-code.py <page> --save`, read what it printed, and correct the text and `lesson.json` if the story changed |
 | **A note for the blog** | a new part, for example `"6-notes": {"at": "posts/", "name": ""}` in `parts.json` | one folder for each note, and a card in `pages/1-main/3-blog` |
 | **A scene of the homepage** | `site/scripts/home/` | read [site/README.md](site/README.md) first |
 | **A release** | see “Versions” | only when Arash asks |
@@ -90,8 +91,24 @@ says: "He builds. I wear the hat."
 - `::: {.card}`: a drawing or picture, a heading, the text. The last paragraph holds the links, or no link at all
 - `[lung]{.art}`: a drawing from `site/figures/figures.js`
 - `::: {.scene}` with `:::: {.step fig="qc" v="0.4"}`: text beside a picture from `site/figures/lesson-figures.js`
-- `::: {.plain}`: Mirza explains it with something from daily life
-- `::: {.check}`: a question. The right answer is `[...]{.yes}`, each reason is `[...]{.why}`
+- `<!-- code: x.py -->`: the file `code/x.py` of the page, and under it what it printed
+
+## A lab protocol
+
+It is built like a lesson of [PATOQ](https://github.com/arashabadi/patoq): the idea in everyday words, a picture that can be moved, the whole code, what it printed. Its folder holds
+
+| File | What it holds |
+| --- | --- |
+| `text.qmd` | the text. Every `##` has a name and one line of Mirza: `{#name mirza="..."}`. `heading` in the header is the question over the page, `title` its name in a search |
+| `code/` | code that runs: data, work, check, print. The files of a page run one after another, like the cells of a notebook |
+| `lesson.json` | the words of Mirza: a card for each part (`life`, `what`, `try`, `know`), `lines` for the code, `tries` (change one line), the `game` |
+| `results.json` | what the code printed. `tools/run-code.py` writes it, nobody else |
+
+- **No number that nobody saw.** Text, experiments and output come from a run. What could not run here, such as a job on Cheaha or the Cellpose model, is named on the page.
+- **One Mirza.** He stands on his line at the foot of the page. No second one beside the text. He opens a card, a line or a game only when somebody presses.
+- **An experiment teaches a mistake that gives no error.** Its result may surprise you too: then the text changes, not the result.
+- **The game covers the whole page.** Each round is a small decision, names its part with `at`, and explains itself in one breath.
+- `tools/check-lessons.py` finds what is missing.
 
 ## Branches
 

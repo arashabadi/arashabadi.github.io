@@ -1,0 +1,10 @@
+{
+ "code": "9dce735508aa",
+ "printed": {
+  "walk-back.py": "the figure says: 3 cells\ncells.csv      the same file\nsettings.json  CHANGED since the run\n"
+ },
+ "tries": [
+  "the figure says: 3 cells\ncells.csv      the same file\nsettings.json  the same file\n",
+  "the figure says: 3 cells\ncells.csv      the same file\nsettings.json  CHANGED since the run\n"
+ ]
+}

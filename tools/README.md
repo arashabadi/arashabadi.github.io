@@ -15,6 +15,8 @@ writes `.build/docs`. Then `build.sh` makes scripts and styles smaller. You neve
 | ------------------------- | ----------------------------------------------------------------------------- |
 | `build.sh`, `preview.sh`  | see above                                                                     |
 | `check.sh`                | all the checks. `--quick` runs only those that need no built site             |
+| `run-code.py`             | runs the code and the experiments of the protocols, and compares or saves (`--save`) what they print |
+| `check-lessons.py`        | is every protocol complete: code that ran, words for it, cards, a game?        |
 | `check-pages.py`          | does every page have its parts, and is nothing private in the repository?     |
 | `check-links.py`          | does every link inside the built site lead somewhere?                         |
 | `check-scripts.sh`        | can every script be read?                                                     |
@@ -37,6 +39,17 @@ line.openGame("ball"); // party, run, ball or dna; line.closeGame()
 
 Paste `contact-sheet.js` into the console, then `sheet([["A", 20], ["A", 62], ["C", 20]])` draws these moments side by
 side and returns what Mirza says in each.
+
+## The code of the protocols
+
+It needs a Python with `numpy scipy anndata tifffile scikit-image 'scanpy[leiden]'`. Name it with `--python`. PBMC 3k is downloaded each time, unless a folder with `pbmc3k_raw.h5ad` is given with `--data`.
+
+```bash
+python3 tools/run-code.py                      # all pages, about a minute: is it still what the pages say?
+python3 tools/run-code.py regional --save      # one page, and write its results.json
+```
+
+GitHub does not run this code. It only checks that nobody changed it after the last run. The build also makes a notebook for each page and packs the COMET kit.
 
 ## What GitHub does
 

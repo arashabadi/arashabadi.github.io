@@ -1,0 +1,11 @@
+{
+ "code": "b456d2526b82",
+ "printed": {
+  "manifest.py": "rows: 4  mice: 3\na name stands twice: False\nin the table, not in the folder: ['s4.tif']\nin the folder, not in the table: ['s4_new.tif']\n",
+  "same-answer.py": "interval: [3.94 4.78]\nrun 1: 87bbcd8b\nrun 2: 87bbcd8b\nthe same: True\n"
+ },
+ "tries": [
+  "interval: [3.94 4.8 ]\nrun 1: 478065ac\nrun 2: 0c18b770\nthe same: False\n",
+  "rows: 4  mice: 3\na name stands twice: False\nin the table, not in the folder: []\nin the folder, not in the table: []\n"
+ ]
+}

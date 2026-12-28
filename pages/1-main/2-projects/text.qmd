@@ -22,7 +22,7 @@ A free book that teaches bioinformatics from zero, in English and Persian. Pictu
 
 ### Lab protocols
 
-Step-by-step guides to reproducible computing, single-cell analysis, and COMET imaging. Try each step in a picture, then copy the command.
+Step-by-step guides to reproducible computing, single-cell analysis, and COMET imaging. Try the idea in a picture, read the code line by line, and see what it printed.
 
 [Open the protocols](lab/index.qmd)
 :::

@@ -1,0 +1,194 @@
+{
+  "needs": "It needs only NumPy.",
+  "install": "numpy",
+  "cards": {
+    "prepare-the-inputs": {
+      "life": "A good photo needs a clean lens. No filter repairs a fingerprint.",
+      "what": "It gives the model the right pixels of the right place.",
+      "try": "Install the kit, fill in the settings, run notebook 01.",
+      "know": "The mask in the notebook covers the tissue you drew."
+    },
+    "choose-the-segmentation-channels": {
+      "life": "You draw a country by its borders, not by where the rich people live.",
+      "what": "It lets the model see where cells are and where they end.",
+      "try": "Switch the three stains on and off in the picture.",
+      "know": "No marker that you want to compare helps to draw the cells."
+    },
+    "compare-workflows-with-the-same-cellpose-model": {
+      "life": "Two bakers, one recipe, two ovens. Do not blame the recipe first.",
+      "what": "It explains why two pipelines give other masks with the same model.",
+      "try": "Move the blank glass and the position of the cell in the two boxes.",
+      "know": "You compared versions, channels, scale and edge rule before the masks."
+    },
+    "submit-a-region-job-on-cheaha": {
+      "life": "You put the bread into the oven and set the clock. No need to stare through the glass.",
+      "what": "It runs Cellpose on a computer that is strong enough.",
+      "try": "Send the CPU job first, with a small crop.",
+      "know": "progress.json says COMPLETED, and cells.csv is there."
+    },
+    "review-the-masks-in-qupath": {
+      "life": "A merged mask is two people under one coat. You weigh them together and wonder why this person is so heavy.",
+      "what": "It finds wrong outlines before they become wrong biology.",
+      "try": "Find the three mistakes in the picture. Then count them in your own crop.",
+      "know": "You can say: of 100 cells, so many were merged, missed or split."
+    },
+    "segment-a-whole-slide": {
+      "life": "You wallpaper a room in strips. The pattern must fit at the seams.",
+      "what": "It cuts a slide that is too large, and joins the cells again.",
+      "try": "Drag until no cell is cut.",
+      "know": "Cells on a seam look like cells far from one."
+    }
+  },
+  "lines": {
+    "WORK=\"$HOME/comet-workshop\"": "A short name for the folder of the kit. Change it here if yours is another one.",
+    "module load Miniforge3": "Cheaha has many programs, but none is switched on. This switches conda on.",
+    "conda create -n comet-workshop python=3.12 pip": "A new, empty room for this project. Only the first time.",
+    "conda activate comet-workshop": "Walk into the room. In every new terminal.",
+    "python -m pip install -r \"$WORK/requirements.txt\"": "Install every package on the list, with its version.",
+    "python -m ipykernel install --user --name comet-workshop --display-name \"Python (COMET workshop)\"": "Tell Jupyter about this room. It then appears in the list of kernels.",
+    "plane = np.maximum.reduce(raw[[names.index(marker) for marker in group]])": "Several boundary stains become one: at each pixel the brightest of them wins.",
+    "low, high = np.percentile(plane[tissue], [1, 99])": "What is dark and what is bright? Asked only inside the tissue.",
+    "plane = np.where(tissue, np.clip((plane - low) / (high - low), 0, 1), 0)": "Stretch to 0 and 1, cut what lies outside, and set the glass to zero.",
+    "import numpy as np": "NumPy is enough for this.",
+    "tissue = np.zeros((200, 200), bool)": "A small patch of 200 by 200 pixels, first without tissue.",
+    "tissue[:, :20] = True                                        # 90% of this patch is empty glass": "Only the left tenth is tissue, as at the edge of a sample.",
+    "nuclear = np.where(tissue, rng.gamma(2, 300, tissue.shape), rng.normal(40, 5, tissue.shape))": "Tissue is bright and uneven. Glass is dark and flat.",
+    "def scale(plane, pixels):": "The same two lines as in the notebook. Only the question “which pixels?” is open.",
+    "everywhere = np.ones_like(tissue)": "The other choice: every pixel, also the glass.",
+    "for name, pixels in [(\"tissue only\", tissue), (\"whole patch\", everywhere)]:": "Both choices, side by side.",
+    "truth = np.zeros((40, 120), int)                             # five cells, drawn by hand": "The truth: five cells with the numbers 1 to 5.",
+    "masks = truth.copy()                                         # what a program found": "The program did well, except for the next three lines.",
+    "masks[10:30, 4:44] = 1                                       # it joined cells 1 and 2": "Merged: one mask over two cells.",
+    "masks[truth == 3] = 0                                        # it missed cell 3": "Missed: nothing where a cell is.",
+    "masks[20:30, 74:92] = 9                                      # it cut cell 4 in two": "Split: the lower half got its own number.",
+    "marker = np.where(truth == 1, 900, 100)                      # only cell 1 carries the marker": "One bright cell, four dim ones.",
+    "for cell in range(1, 6):": "Ask each true cell: who covers you?",
+    "owners = [m for m in np.unique(inside) if m and (inside == m).mean() > 0.2]": "The masks that cover more than a fifth of this cell.",
+    "guests = [int(k) for k in np.unique(truth[mask]) if k not in (0, cell) and mask[truth == k].mean() > 0.2]": "Does the same mask also cover a good part of another cell?",
+    "print(f\"cell {cell}: {word}, marker {marker[truth == cell].mean():.0f}, measured {marker[mask].mean():.0f}\")": "The true value beside the measured one.",
+    "sbatch --chdir=\"$WORK\" \"$WORK/segment-roi.sbatch\" \\": "Hand in the job. It takes your settings and the Python of the environment.",
+    "sbatch --partition=amperenodes --gres=gpu:1 --chdir=\"$WORK\" \\": "The same on a computer with one GPU. Set use_gpu to true first.",
+    "RUN=\"/absolute/path/to/slide-run\"": "The folder for this slide. A new slide gets a new one.",
+    "PIXEL_SIZE_UM=0.30": "The size of one pixel in µm. Read it from your file, do not copy ours.",
+    "REVISION=main": "The version of the pipeline. For a real study write the commit here.",
+    "sbatch --chdir=\"$RUN\" \"$RUN/segment-slide.sbatch\" \\": "Hand in the whole slide, with the list of samples."
+  },
+  "tries": [
+    {
+      "file": "planes.py",
+      "swap": [
+        "tissue[:, :20] = True",
+        "tissue[:, :180] = True"
+      ],
+      "expect": "whole patch:",
+      "do": "Fill the patch with 90% tissue",
+      "see": "Now both ways agree. The mistake lives at the edge of the tissue, where nobody looks, and it makes cells there behave differently from cells inside."
+    },
+    {
+      "file": "compare-masks.py",
+      "swap": [
+        "masks[10:30, 4:44] = 1",
+        "masks[10:30, 4:29] = 1"
+      ],
+      "expect": "cell 2: good",
+      "do": "Let mask 1 take only a small piece of cell 2",
+      "see": "Both cells now count as good, and cell 1 still measures much less than its true 900. A mask can be right enough to count a cell and wrong enough to change its value."
+    }
+  ],
+  "game": {
+    "name": "Border control",
+    "start": "Every cell needs a border. You decide which ones are right. Seven rounds, three minutes.",
+    "end": "The borders hold. The cells thank you, each in its own outline.",
+    "rounds": [
+      {
+        "at": "choose-the-segmentation-channels",
+        "ask": "You want to compare marker A between groups. Do you use it to draw the cells?",
+        "options": [
+          "No, keep it for measuring",
+          "Yes, more stains are better",
+          "Only in the treated group"
+        ],
+        "why": "Then the marker would decide who is measured."
+      },
+      {
+        "kind": "sort",
+        "at": "review-the-masks-in-qupath",
+        "ask": "Which mistake is it?",
+        "baskets": [
+          "Merged",
+          "Split",
+          "Missed"
+        ],
+        "items": [
+          [
+            "one mask, two nuclei",
+            0
+          ],
+          [
+            "two masks, one nucleus",
+            1
+          ],
+          [
+            "a nucleus with no mask",
+            2
+          ],
+          [
+            "a cell “positive” for both T and B markers",
+            0
+          ]
+        ],
+        "why": "One mask over two cells mixes their signals and invents a new kind of cell."
+      },
+      {
+        "at": "compare-workflows-with-the-same-cellpose-model",
+        "ask": "The same model gives other masks in another pipeline. What do you look at first?",
+        "options": [
+          "Channels, scale and edge rule",
+          "The colour of the overlay",
+          "Which one has more cells"
+        ],
+        "why": "The model saw other pixels."
+      },
+      {
+        "at": "prepare-the-inputs",
+        "ask": "A patch is mostly glass. From where do you take the intensity scale?",
+        "options": [
+          "From the tissue only",
+          "From the whole patch",
+          "From the brightest pixel"
+        ],
+        "why": "Glass pulls the scale down, and bright tissue becomes flat white."
+      },
+      {
+        "at": "segment-a-whole-slide",
+        "ask": "Why do patches overlap?",
+        "options": [
+          "So that no cell is cut in both",
+          "To make it slower and safer",
+          "To find each cell twice"
+        ],
+        "why": "In the shared strip every cell is whole in at least one patch."
+      },
+      {
+        "at": "submit-a-region-job-on-cheaha",
+        "ask": "Cellpose finished. Where do you see whether it is good?",
+        "options": [
+          "In QuPath, on the image",
+          "In the number of cells",
+          "In the word COMPLETED"
+        ],
+        "why": "A number of cells says nothing about their borders."
+      },
+      {
+        "at": "review-the-masks-in-qupath",
+        "ask": "Which mistake can you never see in cells.csv?",
+        "options": [
+          "A missed cell",
+          "A very large cell",
+          "A cell at the edge"
+        ],
+        "why": "What was not found has no line. Only the image shows it."
+      }
+    ]
+  }
+}

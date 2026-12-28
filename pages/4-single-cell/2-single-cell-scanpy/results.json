@@ -1,0 +1,13 @@
+{
+ "code": "d7a7327a847a",
+ "printed": {
+  "quality.py": "cells, genes: (2700, 32738)  mitochondrial genes: 13\n     n_genes_by_counts  total_counts  pct_counts_mt\n5%               436.0         956.0            0.9\n50%              817.0        2197.0            2.0\n95%             1368.1        4220.5            4.0\nmax             3422.0       15844.0           22.6\n",
+  "limits.py": "lost to each limit, alone:\n  fewer than 200 genes: 0\n  2500 genes or more:   5\n  5% mitochondrial:     57\nkept: 2638 of 2700 cells\n",
+  "map.py": "resolution 0.2: 5 groups\nresolution 1.0: 9 groups\nresolution 3.0: 27 groups\n",
+  "names.py": "share of cells in which the gene was seen\n            cells  CD3D  MS4A1  NKG7  LST1  PPBP\ngroups_1.0                                      \n0             368  0.88   0.04  0.87  0.13  0.01\n1             344  0.06   0.85  0.09  0.14  0.01\n2             523  0.92   0.05  0.13  0.19  0.01\n3             219  0.08   0.08  0.32  0.98  0.04\n4             157  0.10   0.06  1.00  0.14  0.00\n5             144  0.09   0.09  0.31  1.00  0.08\n6             560  0.83   0.05  0.10  0.13  0.02\n7             311  0.11   0.04  0.13  0.94  0.06\n8              12  0.00   0.00  0.08  0.08  1.00\n"
+ },
+ "tries": [
+  "cells, genes: (2700, 32738)  mitochondrial genes: 0\n     n_genes_by_counts  total_counts  pct_counts_mt\n5%               436.0         956.0            0.0\n50%              817.0        2197.0            0.0\n95%             1368.1        4220.5            0.0\nmax             3422.0       15844.0            0.0\n",
+  "lost to each limit, alone:\n  fewer than 200 genes: 0\n  2500 genes or more:   5\n  5% mitochondrial:     57\nkept: 1306 of 2700 cells\n"
+ ]
+}

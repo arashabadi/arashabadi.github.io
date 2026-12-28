@@ -1,0 +1,150 @@
+{
+  "needs": "It needs NumPy and SciPy.",
+  "install": "scipy",
+  "cards": {
+    "choose-what-to-measure": {
+      "life": "Do bakers and butchers live together? In one house, no. In one city, always. Say which map you use.",
+      "what": "It ties the answer to a size.",
+      "try": "Drag from small squares to large ones.",
+      "know": "You can name the biological thing that is as large as your square."
+    },
+    "compare-across-scales": {
+      "life": "Look at a painting from one meter and from ten. Both are the painting.",
+      "what": "It shows whether the answer belongs to the tissue or to the ruler.",
+      "try": "Read the four lines of output from top to bottom.",
+      "know": "Moving the grid changes the numbers only a little."
+    },
+    "compare-with-chance": {
+      "life": "Lay two maps of clouds on top of each other. Some clouds will match, on any day.",
+      "what": "It asks how much two clumpy patterns agree by accident.",
+      "try": "Compare the seen value with the range.",
+      "know": "You wrote the range beside your number."
+    },
+    "interpret-the-result": {
+      "life": "“They live in the same district” is a fine sentence. “They share a kitchen” needs a look inside.",
+      "what": "It keeps the size in the sentence.",
+      "try": "Say your result aloud, with the scale in it.",
+      "know": "Nobody can read it as one cell with two markers."
+    }
+  },
+  "lines": {
+    "import numpy as np": "Numbers, filters and a rank correlation.",
+    "rng = np.random.default_rng(2)": "The dice, with a seed.",
+    "size, um = 512, 1.0                                          # pixels, and µm for one pixel": "An image of half a millimeter, one µm for each pixel.",
+    "tissue = np.hypot(xx - 256, yy - 256) < 235": "A round piece of tissue. The corners are glass.",
+    "def cells(field, n):": "Drops n small round cells. Where the field is high, more of them fall.",
+    "hill = np.exp(-np.hypot(xx - 170, yy - 200) ** 2 / 6000) + np.exp(-np.hypot(xx - 350, yy - 330) ** 2 / 6000)": "Two soft hills: the two places that both kinds like.",
+    "a, b = cells(hill + 0.1, 500), cells(hill + 0.1, 500)": "500 cells of each kind, dropped independently on the same hills.",
+    "b[a > 0] = 0                                                 # no cell carries both markers": "Where A lies, B is removed. So no pixel has both.",
+    "images = [ndi.gaussian_filter(m * 1000, 1) + rng.normal(100, 20, m.shape) for m in (a, b)]": "Blur, background and noise, as from a microscope.",
+    "def compare(images, bin_um, origin=0, valid=tissue):": "The whole method: cut into squares, take means, compare.",
+    "if inside.mean() >= 0.75:": "A square counts only if three quarters of it are tissue.",
+    "return len(means), spearmanr(means[:, 0], means[:, 1]).statistic": "Compares the order of the squares, not their brightness. +1 is the same order, 0 is none.",
+    "for bin_um in [8, 16, 32, 64]:": "From about one cell to a large group.",
+    "_, moved = compare(images, bin_um, origin=bin_um // 2)": "The same squares, moved by half their size.",
+    "# Chance that keeps the clumps: slide one marker over the other, and compare again": "If you mixed all pixels instead, the clumps would be gone, and everything would look special.",
+    "bin_um = 32": "One size, chosen before.",
+    "seen = compare(images, bin_um)[1]": "What we really saw at this size.",
+    "for _ in range(500):": "500 times: move marker B as a whole, never less than 64 µm.",
+    "both = tissue & np.roll(tissue, by, axis=(0, 1))         # only where tissue still lies on tissue": "Where tissue now lies on glass, we do not count.",
+    "low, high = np.percentile(moved, [2.5, 97.5])": "The range of accident.",
+    "print(f\"seen: {seen:+.2f}\")": "Read these three lines together, never the first one alone."
+  },
+  "tries": [
+    {
+      "file": "bins.py",
+      "swap": [
+        "a, b = cells(hill + 0.1, 500), cells(hill + 0.1, 500)",
+        "a, b = cells(hill + 0.1, 500), cells(np.ones_like(hill), 500)"
+      ],
+      "expect": "64 µm",
+      "do": "Let the B cells ignore the two places",
+      "see": "The agreement turns negative. Nothing pushes the B cells away. Where A cells are dense, there is simply less room for anybody else. Crowding alone can look like avoidance."
+    },
+    {
+      "file": "bins.py",
+      "swap": [
+        "            if inside.mean() >= 0.75:\n                means.append([image[window][inside].mean() for image in images])",
+        "            means.append([image[window].mean() for image in images])"
+      ],
+      "expect": "64 µm",
+      "do": "Count the glass too",
+      "see": "At 8 µm the agreement jumps from 0.10 to 0.26, at 32 µm from 0.49 to 0.72. Empty glass is dark in both stains, so its squares “agree”. This part of the result is made of nothing."
+    }
+  ],
+  "game": {
+    "name": "House, street, city",
+    "start": "Two stains say they are friends. At which distance? Five rounds, two minutes.",
+    "end": "Always say the size. Even at parties.",
+    "rounds": [
+      {
+        "at": "choose-what-to-measure",
+        "ask": "8 µm: no agreement. 64 µm: strong agreement. Which one is wrong?",
+        "options": [
+          "Neither",
+          "The small one",
+          "The large one"
+        ],
+        "why": "They answer two questions: one about cells, one about districts."
+      },
+      {
+        "at": "compare-across-scales",
+        "ask": "You move the grid by half a square, and the result changes much.",
+        "options": [
+          "It came from the grid. Be careful",
+          "Choose the better one",
+          "Take the mean and say nothing"
+        ],
+        "why": "Then it depends on where the lines fell, not on the tissue."
+      },
+      {
+        "at": "compare-with-chance",
+        "ask": "Why no ordinary p-value over 648 squares?",
+        "options": [
+          "Neighboring squares are not independent",
+          "648 is too few",
+          "Squares have no names"
+        ],
+        "why": "It would believe in 648 witnesses who all copied from each other."
+      },
+      {
+        "kind": "sort",
+        "at": "interpret-the-result",
+        "ask": "May you write it?",
+        "baskets": [
+          "Yes",
+          "No"
+        ],
+        "items": [
+          [
+            "at 64 µm the two signals agree",
+            0
+          ],
+          [
+            "one cell carries both markers",
+            1
+          ],
+          [
+            "they share a district, not a cell",
+            0
+          ],
+          [
+            "the markers agree",
+            1
+          ]
+        ],
+        "why": "The last one has no size in it. Without a size it means nothing."
+      },
+      {
+        "at": "compare-across-scales",
+        "ask": "Why leave out squares with much glass?",
+        "options": [
+          "Glass is dark in both stains",
+          "Glass is expensive",
+          "They are slower to calculate"
+        ],
+        "why": "Dark and dark looks like agreement."
+      }
+    ]
+  }
+}

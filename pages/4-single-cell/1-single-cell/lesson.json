@@ -1,0 +1,136 @@
+{
+  "needs": "It needs AnnData and SciPy.",
+  "install": "anndata scipy",
+  "cards": {
+    "before-you-start": {
+      "life": "The table is a class photo. Before you compare faces, count the heads and look who is missing.",
+      "what": "It tells you what you received, before you change it.",
+      "try": "Print the shape, and check that the counts are whole numbers.",
+      "know": "The number of cells is what the sequencing report says, and nothing is negative."
+    },
+    "know-your-samples": {
+      "life": "Ask one family ten thousand questions, and you still know one family. Cells of one mouse are that family.",
+      "what": "It keeps you from discovering things that are not there.",
+      "try": "Count your donors. Say that number aloud when somebody asks for n.",
+      "know": "Every group has several donors, and the test compares donors."
+    },
+    "before-and-after-the-analysis": {
+      "life": "Cooking is the short part. Shopping before and labels after make it a kitchen.",
+      "what": "It connects this page with the others.",
+      "try": "Open the protocol you need next.",
+      "know": "You know which file goes in and which one comes out."
+    }
+  },
+  "lines": {
+    "import anndata as ad": "AnnData is the box. NumPy holds numbers and pandas holds tables.",
+    "genes = [\"MS4A1\", \"NKG7\", \"LST1\", \"CD3D\", \"ACTB\", \"MT-CO1\"]": "Six real gene names. The counts under them are invented.",
+    "counts = np.array([[6, 0, 0, 0, 9, 3],": "One line for each cell, one number for each gene. The first cell has 6 molecules of MS4A1.",
+    "adata = ad.AnnData(counts,": "Put the numbers and their labels into one box, so they can never be mixed up.",
+    "obs=pd.DataFrame({\"donor\": [\"d1\", \"d1\", \"d1\", \"d2\", \"d2\", \"d2\"]}, index=[f\"cell{i}\" for i in range(1, 7)]),": "obs describes the cells. The donor stands here from the first minute.",
+    "var=pd.DataFrame(index=genes))": "var describes the genes.",
+    "print(\"cells, genes:\", adata.shape)": "Cells first, then genes. If it is the other way round, the table lies on its side.",
+    "print(\"raw counts:\", bool((adata.X >= 0).all() and (adata.X == adata.X.astype(int)).all()))": "Raw counts are whole and never negative. This asks both at once.",
+    "print(\"zeros:\", f\"{(adata.X == 0).mean():.0%}\")": "The share of zeros. In a real table it is often above 90%.",
+    "print(\"molecules in each cell:\", adata.X.sum(axis=1))": "axis=1 adds along the row: one sum for each cell.",
+    "from scipy import stats": "SciPy has the t-test.",
+    "rng = np.random.default_rng(0)": "The dice, with a seed, so that you get the same thousand studies as we did.",
+    "def study(donors=3, cells=200, between=1.0):": "One invented study: two groups, three donors each, 200 cells for each donor.",
+    "donor_mean = rng.normal(5, between, (2, donors, 1))": "Each donor is a little different, as people are. The groups are not.",
+    "return donor_mean + rng.normal(0, 2, (2, donors, cells))": "The cells of a donor lie around the mean of that donor.",
+    "wrong = right = 0": "Two counters for the false discoveries.",
+    "for _ in range(1000):": "A thousand studies, all of them empty.",
+    "wrong += stats.ttest_ind(a.ravel(), b.ravel()).pvalue < 0.05": "The mistake: 600 cells against 600 cells, as if each were its own person.",
+    "right += stats.ttest_ind(a.mean(axis=1), b.mean(axis=1)).pvalue < 0.05": "The honest way: one mean for each donor, three against three.",
+    "print(\"1000 studies without any real difference\")": "Remember this line when you read the next two."
+  },
+  "tries": [
+    {
+      "file": "one-donor.py",
+      "swap": [
+        "donors=3",
+        "donors=30"
+      ],
+      "expect": "cells as samples:",
+      "do": "Take 30 donors instead of 3",
+      "see": "More donors do not repair the wrong test. It still counts cells. The honest one stays near 5%, and with 30 donors it would now also see a small real effect."
+    },
+    {
+      "file": "one-donor.py",
+      "swap": [
+        "between=1.0",
+        "between=0.0"
+      ],
+      "expect": "cells as samples:",
+      "do": "Make all donors exactly alike",
+      "see": "Now both tests are honest. The mistake comes from the differences between people, and in real life these are never zero."
+    }
+  ],
+  "game": {
+    "name": "Read the table",
+    "start": "A colleague sends you a file called final_v3. Is it what they say? Six questions, two minutes.",
+    "end": "You may open the table now. It is afraid of you.",
+    "rounds": [
+      {
+        "at": "before-you-start",
+        "ask": "The table has the value −0.8. What happened?",
+        "options": [
+          "It was already changed",
+          "A gene was switched off",
+          "The cell died"
+        ],
+        "why": "Counts cannot be negative. Scaling makes such numbers."
+      },
+      {
+        "at": "before-you-start",
+        "ask": "shape says (32738, 2700). What is wrong?",
+        "options": [
+          "Genes lie in the rows. Turn the table",
+          "Too many cells were kept",
+          "Nothing, larger is better"
+        ],
+        "why": "AnnData wants cells first. Here 32,738 is the number of genes."
+      },
+      {
+        "at": "before-you-start",
+        "ask": "A gene is 0 in a cell. What do you know?",
+        "options": [
+          "It was not seen. It may still be there",
+          "It is switched off",
+          "The cell is broken"
+        ],
+        "why": "With few molecules, a zero is weak evidence."
+      },
+      {
+        "kind": "guess",
+        "at": "know-your-samples",
+        "ask": "Three donors against three, and no real difference. You test all cells. In how many of 100 studies do you “find something”?",
+        "from": 0,
+        "to": 100,
+        "answer": 76,
+        "near": 15,
+        "unit": " of 100",
+        "why": "Cells of one donor are alike, so the test believes it has far more evidence than it has."
+      },
+      {
+        "at": "know-your-samples",
+        "ask": "You have 2 mice and 40,000 cells. A reviewer asks for n.",
+        "options": [
+          "2",
+          "40,000",
+          "20,000 for each mouse"
+        ],
+        "why": "The cells make each mouse precise. They do not make more mice."
+      },
+      {
+        "at": "before-and-after-the-analysis",
+        "ask": "What do you keep before the first change?",
+        "options": [
+          "A copy of the raw counts",
+          "The prettiest plot",
+          "The normalized table"
+        ],
+        "why": "Some later comparisons need the originals, and nobody can calculate them back."
+      }
+    ]
+  }
+}

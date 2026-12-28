@@ -1,0 +1,11 @@
+{
+ "code": "fd7711a9a62b",
+ "printed": {
+  "planes.py": "tissue only: white begins at 1957, 1% of the tissue is plain white\nwhole patch: white begins at 1160, 10% of the tissue is plain white\n",
+  "compare-masks.py": "cell 1: merged with cell 2, marker 900, measured 460\ncell 2: merged with cell 1, marker 100, measured 460\ncell 3: missed, it is never measured\ncell 4: split into 2, marker 100, measured 100\ncell 5: good, marker 100, measured 100\n"
+ },
+ "tries": [
+  "tissue only: white begins at 2004, 1% of the tissue is plain white\nwhole patch: white begins at 1969, 1% of the tissue is plain white\n",
+  "cell 1: good, marker 900, measured 676\ncell 2: good, marker 100, measured 100\ncell 3: missed, it is never measured\ncell 4: split into 2, marker 100, measured 100\ncell 5: good, marker 100, measured 100\n"
+ ]
+}

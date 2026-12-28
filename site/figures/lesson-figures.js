@@ -2,27 +2,27 @@
 // Each picture has: name, start (its state), draw(s), says(s), and act(s, id) for things to press or drag(s, x, y) for things to move.
 import { clamp } from "../scripts/helpers.js";
 let seed = 11;
-const R = () => (seed = seed * 16807 % 2147483647) / 2147483647, N = () => (R() + R() + R() + R() - 2);
-const dot = (x, y, r, c, more = "") =>
+export const R = () => (seed = seed * 16807 % 2147483647) / 2147483647, N = () => (R() + R() + R() + R() - 2);
+export const dot = (x, y, r, c, more = "") =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" class="${c}" ${more}/>`;
-const box = (x, y, w, h, c, more = "") =>
+export const box = (x, y, w, h, c, more = "") =>
   `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" rx="7" class="${c}" ${more}/>`;
-const text = (x, y, t, c = "ink", more = "") => `<text x="${x}" y="${y}" class="${c}" ${more}>${t}</text>`;
-const press = (id, label, inner, on = false) =>
+export const text = (x, y, t, c = "ink", more = "") => `<text x="${x}" y="${y}" class="${c}" ${more}>${t}</text>`;
+export const press = (id, label, inner, on = false) =>
   `<g data-act="${id}" tabindex="0" role="button" aria-label="${label}" ${
     on ? 'aria-pressed="true"' : ""
   }>${inner}</g>`;
-const mid = 'text-anchor="middle"',
+export const mid = 'text-anchor="middle"',
   chip = (id, x, y, w, t, on) =>
     press(id, t, box(x, y, w, 40, on ? "cream" : "plain") + text(x + w / 2, y + 26, t, on ? "dark" : "ink", mid), on);
 
 // A small piece of tissue: rounded cells that do not overlap
-const field = [];
+export const field = [];
 for (let i = 0; i < 6000 && field.length < 44; i++) {
   const p = { x: 60 + R() * 480, y: 50 + R() * 290, r: 25 + R() * 8, a: R() * 6, m: R() };
   if (field.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > (q.r + p.r) * .98)) field.push(p);
 }
-const outline = (c, grow = 1, x = c.x, y = c.y) => {
+export const outline = (c, grow = 1, x = c.x, y = c.y) => {
   const p = Array.from({ length: 9 }, (_, i) => {
     const a = i / 9 * 6.283, r = c.r * grow * (1 + Math.sin(a * 2 + c.a) * .1 + Math.cos(a * 3 + c.a * 2) * .06);
     return [x + Math.cos(a) * r, y + Math.sin(a) * r];
@@ -317,6 +317,32 @@ export const PICTURES = {
     nudge: (s, a, b) => {
       s.g = clamp(s.g + a * 60, 0, 3000);
       s.m = clamp(s.m - b * .5, .5, 20);
+    },
+  },
+  depth: {
+    name: "Two cells, counted unequally deeply",
+    start: { on: false },
+    draw: (s) => {
+      const names = ["CD3D", "ACTB", "B2M", "MS4A1"], cells = [[4, 30, 26, 0], [12, 90, 78, 0]];
+      return cells.map((row, k) => {
+        const total = row.reduce((a, b) => a + b), x = 40 + k * 280;
+        return text(x + 120, 40, k ? "Cell 2" : "Cell 1", "ink", mid) +
+          text(x + 120, 64, s.on ? "of 10,000" : `${total} molecules`, "small", mid) +
+          `<path d="M${x} 300H${x + 240}" class="line"/>` +
+          row.map((n, i) => {
+            const v = s.on ? n / total * 10000 : n, h = v / (s.on ? 5000 : 90) * 200;
+            return box(x + 8 + i * 60, 300 - h, 44, h, k ? "gold" : "tee") +
+              text(x + 30 + i * 60, 324, names[i], "small", mid) +
+              text(x + 30 + i * 60, 292 - h, Math.round(v), "small", mid);
+          }).join("");
+      }).join("") + chip("on", 190, 356, 220, s.on ? "Normalized" : "Raw counts", s.on);
+    },
+    says: (s) =>
+      s.on
+        ? "The same cell type, and now it looks like it. Only the depth was different."
+        : "Cell 2 has three times as much of everything. Is it another kind of cell? Press the button.",
+    act: (s) => {
+      s.on = !s.on;
     },
   },
   groups: {

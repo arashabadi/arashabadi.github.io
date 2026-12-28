@@ -1,5 +1,6 @@
 ---
 title: "Analysis handoff"
+heading: "Where does this number come from?"
 description: "Record inputs, software, job status, and QC so another lab member can verify the result."
 mirza: checklist
 says: "Leave a note. Future you forgets everything."
@@ -8,13 +9,13 @@ short: "Hand it over"
 
 A good handoff answers questions before anyone asks them. The next person should be able to pick one number in a figure and walk back to the file it came from.
 
-## What to hand off {mirza="Every number needs a way home."}
+## Keep the whole chain {#what-to-hand-off mirza="Every number needs a way home."}
 
 ::::: {.scene}
 
 ::: {.step fig="chain"}
 
-### Keep the whole chain
+### Remove a link and see what is lost
 
 1. **Inputs.** The manifest, the approved storage place, fixed specimen names, and the smallest example that tests the workflow.
 2. **Execution.** The commit, environment file, settings, exact command and job numbers. Point to the executed notebook and its log.
@@ -26,17 +27,19 @@ Say what you left out and why. An honest gap is easier to repair than a hidden o
 
 :::::
 
-::: {.plain}
+## Leave a receipt {#leave-a-receipt mirza="A receipt. Like a shop, but for truth."}
 
-A result without its record is a photo without a name on the back.
+A list of file names is not enough, because a file can change and keep its name. So the run writes a **receipt**: the result, and a fingerprint of every file that made it. Here the settings are changed three days after the run.
 
-In ten years somebody will hold it up and ask: who is this?
+<!-- code: walk-back.py -->
 
-:::
+The figure says 3 cells. The settings that made it are gone, and the receipt noticed. Without it, you would repeat the analysis, get another number, and doubt everything except the settings.
 
-## Copy a run record {mirza="Fill it in. I will not read it. Promise."}
+The [COMET notebooks](../comet/pilot.qmd) write such receipts by themselves, and stop when two files do not belong together.
 
-Fill in what you know. The text is made in your browser and is not sent anywhere.
+## Fill in the run record {#copy-a-run-record mirza="Fill it in. I will not read it. Promise."}
+
+Write down what you know. The text is made in your browser and is not sent anywhere.
 
 ```{=html}
 <div class="run-record" data-run-record>
@@ -64,23 +67,15 @@ Fill in what you know. The text is made in your browser and is not sent anywhere
 
 Save it as `run-record.yml` beside the results.
 
-## Verify the handoff {mirza="Pick one number and walk back with it."}
+## Test the handoff {#verify-the-handoff mirza="Pick one number and walk back with it."}
 
-- Open the summary and trace one value back to its input table and settings.
-- Check with the scheduler that the job really finished, and that the expected files exist. If a job failed, keep the error and the partial output. They help the next person to continue.
-- Repeat one small check on the receiving computer before repeating the full run.
-- For a figure in a paper, check that the sample count uses the biological unit, that exclusions are written down, and that the data and code agree with the figure.
-- For a public tutorial, use an example you may share, and check the exported files, metadata, captions and thumbnails too.
+A handoff is ready when a person who was not there can do this:
 
-::: {.check}
+1. Open the summary, pick one value, and trace it back to its input table and settings.
+2. Ask the scheduler whether the job really finished, and see that the expected files exist. If a job failed, keep the error and the partial output. They help the next person to continue.
+3. Repeat one small check on their own computer before the full run.
 
-**The job failed after nine hours. What do you hand off?**
-
-- Nothing, until it works [Then the next person may lose the same nine hours.]{.why}
-- [The record, the error message and the partial output]{.yes} [Yes. The error is a result too.]{.why}
-- Only the figure from the last good run [Without its record nobody knows which run it belongs to.]{.why}
-
-:::
+For a figure in a paper, check too that the sample count uses the biological unit, that exclusions are written down, and that data and code agree with the figure. For a public tutorial, use an example you may share, and look at the metadata, captions and thumbnails of the exported files as well.
 
 ::: {.patoq}
 

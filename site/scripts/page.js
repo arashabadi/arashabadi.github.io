@@ -1,4 +1,4 @@
-// What every page shares: the theme switch, copy buttons, the drawings, and Mirza on his line.
+// What every page shares: the theme switch, the drawings, and Mirza on his line.
 import { clamp, still } from "./helpers.js";
 
 document.querySelector("[data-theme-switch]").addEventListener("click", () => {
@@ -10,32 +10,16 @@ document.querySelector("[data-theme-switch]").addEventListener("click", () => {
   dispatchEvent(new Event("themechange"));
 });
 
+// What a lesson may ask of Mirza. He has one place, the line at the bottom, and one bubble. Nobody else draws him.
+//   talk(nodes, near)  he says it until it is closed. near: the element he speaks about, which must stay in sight
+//   hush()             he is quiet again        act("hop" | "spin" | "no")   one short move
+//   jest()             a joke of his own
+//   offer(f)           “Ask Mirza” appears. When somebody presses him, f gets the id of the part on the screen and returns true if it has an answer
+export const mirza = { talk() {}, hush() {}, act() {}, jest() {}, offer() {}, ask: null };
+
 if (!document.body.classList.contains("home-page")) {
-  copyButtons();
   drawings();
   wakeMirza();
-}
-
-function copyButtons() {
-  for (const code of document.querySelectorAll("div.sourceCode")) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "copy";
-    b.textContent = "Copy";
-    b.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(code.querySelector("code").innerText);
-        b.textContent = "Copied";
-      } catch {
-        getSelection().selectAllChildren(code.querySelector("code"));
-        b.textContent = "Selected";
-      }
-      setTimeout(() => {
-        b.textContent = "Copy";
-      }, 1600);
-    });
-    code.append(b);
-  }
 }
 
 // The cards of the homepage, drawn once. They move only under the pointer
@@ -90,8 +74,9 @@ function wakeMirza() {
   strip.className = "strip";
   strip.innerHTML = `<nav aria-label="Parts of this page">${
     heads.map((h) => `<a href="#${h.id}" aria-label="${h.textContent.replace(/"/g, "&quot;")}"></a>`).join("")
-  }</nav><i class="done"></i><span class="where"></span><span class="left"></span><button type="button" aria-label="Mirza, a small robot"></button><p class="bubble" role="status"></p>`;
-  const robot = strip.querySelector("button"),
+  }</nav><i class="done"></i><span class="where"></span><button type="button" class="ask" hidden>Ask Mirza</button><span class="left"></span><button type="button" class="robot" aria-label="Mirza, a small robot"></button><div class="bubble" role="status" hidden></div>`;
+  const robot = strip.querySelector(".robot"),
+    askHim = strip.querySelector(".ask"),
     bubble = strip.querySelector(".bubble"),
     done = strip.querySelector(".done"),
     where = strip.querySelector(".where"),
@@ -100,7 +85,8 @@ function wakeMirza() {
   robot.append(top.querySelector(".mirza").cloneNode(true));
   document.body.append(strip);
 
-  let length = 1, places = [], timer = 0, waiting = false, now = -2, at = 0, joke = 0;
+  let length = 1, places = [], timer = 0, waiting = false, now = -2, at = 0, joke = 0, head = true, talk = null;
+  const show = () => strip.classList.toggle("on", !head || !!talk);
   const measure = () => {
     length = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     places = heads.map((h) => clamp((h.getBoundingClientRect().top + scrollY - 140) / length));
@@ -119,11 +105,12 @@ function wakeMirza() {
       where.textContent = i < 0 ? "" : heads[i].textContent;
       ticks.forEach((t, k) => t.toggleAttribute("aria-current", k === i));
     }
+    if (talk && Math.abs(scrollY - talk.from) > innerHeight * .7 + talk.way) mirza.hush(); // the reader went on
     clearTimeout(timer);
     timer = setTimeout(() => arrive(p), 180);
   };
   const say = (text) => {
-    if (bubble.textContent === text) return;
+    if (talk || bubble.textContent === text) return;
     bubble.textContent = text;
     bubble.hidden = !text;
   };
@@ -142,16 +129,63 @@ function wakeMirza() {
     bubble.classList.toggle("right", right);
     bubble.style.setProperty("--x", (right ? innerWidth - x : x) + "px");
   };
-  robot.addEventListener("click", () => {
-    say(JOKES[joke++ % JOKES.length]);
-    if (!still) {
-      robot.animate([{ translate: "0 0" }, { translate: "0 -26px" }, { translate: "0 0" }], {
-        duration: 420,
-        easing: "ease-out",
-      });
+  const MOVES = {
+    hop: [{ translate: "0 0" }, { translate: "0 -26px" }, { translate: "0 0" }],
+    spin: [{ translate: "0 0", rotate: "0deg" }, { translate: "0 -34px", rotate: "360deg" }, {
+      translate: "0 0",
+      rotate: "360deg",
+    }],
+    no: [{ translate: "0 0" }, { translate: "-7px 0" }, { translate: "7px 0" }, { translate: "0 0" }],
+  };
+  mirza.act = (move) => {
+    if (!still) robot.animate(MOVES[move], { duration: move === "spin" ? 700 : 420, easing: "ease-out" });
+  };
+  mirza.talk = (nodes, near) => {
+    talk = { from: scrollY, way: 0 };
+    bubble.replaceChildren(...[nodes].flat());
+    bubble.hidden = false;
+    strip.classList.add("talks");
+    show();
+    if (!near) return;
+    // The line he explains must stand between the menu and his words
+    const line = near.getBoundingClientRect(),
+      low = innerHeight - strip.offsetHeight + bubble.offsetTop - 12,
+      high = 90;
+    const go = line.bottom > low ? line.bottom - low : line.top < high ? line.top - high : 0;
+    if (go) {
+      talk.from += go;
+      talk.way = Math.abs(go);
+      scrollBy({ top: go, behavior: still ? "auto" : "smooth" });
     }
+  };
+  mirza.hush = () => {
+    if (!talk) return;
+    talk = null;
+    strip.classList.remove("talks");
+    say(heads[now]?.dataset.mirza || "");
+    show();
+    dispatchEvent(new Event("mirza:hush"));
+  };
+  const jest = () => {
+    mirza.hush();
+    say(JOKES[joke++ % JOKES.length]);
+    mirza.act("hop");
+  };
+  mirza.jest = jest;
+  mirza.offer = (ask) => {
+    mirza.ask = ask;
+    askHim.hidden = false;
+  };
+  const pressed = () => talk ? mirza.hush() : mirza.ask?.(heads[now]?.id) || jest();
+  robot.addEventListener("click", pressed);
+  askHim.addEventListener("click", pressed);
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") mirza.hush();
   });
-  new IntersectionObserver(([e]) => strip.classList.toggle("on", !e.isIntersecting)).observe(top);
+  new IntersectionObserver(([e]) => {
+    head = e.isIntersecting;
+    show();
+  }).observe(top);
   addEventListener("scroll", () => {
     if (!waiting) {
       waiting = true;

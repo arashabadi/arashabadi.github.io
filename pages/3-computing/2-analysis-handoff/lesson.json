@@ -1,0 +1,149 @@
+{
+  "needs": "It needs only Python itself.",
+  "cards": {
+    "what-to-hand-off": {
+      "life": "A result without its record is a photo without a name on the back. In ten years somebody holds it up and asks: who is this?",
+      "what": "It lets somebody check you without asking you.",
+      "try": "Press a link in the picture and see what is lost.",
+      "know": "No link is missing between the figure and the raw file."
+    },
+    "leave-a-receipt": {
+      "life": "The shop does not remember you. The receipt does.",
+      "what": "It notices a file that changed but kept its name.",
+      "try": "Write a fingerprint of each input beside the result.",
+      "know": "Today’s fingerprint equals the one on the receipt."
+    },
+    "copy-a-run-record": {
+      "life": "A label on the jar in the freezer. You are sure that you will remember. You will not.",
+      "what": "It keeps the facts that no file name can hold.",
+      "try": "Fill in the form for your last run.",
+      "know": "No line is empty, or the empty line has a reason."
+    },
+    "verify-the-handoff": {
+      "life": "Give somebody your directions and watch them walk. If they stop at a corner, the directions are wrong, not the person.",
+      "what": "It tests the record before you need it.",
+      "try": "Ask a colleague to trace one number.",
+      "know": "They arrive without asking you anything."
+    }
+  },
+  "lines": {
+    "import csv": "csv, hashlib and json come with Python. Nothing to install.",
+    "def fingerprint(file):": "Reads a file and makes twelve letters from its content. The name does not matter.",
+    "# Monday: the analysis runs and leaves a receipt": "The example begins: four invented cells and one limit.",
+    "Path(\"cells.csv\").write_text(\"cell,mouse,area\\n1,m1,80\\n2,m1,120\\n3,m2,95\\n4,m2,105\\n\")": "The input: four cells with an area.",
+    "Path(\"settings.json\").write_text(json.dumps({\"min_area\": 90}))": "The setting: keep cells of 90 and more.",
+    "rows = list(csv.DictReader(open(\"cells.csv\")))": "Read the table, one dictionary for each cell.",
+    "kept = [r for r in rows if float(r[\"area\"]) >= json.loads(Path(\"settings.json\").read_text())[\"min_area\"]]": "The whole analysis: keep the cells that are large enough.",
+    "receipt = {\"cells kept\": len(kept),": "The receipt holds the result and the fingerprints of both files.",
+    "Path(\"receipt.json\").write_text(json.dumps(receipt, indent=2))": "Save it beside the result, not in your head.",
+    "# Thursday: somebody tidies the settings": "Nobody means harm. It happens in every lab.",
+    "Path(\"settings.json\").write_text(json.dumps({\"min_area\": 100}))": "The same file name, another content.",
+    "# In a year: you hold the number and walk back": "Now you have only the figure and the receipt.",
+    "old = json.loads(Path(\"receipt.json\").read_text())": "Open the receipt.",
+    "print(\"the figure says:\", old[\"cells kept\"], \"cells\")": "The number in the figure.",
+    "for file in [\"cells.csv\", \"settings.json\"]:": "Take the fingerprint of each file again, and compare."
+  },
+  "tries": [
+    {
+      "file": "walk-back.py",
+      "swap": [
+        "{\"min_area\": 100}",
+        "{\"min_area\": 90}"
+      ],
+      "expect": "settings.json  the same file",
+      "do": "Let Thursday’s edit write the same value",
+      "see": "The file was written again, and the fingerprint is the same: it looks at the content, not at the date. A changed date alone proves nothing."
+    },
+    {
+      "file": "walk-back.py",
+      "swap": [
+        "json.dumps({\"min_area\": 100})",
+        "'{\"min_area\":90}'"
+      ],
+      "expect": "CHANGED",
+      "do": "Write the same value without the space",
+      "see": "One space is gone. The meaning is the same, and the fingerprint is not. A fingerprint says that something changed. Whether it matters, you decide by looking."
+    }
+  ],
+  "game": {
+    "name": "The detective",
+    "start": "You find a figure in an old folder. Can you find out where it came from? Five cases, two minutes.",
+    "end": "Case closed. The settings did it.",
+    "rounds": [
+      {
+        "kind": "order",
+        "at": "what-to-hand-off",
+        "ask": "Walk back from the figure",
+        "steps": [
+          "Figure",
+          "Table",
+          "Settings and code",
+          "Input file"
+        ],
+        "why": "Each one was made from the next. If a link is missing, the walk ends there."
+      },
+      {
+        "at": "leave-a-receipt",
+        "ask": "settings.json has the same name and another fingerprint. What do you know?",
+        "options": [
+          "Its content changed after the run",
+          "Somebody only opened it",
+          "The result is wrong"
+        ],
+        "why": "The content is different. Only a look inside says whether it matters."
+      },
+      {
+        "at": "verify-the-handoff",
+        "ask": "The job failed after nine hours. What do you hand off?",
+        "options": [
+          "The record, the error message and the partial output",
+          "Nothing, until it works",
+          "The figure from the last good run"
+        ],
+        "why": "The error is a result too. It saves the next person nine hours."
+      },
+      {
+        "kind": "sort",
+        "at": "copy-a-run-record",
+        "ask": "Does this belong in the run record?",
+        "baskets": [
+          "Yes",
+          "No"
+        ],
+        "items": [
+          [
+            "the exact command",
+            0
+          ],
+          [
+            "the commit",
+            0
+          ],
+          [
+            "your password",
+            1
+          ],
+          [
+            "“slide 4 is blurred”",
+            0
+          ],
+          [
+            "the job number",
+            0
+          ]
+        ],
+        "why": "Everything that decided the result, and every open question. Never a secret."
+      },
+      {
+        "at": "verify-the-handoff",
+        "ask": "Who should test your handoff?",
+        "options": [
+          "Somebody who was not there",
+          "You, right after writing it",
+          "Nobody, it is complete"
+        ],
+        "why": "You fill the gaps from memory and do not notice them."
+      }
+    ]
+  }
+}

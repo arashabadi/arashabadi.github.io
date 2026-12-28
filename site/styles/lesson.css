@@ -47,22 +47,28 @@
 .step figure .ghost { fill: transparent; stroke: transparent; }
 .step figure .found { fill: var(--mirza); fill-opacity: 0.35; stroke: var(--mirza); }
 
-/* Mirza says it in plain words */
-.plain { background: var(--ground-soft); border-radius: 12px; display: grid; gap: 0 1.1rem; grid-template-columns: auto minmax(0, 1fr); margin: 1.6rem 0; max-width: 46rem; padding: 1.1rem 1.3rem; }
-.plain .mirza { grid-row: 1 / span 9; height: 4.4rem; margin-right: -1.9rem; width: 6.2rem; overflow: visible; }
-.plain p { grid-column: 2; margin: 0 0 0.5rem; }
-.plain p:first-of-type { font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
-.plain p:last-child { color: var(--soft); margin: 0; }
-.plain p:first-of-type:last-child { color: var(--text); }
-
-/* Code is open and complete */
-div.sourceCode { background: var(--ground-soft); border-radius: 10px; margin: 1.3rem 0 1.8rem; max-width: 62rem; position: relative; }
-pre { font: 0.93rem/1.6 var(--mono); margin: 0; overflow-x: auto; padding: 1.2rem 1.3rem; tab-size: 2; }
+/* Code is open and complete. Press a line, and Mirza explains it. What it printed stands under it */
+div.sourceCode { background: var(--ground-soft); border-radius: 10px; margin: 1.3rem 0 1.8rem; max-width: 62rem; }
+.bar { align-items: center; color: var(--muted); display: flex; font-size: 0.9rem; font-weight: 600; gap: 0.3rem; padding: 0.4rem 0.6rem 0 1.3rem; }
+.bar span { font-family: var(--mono); font-weight: 400; margin-right: auto; overflow-wrap: anywhere; }
+.bar button { background: none; border: 0; border-radius: 6px; flex: none; min-height: 2.75rem; padding: 0.2rem 0.7rem; }
+.bar button:hover { color: var(--accent); }
+.bar .walk { color: var(--gold); }
+pre { font: 0.93rem/1.6 var(--mono); margin: 0; overflow-x: auto; padding: 0.5rem 1.3rem 1.2rem; tab-size: 2; }
 pre code { font: inherit; }
 pre code a { pointer-events: none; }
+div.sourceCode pre { padding-inline: 0; }
+div.sourceCode code { display: block; min-width: max-content; }
+div.sourceCode code > span { box-shadow: inset 3px 0 transparent; display: block; min-height: 1.6em; padding: 0 1.3rem; }
+.told code > span { cursor: pointer; }
+.told code > span:hover { background: var(--surface); }
+div.sourceCode code > span.lit { background: var(--surface); box-shadow: inset 3px 0 var(--mirza); }
+.code-here { margin: 1.3rem 0 2.2rem; max-width: 62rem; }
+.code-here div.sourceCode { border-radius: 10px 10px 0 0; margin: 0; }
+.printed { background: var(--surface); border-radius: 0 0 10px 10px; padding: 0.7rem 0 0; }
+.printed p { color: var(--muted); font-size: 0.9rem; font-weight: 600; margin: 0; padding: 0 1.3rem; }
+.printed pre { padding-top: 0.4rem; }
 :not(pre) > code { background: var(--surface); border-radius: 4px; font: 0.9em var(--mono); overflow-wrap: anywhere; padding: 0.12em 0.35em; }
-.copy { background: var(--surface); border: 0; border-radius: 6px; color: var(--soft); font-size: 0.85rem; font-weight: 600; min-height: 2rem; padding: 0.2rem 0.8rem; position: absolute; right: 0.6rem; top: 0.6rem; }
-.copy:hover { background: var(--mirza); color: #10171c; }
 code :is(.kw, .cf, .im) { color: var(--accent); }
 code :is(.st, .ss, .vs) { color: var(--tee); }
 code :is(.dv, .fl, .bn, .cn) { color: var(--gold); }
@@ -78,16 +84,56 @@ main > :is(figure, .quarto-figure) img { border-radius: 8px; }
 figcaption { color: var(--soft); font-size: 0.95rem; margin-top: 0.6rem; }
 .step figcaption { color: var(--text); font-size: 1rem; }
 
-/* A question, the way to the book, and the run record */
-.check { border-top: 2px solid var(--text); margin: 3rem 0; max-width: 46rem; padding-top: 1.1rem; }
-.check ul { list-style: none; padding: 0; }
-.check li { margin: 0; }
-.check .why { display: none; }
-.check button { background: none; border: 0; border-bottom: 1px solid var(--line); display: block; min-height: 3rem; padding: 0.6rem 0; text-align: left; width: 100%; }
-.check button:hover { color: var(--accent); }
-.check button[data-answer] { box-shadow: inset 4px 0 var(--mirza); padding-left: 1rem; }
-.check button[data-answer='yes'] { box-shadow: inset 4px 0 var(--tee); }
-.check-says { font-weight: 600; min-height: 1.6em; }
+/* Change one line: the reader guesses first, then opens what really happened */
+.try { border-top: 1px solid var(--line); max-width: 62rem; padding: 1.4rem 0; }
+.try h3 { margin: 0 0 0.6rem; }
+.try .swap { font: 0.93rem/1.6 var(--mono); margin: 0 0 0.8rem; overflow-x: auto; padding: 0; }
+.try .swap div { white-space: pre; }
+.try .was { color: var(--muted); text-decoration: line-through; }
+.try .is { color: var(--gold); }
+.try summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; padding: 0.5rem 0; }
+.try summary:hover { color: var(--accent); }
+.try details pre { background: var(--surface); border-radius: 10px; margin: 0.4rem 0 1rem; padding: 1rem 1.3rem; }
+
+/* The game at the end */
+.game { background: var(--ground-soft); border-radius: 12px; margin: 1.3rem 0 2rem; max-width: 46rem; padding: 1.4rem; scroll-margin-top: 7rem; }
+.game > p { margin: 0 0 1rem; }
+.game h3 { margin: 0 0 1rem; }
+.game .way { color: var(--muted); font-weight: 600; margin: 0 0 0.4rem; }
+.game .button { background: var(--text); color: var(--ground); }
+.game .button:hover { background: var(--mirza); color: #10171c; }
+.game .option { background: var(--surface); border: 1px solid var(--stone); border-radius: 8px; display: block; margin: 0 0 0.6rem; min-height: 3rem; padding: 0.6rem 1rem; text-align: left; width: 100%; }
+.game .option.code { font: 0.9rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.game .option:hover:not(:disabled) { border-color: var(--accent); }
+.game .option:disabled { color: var(--soft); }
+.game .option[data-answer='yes'] { border-color: var(--tee); box-shadow: inset 4px 0 var(--tee); color: var(--text); }
+.game .option[data-answer='no'] { border-color: var(--mirza); box-shadow: inset 4px 0 var(--mirza); }
+.game pre { background: var(--surface); border-radius: 8px; margin: 0 0 1rem; padding: 0.9rem 1rem; }
+.game .thing { font-size: 1.25rem; font-weight: 600; min-height: 3.2em; margin: 0; }
+.game .baskets { display: grid; gap: 0 0.7rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.game .baskets .option { text-align: center; }
+.game output { display: block; font-size: 1.25rem; font-weight: 600; }
+.game input { accent-color: var(--mirza); display: block; margin: 0.8rem 0 1.2rem; min-height: 2rem; width: 100%; }
+.game-says { min-height: 3.2em; }
+.game .map { list-style: none; padding: 0; }
+.game .map li { align-items: baseline; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; margin: 0; padding: 0.6rem 0; }
+.game .map small { color: var(--tee); font-weight: 600; }
+.game .map .now small { color: var(--gold); }
+
+/* Mirza explains: his bubble holds a card or the words of one line */
+.strip.talks .bubble { max-height: 62vh; max-width: min(34rem, calc(100vw - 2 * var(--edge))); overflow-y: auto; padding: 0.9rem 1.1rem 0.5rem; pointer-events: auto; }
+.strip .bubble p { margin: 0 0 0.6rem; }
+.strip .bubble dl { display: grid; font-weight: 500; gap: 0.35rem 0.8rem; grid-template-columns: auto minmax(0, 1fr); margin: 0 0 0.4rem; }
+.strip .bubble dt { opacity: 0.65; }
+.strip .bubble dd { margin: 0; }
+.strip .bubble .row { align-items: center; border-top: 1px solid rgba(128, 128, 128, 0.4); display: flex; gap: 0.3rem; margin-top: 0.4rem; }
+.strip .bubble .row button { background: none; border: 0; border-radius: 6px; height: auto; min-height: 2.75rem; padding: 0.2rem 0.7rem; position: static; transform: none; width: auto; }
+.strip .bubble .row button:first-child { margin-left: -0.7rem; }
+.strip .bubble .row button:last-child { margin-left: auto; }
+.strip .bubble .row button:disabled { opacity: 0.35; }
+.strip .bubble .row small { opacity: 0.65; }
+
+/* The way to the book, and the run record */
 .patoq { border-left: 3px solid var(--gold); margin: 2.5rem 0 1rem; max-width: 46rem; padding: 0.2rem 0 0.2rem 1.1rem; }
 .patoq p { color: var(--soft); margin: 0; }
 .run-record { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin: 1.2rem 0 1.5rem; max-width: 76rem; }
@@ -118,8 +164,8 @@ figcaption { color: var(--soft); font-size: 0.95rem; margin-top: 0.6rem; }
 .shelf > :not(h2) { grid-column: 2; margin: 0 0 0.6rem; }
 .shelf h2 + p { grid-row: 1; color: var(--soft); }
 .shelf ul { list-style: none; padding: 0; }
-.shelf li { margin: 0; padding: 0.55rem 0; }
-.shelf li a { font-size: 1.15rem; font-weight: 600; }
+.shelf li { color: var(--soft); margin: 0; padding: 0.55rem 0; }
+.shelf li a { color: var(--text); display: block; font-size: 1.15rem; font-weight: 600; width: fit-content; }
 .onward { border-top: 3px solid var(--text); display: flex; gap: 2rem; justify-content: space-between; margin: 4rem calc(-1 * var(--edge)) 0; padding: 1.5rem var(--edge) 0; }
 .onward a { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
 .onward .after { margin-left: auto; text-align: right; }
@@ -131,5 +177,7 @@ figcaption { color: var(--soft); font-size: 0.95rem; margin-top: 0.6rem; }
   .shelf > *, .shelf > :not(h2) { grid-column: 1; grid-row: auto; }
   pre { font-size: 0.85rem; padding: 1rem; }
   div.sourceCode { margin-inline: calc(-0.5 * var(--edge)); }
-  .plain { padding: 1rem; }
+  .code-here { margin-inline: calc(-0.5 * var(--edge)); }
+  .code-here div.sourceCode { margin-inline: 0; }
+  .strip.talks .bubble, .strip.talks .bubble.right { bottom: calc(100% + 3.7rem); left: var(--edge); right: var(--edge); width: auto; }
 }

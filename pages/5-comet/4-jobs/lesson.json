@@ -1,0 +1,127 @@
+{
+  "needs": "It needs only Python itself.",
+  "cards": {
+    "ask-for-the-right-computer": {
+      "life": "Slurm is the host of a full restaurant. A table for two comes sooner than a table for forty.",
+      "what": "It gets you enough computer without a long wait.",
+      "try": "Drag the memory, and look at the queue and at the job.",
+      "know": "sacct shows that you used more than half of what you asked for."
+    },
+    "submit-a-notebook": {
+      "life": "You hand your coat to the cloakroom and get a number. Then you may leave.",
+      "what": "The work runs without you and without your laptop.",
+      "try": "Send the crop notebook with your settings.",
+      "know": "Slurm answers “Submitted batch job” and a number."
+    },
+    "follow-the-job": {
+      "life": "You do not stand in the kitchen while they cook. You ask the waiter once.",
+      "what": "It tells you what happens now, and what happened.",
+      "try": "Press the four states. Then ask sacct about your own job.",
+      "know": "You know the state, the time and the memory of the job."
+    },
+    "when-it-fails": {
+      "life": "The smoke alarm does not say which toast. Follow the smell to the last cell.",
+      "what": "It turns a red word into the next step.",
+      "try": "Read the last ten lines of the log before you change anything.",
+      "know": "You can say in one sentence why it stopped."
+    }
+  },
+  "lines": {
+    "module load Miniforge3": "Cheaha has many programs, but none is switched on. This switches conda on.",
+    "conda activate comet-workshop": "Walk into the room. In every new terminal.",
+    "WORK=\"$HOME/comet-workshop\"": "A short name for the folder of the kit. Change it here if yours is another one.",
+    "sbatch --partition=short --chdir=\"$WORK\" \"$WORK/run-notebook.sbatch\" \\": "Hand in the job, on the partition short. It works in the folder of the kit.",
+    "import math": "math can round up. Here you never want to round down.",
+    "# Copied from: sacct -j <job-id> --format=JobID,State,Elapsed,ReqMem,MaxRSS (invented numbers)": "Paste the report of your own jobs here.",
+    "for line in report.splitlines()[1:]:": "Read the report line by line, without the head.",
+    "if \".batch\" not in line:": "The first line of a job says what you asked for. The line with .batch says what was used.",
+    "used = int(line.split()[-1].rstrip(\"K\")) / 1024**2       # KB to GB": "MaxRSS, the most memory it held at once.",
+    "hours, minutes, seconds = map(int, elapsed.split(\":\"))": "22 minutes are written as 00:21:40.",
+    "print(f\"job {job}: {state}, used {used:.0f} GB of {asked}, {worked:.0f} minutes\")": "Used and asked, side by side. A large gap means a longer wait for nothing.",
+    "if state == \"COMPLETED\":": "Only a job that finished tells you its real need.",
+    "print(f\"  next time: --mem={math.ceil(used * 1.3)}G --time={math.ceil(worked * 1.5)}\")": "A third more memory, half more time. Room, but not a ballroom.",
+    "else:": "A job that was stopped never showed how much it wanted."
+  },
+  "tries": [
+    {
+      "file": "how-much-to-ask.py",
+      "swap": [
+        "6291456K",
+        "15728640K"
+      ],
+      "expect": "--mem=20G",
+      "do": "Let the first job use 15 GB of its 16",
+      "see": "It finished, but only just. A slightly larger region would have been stopped, so the advice is now to ask for more, not less."
+    }
+  ],
+  "game": {
+    "name": "A table for two",
+    "start": "The restaurant is full, and you are hungry for results. Six rounds, two minutes.",
+    "end": "Your table is ready.",
+    "rounds": [
+      {
+        "at": "ask-for-the-right-computer",
+        "ask": "Your job used 6 GB. What do you ask for next time?",
+        "options": [
+          "8 GB",
+          "6 GB exactly",
+          "128 GB, to be safe"
+        ],
+        "why": "A little room, and a short wait."
+      },
+      {
+        "kind": "order",
+        "at": "follow-the-job",
+        "ask": "The life of a job",
+        "steps": [
+          "sbatch",
+          "PENDING",
+          "RUNNING",
+          "COMPLETED",
+          "Look at the result"
+        ],
+        "why": "The last step is yours. Slurm does not do it."
+      },
+      {
+        "at": "follow-the-job",
+        "ask": "COMPLETED. Is the result correct?",
+        "options": [
+          "Nobody knows yet",
+          "Yes",
+          "Only if it was fast"
+        ],
+        "why": "Slurm only knows that no error came back."
+      },
+      {
+        "at": "when-it-fails",
+        "ask": "OUT_OF_MEMORY, and MaxRSS equals what you asked for.",
+        "options": [
+          "It needs more, nobody knows how much",
+          "It needed exactly that",
+          "The computer is broken"
+        ],
+        "why": "It was cut off there, so the number is a floor."
+      },
+      {
+        "at": "submit-a-notebook",
+        "ask": "Where does a two-hour notebook run?",
+        "options": [
+          "In a Slurm job",
+          "On the login node",
+          "On the login node, but at night"
+        ],
+        "why": "The login node is the hallway. Everybody walks through it."
+      },
+      {
+        "at": "when-it-fails",
+        "ask": "FAILED. What do you read first?",
+        "options": [
+          "The end of the log",
+          "The first line of the log",
+          "The whole manual of Slurm"
+        ],
+        "why": "The reason stands at the end, almost always."
+      }
+    ]
+  }
+}

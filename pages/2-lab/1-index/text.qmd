@@ -1,9 +1,13 @@
 ---
 title: "Lab protocols"
-description: "Step-by-step guides. Read a step, try it in the picture, then copy the command. The pictures use invented data."
+description: "Step-by-step guides. Try the idea in a picture, read the code line by line, and see what it printed."
 mirza: flask
 says: "Try it here first. Nothing explodes."
 ---
+
+Every protocol works in the same way. You move a picture until the idea is clear. Then comes the code, complete, with the output we got when we ran it. **Press a line**, and Mirza says what it does. **Ask Mirza**, and he tells you what the part is for and how you know that it went well. At the end you change one line, guess what happens, and play a short game.
+
+Pictures and examples use invented data, unless the page names a real set.
 
 :::: {.shelf}
 
@@ -11,8 +15,8 @@ says: "Try it here first. Nothing explodes."
 
 For work that somebody else must be able to repeat. That somebody is often you, six months later.
 
-- [Reproducible computing](reproducible-computing.qmd)
-- [Analysis handoff](analysis-handoff.qmd)
+- [Will it run again in a year?](reproducible-computing.qmd) Names, folders, versions and a small first run
+- [Where does this number come from?](analysis-handoff.qmd) Receipts, and a form for your run record
 
 ::::
 
@@ -22,8 +26,8 @@ For work that somebody else must be able to repeat. That somebody is often you, 
 
 From a table of counts to groups of cells with careful names.
 
-- [Know the table](single-cell.qmd)
-- [Quality and clustering with Scanpy](single-cell-scanpy.qmd)
+- [What is in the table?](single-cell.qmd) Four questions for every file, and why cells are not samples
+- [Which cells are these?](single-cell-scanpy.qmd) Quality, groups and names with Scanpy, on 2,700 real blood cells
 
 ::::
 
@@ -31,13 +35,16 @@ From a table of counts to groups of cells with careful names.
 
 ## COMET imaging {mirza="Many colours. One slide."}
 
-From a multiplex fluorescence slide to cell outlines you have checked, on UAB’s Cheaha cluster.
+From a multiplex fluorescence slide to an answer you can defend, on UAB’s Cheaha cluster. A practice slide is included.
 
-- [Start here](../comet/index.qmd)
-- [QuPath on Cheaha](../comet/qupath.qmd)
-- [Prepare the image](../comet/intake.qmd)
-- [Run notebooks with Slurm](../comet/jobs.qmd)
-- [Cell segmentation with Cellpose](../comet/segmentation.qmd)
+- [Start here](../comet/index.qmd) The whole way on one page
+- [How do you open a slide that is too big?](../comet/qupath.qmd) QuPath on Cheaha
+- [Is this the image you think it is?](../comet/intake.qmd) Four checks, one crop, and a practice slide
+- [How much computer do you need?](../comet/jobs.qmd) Notebooks with Slurm
+- [Where does a cell end?](../comet/segmentation.qmd) Segmentation with Cellpose
+- [One small region, all the way](../comet/pilot.qmd) The kit with four notebooks
+- [Neighbors, or just a crowded street?](../comet/colocalization.qmd) Closeness, compared with chance
+- [Do two stains share a place?](../comet/regional.qmd) Regional signals at several scales
 
 ::::
 

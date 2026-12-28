@@ -1,15 +1,95 @@
 ---
 title: "Cell neighborhoods and colocalization"
+heading: "Neighbors, or just a crowded street?"
 description: "Ask which cells sit side by side more often than chance explains."
-mirza: cone
-says: "Still building. Mind the paint."
-unfinished: true
+mirza: microscope
+says: "They stood close. It was a full bus."
+short: "Neighbors"
 ---
 
-**Work in progress.** This protocol will ask which cells sit side by side more often than chance would explain. It is not ready. The answer depends on good outlines, so [review the masks](segmentation.qmd#review-the-masks-in-qupath) first.
+Do cells of kind A sit near cells of kind B? First measure how near they are. Then ask whether that is more than you would expect in the same tissue without any attraction. The first number is easy, and it is often reported alone. The second one is the answer.
+
+You need reviewed outlines. A merged mask can turn two neighbors into one cell that carries both markers. [Review the masks](segmentation.qmd#review-the-masks-in-qupath)
+
+## Say who and how far {#define-a-neighborhood mirza="How near is near? You must say it first."}
+
+Three decisions come before the code:
+
+1. **Who asks?** The reference cells. **Whom do they look for?** The targets. A near B is not the same question as B near A.
+2. **How far?** A distance in µm with a reason, such as one or two cell widths. Choose it before you see the result.
+3. **Who counts?** Only reference cells whose whole circle lies in tissue that was imaged.
+
+::::: {.scene}
+
+::: {.step fig="radius" v=".55"}
+
+### Many targets are always near
+
+Teal cells look for gold ones. The gold cells lie at random, so there is no attraction at all.
+
+Now add more of them. Suddenly most teal cells have a gold neighbor. The share grew only because gold became common.
+
+:::
+
+::: {.step fig="edge" v=".35"}
+
+### The edge hides neighbors
+
+A cell at the edge may have a neighbor that nobody photographed. If you count it as lonely, the edge lowers your result.
+
+Leave such cells out as reference. They may still be targets of others. If you compare several distances, use the largest one for all, so that you always ask the same cells.
+
+:::
+
+:::::
+
+## Measure the closeness {#read-one-result-in-python mirza="For each cell: how far to the nearest one?"}
+
+Here is an invented tissue of 1,500 cells. Both kinds like the same two places, but **no cell looks for another one**. Keep this secret in mind.
+
+<!-- code: nearest.py -->
+
+This share, for every distance, is called the cross-type nearest-neighbor curve, G(r). It describes this one tissue. Is 77% a lot? You cannot know yet.
+
+For your own slide, set `reference_gate`, `target_gate` and `radii_um`, and run `03-cell-neighborhoods.ipynb` from the [kit](pilot.qmd). It reads the reviewed `cells.csv` and writes `neighborhood.csv`. If you give it outlines of anatomy, it also measures how far each reference cell is from the border and the center of its region.
+
+## Compare with chance {#compare-with-chance mirza="Shuffle the names. Leave the chairs."}
+
+::::: {.scene}
+
+::: {.step fig="chance"}
+
+### Give the names to other cells
+
+Keep every cell in its place. Take the name “gold” away, and give it to the same number of other cells, by lot. Count again. After many rounds you know what chance alone gives.
+
+This respects the shape of the tissue and the number of targets, because both stay as they were.
+
+:::
+
+:::::
+
+<!-- code: chance.py -->
+
+At 10 and 20 µm the closeness is above chance. With 999 rounds, 0.001 is the smallest p you can get. At 30 µm it is not: at that distance almost everybody has a neighbor.
+
+## What may you say? {#decide-what-the-result-supports mirza="Same café, not a couple."}
+
+Remember the secret: these cells do not look for each other. They only like the same two places. The shuffle answered its question correctly, and still a sentence like “A is attracted to B” would be wrong.
+
+| You saw | You may write |
+|---|---|
+| a high share | “A cells often lie within 20 µm of a B cell” |
+| more than the shuffle gives | “…more often than if B cells were placed among all cells by chance” |
+| the same in several animals | “…in 5 of 6 mice”, with one number for each mouse |
+| nothing about function | not “A talks to B”. That needs another experiment |
+
+To test for more than a shared place, shuffle separately within each kind of region: inside the nests, and outside of them. If the closeness is no longer special, the place explained it. Here it does, and you can see it under [Change one line](#change-one-line).
+
+One more rule. If you try many cell pairs and many distances, something will look special by accident. Say how many you tried, and correct for it. Packages such as [Squidpy](https://doi.org/10.1038/s41592-021-01358-2) do the same shuffle for all pairs of cell types at once.
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/en/spatial-python.html#near-is-not-contact) · [A good average can hide a story](https://arashabadi.github.io/patoq/en/spatial-python.html#a-good-average) · [Cells or animals?](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
+Learn the idea in the PATOQ book: [Near is not contact](https://arashabadi.github.io/patoq/en/spatial-python.html#near-is-not-contact) · [Many tests](https://arashabadi.github.io/patoq/en/mathematics_fundamentals.html#many-tests) · [Cells or animals?](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
 
 :::

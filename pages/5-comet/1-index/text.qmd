@@ -1,5 +1,6 @@
 ---
 title: "COMET image analysis"
+heading: "From a slide to an answer"
 description: "From a stained slide to cell outlines you have checked with your own eyes, on UAB’s Cheaha cluster."
 mirza: microscope
 says: "One slide, many colours, a lot of patience."
@@ -8,7 +9,9 @@ aliases:
 short: "Overview"
 ---
 
-COMET stains one slide again and again, and photographs it each time. You get one large image with many channels, saved as an OME-TIFF. Follow the steps in this order for your first slide.
+COMET stains one slide again and again, and photographs it each time. You get one large image with many channels, saved as an OME-TIFF. [How sequential immunofluorescence works](https://doi.org/10.1038/s41598-023-43435-w)
+
+Follow the steps in this order for your first slide. No slide yet? [Make a practice slide](intake.qmd#make-a-practice-slide) in a few seconds, and try everything with it.
 
 :::: {.shelf}
 
@@ -16,8 +19,8 @@ COMET stains one slide again and again, and photographs it each time. You get on
 
 Open the slide where it lies, and check its channel names and pixel size.
 
-- [QuPath on Cheaha](qupath.qmd)
-- [Prepare the image](intake.qmd)
+- [QuPath on Cheaha](qupath.qmd) Install it once, open it with one icon
+- [Prepare the image](intake.qmd) Four checks, one crop, one settings file
 
 ::::
 
@@ -27,9 +30,9 @@ Open the slide where it lies, and check its channel names and pixel size.
 
 Ask Cheaha for a computer that fits the work, then find the cells.
 
-- [Run notebooks with Slurm](jobs.qmd)
-- [Segment one region](segmentation.qmd#set-up-the-region-notebook)
-- [Segment a whole slide](segmentation.qmd#segment-a-whole-slide)
+- [Run notebooks with Slurm](jobs.qmd) How much to ask for, and how to read what happened
+- [Segment one region](segmentation.qmd#set-up-the-region-notebook) The place to begin
+- [Segment a whole slide](segmentation.qmd#segment-a-whole-slide) When one region looks right
 
 ::::
 
@@ -39,20 +42,20 @@ Ask Cheaha for a computer that fits the work, then find the cells.
 
 An outline is a claim. Look at it before you count anything.
 
-- [Review the masks](segmentation.qmd#review-the-masks-in-qupath)
-- [Compare workflows with the same model](segmentation.qmd#compare-workflows-with-the-same-cellpose-model)
+- [Review the masks](segmentation.qmd#review-the-masks-in-qupath) Merged, missed, split
+- [Compare workflows with the same model](segmentation.qmd#compare-workflows-with-the-same-cellpose-model) Why two pipelines disagree
 
 ::::
 
 :::: {.shelf}
 
-## Later {mirza="These are not ready. I checked."}
+## Ask {mirza="Now it becomes biology."}
 
-Not ready yet.
+Only now the cells may answer a question.
 
-- [Pilot kit](pilot.qmd)
-- [Neighborhoods](colocalization.qmd)
-- [Regional signals](regional.qmd)
+- [The pilot kit](pilot.qmd) Four notebooks, from the raw image to a checked table
+- [Cell neighborhoods](colocalization.qmd) Does one kind of cell sit near another, more than chance explains?
+- [Regional signals](regional.qmd) Do two stains share the same parts of the tissue?
 
 ::::
 

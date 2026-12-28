@@ -1,0 +1,164 @@
+{
+  "needs": "It needs NumPy and SciPy.",
+  "install": "scipy",
+  "cards": {
+    "define-a-neighborhood": {
+      "life": "Many people on your street own a phone. That does not mean they moved here for your phone.",
+      "what": "It fixes the question before the data can tempt you.",
+      "try": "Drag the distance, then press “Few targets”.",
+      "know": "Reference, targets, distance and border rule are written down."
+    },
+    "read-one-result-in-python": {
+      "life": "Ask each house: how far is the nearest bakery? Then count the houses with one around the corner.",
+      "what": "It gives one honest number for each distance.",
+      "try": "Read the output, and guess whether 77% is a lot.",
+      "know": "You can name how many reference cells were left out at the border."
+    },
+    "compare-with-chance": {
+      "life": "At a wedding, let everybody change seats by lot. Do the cousins still sit together?",
+      "what": "It tells you what closeness you get for free.",
+      "try": "Press “50 times” in the picture.",
+      "know": "You report the seen value together with the range of chance."
+    },
+    "decide-what-the-result-supports": {
+      "life": "Two people in the same café every morning. A couple? Or just good coffee?",
+      "what": "It keeps the sentence as strong as the evidence, and not stronger.",
+      "try": "Read your own sentence and remove every word that needs another experiment.",
+      "know": "A critic could repeat your sentence without a smile."
+    }
+  },
+  "lines": {
+    "import numpy as np": "NumPy for the numbers, SciPy for the search.",
+    "from scipy.spatial import cKDTree": "A tree that finds the nearest point quickly, also among a million cells.",
+    "rng = np.random.default_rng(1)": "The dice, with a seed.",
+    "side = 400                                                   # µm": "Our tissue is a square of 0.4 millimeters.",
+    "cells = rng.uniform(0, side, (1500, 2))": "1,500 cells, each with an x and a y in µm. With your data: pixels times the pixel size.",
+    "nests = np.array([[110, 130], [280, 270]])": "Two places that both kinds of cells like.",
+    "far = np.linalg.norm(cells[:, None] - nests, axis=2).min(axis=1)": "How far is each cell from the closer place?",
+    "target = rng.random(len(cells)) < np.where(far < 45, 0.6, 0.02)": "Targets live in the nests.",
+    "reference = ~target & (rng.random(len(cells)) < np.where(far < 60, 0.5, 0.03))": "Reference cells like the same places. They never look at a target.",
+    "radii = np.array([10, 20, 30])": "The distances, chosen before the result.",
+    "border = np.minimum(cells, side - cells).min(axis=1)": "How far is each cell from the closest border?",
+    "eligible = reference & (border >= radii.max())               # its whole neighborhood was seen": "Only these may answer. The same cells for all three distances.",
+    "nearest = cKDTree(cells[target]).query(cells[eligible])[0]": "For each reference cell: the distance to its nearest target.",
+    "g = np.array([(nearest <= r).mean() for r in radii])": "The share of reference cells with a target inside the distance.",
+    "print(\"reference cells:\", reference.sum(), \" far enough from the border:\", eligible.sum(), \" targets:\", target.sum())": "Always print how many cells stand behind a percentage.",
+    "def closeness(target):": "The same measurement as before, now as a recipe that we can repeat.",
+    "return np.array([(nearest <= r).mean() for r in radii])": "The share that is close enough, for each distance.",
+    "# Chance: the same cells in the same places, but the name \"target\" goes to other cells": "The idea of the whole page in one line.",
+    "others = np.flatnonzero(~reference)": "Who may get the name? Every cell that is not a reference cell.",
+    "for i in range(len(shuffled)):": "999 lotteries.",
+    "fake[rng.choice(others, target.sum(), replace=False)] = True": "As many fake targets as there are real ones.",
+    "low, high = np.percentile(shuffled, [2.5, 97.5], axis=0)": "The range in which chance usually lies.",
+    "p = (1 + (shuffled >= g).sum(axis=0)) / (1 + len(shuffled))": "How often was chance as good as reality? The real picture counts as one round, so p is never zero.",
+    "for i, r in enumerate(radii):": "One line for each distance: seen, and what chance gives."
+  },
+  "tries": [
+    {
+      "file": "chance.py",
+      "swap": [
+        "    fake[rng.choice(others, target.sum(), replace=False)] = True",
+        "    for zone in (far < 45, far >= 45):                       # inside the nests, and outside\n        pool = np.flatnonzero(zone & ~reference)\n        fake[rng.choice(pool, (target & zone).sum(), replace=False)] = True"
+      ],
+      "expect": "10 µm",
+      "do": "Shuffle inside the nests and outside of them, separately",
+      "see": "Now chance knows the nests, and nothing is special at any distance. The two kinds of cells share an address. They do not look for each other. That was the whole secret."
+    },
+    {
+      "file": "nearest.py",
+      "swap": [
+        "np.where(far < 45, 0.6, 0.02)",
+        "np.where(far < 45, 0.6, 0.15)"
+      ],
+      "expect": "within 30 µm",
+      "do": "Make targets common everywhere",
+      "see": "More reference cells have a target nearby, and still nobody looks for anybody. A high share alone is not a discovery."
+    }
+  ],
+  "game": {
+    "name": "A couple, or good coffee?",
+    "start": "Two cells were seen together. Is it love? Six rounds, three minutes.",
+    "end": "They only liked the same café. You were the one who asked.",
+    "rounds": [
+      {
+        "at": "define-a-neighborhood",
+        "ask": "90% of A cells have a B cell within 30 µm. What do you ask first?",
+        "options": [
+          "How common are B cells?",
+          "Which receptor do they use?",
+          "Where can I publish it?"
+        ],
+        "why": "If B is everywhere, everybody has one nearby."
+      },
+      {
+        "at": "define-a-neighborhood",
+        "ask": "A reference cell lies 5 µm from the border of the picture. The distance is 20 µm.",
+        "options": [
+          "Leave it out as a reference",
+          "Count it as lonely",
+          "Count it twice"
+        ],
+        "why": "Its neighbor may stand outside of the picture."
+      },
+      {
+        "kind": "guess",
+        "at": "compare-with-chance",
+        "ask": "With 999 shuffles, what is the smallest p you can get, in thousandths?",
+        "from": 0,
+        "to": 50,
+        "answer": 1,
+        "near": 2,
+        "unit": " / 1000",
+        "why": "The real picture counts as one round of a thousand. More shuffles, smaller p, same biology."
+      },
+      {
+        "at": "compare-with-chance",
+        "ask": "What stays the same when you shuffle the names?",
+        "options": [
+          "The place of every cell, and the number of targets",
+          "The neighbors",
+          "The result"
+        ],
+        "why": "Only the names change. So the shape of the tissue cannot fool you."
+      },
+      {
+        "kind": "sort",
+        "at": "decide-what-the-result-supports",
+        "ask": "May you write it?",
+        "baskets": [
+          "Yes",
+          "No"
+        ],
+        "items": [
+          [
+            "A cells often lie within 20 µm of B cells",
+            0
+          ],
+          [
+            "A cells recruit B cells",
+            1
+          ],
+          [
+            "closer than a random placement among all cells",
+            0
+          ],
+          [
+            "A cells signal to B cells",
+            1
+          ]
+        ],
+        "why": "Place is what you measured. Recruiting and signaling need another experiment."
+      },
+      {
+        "at": "read-one-result-in-python",
+        "ask": "Six mice, 40,000 cells. How many numbers go into the comparison of the groups?",
+        "options": [
+          "6",
+          "40,000",
+          "One for each radius and cell"
+        ],
+        "why": "One closeness for each mouse."
+      }
+    ]
+  }
+}

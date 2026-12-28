@@ -1,0 +1,11 @@
+{
+ "code": "26d9c56b2e78",
+ "printed": {
+  "read-the-table.py": "cells, genes: (6, 6)\nraw counts: True\nzeros: 50%\nmolecules in each cell: [18 19 20 14 15 10]\n",
+  "one-donor.py": "1000 studies without any real difference\ncells as samples:  76% say “found something”\ndonors as samples: 5% say “found something”\n"
+ },
+ "tries": [
+  "1000 studies without any real difference\ncells as samples:  77% say “found something”\ndonors as samples: 5% say “found something”\n",
+  "1000 studies without any real difference\ncells as samples:  6% say “found something”\ndonors as samples: 5% say “found something”\n"
+ ]
+}

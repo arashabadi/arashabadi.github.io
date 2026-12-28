@@ -1,0 +1,11 @@
+{
+ "code": "f59fbeb7c01a",
+ "printed": {
+  "nearest.py": "reference cells: 97  far enough from the border: 87  targets: 100\nwithin 10 µm of a target: 37%\nwithin 20 µm of a target: 77%\nwithin 30 µm of a target: 84%\n",
+  "chance.py": "10 µm: seen 37%, by chance 6% to 21%, p = 0.001\n20 µm: seen 77%, by chance 32% to 63%, p = 0.001\n30 µm: seen 84%, by chance 62% to 92%, p = 0.294\n"
+ },
+ "tries": [
+  "10 µm: seen 37%, by chance 29% to 40%, p = 0.263\n20 µm: seen 77%, by chance 66% to 79%, p = 0.106\n30 µm: seen 84%, by chance 80% to 92%, p = 0.828\n",
+  "reference cells: 85  far enough from the border: 76  targets: 283\nwithin 10 µm of a target: 57%\nwithin 20 µm of a target: 97%\nwithin 30 µm of a target: 100%\n"
+ ]
+}

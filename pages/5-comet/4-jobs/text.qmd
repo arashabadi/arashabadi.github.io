@@ -1,5 +1,6 @@
 ---
 title: "Run notebooks with Slurm"
+heading: "How much computer do you need?"
 description: "Ask the cluster for the right computer, and read what happened."
 mirza: laptop
 says: "Take a number, please. Everybody waits here."
@@ -8,7 +9,7 @@ short: "Slurm"
 
 Cheaha is shared by many people. Slurm is the program that decides who gets which computer, and when. You write what you need, and your job waits for its turn. You can close your laptop.
 
-## Ask for the right computer {mirza="Not too little. Not everything."}
+## Ask for the right computer {#ask-for-the-right-computer mirza="Not too little. Not everything."}
 
 ::::: {.scene}
 
@@ -32,15 +33,13 @@ A job ends when its time is over, finished or not. Run a small piece first and m
 
 :::::
 
-::: {.plain}
+After the first run you no longer have to guess. `sacct` tells you what the job really used. This small script turns its report into the next request.
 
-Slurm is the host of a full restaurant.
+<!-- code: how-much-to-ask.py -->
 
-Say how many you are and how long you stay. A table for two comes sooner than a table for forty.
+A third more memory and half more time is a rule of thumb, not a law. Notice the second job: `MaxRSS` says 4 GB because it was stopped there. It would have needed more, and nobody knows how much.
 
-:::
-
-## Submit a notebook {mirza="Now you may close the laptop."}
+## Submit a notebook {#submit-a-notebook mirza="Now you may close the laptop."}
 
 The kit has a script that runs a whole notebook without a screen. This example runs the crop notebook on the `short` partition.
 
@@ -55,7 +54,21 @@ sbatch --partition=short --chdir="$WORK" "$WORK/run-notebook.sbatch" \
 
 It takes three things: the notebook, the settings, and the Python of your environment. Slurm answers with a job number. For the segmentation itself, use [the region job](segmentation.qmd#submit-a-region-job-on-cheaha).
 
-## Follow the job {mirza="PENDING means: have some tea."}
+## Follow the job {#follow-the-job mirza="PENDING means: have some tea."}
+
+::::: {.scene}
+
+::: {.step fig="states"}
+
+### Four words to know
+
+A job goes through these states. Press each one.
+
+`COMPLETED` means the script ended well. It does not mean that the result is right.
+
+:::
+
+:::::
 
 | Question | Command |
 |---|---|
@@ -64,11 +77,9 @@ It takes three things: the notebook, the settings, and the Python of your enviro
 | How did it end, and what did it use? | `sacct -j <job-id> --format=JobID,State,Elapsed,MaxRSS` |
 | Stop it | `scancel <job-id>` |
 
-`PENDING` means it waits. `COMPLETED` means the script ended well. It does not mean that the result is right.
-
 Each run gets its own folder in `output_dir`, named after the notebook and the job number. Inside are a copy of the notebook and settings, `progress.json` with the current cell, and `executed.ipynb` with all the output. A second job cannot write to the same `output_dir` at the same time.
 
-## When it fails {mirza="It failed? Read the end of the log first."}
+## When it fails {#when-it-fails mirza="It failed? Read the end of the log first."}
 
 | You see | Look here |
 |---|---|
@@ -77,15 +88,7 @@ Each run gets its own folder in `output_dir`, named after the notebook and the j
 | `FAILED` | Read the end of the log, then the last cell of `executed.ipynb`. |
 | `Another batch notebook is using this output directory` | Wait for the other job, or choose another `output_dir`. |
 
-::: {.check}
-
-**Where do you run a two-hour notebook?**
-
-- On the login node, it is quicker to start [Everybody shares the login node. Use it to edit and submit.]{.why}
-- [In a Slurm job]{.yes} [Yes. It gets its own cores and memory, and it survives a lost connection.]{.why}
-- On your laptop, with the lid open [Possible for a small crop. A slide is often too large to copy.]{.why}
-
-:::
+Never run a long notebook on the login node. Everybody shares it. In a Slurm job your work gets its own cores and memory, and it survives a lost connection.
 
 [Cheaha Slurm guide](https://docs.rc.uab.edu/cheaha/slurm/slurm_tutorial/) · [Cheaha hardware and partitions](https://docs.rc.uab.edu/cheaha/hardware/)
 

@@ -1,40 +1,61 @@
 ---
 title: "Reproducible computing"
+heading: "Will it run again in a year?"
 description: "Organize an analysis so a collaborator can repeat it on another machine."
 mirza: laptop
 says: "“It works on my machine” is not a method."
 short: "Repeat it"
 ---
 
-An analysis is reproducible when another person can take your files, run them on another computer, and get the same answer. Four habits do most of the work.
+An analysis is reproducible when another person can take your files, run them on another computer, and get the same answer. Four habits do most of the work. They cost an afternoon now and save a month later. [Ten simple rules for reproducible research](https://doi.org/10.1371/journal.pcbi.1003285)
 
-## Set up the project {mirza="Four habits. None of them hurts."}
+## Name what you sampled {#set-up-the-project mirza="Four habits. None of them hurts."}
 
 ::::: {.scene}
 
 ::: {.step fig="unit"}
 
-### Name what you sampled
+### Count the right thing
 
-Write the biological question in one sentence. Then write the unit you sampled: a donor, an animal, or an independent culture.
+Write the biological question in one sentence. Then write the unit you sampled: a donor, an animal, or an independent culture. That unit is your n. [What exactly is n?](https://doi.org/10.1371/journal.pbio.2005282)
 
-Give every specimen, image and run its own name, and keep a small table, called a manifest, that connects each name to its source file. If you change a name later, change it there.
+Give every specimen, image and run its own name. Keep a small table, called a **manifest**, that connects each name to its file. If a name changes, change it there first.
 
 :::
 
+:::::
+
+A manifest is only useful if it is true. This code compares the table with the folder. It is the first thing to run, before any analysis.
+
+<!-- code: manifest.py -->
+
+Four rows, but only three mice. And one image was renamed without telling the table: `s4.tif` is missing, `s4_new.tif` belongs to nobody. No program would have warned you.
+
+## Give every file a place {#give-every-file-a-place mirza="Everything has a drawer. Even the password."}
+
+::::: {.scene}
+
 ::: {.step fig="files"}
 
-### Give every file a place
+### Four folders are enough
 
-Keep code, settings, inputs and results in different folders. Put code, settings and environment files under Git, so every change has a date and a reason.
+Keep code, settings, inputs and results apart. Put code, settings and environment files under Git, so every change has a date and a reason.
+
+Never edit an input. If it must change, write a new file and keep the code that made it.
 
 Keep passwords, private inputs and large outputs out of public repositories. Deleting a file later does not remove it from the history.
 
 :::
 
+:::::
+
+## Save the versions {#save-the-versions mirza="Same recipe, other oven, other cake."}
+
+::::: {.scene}
+
 ::: {.step fig="environment"}
 
-### Save the versions
+### Write down the kitchen too
 
 The same code can give another answer with another version of a package. Save the environment next to the code.
 
@@ -52,46 +73,38 @@ print(sys.executable)
 
 :::
 
+:::::
+
+Chance is a hidden setting too. Many methods draw random numbers: a UMAP, a clustering, a bootstrap. Give them a **seed**, and compare two runs by their fingerprint instead of by eye.
+
+<!-- code: same-answer.py -->
+
+The fingerprint is short, and it changes completely if one digit of the result changes. Put it into the log of every run.
+
+## Try a small piece first {#verify-before-scaling-up mirza="Small first. Then the big machine."}
+
+::::: {.scene}
+
 ::: {.step fig="small" v=".7"}
 
-### Try a small piece first
+### Fail early, fail cheaply
 
-Choose an input that is small but still passes through every step. Write down one number you expect, such as how many samples come out, and check it.
+Choose an input that is small but still passes through every step. Write down one number you expect, such as how many samples come out, and check it. Then grow.
 
-Then grow. Use a compute session, not a login node, for large files and GPU jobs.
+Use a compute session, not a login node, for large files and GPU jobs.
 
 :::
 
 :::::
 
-::: {.plain}
-
-A project is a kitchen: label the jars, and write down the recipe.
-
-If the salt is in a jar called “new_final_2”, dinner is a lottery. The same is true for data.
-
-:::
-
-## Verify before scaling up {mirza="Small first. Then the big machine."}
+Before the full run, all three must be true:
 
 - The small run finished in the environment you will really use.
 - One count, size or figure matches what you expected, and you wrote down how you checked it.
-- The command, software versions, job status and output folder are written in one place.
-
-::: {.check}
-
-**A colleague gets a different number with your code. What do you compare first?**
-
-- The colour of the figure [Colours do not change the numbers. Start with what went in.]{.why}
-- [The input file, the settings and the package versions]{.yes} [Yes. If these three agree, the code has little room to differ.]{.why}
-- How fast the two computers are [Speed changes the waiting time, not the answer.]{.why}
-
-:::
-
-If you are reviewing completed results, ask for the run record and open the exported tables in Python. When you share a run, use the [analysis handoff](analysis-handoff.qmd).
+- The command, software versions, job status and output folder are written in one place. The [analysis handoff](analysis-handoff.qmd) has a form for it.
 
 ::: {.patoq}
 
-Learn the idea in the PATOQ book: [Git, step by step](https://arashabadi.github.io/patoq/en/computer_science_fundamentals.html#git) · [One pipeline, many places](https://arashabadi.github.io/patoq/en/nextflow-intro.html#one-pipeline-many-places) · [Why cells are not animals](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
+Learn the idea in the PATOQ book: [Git, step by step](https://arashabadi.github.io/patoq/en/git-github.html) · [Conda and Docker](https://arashabadi.github.io/patoq/en/conda-docker.html) · [One pipeline, many places](https://arashabadi.github.io/patoq/en/nextflow-intro.html#one-pipeline-many-places)
 
 :::

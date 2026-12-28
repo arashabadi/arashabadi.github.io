@@ -1,18 +1,109 @@
 ---
 title: "COMET pilot kit"
-description: "One small region, from the raw image to a checked table."
+heading: "One small region, all the way"
+description: "Four notebooks, from the raw image to a checked table, on one crop of a COMET slide."
 aliases:
   - vignette.html
-mirza: cone
-says: "Still building. Mind the paint."
-unfinished: true
+mirza: checklist
+says: "Small region, whole journey. No shortcuts."
+short: "Pilot"
 ---
 
-**Work in progress.** This page will walk one small region from the raw image to a checked table. The parts already work one by one:
+A pilot is one small region that goes through **every** step. It shows you in an hour what a whole slide would show you in a week: a wrong channel name, a mask that misses tissue, a threshold that calls everything positive.
 
-1. [Choose a piece of the slide](intake.qmd)
-2. [Choose the stains and run Cellpose](segmentation.qmd#choose-the-segmentation-channels)
-3. [Follow the job](jobs.qmd#follow-the-job)
-4. [Review the masks](segmentation.qmd#review-the-masks-in-qupath)
+## Get the kit {#get-the-runnable-files mirza="Everything in one bag."}
 
-[Download the segmentation kit (.zip)](../files/comet-workshop/comet-segmentation-kit.zip){download="comet-segmentation-kit.zip"}
+[Download the kit (.zip)](../files/comet-workshop/comet-segmentation-kit.zip){download="comet-segmentation-kit.zip"} and extract it into a folder on Cheaha, such as `$HOME/comet-workshop`. Leave the slide where it is.
+
+::::: {.scene}
+
+::: {.step fig="kit"}
+
+### Four notebooks
+
+Each one reads what the last one wrote. Press a notebook to see what goes in and what comes out.
+
+They all read the same `settings.json`. Each also writes a receipt with fingerprints, and stops if a file belongs to another run. [Why receipts](../lab/analysis-handoff.qmd#leave-a-receipt)
+
+:::
+
+:::::
+
+### Install the Python packages {#install-the-python-packages}
+
+Run this once. It makes an environment called `comet-workshop` and shows it to Jupyter.
+
+~~~bash
+WORK="$HOME/comet-workshop"
+module load Miniforge3
+conda create -n comet-workshop python=3.12 pip
+conda activate comet-workshop
+python -m pip install -r "$WORK/requirements.txt"
+python -m ipykernel install --user --name comet-workshop --display-name "Python (COMET workshop)"
+~~~
+
+In Jupyter, select **Python (COMET workshop)**. [Jupyter on Cheaha](https://docs.rc.uab.edu/cheaha/open_ondemand/ood_jupyter_notebook/)
+
+## Rehearse with the practice slide {#rehearse mirza="Nobody plays the wedding song for the first time at the wedding."}
+
+The kit can make its own slide, with its own settings. You know what is in it, so you know what the notebooks should find.
+
+~~~bash
+cd "$HOME/comet-workshop"
+python practice-slide.py
+export COMET_SETTINGS="$PWD/practice-settings.json"
+jupyter lab
+~~~
+
+Run the four notebooks in order. This is what they printed for us:
+
+~~~text
+01  Tissue coverage: 86.5%
+02  Candidate masks: 569     Kept 510 masks
+03  within 10 µm: 0%    20 µm: 35%    30 µm: 63%    (60 reference cells, 53 targets)
+04  rho at 8 µm: -0.02    16 µm: -0.02    32 µm: +0.07
+~~~
+
+**What we tried and what we did not.** Notebooks 01, 03 and 04 ran as they are. For 02 we replaced the Cellpose model with a simple watershed, because the model is large. So your numbers in 02 and 03 will differ a little.
+
+Two results deserve a thought. At 10 µm nobody has a neighbor, because in this slide two cell centers are never closer than 12 µm. And 63% within 30 µm sounds like attraction, but it is not more than chance. We knew the true place of every cell, so we shuffled the names: 57% of all A cells have a B cell within 30 µm, and chance alone gives 49% to 76%. The A cells stand in a ring **around** the B nests, not among them. [How to compare with chance](colocalization.qmd#compare-with-chance)
+
+## Now your own slide {#set-the-image-and-crop mirza="Change one thing at a time. I count them."}
+
+Copy `settings.json`, and fill in the copy. Give every crop its own `output_dir`.
+
+| Field | What to enter |
+|---|---|
+| `image`, `series` | The absolute path of your OME-TIFF. Leave `series` at `0` to read the first image. |
+| `roi_xywh_px` | The crop: left, top, width and height, in full-resolution pixels. |
+| `read_channels`, `nuclear_channel` | The exact names from the file. Include every channel that a later step needs. |
+| `tissue_geojson` | The tissue outline you drew in QuPath. |
+| `segmentation_planes` | A nuclear stain in one group, boundary stains in another. [Choose them](segmentation.qmd#choose-the-segmentation-channels) |
+| `reference_gate`, `target_gate` | What makes a cell A or B: at least this much of one marker, less than that much of another. |
+| `radii_um` | The distances for notebook 03, in µm. |
+| `regional_channels`, `bin_sizes_um` | The two stains and the sizes of the squares for notebook 04. |
+
+Which notebook do you need?
+
+| Your question | Open |
+|---|---|
+| Can I find the cells and measure their markers? | [`02-segment-and-review.ipynb`](../files/comet-workshop/02-segment-and-review.ipynb){download="02-segment-and-review.ipynb"}, then look at `cells.geojson` in QuPath |
+| How close are two kinds of cells? | [`03-cell-neighborhoods.ipynb`](../files/comet-workshop/03-cell-neighborhoods.ipynb){download="03-cell-neighborhoods.ipynb"}, with the reviewed `cells.csv` |
+| Do two stains lie in the same regions? | [`04-regional-signals.ipynb`](../files/comet-workshop/04-regional-signals.ipynb){download="04-regional-signals.ipynb"}, with the crop alone |
+
+## Stop, or go on? {#choose-a-pilot-analysis mirza="Stopping early is also a result."}
+
+A pilot ends with a decision. Go on to more regions only if you can say yes to all four:
+
+1. **The tissue mask** leaves out glass and folds, and keeps dim tissue.
+2. **The outlines** are good in a dense place and in a sparse one, and you counted the mistakes.
+3. **The gates** separate cells that you can tell apart with your own eyes in the image.
+4. **The record** is complete: settings, versions, and which cells you excluded and why.
+
+One region is one region. It cannot say anything about a treatment. For that you repeat the protocol on independent specimens, with the same settings.
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [From picture to cells](https://arashabadi.github.io/patoq/en/spatial-intro.html#picture-to-cells) · [Continue without repeating](https://arashabadi.github.io/patoq/en/nextflow-run.html#resume)
+
+:::

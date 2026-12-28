@@ -3,9 +3,16 @@
     pages/<number>-<part>/<number>-<name>/text.qmd      one page
     pages/<part>/<page>/files/x, pages/<part>/files/x   what a page shows or offers. It is served as /assets/x
 
+A lab protocol has more, like a lesson of PATOQ:
+
+    code/x.py      code that we ran. <!-- code: x.py --> in text.qmd says where it stands
+    lesson.json    what Mirza explains: cards, lines, tries, game
+    results.json   what the code printed. tools/run-code.py writes it
+
 The numbers are only the order. The address comes from pages/parts.json and the name, so a page can get another number
 and its address stays the same.
 """
+import hashlib
 import json
 import pathlib
 import re
@@ -25,10 +32,23 @@ class Page:
         self.folder, self.part = folder, folder.parent.name
         self.id = PARTS[self.part]['at'] + folder.name.split('-', 1)[1]  # lab/single-cell
         self.text = (folder / 'text.qmd').read_text()
+        self.words = json.loads((folder / 'lesson.json').read_text()) if (folder / 'lesson.json').exists() else {}
+        self.results = json.loads((folder / 'results.json').read_text()) if (folder / 'results.json').exists() else {}
+        self.order = re.findall(r'<!-- code: ([\w.-]+) -->', self.text)  # the files of code/, as they come on the page
         self.head = dict(re.findall(r'^([\w-]+): *"?(.*?)"?$', self.text.split('\n---', 1)[0], re.M))
 
 
 ALL = [Page(f.parent) for f in sorted(PAGES.glob('*/*/text.qmd'), key=lambda f: (number(f.parent.parent), number(f.parent)))]
+
+
+def code(page, name):
+    return (page.folder / 'code' / name).read_text()
+
+
+def mark(page):
+    """changes when the code or an experiment changes, so that an old result is noticed"""
+    all_ = ''.join(code(page, n) for n in page.order) + ''.join(''.join(t['swap']) for t in page.words.get('tries', []))
+    return hashlib.sha256(all_.encode()).hexdigest()[:12]
 
 
 def files():

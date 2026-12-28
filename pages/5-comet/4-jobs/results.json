@@ -1,0 +1,9 @@
+{
+ "code": "74b577a83870",
+ "printed": {
+  "how-much-to-ask.py": "job 4401: COMPLETED, used 6 GB of 16G, 22 minutes\n  next time: --mem=8G --time=33\njob 4402: OUT_OF_MEMORY, used 4 GB of 4G, 3 minutes\n  the real need is unknown: it was stopped at the limit. Ask for twice as much\n"
+ },
+ "tries": [
+  "job 4401: COMPLETED, used 15 GB of 16G, 22 minutes\n  next time: --mem=20G --time=33\njob 4402: OUT_OF_MEMORY, used 4 GB of 4G, 3 minutes\n  the real need is unknown: it was stopped at the limit. Ask for twice as much\n"
+ ]
+}

@@ -67,10 +67,6 @@ return {
       if el.classes:includes('art') then return pandoc.RawInline('html', '<canvas class="art" data-art="' .. plain(el.content) .. '" width="990" height="600" aria-hidden="true"></canvas>') end
     end,
     -- Links to other sites open beside this one
-    Link = function(el) if el.target:match('^https?://') then el.attributes.target = '_blank'; el.attributes.rel = 'noopener'; return el end end,
-    -- ::: {.plain}  Mirza explains it with something from daily life
-    Div = function(el)
-      if el.classes:includes('plain') then el.content:insert(1, pandoc.RawBlock('html', mirza())); return el end
-    end
+    Link = function(el) if el.target:match('^https?://') then el.attributes.target = '_blank'; el.attributes.rel = 'noopener'; return el end end
   }
 }

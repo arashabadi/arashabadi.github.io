@@ -1,0 +1,11 @@
+{
+ "code": "a3cd51cff04e",
+ "printed": {
+  "practice-slide.py": "practice.ome.tif: 5 channels, 620 cells, 74 with marker A, 56 with marker B\n",
+  "check-the-file.py": "channels: ['Nuclear stain', 'Boundary stain', 'Marker A', 'Marker B', 'Nuclear stain, last round']\npixel size: 0.5 µm\nthe last round is off by [1.0, 3.0] µm (down, across)\non empty glass: 40   brightest 1%: 2494\nsaturated pixels: 0\n"
+ },
+ "tries": [
+  "channels: ['Nuclear stain', 'Boundary stain', 'Marker A', 'Marker B', 'Nuclear stain, last round']\npixel size: 0.5 µm\nthe last round is off by [1.0, 3.0] µm (down, across)\non empty glass: 106   brightest 1%: 2494\nsaturated pixels: 0\n",
+  "channels: ['Nuclear stain', 'Boundary stain', 'Marker A', 'Marker B', 'Nuclear stain, last round']\npixel size: 0.5 µm\nthe last round is off by [0.0, 0.5] µm (down, across)\non empty glass: 40   brightest 1%: 2494\nsaturated pixels: 0\n"
+ ]
+}

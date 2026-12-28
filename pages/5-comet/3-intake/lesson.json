@@ -1,0 +1,196 @@
+{
+  "needs": "It needs tifffile, SciPy and scikit-image, and writes a file of about 10 MB.",
+  "install": "tifffile scipy scikit-image",
+  "cards": {
+    "make-a-practice-slide": {
+      "life": "You learn to drive in an empty car park, not on the motorway.",
+      "what": "You know what is in it, so you see at once when a step goes wrong.",
+      "try": "Run the script. Open the file in QuPath.",
+      "know": "It has five channels and 620 cells, and you find the two nests by eye."
+    },
+    "check-the-file": {
+      "life": "Before you cook, you read the label. Salt and sugar look the same.",
+      "what": "It finds the mistakes that no later step can repair.",
+      "try": "Drag the gold rings onto the nuclei. Then run the check on your own file.",
+      "know": "Names, pixel size, shift and background are written down."
+    },
+    "choose-a-piece-of-tissue": {
+      "life": "One slice of pizza tells you whether the pizza is good. A slice of the box does not.",
+      "what": "A small region runs in minutes, and you can check every cell.",
+      "try": "Drag the frame onto the tissue, and read the four numbers.",
+      "know": "The frame holds mostly tissue, and a dense and a loose place."
+    },
+    "fill-in-the-settings": {
+      "life": "The postman does not guess. One wrong letter, and the parcel goes to somebody else.",
+      "what": "One file tells every notebook what to do, and stays as a record.",
+      "try": "Copy the names from the file, not from memory.",
+      "know": "The notebook starts without a message about names."
+    },
+    "look-at-the-result": {
+      "life": "The cookie cutter is fine, but look whether it hit the dough.",
+      "what": "It decides which pixels count as tissue.",
+      "try": "Compare the two pictures side by side.",
+      "know": "The mask leaves out glass and folds, and keeps dim tissue."
+    }
+  },
+  "lines": {
+    "\"\"\"Makes a small invented COMET slide, so that you can try every step before your own slide is ready.\"\"\"": "What this file is for, in one sentence.",
+    "import json": "The tools: numbers, images, and files.",
+    "rng = np.random.default_rng(3)": "The dice, with a seed. Your slide will be the same as ours.",
+    "side, um = 1024, 0.5                                        # pixels, and µm for one pixel": "1,024 pixels of half a micrometer: about half a millimeter of tissue.",
+    "tissue = ((xx - 520) / 440) ** 2 + ((yy - 500) / 400) ** 2 < 1": "The tissue is an oval. Outside of it is glass.",
+    "centers = []                                                # cells that do not lie on each other": "First only the middle of each cell.",
+    "while len(centers) < 620:": "Try random places until there are 620 cells.",
+    "if tissue[int(p[1]), int(p[0])] and all(np.hypot(*(p - q)) > 24 for q in centers):": "Keep a place only if it lies in tissue, and 12 µm or more from every other cell.",
+    "nest = np.array([[360, 420], [690, 600]])                   # B cells fill two nests, A cells stand around them": "The two places that you should find again later.",
+    "far = np.min(np.linalg.norm(centers[:, None] - nest, axis=2), axis=1)": "How far is each cell from the closer nest?",
+    "is_b = rng.random(len(centers)) < np.where(far < 90, 0.75, 0.03)": "Inside a nest, three of four cells are B. Elsewhere almost none.",
+    "is_a = ~is_b & (rng.random(len(centers)) < np.where(far < 150, 0.35, 0.08))": "A cells are common a little further out, and never B at the same time.",
+    "owner = np.zeros((side, side), int)                         # which cell owns each pixel, 0 is nobody": "From here on we draw. Each pixel belongs to the closest cell.",
+    "for i, (x, y) in enumerate(centers, 1):": "One cell after another takes the pixels that are closer to it than to anybody else.",
+    "edge = (owner > 0) & (ndi.maximum_filter(owner, 3) != ndi.minimum_filter(owner, 3))": "Where two owners meet, there is a border.",
+    "def stain(shape, bright, blur, background):": "A real camera sees everything a little blurred, with background and noise. So does this one.",
+    "nucleus = nearest < 6": "Pixels close to the middle of a cell are its nucleus.",
+    "channels = {\"Nuclear stain\": stain(nucleus, 2400, 1.2, 60),": "Five channels with their names, as a COMET file has them.",
+    "\"Nuclear stain, last round\": np.roll(stain(nucleus, 1700, 1.2, 80), (2, 6), axis=(0, 1))}": "The nuclei again, but the slide moved: 2 pixels down, 6 across.",
+    "tifffile.imwrite(\"practice.ome.tif\", np.stack(list(channels.values())), tile=(256, 256), photometric=\"minisblack\",": "Save it as an OME-TIFF: the pixels, the channel names, and the size of a pixel.",
+    "turn = np.linspace(0, 2 * np.pi, 61)                         # the outline that you would draw in QuPath": "The tissue outline, as QuPath would export it.",
+    "Path(\"practice-tissue.geojson\").write_text(json.dumps({\"type\": \"FeatureCollection\", \"features\": [": "GeoJSON is a list of outlines, in pixels of the full image.",
+    "Path(\"practice-settings.json\").write_text(json.dumps({": "All settings for the four notebooks, already filled in.",
+    "\"reference_gate\": {\"positive\": {\"Marker A\": 700}, \"negative\": {\"Marker B\": 600}},": "An A cell: at least 700 of marker A, and less than 600 of marker B.",
+    "import xml.etree.ElementTree as ET": "The names and sizes are stored as XML inside the image.",
+    "with tifffile.TiffFile(\"practice.ome.tif\") as tiff:": "Open the file and read only its description and two channels.",
+    "names = [c.get(\"Name\") for c in pixels.findall(\"{*}Channel\")]": "The stored names. Copy them from here into your settings.",
+    "um = float(pixels.get(\"PhysicalSizeX\"))": "The width of one pixel. If this fails, the file has no size, and areas have no unit.",
+    "print(\"channels:\", names)": "Check 1 and 2: names and pixel size.",
+    "shift = phase_cross_correlation(first, last)[0]              # rows, columns": "Slides one image over the other and finds where they fit best.",
+    "print(\"the last round is off by\", np.abs(shift * um).tolist(), \"µm (down, across)\")": "Check 3. Pixels times size gives µm. Under 1 µm is usually fine.",
+    "glass = first[:80, :80]": "Check 4. The upper left corner is empty glass here. In your slide choose such a place yourself.",
+    "print(\"saturated pixels:\", int((first == np.iinfo(first.dtype).max).sum()))": "Pixels at the very top of the scale have lost their true value. There should be almost none.",
+    "{": "Settings are names and values between two braces. A comma stands after each one, except the last.",
+    "\"image\": \"/absolute/path/to/your_image.ome.tif\",": "The full address of the slide, from the first slash.",
+    "\"series\": 0,": "A file can hold several images. 0 is the first one.",
+    "\"output_dir\": \"output/pilot\",": "Where the results go. A new folder for each crop.",
+    "\"roi_xywh_px\": [2600, 700, 1024, 1024],": "The crop: left, top, width, height.",
+    "\"read_channels\": [\"Nuclear stain\", \"Boundary stain\", \"Marker A\"],": "Only these are read. Forgot one? Then make the crop again.",
+    "\"nuclear_channel\": \"Nuclear stain\",": "Which of them shows the nuclei.",
+    "\"tissue_geojson\": \"tissue.geojson\"": "Your outline. Two quotes with nothing between them mean: please guess."
+  },
+  "tries": [
+    {
+      "file": "check-the-file.py",
+      "swap": [
+        "glass = first[:80, :80]",
+        "glass = first[460:540, 480:560]"
+      ],
+      "expect": "on empty glass:",
+      "do": "Take the glass from the middle of the tissue",
+      "see": "The background now looks more than twice as high, because this is not glass. If you subtract this number, dim cells disappear. Always look at the place where you measure the background."
+    },
+    {
+      "file": "check-the-file.py",
+      "swap": [
+        "names.index(\"Nuclear stain, last round\")",
+        "names.index(\"Marker A\")"
+      ],
+      "expect": "off by",
+      "do": "Compare the nuclei with a marker instead",
+      "see": "Almost no shift, so you would go home happy. But the marker is from the first round, so nobody asked about the last one. A check is only as good as its question."
+    }
+  ],
+  "game": {
+    "name": "Passport control",
+    "start": "Five images want to enter your analysis. Check their papers. Two minutes.",
+    "end": "Everybody inside has a name, a size and a clean background.",
+    "rounds": [
+      {
+        "at": "check-the-file",
+        "ask": "The file says Dapi, your settings say DAPI.",
+        "options": [
+          "Two different names. Copy it from the file",
+          "The same stain, it will work",
+          "Rename it in the viewer"
+        ],
+        "why": "A program compares letter by letter."
+      },
+      {
+        "at": "check-the-file",
+        "ask": "The export says “background subtracted”. You are asked to subtract it.",
+        "options": [
+          "Leave it. Once is enough",
+          "Do it again, to be safe",
+          "Subtract half"
+        ],
+        "why": "The second time you take away signal."
+      },
+      {
+        "at": "check-the-file",
+        "ask": "The rounds are 3 µm apart. The nuclei are 6 µm wide.",
+        "options": [
+          "Correct the alignment first",
+          "Fine, it is a small number",
+          "Use brighter colours"
+        ],
+        "why": "Half a nucleus is enough to measure the neighbor."
+      },
+      {
+        "kind": "sort",
+        "at": "choose-a-piece-of-tissue",
+        "ask": "A good place for the first crop?",
+        "baskets": [
+          "Good",
+          "Not now"
+        ],
+        "items": [
+          [
+            "dense tissue with a loose corner",
+            0
+          ],
+          [
+            "a fold",
+            1
+          ],
+          [
+            "the edge of the glass",
+            1
+          ],
+          [
+            "tissue with dim and bright cells",
+            0
+          ]
+        ],
+        "why": "The pilot should meet the difficulties of the tissue, not those of the glass."
+      },
+      {
+        "at": "look-at-the-result",
+        "ask": "You moved the frame. What must run again?",
+        "options": [
+          "The crop, then the segmentation",
+          "Only the segmentation",
+          "Nothing"
+        ],
+        "why": "The crop and the settings must describe the same place."
+      },
+      {
+        "at": "fill-in-the-settings",
+        "ask": "What does \"tissue_geojson\": \"\" do?",
+        "options": [
+          "The notebook guesses the tissue",
+          "All pixels count as tissue",
+          "It stops with an error"
+        ],
+        "why": "On the practice slide the guess found 19% instead of 87%."
+      },
+      {
+        "at": "make-a-practice-slide",
+        "ask": "Why practice with an invented slide?",
+        "options": [
+          "You know what the result must be",
+          "It looks nicer",
+          "It is larger"
+        ],
+        "why": "If the answer is known, a wrong step shows itself."
+      }
+    ]
+  }
+}

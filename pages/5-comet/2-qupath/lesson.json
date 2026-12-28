@@ -1,0 +1,108 @@
+{
+  "cards": {
+    "start-hpc-desktop": {
+      "life": "You do not carry the museum home. You go there.",
+      "what": "It gives you a screen on a strong computer that stands beside the data.",
+      "try": "Press the four stations in the picture.",
+      "know": "The window shows a desktop, and the terminal in it is not on the login node."
+    },
+    "install-once-with-the-uab-it-setup": {
+      "life": "You buy the coffee machine once. After that you only make coffee.",
+      "what": "It puts the current QuPath into a room of its own.",
+      "try": "Run the five lines once.",
+      "know": "QuPath --version prints the version you expect."
+    },
+    "add-a-permanent-qupath-icon": {
+      "life": "A door handle. The room was there before, but now you find the way in.",
+      "what": "It saves you the terminal every morning.",
+      "try": "Press the lines and read what they do. Then run the block once.",
+      "know": "The icon opens QuPath in a fresh session."
+    },
+    "open-the-image-and-choose-what-to-do-next": {
+      "life": "Brightness is the lamp in the room, not the painting on the wall.",
+      "what": "It lets you look without changing what you will measure.",
+      "try": "Drag the brightness and watch the number.",
+      "know": "The channel names and the pixel size are written down before anything else."
+    }
+  },
+  "lines": {
+    "module load Miniforge3": "Cheaha has many programs, but none is switched on. This switches conda on.",
+    "conda create -n QuPath": "A new, empty room called QuPath. Only the first time.",
+    "conda activate QuPath": "Walk into the room.",
+    "conda install hcc::qupath": "Install QuPath from the shelf of the Holland Computing Center.",
+    "QuPath": "Start it.",
+    "mkdir -p \"$HOME/.local/bin\" \"${XDG_DATA_HOME:-$HOME/.local/share}/applications\"": "Make the two folders. If they are there, nothing happens.",
+    "cat > \"$HOME/.local/bin/qupath\" <<'QUPATH'": "Write everything down to the word QUPATH into a new file: the launcher.",
+    "#!/usr/bin/env bash": "This file is a Bash script.",
+    "set -e": "Stop at the first error.",
+    "if [[ -z \"${SLURM_JOB_ID:-}\" || -z \"${DISPLAY:-}\" ]]; then": "No job, or no screen? Then this is not a Desktop session, and it stops with a clear sentence.",
+    "if ! type module >/dev/null 2>&1; then": "A session opened by an icon may not know the command module. Then look for it in the usual places.",
+    "conda_bin=\"$(type -P conda)\"": "Find conda itself, the file.",
+    "conda_hook=\"$(\"$conda_bin\" shell.bash hook)\"": "Ask conda how to switch rooms inside a script.",
+    "eval \"$conda_hook\"": "Do what it said.",
+    "exec \"$CONDA_PREFIX/bin/QuPath\" \"$@\"": "Become QuPath. The files you gave come along.",
+    "chmod u+x \"$HOME/.local/bin/qupath\"": "Allow yourself to run the launcher.",
+    "menu=\"${XDG_DATA_HOME:-$HOME/.local/share}/applications/qupath.desktop\"": "The second file: the entry in the menu.",
+    "cat > \"$menu\" <<EOF": "Write name, icon and the command to start into it.",
+    "desktop=\"$HOME/Desktop\"": "Usually the Desktop folder is here.",
+    "if command -v xdg-user-dir >/dev/null 2>&1; then": "If the system knows a better answer, take that one.",
+    "if [[ -d \"$desktop\" && \"$desktop\" != \"$HOME\" ]]; then": "Copy the icon there, but only if it is a real Desktop folder."
+  },
+  "game": {
+    "name": "The slide stays",
+    "start": "A slide of 40 GB, a small laptop, and you. Five decisions, two minutes.",
+    "end": "The slide never moved. You did.",
+    "rounds": [
+      {
+        "at": "start-hpc-desktop",
+        "ask": "Where does the image lie while you look at it?",
+        "options": [
+          "On the cluster",
+          "On your laptop",
+          "In the browser"
+        ],
+        "why": "Only the picture of the window travels."
+      },
+      {
+        "at": "start-hpc-desktop",
+        "ask": "The session ends in five minutes. What now?",
+        "options": [
+          "Save the project",
+          "Look at one more slide",
+          "Close the laptop"
+        ],
+        "why": "When the time is over, the desktop closes with everything open in it."
+      },
+      {
+        "at": "open-the-image-and-choose-what-to-do-next",
+        "ask": "You make a dim stain brighter on the screen. Is the marker now positive?",
+        "options": [
+          "No, the value is the same",
+          "Yes, everybody can see it",
+          "Only for this slide"
+        ],
+        "why": "The display changed. The stored value did not."
+      },
+      {
+        "at": "install-once-with-the-uab-it-setup",
+        "ask": "You installed QuPath last week. What do you do today?",
+        "options": [
+          "Activate the environment and start it",
+          "Install it again",
+          "Ask for a new cluster"
+        ],
+        "why": "The room is still there. You only walk in."
+      },
+      {
+        "at": "add-a-permanent-qupath-icon",
+        "ask": "The icon does nothing. Where is the reason?",
+        "options": [
+          "Start the launcher in the terminal",
+          "In the image",
+          "In the settings of the browser"
+        ],
+        "why": "The launcher prints its errors there. An icon has no mouth."
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 ---
 title: "Image preparation for COMET"
+heading: "Is this the image you think it is?"
 description: "Check the file, choose a piece of tissue, and write its settings."
 mirza: microscope
 says: "Start with one slice. Even pizza works that way."
@@ -8,16 +9,54 @@ short: "Prepare"
 
 Before a computer finds cells, you decide which image, which channels and which piece of tissue it will see. Most later surprises begin here.
 
-## Check the file {mirza="Four things, one minute."}
+## Make a practice slide {#make-a-practice-slide mirza="My own slide. No mouse was needed."}
+
+You can learn every step before your own slide is ready. This script draws an invented slide of 620 cells, with the same kind of file, names and mistakes as a real one. It also writes the tissue outline and the settings that the notebooks need. It is in the [kit](../files/comet-workshop/comet-segmentation-kit.zip){download="comet-segmentation-kit.zip"} as `practice-slide.py`.
+
+<!-- code: practice-slide.py -->
+
+B cells fill two nests, and A cells stand in a ring around each of them. Remember this picture. Later, the [neighborhood](colocalization.qmd) and the [regional](regional.qmd) analysis look at it without knowing.
+
+## Check the file {#check-the-file mirza="Four things, one minute."}
 
 Open the OME-TIFF in [QuPath](qupath.qmd) and write down four things:
 
-1. **Channel names**, exactly as they are stored. `DAPI` and `Dapi` are two different names to a program.
+1. **Channel names**, exactly as they are stored. `DAPI` and `Dapi` are two different names to a program. If you renamed a channel only in the viewer, the file still has the old name.
 2. **Pixel size**, in µm. Without it, an area has no unit.
-3. **Alignment.** Look at the same nuclei in an early and a late staining round. They should lie on top of each other.
-4. **Background.** Was it already subtracted? Doing it twice changes the measurements.
+3. **Alignment.** Look at the same nuclei in an early and a late staining round, in several places.
+4. **Background.** Was it already subtracted? Look at blank glass, and at the export history.
 
-## Choose a piece of tissue {mirza="Drag the frame. The glass is boring."}
+::::: {.scene}
+
+::: {.step fig="rounds" v=".72"}
+
+### Do the rounds fit?
+
+The slide moves a little between two rounds. The teal nuclei are from the first round, the gold rings from the last. If they do not fit, a marker is measured in the wrong cell.
+
+If you correct the alignment, save a new image, and draw every outline on that one.
+
+:::
+
+::: {.step fig="background"}
+
+### Subtract once
+
+Every image has some light that is not stain. Taking it away once is right. Doing it twice makes dim cells look empty.
+
+For a raw COMET export with matching background images, use [WEHI background subtraction](https://github.com/WEHI-SODA-Hub/comet-background-subtraction), and save the corrected image as a new file.
+
+:::
+
+:::::
+
+The same four questions, asked by a program:
+
+<!-- code: check-the-file.py -->
+
+The last round is off by 3 µm across. A nucleus here is 6 µm wide, so this is half a nucleus. The code found it by comparing the nuclear stain of both rounds. Do this in more than one place, because tissue can also stretch.
+
+## Choose a piece of tissue {#choose-a-piece-of-tissue mirza="Drag the frame. The glass is boring."}
 
 ::::: {.scene}
 
@@ -28,6 +67,8 @@ Open the OME-TIFF in [QuPath](qupath.qmd) and write down four things:
 Start with one small region. It runs in minutes, and you can look at every cell.
 
 The four numbers under the picture are what the settings file needs: left, top, width and height, in full-resolution pixels. Each side must be between 128 and 1,536 pixels.
+
+In QuPath, **Objects → Annotations → Specify annotation** sets a rectangle by its numbers. [Specify an annotation](https://qupath.readthedocs.io/en/stable/docs/starting/annotating.html)
 
 :::
 
@@ -41,9 +82,11 @@ Brightness on the screen is a choice of display. It helps you look, and it chang
 
 :::::
 
-## Fill in the settings {mirza="Spelling counts here. DAPI is not Dapi."}
+Draw the usable tissue too. Leave out glass, folds, holes and bright dirt, and export only these outlines as GeoJSON. Keep the frame of the crop separate. [Export annotations](https://qupath.readthedocs.io/en/stable/docs/advanced/exporting_annotations.html)
 
-[Download the segmentation kit (.zip)](../files/comet-workshop/comet-segmentation-kit.zip){download="comet-segmentation-kit.zip"} and open `settings.json`. For this page you need these lines:
+## Fill in the settings {#fill-in-the-settings mirza="Spelling counts here. DAPI is not Dapi."}
+
+Open `settings.json` from the kit. For this page you need these lines:
 
 ~~~json
 {
@@ -53,26 +96,29 @@ Brightness on the screen is a choice of display. It helps you look, and it chang
   "roi_xywh_px": [2600, 700, 1024, 1024],
   "read_channels": ["Nuclear stain", "Boundary stain", "Marker A"],
   "nuclear_channel": "Nuclear stain",
-  "tissue_geojson": ""
+  "tissue_geojson": "tissue.geojson"
 }
 ~~~
 
-Then run `01-tissue-and-crop.ipynb`. It stops with a clear message if a channel name is wrong, the pixel size is missing, or the frame leaves the image. All settings are explained in [Set up the region notebook](segmentation.qmd#set-up-the-region-notebook).
+Then run `01-tissue-and-crop.ipynb`. It stops with a clear message if a channel name is wrong, the pixel size is missing, or the frame leaves the image. To install its Python, see [Set up the region notebook](segmentation.qmd#set-up-the-region-notebook).
 
-## Look at the result {mirza="If the mask looks wrong, it is."}
+## Look at the result {#look-at-the-result mirza="If the mask looks wrong, it is."}
 
-The notebook shows the nuclear stain beside the tissue mask. If you gave no outline, it guesses the tissue from a blurred nuclear image. That guess can miss dim tissue and fill small holes. When they disagree, draw the tissue in QuPath, export it as GeoJSON, and set `tissue_geojson`.
+The notebook shows the nuclear stain beside the tissue mask. If you gave no outline, it guesses the tissue from a blurred nuclear image. That guess can miss dim or loose tissue. We tried both on the practice slide:
 
-It saves `crop.npz`, the pixels and the mask, and `crop.json`, a record of where they came from.
+| `tissue_geojson` | Tissue found in the crop |
+|---|---|
+| the outline | 86.5% |
+| `""`, the guess | 19.1%: only the nuclei themselves |
 
-::: {.check}
+So a guess is a proposal. When it disagrees with your eyes, draw the tissue, set `tissue_geojson`, and run again.
 
-**You moved the frame to another place. What must you run again?**
-
-- Only the segmentation [It would read the old crop.]{.why}
-- [The crop notebook, then the segmentation]{.yes} [Yes. The crop and the settings must describe the same place.]{.why}
-- Nothing [The saved crop still shows the old place.]{.why}
-
-:::
+The notebook saves `crop.npz`, the pixels and the mask, and `crop.json`, a record of where they came from. Keep them together. If you move the frame or change a channel, make the crop again before you segment.
 
 Next: [choose the segmentation channels](segmentation.qmd#choose-the-segmentation-channels).
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [From picture to cells](https://arashabadi.github.io/patoq/en/spatial-intro.html#picture-to-cells) · [The scale of an intensity](https://arashabadi.github.io/patoq/en/spatial-intro.html#intensity-scale)
+
+:::
