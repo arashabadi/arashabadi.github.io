@@ -8,39 +8,31 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: quarto-dev/quarto-actions/setup@v2
         with:
-          fetch-depth: 0
-      
-      - name: Setup Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          version: '1.4.549'
+          version: '1.7.32'
           tinytex: false
-
-      - name: Render Website
-        uses: quarto-dev/quarto-actions/render@v2
+      - name: Check the sources
+        run: tools/check.sh --quick
+      - name: Build the site
+        run: tools/build.sh
+      - name: Check the links
+        run: python3 tools/check-links.py
+      - name: Publish
+        if: github.event_name != 'pull_request' # a pull request is only built, never published
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          args: --to html
-
-      - name: Check Output
-        run: |
-          echo "=== Checking docs directory: ==="
-          ls -la docs/
-          if [ ! -d "docs" ]; then
-            echo "Error: docs directory was not created"
-            exit 1
-          fi
-          if [ ! -f "docs/index.html" ]; then
-            echo "Error: docs/index.html was not created"
-            exit 1
-          fi
-          echo "=== Contents of docs directory: ==="
-          find docs -type f
+          folder: .build/docs
+          branch: gh-pages
+          single-commit: true # the branch holds only the site of today. The history is in main
