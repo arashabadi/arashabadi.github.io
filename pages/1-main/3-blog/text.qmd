@@ -1,10 +1,40 @@
 ---
 title: "Small Worlds, Large Systems"
-description: "Notes on biology, computation, making, and useful detours."
+description: "Articles on biology and computing, originally published on LinkedIn."
 mirza: pencil
-says: "A blank page. Even robots are afraid of it."
+says: "The pencil is mine. The articles are Arash’s."
 ---
 
-No notes yet. The first one goes here.
+::::: {.blog-articles}
 
-Until then, there is plenty to read in the [PATOQ book](https://arashabadi.github.io/patoq/) and in the [papers](publications.qmd).
+:::: {.blog-article}
+<time datetime="2025-02-22">February 22, 2025</time>
+
+::: {.blog-article-body}
+## [Why Understanding CUDA Could Matter for Biologists? (Personal Perspective)](https://www.linkedin.com/pulse/why-mastering-cuda-matters-biologists-personal-arash-b-abadi-50apf) {#cuda}
+
+Why learning how GPUs work could help biologists collaborate with engineers on computationally demanding research.
+:::
+::::
+
+:::: {.blog-article}
+<time datetime="2024-08-12">August 12, 2024</time>
+
+::: {.blog-article-body}
+## [What is the abbreviation for 'Bioinformatics'?](https://www.linkedin.com/pulse/what-abbreviation-bioinformatics-arash-bagherabadi-yzhjf) {#bioinformatics-abbreviation}
+
+How a shorthand for bioinformatics might shape the way people talk about the field and find its community.
+:::
+::::
+
+:::: {.blog-article}
+<time datetime="2023-10-08">October 8, 2023</time>
+
+::: {.blog-article-body}
+## [Leverage AI in Bioinformatics🤖](https://www.linkedin.com/pulse/leverage-ai-bioinformatics-arash-bagherabadi) {#ai-in-bioinformatics}
+
+A 2023 perspective on using AI in bioinformatics.
+:::
+::::
+
+:::::

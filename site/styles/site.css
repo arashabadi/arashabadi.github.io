@@ -108,6 +108,27 @@ strong { font-weight: 650; }
 .card p:last-child { margin: 0.2rem 0 0; }
 .card p:last-child a { color: var(--text); font-weight: 600; margin-right: 1.4rem; }
 
+/* Blog, with the book’s warm palette and reading width */
+.blog-page { --surface: #1b1b1e; --gold: #dfb25c; --blog-width: 64rem; }
+:root[data-theme='light'] .blog-page { --ground: #e8e3d8; --surface: #f3efe6; --gold: #7a5410; }
+.blog-page .page-head :is(h1, .lead) { margin-inline: auto; max-width: var(--blog-width); }
+.blog-page h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); }
+.blog-page .page-line { border-bottom: 1px solid var(--gold); }
+.blog-page .bubble { background: var(--surface); color: var(--text); }
+.blog-articles { display: grid; gap: 0.9rem; margin-inline: auto; max-width: var(--blog-width); }
+.blog-article { background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem; display: grid; gap: 0.55rem 1.75rem; grid-template-columns: 9rem minmax(0, 1fr); padding: clamp(1rem, 3vw, 1.8rem); }
+.blog-article > p { margin: 0; }
+.blog-article time { color: var(--muted); display: block; font-size: 0.95rem; font-variant-numeric: tabular-nums; margin-top: 0.2rem; }
+.blog-article h2 { font-size: clamp(1.3rem, 2.5vw, 1.9rem); font-weight: 600; margin: 0 0 0.55rem; text-wrap: wrap; }
+.blog-article h2 a { color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.19em; }
+.blog-article h2 a:hover { text-decoration-thickness: 2px; }
+.blog-article h2 a:focus-visible { outline-color: var(--gold); }
+.blog-article-body > :last-child { color: var(--soft); margin: 0; max-width: 55ch; }
+@media (max-width: 620px) {
+  .blog-article { grid-template-columns: minmax(0, 1fr); }
+  .blog-article time { margin-top: 0; }
+}
+
 /* Connect */
 .connect { display: grid; gap: 2.5rem 5vw; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); max-width: 68rem; }
 .connect .portrait { border-radius: 14px; width: 100%; }

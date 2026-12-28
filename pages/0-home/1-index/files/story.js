@@ -62,7 +62,7 @@ export const SAYS = [
   ["F", 62, 76, "Pickleball. He says he lets me win."],
   ["F", 118, 135, "He builds tiny rooms by hand."],
   ["F", 136, 146, "Finally, something in my size."],
-  ["F", 168, 183, "And his notes will be here. " + link("blog.html", "Blog")],
+  ["F", 168, 183, "He writes about biology and computing. " + link("blog.html", "Blog")],
 ];
 
 // While nobody scrolls yet, he invites

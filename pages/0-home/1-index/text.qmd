@@ -55,7 +55,7 @@ description: "Arash Bagherabadi (Arash B. Abadi) explores spatial biology, immun
 <p>In progress: a small robot that reads ELISPOT plates, and a question. Can waves find a tertiary lymphoid structure without cutting the tissue?</p>
 <p><a href="projects.html">All projects</a></p>
 <h2>Life beyond the lab</h2>
-<p>I run, spend time in nature, play pickleball, and make miniature worlds by hand. My notes will appear in <a href="blog.html">Small Worlds, Large Systems</a>.</p>
+<p>I run, spend time in nature, play pickleball, and make miniature worlds by hand. I write about biology and computing in <a href="blog.html">Small Worlds, Large Systems</a>.</p>
 <p><a href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash">Write to me</a> or <a href="connect.html">find me elsewhere</a>.</p>
 <p>© 2026 Arash Bagherabadi. Text and drawings: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Code: <a href="https://github.com/arashabadi/arashabadi.github.io#licence">MIT</a>.</p>
 </section>
