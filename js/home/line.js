@@ -1,7 +1,7 @@
 // The whole page is one line, and a small robot walks it as you scroll. Everything is measured in blocks.
 // s is how far he has come. Each stretch of the line knows where it is, which way is up, and how high the ground is.
 import { MOUSTACHE } from "../helpers.js";
-import { ENDING, MENU as TABS, SAYS, SIGNS, WOW } from "./story.js";
+import { CALLS, ENDING, MENU as TABS, SAYS, SIGNS, WOW } from "./story.js";
 import { ART, drawMouse, drawPerson, palette } from "../figures.js";
 import {
   drawBeams,
@@ -16,7 +16,19 @@ import {
   drawVirus,
   drawWedding,
 } from "./scenes.js";
-import { banner, GAMES, makeGames, makePaper, NET } from "./games.js";
+import {
+  BREATH,
+  drawInfection,
+  drawJourney,
+  drawMessenger,
+  drawPrinter,
+  drawScope,
+  drawWatcher,
+  EYE,
+  PRINTER,
+} from "./opening.js";
+import { drawBirmingham, drawPersepolis } from "./places.js";
+import { banner, drawCourt, drawNet, GAMES, makeGames, makePaper, NET } from "./games.js";
 const $ = (q) => document.querySelector(q),
   cv = $("#world"),
   x = cv.getContext("2d"),
@@ -30,9 +42,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
   };
 
 /* ---------- Ground ---------- */
-// The levels, from the top: the hill, inside the body (first the lymph node, then the lung), papers under it, projects and life at the bottom.
-const TOP = 12,
-  RIGHT = 80,
+// The levels, from the top: the desk where Arash works, inside the body (lung, lymph node, lung again), papers under it, projects and life at the bottom.
+const RIGHT = 151,
   LUNG = -60,
   DEEP = 26,
   UNDER = LUNG - DEEP,
@@ -44,24 +55,21 @@ const TOP = 12,
   LX = HOLE + AIRY,
   LIFE = HOLE + LONG,
   WEST = -16;
-const BLOG_END = 161, FINISH = BLOG_END + 14, LENS = 6;
-const HILL = [[-99, 0], [19, 1], [21, 2], [23, 4], [26, 6], [29, 8], [31, 11], [35, 8], [40, 10], [43, TOP]];
-const step = (list, v) => {
-  let h = 0;
-  for (const [a, y] of list) if (v >= a) h = y;
-  return h;
-};
+// Every part gets room: the next one appears only after the last one has left the middle of the screen
+const ROOM = 14, NOTE = 22; // how far the tiny room and the notebook moved away from what stands before them
+const BLOG_END = 161 + NOTE, FINISH = BLOG_END + 14, LENS = 6, LS = HOLE - BREATH; // the lung begins at LS and ends at the lymph node
+const SCOPE = 158, PERSIA = 62, BHAM = 119, FLY = [71, 108]; // where the microscope stands, his two homes, and the flight between them
 const left = new Map(), paint = new Set(); // what the visitor left behind
 const more = (n, c) => left.get(n + c) || 0;
-const land = (c) => step(HILL, c) + more("A", c);
 const slide = (from, to) => (k, y, n) => {
   const t = k / n, a = PI + PI * smooth(t / .55), c = mix(from - 1.6, to + 1.6, t * t * (2 - t));
   return [HOLE - Math.sin(a) * 1.6 + Math.sin(a) * y, c - Math.cos(a) * 1.6 + Math.cos(a) * y, a];
 };
 // name, length, height of the ground at k, place of a point y above it
 const parts = [
-  ["A", RIGHT, land, (k, y) => [k, y, 0]],
-  ["p", 14, () => 0, (k, y, n) => [HOLE - LENS + k / n * LENS, LUNG + y, 0]], // through the lens: the line stays, the scale changes
+  ["A", RIGHT, () => 0, (k, y) => [k, y, 0]],
+  ["p", 14, () => 0, (k, y, n) => [LS - LENS + k / n * LENS, LUNG + y, 0]], // through the eyepiece: another scale
+  ["L", BREATH, () => 0, (k, y) => [LS + k, LUNG + y, 0]],
   ["C", EDGE - HOLE, (c) => more("C", c), (k, y) => [HOLE + k, LUNG + y, 0]],
   ["e", 2, () => 0, (k, y) => {
     const a = k / 4 * PI;
@@ -86,18 +94,15 @@ const S = parts.at(-1).b,
   part = (s) => parts.find((p) => s < p.b) || parts.at(-1);
 const ground = (s) => {
   const p = part(s), k = s - p.a, c = Math.floor(k - .5), d = Math.floor(k + .5);
-  return p.n === "A"
-    ? Math.max(p.h(c), p.h(Math.min(d, RIGHT - 1)))
-    : Math.max(p.h(Math.max(0, c)), d < p.len ? p.h(d) : 0);
+  return Math.max(p.h(Math.max(0, c)), d < p.len ? p.h(d) : 0);
 };
 const pose = (s, y) => {
   const p = part(s);
   return p.at(s - p.a, y, p.len);
 };
 
-// Where the person and the mouse stand, and the chest we look into
-const PERSON = 57, MOUSE = 75, TINY = .085, CHEST = [MOUSE + 58 * TINY, TOP + 21 * TINY];
-let hello = [0, 0];
+// What a jump wakes up: the printed robot, and Arash
+let hello = [0, 0, 0]; // Arash, the printed robot, Vulcan
 
 // Pictures on the way. Each one opens what it shows
 const SPOTS = [
@@ -138,7 +143,7 @@ const SPOTS = [
   ["G", 74, "lung", "Mouse lung", "https://arashabadi.github.io/mlung3d/", "Mouse Lung Explorer"],
   ["G", 91, "tubes", "Lab protocols", "lab/index.html", "Lab protocols"],
   ["G", 108, "arm", "Robotics", "projects.html", "Projects"],
-  ["F", 153, "", "", "blog.html", "Blog"],
+  ["F", 153 + NOTE, "", "", "blog.html", "Blog"],
 ].map(([n, k, art, name, href, title]) => {
   const a = document.createElement("a"), sp = { n, k, art, name, a, hot: 0, h: 0, on: false };
   a.href = href;
@@ -275,6 +280,8 @@ const nudge = (s) => {
   const { n, a } = part(s), k = s - a;
   return n === "A"
     ? "This way."
+    : n === "L"
+    ? "Follow that cell!"
     : n === "C" && k > AIRY
     ? "I could watch them all day."
     : n === "C" || n === "D" || n === "G"
@@ -284,8 +291,8 @@ const nudge = (s) => {
 
 /* ---------- Games ----------
    Scrolling tells the whole story and never stops. A game opens only with its own button, and closes when the visitor scrolls on. */
-// The three wins stay in this browser, nowhere else. Together they earn Mirza a crown
-const GAPS = [33, 37, 42], IDS = Object.keys(GAMES), wins = new Set();
+// The wins stay in this browser, nowhere else. Together they earn Mirza a crown
+const IDS = Object.keys(GAMES), wins = new Set();
 try {
   for (const p of JSON.parse(localStorage.getItem("mirza") || "{}").wins || []) if (IDS.includes(p)) wins.add(p);
 } catch { /* storage is off */ }
@@ -315,7 +322,7 @@ games.party.homes = air.filter((q) => (q[0] > 5 && q[0] < 15) || (q[0] > 47 && q
 ) => [AIRY + q[0], -q[1]]);
 games.party.doors = AIR.slice(2, 9).map(([a, b]) => [AIRY + BX + a * BW, -b * DEEP]);
 games.party.bases = CLUSTERS.map(([a, b]) => [AIRY + BX + a * BW, -b * DEEP]);
-let stop = "", ready = false, from = 0, zoom = 0, view = null; // stop: the open game. ready: Mirza has reached his place in it
+let stop = "", ready = false, from = 0, zoom = 0, view = null, lensAt = null; // stop: the open game. ready: Mirza has reached his place in it
 let finger = matchMedia("(pointer: coarse)").matches;
 const cue = $(".play"), [playB, leaveB] = cue.querySelectorAll("button"), how = cue.querySelector("p");
 function openGame(id) {
@@ -333,6 +340,7 @@ function closeGame() {
   if (!stop) return;
   games[stop].leave();
   stop = "";
+  document.body.classList.remove("playing");
   ready = false;
   M.noteFor = 0;
   showCue();
@@ -349,7 +357,7 @@ function showCue() {
   const id = stop ||
       (still ? "" : IDS.find((n) => M.s > at(GAMES[n].n, GAMES[n].from) && M.s < at(GAMES[n].n, GAMES[n].to)) || ""),
     over = stop && games[stop].over,
-    now = stop && !!games[stop].cue,
+    now = stop && games[stop].cue ? (GAMES[id].cues ? games[stop].cue : true) : "",
     state = [id, !!stop, over, finger, now].join();
   if (state === cue.dataset.state) return;
   cue.dataset.state = state;
@@ -363,7 +371,9 @@ function showCue() {
       GAMES[id].call
     }<small>or keep scrolling</small></span>`;
   leaveB.hidden = !stop;
-  how.textContent = !stop || over ? "" : now ? GAMES[id].first[+finger] : GAMES[id].how[+finger];
+  how.textContent = !stop || over
+    ? ""
+    : (now && (GAMES[id].cues?.[games[stop].cue] || GAMES[id].first) || GAMES[id].how)[+finger];
 }
 
 /* ---------- View ---------- */
@@ -396,11 +406,23 @@ const KEYS = (narrow) =>
   (narrow
     ? [
       ["A", 1, .14, .7, 1],
-      ["A", 16, .42, .7, 1],
-      ["A", 46, .5, .66, 1],
-      ["A", 57, .42, .68, 1],
-      ["A", 72, .45, .64, 1],
-      ["A", RIGHT, .5, .56, 1.1],
+      ["A", 16, .3, .62, 1],
+      ["A", 34, .5, .62, 1],
+      ["A", 48, .3, .62, 1],
+      ["A", 56, .3, .62, .98],
+      ["A", 67, .62, .62, .98],
+      ["A", 75, .34, .62, 1],
+      ["A", 98, .56, .62, 1],
+      ["A", 111, .3, .64, .92],
+      ["A", 125, .62, .64, .92],
+      ["A", 142, .2, .64, .98],
+      ["A", RIGHT, .2, .64, .98],
+      ["L", 0, .3, .36, .95],
+      ["L", 14, .42, .34, 1],
+      ["L", 34, .46, .34, 1.05],
+      ["L", 46, .42, .34, 1],
+      ["L", 62, .5, .36, 1],
+      ["L", 73, .46, .4, .85],
       ["C", 0, .4, .46, .74],
       ["C", 10, .5, .46, .74],
       ["C", 34, .5, .46, .74],
@@ -430,20 +452,31 @@ const KEYS = (narrow) =>
       ["F", 60, .3, .62, .85],
       ["F", 68, .17, .62, .82],
       ["F", 74, .17, .62, .82],
-      ["F", 100, .4, .62, .95],
-      ["F", 116, .5, .62, 1],
-      ["F", 125, .22, .64, 1],
-      ["F", 130, .22, .64, 1],
-      ["F", 148, .5, .62, 1],
+      ["F", 102, .4, .62, .95],
+      ["F", 116 + ROOM, .5, .62, 1],
+      ["F", 125 + ROOM, .22, .64, 1],
+      ["F", 130 + ROOM, .22, .64, 1],
+      ["F", 148 + NOTE, .5, .62, 1],
       ["F", BLOG_END, .5, .62, 1],
     ]
     : [
       ["A", 1, .08, .74, 1],
-      ["A", 18, .4, .74, 1],
-      ["A", 46, .5, .7, 1],
-      ["A", 57, .4, .72, 1.1],
-      ["A", 72, .5, .66, 1.2],
-      ["A", RIGHT, .5, .56, 1.35],
+      ["A", 18, .32, .7, 1.1],
+      ["A", 34, .46, .7, 1.1],
+      ["A", 48, .4, .7, 1.1],
+      ["A", 56, .4, .7, 1.12],
+      ["A", 67, .54, .7, 1.12],
+      ["A", 90, .5, .7, 1.05],
+      ["A", 109, .38, .72, 1.08],
+      ["A", 124, .56, .72, 1.08],
+      ["A", 142, .36, .76, 1.18],
+      ["A", RIGHT, .38, .76, 1.18],
+      ["L", 0, .34, .34, 1.02],
+      ["L", 14, .42, .32, 1.08],
+      ["L", 34, .48, .32, 1.15],
+      ["L", 46, .44, .32, 1.1],
+      ["L", 62, .5, .34, 1.08],
+      ["L", 73, .42, .4, .95],
       ["C", 0, .34, .44, .9],
       ["C", 12, .44, .44, .98],
       ["C", 34, .54, .44, .98],
@@ -472,10 +505,10 @@ const KEYS = (narrow) =>
       ["F", 50, .42, .66, 1.05],
       ["F", 68, .3, .68, 1.12],
       ["F", 74, .3, .68, 1.12],
-      ["F", 100, .45, .66, 1.05],
-      ["F", 122, .38, .68, 1.1],
-      ["F", 130, .38, .68, 1.1],
-      ["F", 148, .5, .66, 1.05],
+      ["F", 102, .45, .66, 1.05],
+      ["F", 122 + ROOM, .38, .68, 1.1],
+      ["F", 130 + ROOM, .38, .68, 1.1],
+      ["F", 148 + NOTE, .5, .66, 1.05],
       ["F", BLOG_END, .5, .66, 1.05],
     ]).map(([n, k, ...v]) => [at(n, k), ...v]);
 const wide = KEYS(false), slim = KEYS(true);
@@ -523,6 +556,18 @@ const lip = new Path2D(MOUSTACHE);
 
 // Left alone, he finds something to do. Each act returns offsets: dx, dy, turn, spin (moustache), eye, lid, flap, legs, box (a small block to play with), low.
 const ACTS = {
+  // A few steps ahead, a look back, and a small hop: come!
+  beckon: [3.4, (t) => {
+    const go = smooth(t / .7) * smooth((3.4 - t) / .7),
+      hop = t > 1 && t < 2.2 ? Math.abs(Math.sin((t - 1) / .6 * PI)) : 0;
+    return {
+      dx: 3.1 * go,
+      dy: hop * .9,
+      step: +(t < .7 || t > 2.7),
+      eye: t < .8 ? 3.4 : t < 2.6 ? -3.2 : 0,
+      turn: hop * .08,
+    };
+  }],
   look: [2.6, (t) => ({ eye: Math.sin(t * 2.4) * 3.6, turn: Math.sin(t * 2.4) * .05 })],
   copter: [3.4, (t) => {
     const k = smooth(t / .7) * smooth((3.4 - t) / .8);
@@ -585,7 +630,16 @@ function play(dt, free) {
   } else {
     M.idle += dt;
     if (!act && (rest -= dt) < 0) {
-      if (!bag.length) bag = Object.keys(ACTS).filter((k) => k !== "nap").sort(() => Math.random() - .5);
+      if (M.s < 4) { // at the start he calls, again and again but not in a hurry
+        act = { n: "beckon", t: 0 };
+        M.note = CALLS[M.calls = ((M.calls ?? -1) + 1) % CALLS.length];
+        M.noteFor = 3.6;
+        rest = 5;
+        return;
+      }
+      if (!bag.length) {
+        bag = Object.keys(ACTS).filter((k) => k !== "nap" && k !== "beckon").sort(() => Math.random() - .5);
+      }
       act = { n: M.idle > 24 && Math.random() < .5 ? "nap" : bag.pop(), t: 0 };
     }
   }
@@ -595,7 +649,7 @@ function play(dt, free) {
     const [len, f] = ACTS[act.n];
     if (act.t >= len) {
       act = null;
-      rest = 1.6 + Math.random() * 2.6;
+      rest = M.s < 4 ? 4 : 1.6 + Math.random() * 2.6;
       O.turn = 0;
     } else to = { ...calm, ...f(act.t) };
   }
@@ -814,7 +868,7 @@ function drawRobot(px, py, k, ang) {
   x.stroke(lip);
   if (O.sport === "ball") {
     x.translate(39, 31);
-    x.rotate(still ? 0 : .5 - 1.6 * Math.exp(-games.ball.swing * 6));
+    x.rotate(still ? 0 : .5 - 1.7 * (O.swing || 0));
     x.strokeStyle = C.tee;
     x.fillStyle = C.tee;
     x.lineWidth = 2.6;
@@ -857,7 +911,7 @@ function jump(p) {
       wy = p && view.cy - (p.y - view.sy) / view.z;
     if (games[stop].tap(p ? { k: wx - (n === "F" ? LIFE : HOLE), y: wy - (n === "C" ? LUNG : LOW) } : null)) return;
   }
-  if (still || M.s > S - 1 || !["A", "C", "W", "D", "G", "F"].includes(part(M.s).n)) return;
+  if (still || M.s > S - 1 || !["A", "L", "C", "W", "D", "G", "F"].includes(part(M.s).n)) return;
   if (M.air) {
     if (M.jumped && !M.glide && !stop) M.glide = .9;
     return;
@@ -870,20 +924,21 @@ function mark() {
   if (stop) return;
   const p = part(M.s),
     c = Math.floor(M.s - p.a),
-    who = p.n === "A" && c >= 51 ? (c < 66 ? "person" : "mouse") : "",
-    hill = p.n === "A" && c >= 19 && c < 47;
+    who = p.n !== "A"
+      ? ""
+      : c >= 21 && c < 40
+      ? "print"
+      : c > BHAM - 8 && c < BHAM + 13
+      ? "vulcan"
+      : c > SCOPE - 16
+      ? "person"
+      : "";
   marks++;
-  wow(who || (p.n === "C" && c > AIRY ? "alive" : hill ? "hill" : "other"));
-  if (who) hello[who === "mouse" ? 1 : 0] = 1.8;
+  wow(who || (p.n === "C" && c > AIRY ? "alive" : "other"));
+  if (who) hello[["person", "print", "vulcan"].indexOf(who)] = 1.8;
   if (p.n === "C") shock = { x: HOLE + c, t: 0 };
-  if (hill || p.n === "D") {
+  if (p.n === "D") {
     if (more(p.n, c) < 2) left.set(p.n + c, more(p.n, c) + 1);
-    if (GAPS.includes(c) && !M.whole && GAPS.every((g) => more("A", g))) {
-      M.whole = true;
-      M.note = "The castle is whole!";
-      M.noteFor = 4;
-      won("castle");
-    }
   } else {
     paint.add(p.n + c);
     if (c) paint.add(p.n + (c - 1));
@@ -922,8 +977,8 @@ function update(dt) {
     if (part(M.s) !== part(to)) M.y += ground(to) - ground(M.s); // height is measured from a new place, he has not moved
     if ((M.s < P.p.a) !== (to < P.p.a)) {
       const d = to < P.p.a ? -1 : 1;
-      cam.x += d * (HOLE - LENS - RIGHT);
-      cam.y += d * (LUNG - TOP);
+      cam.x += d * (LS - LENS - RIGHT);
+      cam.y += d * LUNG;
     } // the same place on the screen, another scale
     M.s = to;
     const h = ground(M.s);
@@ -953,13 +1008,15 @@ function update(dt) {
   if (stop && !ready && Math.abs(M.s - spot) < .35) {
     ready = true;
     games[stop].enter();
+    document.body.classList.add("playing");
   }
   for (const id of IDS) {
     const g = games[id], on = +(stop === id && ready);
     g.a = still ? 0 : mix(g.a, on, 1 - Math.exp(-dt * 6));
     if (on || g.a > .02) g.step(dt);
   }
-  zoom = mix(zoom, +(stop === "ball"), 1 - Math.exp(-dt * 5));
+  zoom = mix(zoom, +(ready && (stop === "ball" || stop === "dna")), 1 - Math.exp(-dt * 7)); // the stage of a game that needs the whole screen
+  if (zoom < .004) zoom = 0;
   const pn = part(M.s).n, v = (M.s - was) / dt;
   if (!M.air) {
     M.phase += Math.abs(v) * dt * 1.25;
@@ -971,7 +1028,7 @@ function update(dt) {
   M.flap = clamp(M.flap + M.fs * dt, -.6, .9);
   M.tilt += ((M.air ? 0 : M.go * .07) - M.tilt) * .2;
   reach = Math.max(reach, M.s + 11 + clamp((M.s - 10) / 14) * 8);
-  if (stop === "run" || stop === "ball") reach = Math.max(reach, M.s + (stop === "run" ? 50 : 26));
+  if (stop === "run") reach = Math.max(reach, M.s + 50);
   hello = hello.map((v) => Math.max(0, v - dt));
   {
     const k = M.s - P.F.a;
@@ -1018,6 +1075,7 @@ function update(dt) {
   );
 
   M.noteFor -= dt;
+  if (M.s > 4 && CALLS.includes(M.note)) M.noteFor = 0; // the visitor is on the way, no more calling
   M.talk -= dt;
   M.wow = Math.max(0, (M.wow || 0) - dt);
   let say = M.noteFor > 0 ? M.note : LINES.find(([a, b]) => M.s >= a && M.s < b)?.[2] || "";
@@ -1025,7 +1083,9 @@ function update(dt) {
     say = nudge(M.s) || say;
   }
   if (stop && M.noteFor <= 0) say = ""; // no talking during play
+  if (still && M.s < 4) say = CALLS[0];
   if (finishing()) say = ENDING;
+  $(".more").classList.toggle("off", M.s > 2.5);
   if (M.said === undefined || Math.floor(T * 4) !== M.beat) {
     M.beat = Math.floor(T * 4);
     showCue();
@@ -1065,11 +1125,8 @@ const roomy = (y, up) =>
   y + Math.max(0, Math.min(headH + 165, H * .8) - y) * clamp(up) - Math.max(0, y - (H - 165)) * clamp(-up);
 function draw(dt) {
   const first = M.s < 17,
-    court = narrow ? W / 24.5 : Math.min(W / 31, H / 19),
-    base = key(narrow ? slim : wide, M.s),
-    [ax, ay, az] = zoom < .002
-      ? base
-      : [.5 - (narrow ? 9.8 : 12) * court / W, narrow ? .55 : .7, court / u].map((v, i) => mix(base[i], v, zoom)); // the court fills the screen during play
+    [ax, ay, near3] = key(narrow ? slim : wide, M.s),
+    az = near3 * (H < 480 ? mix(1, .84, smooth((M.s - SCOPE + 24) / 12) * (1 - smooth((M.s - P.L.a) / 8))) : 1); // a low screen has less room for Arash
   const [mx, my, ang] = pose(M.s, M.y), [gx, gy] = pose(M.s, ground(M.s));
   const k = still ? 1 : 1 - Math.exp(-dt * 7);
   cam.x += (gx - cam.x) * (still ? 1 : 1 - Math.exp(-dt * 14));
@@ -1080,7 +1137,7 @@ function draw(dt) {
   const low = mix(normal, Math.max(normal, Math.min(H - 26, headH + (narrow ? 242 : 215))), approach);
   const op = $(".opening");
   if (op.classList.contains("off")) built = reach > 40;
-  const room = clamp((low - headH - 40 - op.offsetHeight) / (17.5 * u), .5, .9),
+  const room = .9,
     z = u * (built ? mix(room, az, smooth((M.s - 1) / 16)) : az);
   const cx = cam.x,
     cy = cam.y,
@@ -1093,33 +1150,82 @@ function draw(dt) {
   M.px = sx;
   M.py = sy;
   const lens = part(M.s).n === "p" ? (M.s - P.p.a) / P.p.len : 0;
+  lensAt = null;
   if (M.s < P.p.a) paintWorld(view, true, approach);
   else if (!lens) paintWorld(view, false, approach);
-  else { // the lens on the chest of the mouse opens until it is all we see; the line is the same line
-    const big = z * Math.exp(lens * 2.4),
-      ox = sx + (CHEST[0] - RIGHT) * big,
-      oy = sy - (CHEST[1] - TOP) * big,
-      r = big * 11.5 * TINY + Math.hypot(W, H) * smooth((lens - .12) / .88) ** 1.7;
-    paintWorld({ cx: RIGHT, cy: TOP, sx, sy, z: big }, true, 0);
+  else { // the eyepiece comes closer until its picture is all we see
+    const go = smooth(lens * 1.25),
+      big = z * Math.exp(lens * 3.4),
+      ox = mix(sx + (SCOPE + EYE[0] - RIGHT) * z, W / 2, go),
+      oy = mix(sy - EYE[1] * z, H * .46, go),
+      r = .75 * big + Math.hypot(W, H) * smooth((lens - .3) / .7) ** 2;
+    lensAt = [ox, oy, lens];
+    paintWorld({ cx: SCOPE + EYE[0], cy: EYE[1], sx: ox, sy: oy, z: big }, true, 0);
     x.save();
     x.beginPath();
     x.arc(ox, oy, r, 0, 6.284);
     x.clip();
     x.clearRect(0, 0, W, H);
-    paintWorld({ ...view, z: z * mix(.3, 1, smooth(lens)) }, false, 0);
+    x.fillStyle = C.ground;
+    x.fillRect(0, 0, W, H);
+    { // the picture starts small in the middle of the glass and settles where the line will be
+      const s = mix(.16, 1, smooth(lens)), t = smooth((lens - .15) / .85);
+      paintWorld({ ...view, z: z * s, sx: mix(ox - 6 * z * s, sx, t), sy: mix(oy - 5 * z * s, sy, t) }, false, 0);
+    }
+    const edge = x.createRadialGradient(ox, oy, r * .72, ox, oy, r); // glass is darker at its edge
+    edge.addColorStop(0, "rgba(0,0,0,0)");
+    edge.addColorStop(1, `rgba(0,0,0,${(.6 * (1 - lens)).toFixed(2)})`);
+    x.fillStyle = edge;
+    x.fillRect(0, 0, W, H);
     x.restore();
-    x.strokeStyle = C.text;
-    x.lineWidth = clamp(big * .13, 2, 9);
+    x.strokeStyle = C.fdc;
+    x.lineWidth = clamp(big * .22, 2, 16);
     x.beginPath();
     x.arc(ox, oy, r, 0, 6.284);
     x.stroke();
   }
-  drawMirza(dt, { ax, mx, my, ang, gx, gy, first, op, low });
+  if (zoom < 1) drawMirza(dt, { ax, mx, my, ang, gx, gy, first, op, low });
+  if (zoom) stage();
+}
+// A game that needs room gets the whole screen. The story waits behind it
+function stage() {
+  x.save();
+  x.globalAlpha = zoom;
+  x.fillStyle = C.ground;
+  x.fillRect(0, 0, W, H);
+  const robot = (px, py, h, o = {}) => {
+    const keep = [M.go, M.phase, M.face, M.tilt, O.sport, O.swing, O.turn, O.dx, O.dy, O.twirl];
+    [M.go, M.phase, M.face, M.tilt, O.sport, O.swing, O.turn, O.dx, O.dy, O.twirl] = [
+      o.walk || 0,
+      o.ph || 0,
+      1,
+      0,
+      o.swing === undefined ? "" : "ball",
+      o.swing,
+      0,
+      0,
+      0,
+      1,
+    ];
+    x.save();
+    drawRobot(px, py, h / 50, o.turn || 0);
+    x.restore();
+    [M.go, M.phase, M.face, M.tilt, O.sport, O.swing, O.turn, O.dx, O.dy, O.twirl] = keep;
+  };
+  if (games.dna.panel.classList.contains("on")) {
+    const r = games.dna.panel.getBoundingClientRect();
+    robot(r.left + 46, r.top + 1, 58);
+  } else games.ball.draw({ x, C, W, H, top: headH }, robot);
+  x.restore();
+  paper.draw(x, C, 1 / 60);
+  const el = $(".says"), w = el.offsetWidth;
+  el.style.translate = `${Math.round((W - w) / 2)}px ${headH + 58}px`;
+  el.querySelector("i")?.style.setProperty("display", "none");
 }
 
-// Everything except Mirza. outside is the hill, the person and the mouse; the rest is on the other side of the lens
+// Everything except Mirza. outside is the desk with the printer and the microscope; the rest is on the other side of the eyepiece
 function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
-  const front = reach + 26 * smooth((reach - P.p.a - 12) / 10) * (1 - smooth((reach - P.C.a - 30) / 40)), gx = cx; // through the lens we already see the whole node
+  const front = reach + 16 * smooth((reach - P.C.a + 4) / 14) * (1 - smooth((reach - P.C.a - 30) / 40)); // the whole lymph node is ready before he arrives
   const X = (v) => sx + (v - cx) * z,
     Y = (v) => sy - (v - cy) * z,
     pad = z * .06,
@@ -1138,109 +1244,54 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
       x.fill();
     };
 
-  // Hill and castle
-  if (outside && seen(19, 50, 0, TOP + 6)) {
-    for (let c = Math.max(19, Math.floor(L)); c < Math.min(47, Rt); c++) {
-      const t = rise(c);
-      if (t <= 0) continue;
-      const own = step(HILL, c), castle = c >= 29;
-      x.globalAlpha = t;
-      fill(C.mass, () => {
-        for (let y = 0; y < (castle ? 4 : own); y++) block(c, y, 1 - t);
-      });
-      if (castle) {
-        fill(C.stone, () => {
-          for (let y = 4; y < own; y++) {
-            if (!(c >= 36 && c < 39 && y < (c === 37 ? 7 : 6)) && !((c === 32 || c === 33) && y === 8)) {
-              block(c, y, 1 - t);
-            }
-          }
-        });
-      }
-      if (GAPS.includes(c) && !more("A", c)) {
-        x.strokeStyle = C.stone;
-        x.lineWidth = lw * .55;
-        x.setLineDash([z * .22, z * .16]);
-        x.strokeRect(X(c) + pad * 2, Y(own + 1) + pad * 2, z - 4 * pad, z - 4 * pad);
-        x.setLineDash([]);
-      }
-      if (more("A", c)) {
-        fill(C.mirza, () => {
-          for (let y = own; y < own + more("A", c); y++) block(c, y);
-        });
-      }
+  const breath = (v) => still ? 0 : Math.sin(T * v);
+  // The desk: a printer, a flight, and Arash at his microscope
+  if (outside) {
+    const D0 = { x, C, T, z, still, at: (k, y) => [X(k), Y(y)] }, s = M.s;
+    if (seen(PRINTER.k - 9, PRINTER.k + 10, 0, 18)) {
+      drawPrinter(
+        D0,
+        still ? 1 : clamp((s - 18) / 16),
+        rise(19),
+        hello[1] > 0 ? Math.abs(Math.sin(hello[1] * 5.2)) * 1.6 : 0,
+      );
     }
-    const f = rise(46);
-    x.globalAlpha = f;
-    if (f > 0) {
-      const fx = X(45), fy = Y(TOP), w = still ? 0 : Math.sin(T * 3) * z * .2;
-      x.strokeStyle = C.text;
-      x.lineWidth = lw * .7;
-      x.beginPath();
-      x.moveTo(fx, fy);
-      x.lineTo(fx, fy - z * 5 * f);
-      x.stroke();
-      fill(C.text, () => {
-        x.moveTo(fx, fy - z * 5 * f);
-        x.lineTo(fx + z * 2.4, fy - z * 4.2 * f + w);
-        x.lineTo(fx, fy - z * 3.3 * f);
-      });
+    if (seen(PERSIA - 9, PERSIA + 10, 0, 15)) drawPersepolis(D0, PERSIA, rise(PERSIA + 6));
+    if (seen(FLY[0], FLY[1] + 3, 0, 16)) drawJourney(D0, ...FLY, still ? 1 : clamp((s - 73) / 30), rise(FLY[0] + 9));
+    if (seen(BHAM - 11, BHAM + 16, 0, 17)) drawBirmingham(D0, BHAM, rise(BHAM - 1), hello[2]);
+    for (const [k, name] of [[PERSIA - 9.2, "Iran"], [BHAM - 12.6, "Birmingham"]]) {
+      if (seen(k - 2, k + 9, 0, 6)) drawSign(D0, X(k), Y(0), name, rise(k + 12));
     }
-    x.globalAlpha = 1;
-  }
-  // A person and a mouse. The mouse breathes faster
-  const breath = (v) => still ? 0 : Math.sin(T * v),
-    show = (c, f) => {
-      const t = rise(c);
-      if (t <= 0) return;
-      x.globalAlpha = t;
-      f(.7 + .3 * t);
-      x.globalAlpha = 1;
-    };
-  if (outside && seen(50, 92, TOP, TOP + 19)) {
-    const w = hello[0] > 0 ? 1 : 0, j = hello[1] > 0 ? Math.abs(Math.sin(hello[1] * 5.2)) * 17 : 0;
-    show(
-      PERSON + 1,
-      (g) =>
-        drawPerson(x, C, X(PERSON), Y(TOP), z * .17 * g, {
-          T,
-          still,
-          chest: true,
-          breath: breath(1.7),
-          happy: w,
-          R: w ? [1.9, 2.8 + Math.sin(T * 12) * .3] : [.16 + breath(1.7) * .015, .06],
-          look: clamp((X(gx) - X(PERSON)) / z / 12, -1, 1) * 1.3,
-        }),
-    );
-    show(
-      MOUSE + 1,
-      (g) => drawMouse(x, C, X(MOUSE), Y(TOP), z * TINY * g, { T, still, chest: true, breath: breath(7), hop: j }),
-    );
-    for (let i = 0; i < 5; i++) {
-      const t = still ? .4 : (T * .09 + i / 5) % 1, g = rise(MOUSE + 2) * smooth(t / .15) * smooth((1 - t) / .2);
-      if (g > 0) {
-        x.globalAlpha = g;
-        drawVirus(
-          x,
-          C,
-          X(mix(MOUSE + 17, MOUSE + 8.6, t)),
-          Y(TOP + 1.5 + (i % 3) * 1.4 * (1 - t) + Math.sin(T * 1.4 + i * 2) * .3),
-          z * .36,
-          T + i,
-        );
-        x.globalAlpha = 1;
-      }
+    if (seen(SCOPE - 6, SCOPE + 24, 0, 22)) {
+      drawWatcher(D0, SCOPE, still ? 1 : clamp((s - SCOPE + 26) / 17), rise(SCOPE - 3), hello[0]);
+      drawScope(D0, SCOPE, rise(SCOPE - 6));
     }
   }
   // The lung
   const V = { x, C, T, z, still, W, finger, at: (k, y) => [X(HOLE + k), Y(LUNG + y)] },
     near2 = (k) => still ? 1 : smooth((front - P.C.a - k + 12) / 8);
-  if (!outside && front > P.p.a && seen(HOLE - 2, LX, UNDER, LUNG + 9)) {
+  if (!outside && M.s < P.C.a + 60 && seen(LS - 40, HOLE + 8, UNDER, LUNG)) {
+    drawInfection(
+      { ...V, at: (k, y) => [X(LS + k), Y(LUNG + y)] },
+      M.s - P.L.a,
+      1 - smooth((M.s - P.C.a - 44) / 12),
+    );
+  }
+  if (!outside && front > P.L.b - 6 && seen(HOLE - 2, LX, UNDER, LUNG + 9)) {
     drawVessel(V, near2, 38.6, AIRY + 1);
     const u2 = still ? 1 : clamp((M.s - P.C.a - 17) / 15);
     drawGuests(V, u2, near2(24));
     drawNode(V, near2);
     drawWedding(V, near2, u2 >= 1 ? 1 : 0);
+  }
+  if (!outside && M.s < P.C.a + 60 && seen(LS + 20, HOLE + 40, UNDER, LUNG)) {
+    const node = near2(10); // before the node is there, nothing needs to be opened
+    drawMessenger(
+      { ...V, at: (k, y) => [X(LS + k), Y(LUNG + y)] },
+      M.s - P.L.a,
+      1 - smooth((M.s - P.C.a - 46) / 12),
+      node,
+    );
   }
   if (!outside && front > P.C.a + AIRY - 12 && seen(LX - 2, EDGE, UNDER, LUNG + 9)) {
     drawParty(V, near2, AIRY, games.party.joy);
@@ -1530,46 +1581,34 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
       go3 = smooth((kk - 58) / 9),
       walk = still || go3 <= 0 || go3 >= 1 ? 0 : clamp(M.go * 1.4),
       cheer = M.party,
-      ball = games.ball,
-      bp = ball.place(),
-      on = stop === "ball",
       sz = z * .082;
-    // Pickleball with Arash. In the story they pass the ball; in the game the ball keeps the score
-    const gag = ball.gag, court = f(NET - 6), rally = !still && !on && go3 > .98 && kk < NET - 3, leg = T / 1.15 % 2;
-    if (rally) {
-      ball.swing = leg >= 1 ? (leg - 1) * 1.15 : 9;
-      ball.hit = leg < 1 ? leg * 1.15 : 9;
-    }
-    ball.court(F, court);
+    // Pickleball with Arash. In the story they only pass the ball; the match has its own stage
+    const court = f(NET - 6), rally = !still && go3 > .98 && kk < NET - 3, leg = T / 1.15 % 2;
+    O.swing = rally && leg >= 1 ? Math.exp(-(leg - 1) * 7) : 0;
+    drawCourt(F, court);
     if (f(9) > 0) { // Arash runs ahead of Mirza, waits at the finish, then walks to the court
       const lead = Math.min(60, Math.max(14, kk + 6.5)),
         jog = lead < 60,
-        pk = mix(lead, NET + ball.ax, go3),
-        hit = still ? 0 : Math.exp(-ball.hit * 7),
+        pk = mix(lead, NET + 8, go3),
+        hit = rally && leg < 1 ? Math.exp(-leg * 8) : 0,
         wave = still ? 0 : Math.sin(T * 9) * .18,
-        racket = smooth((go3 - .85) / .15),
-        glad = on && (ball.over === "lost" || (!ball.shot && ball.he > 0 && ball.rest < 1.3));
+        racket = smooth((go3 - .85) / .15);
       const run2 = jog && !still ? Math.max(M.go, .8) : 0,
         pace = T * 9,
-        stride = Math.sin(pace) * .6 * run2,
-        fall = gag?.kind === "dive" ? smooth(gag.t / .25) * (1 - smooth((gag.t - 1.45) / .45)) : 0,
-        dizzy = gag?.kind === "bonk" ? Math.sin(gag.t * 9) * .14 * Math.exp(-gag.t) : 0,
-        moving = on && Math.abs(ball.goal - ball.ax) > .1;
+        stride = Math.sin(pace) * .6 * run2;
       x.save();
       x.globalAlpha = f(jog ? 10 : 58) * calm;
-      x.translate(G(pk - fall * 1.2), lv(0));
-      x.rotate(-1.42 * fall + dizzy);
-      drawPerson(x, C, 0, 0, sz, {
+      drawPerson(x, C, G(pk), lv(0), sz, {
         T,
         still,
         face: jog && kk > 6 ? (M.face > 0 ? 1 : -1) : go3 > 0 && go3 < 1 && M.face > 0 ? 1 : -1,
         side: jog,
         ph: jog ? pace : pk * 1.15,
-        walk: run2 || walk || (moving ? .9 : 0),
+        walk: run2 || walk,
         lean: run2 * .1,
         look: 1.4,
-        happy: cheer > .4 || glad,
-        hop: still ? 0 : cheer * Math.abs(Math.sin(T * 6 + 1)) * 9 + (glad ? Math.abs(Math.sin(T * 7)) * 5 : 0),
+        happy: cheer > .4,
+        hop: still ? 0 : cheer * Math.abs(Math.sin(T * 6 + 1)) * 9,
         L: jog
           ? [-.5 * run2 + .16 + stride, .1 + .8 * run2]
           : [mix(.2, 2.5 + wave, cheer), mix(.1, 2.85 + wave, cheer)],
@@ -1582,17 +1621,10 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
       });
       x.restore();
     }
-    if (f(56) > 0) { // the mouse watches, and sometimes takes the ball
-      const steal = gag?.kind === "steal" ? gag.t : -1,
-        come = steal < 0 ? 0 : smooth(steal / .3),
-        away = steal < 0 ? 0 : smooth((steal - .45) / 1),
-        left2 = steal >= 0 ? steal < .4 : !(go3 > 0 && go3 < 1 && M.face > 0),
-        mk = mix(65, NET + 19.5, go3) - come * 6.5 + away * 13,
-        jolly = cheer > .3
-          ? Math.abs(Math.sin(T * 7)) * 22 * cheer
-          : steal > .4
-          ? Math.abs(Math.sin(T * 14)) * 12
-          : walk * Math.abs(Math.sin(mk * 1.4)) * 8;
+    if (f(56) > 0) { // the mouse watches the ball
+      const left2 = !(go3 > 0 && go3 < 1 && M.face > 0),
+        mk = mix(65, NET + 19.5, go3),
+        jolly = cheer > .3 ? Math.abs(Math.sin(T * 7)) * 22 * cheer : walk * Math.abs(Math.sin(mk * 1.4)) * 8;
       x.globalAlpha = f(58) * calm;
       drawMouse(x, C, G(mk + (left2 ? 1.5 : -1.5)), lv(0), z * .03, {
         T,
@@ -1600,21 +1632,17 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
         face: left2 ? -1 : 1,
         breath: breath(7),
         hop: still ? 0 : jolly,
-        look: bp ? clamp(-bp[0] / 9, -1, 1) * -.7 : 0,
+        look: rally ? .5 - (leg < 1 ? 1 - leg : leg - 1) : 0,
       });
-      if (steal > .25) {
-        fill(C.fdc, () => x.arc(G(mk + (left2 ? -1.9 : 1.9)), lv(.75) - jolly * z * .03, z * .5, 0, 6.284));
-      }
       x.globalAlpha = 1;
     }
-    ball.net(F, court);
-    if (ball.a > .02) ball.draw(F);
+    drawNet(F, court);
     if (rally) {
       const u2 = leg % 1,
         hand = [kk + 2, 1.9],
         his = [NET + 8 - 3.7, 6.2],
         [p, q] = leg < 1 ? [his, hand] : [hand, his];
-      x.globalAlpha = court * (1 - ball.a);
+      x.globalAlpha = court;
       fill(
         C.fdc,
         () => x.arc(G(mix(p[0], q[0], u2)), lv(mix(p[1], q[1], u2) + 4 * 2.6 * u2 * (1 - u2)), z * .46, 0, 6.284),
@@ -1639,10 +1667,10 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
         x.restore();
       }
     }
-    const G2 = (k) => G(k + 57), G3 = (k) => G(k + 78);
+    const G2 = (k) => G(k + 57 + ROOM), G3 = (k) => G(k + 78 + NOTE);
     // A tiny room. The lamp comes on when he walks in
-    if (f(109) > 0) {
-      const lit = still ? 1 : clamp(1 - (Math.abs(M.s - at("F", 116)) - 7) / 2), a = f(112);
+    if (f(109 + ROOM) > 0) {
+      const lit = still ? 1 : clamp(1 - (Math.abs(M.s - at("F", 116 + ROOM)) - 7) / 2), a = f(112 + ROOM);
       x.globalAlpha = a;
       x.strokeStyle = C.stone;
       x.lineWidth = lw * .9;
@@ -1687,10 +1715,10 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
       });
       x.globalAlpha = 1;
     }
-    if (f(126) > 0) drawHouse(F, 134, still ? 1 : clamp((kk - 119) / 11), f(127));
+    if (f(126 + ROOM) > 0) drawHouse(F, 134 + ROOM, still ? 1 : clamp((kk - 119 - ROOM) / 11), f(127 + ROOM));
     // A notebook, a line at a time
-    if (f(149) > 0) {
-      x.globalAlpha = f(150);
+    if (f(149 + NOTE) > 0) {
+      x.globalAlpha = f(150 + NOTE);
       fill(C.text, () => {
         x.moveTo(G3(72), lv(0));
         x.lineTo(G3(72), lv(8));
@@ -1746,17 +1774,9 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
   x.lineJoin = "miter";
   x.lineCap = "butt";
   x.beginPath();
-  let pen = false, last = 0;
   if (outside) {
-    const end = Math.min(front, 200);
-    for (let c = Math.max(WEST, Math.floor(L)); c < Math.min(end, Rt); c++) {
-      const h = land(c), w = Math.min(1, end - c);
-      if (!pen) x.moveTo(X(c), Y(h));
-      else if (h !== last) x.lineTo(X(c), Y(h));
-      x.lineTo(X(c + w), Y(h));
-      pen = true;
-      last = h;
-    }
+    x.moveTo(X(WEST), Y(0));
+    x.lineTo(X(Math.min(front, 240)), Y(0));
   }
   const trail = (p, x0) => {
     const len = Math.min(front - p.a, p.len);
@@ -1791,7 +1811,8 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
     }
   };
   if (!outside) {
-    trail(P.C, HOLE - 200);
+    trail(P.L, LS - 200);
+    trail(P.C, HOLE);
     trail(P.W, EDGE);
     trail(P.D, EDGE);
     post(P.q, UNDER, LOW);
@@ -1842,7 +1863,13 @@ function drawMirza(dt, { mx, my, ang, gx, gy, first, op, low }) {
       x.fill();
     },
     front = reach;
-  const px = X(mx), py = Y(my), k1 = Math.max(z * 3.3, narrow ? 34 : 46) / 50;
+  let px = X(mx), py = Y(my), k1 = Math.max(z * 3.3, narrow ? 34 : 46) / 50;
+  if (lensAt && !still) { // he flies into the eyepiece, and lands on the other side
+    const [a, b, t] = lensAt, go = t < .42 ? smooth(t / .42) : 1 - smooth((t - .5) / .42), home = [px, py];
+    px = mix(home[0], a, go);
+    py = mix(home[1], b, go) - Math.sin(go * PI) * 26;
+    k1 *= mix(1, .12, go);
+  }
   if (!M.air && P2.x > -900) {
     M.ex = mix(M.ex, clamp((P2.x - px) / 90, -1, 1) * 3.2, .15);
     M.ey = mix(M.ey, clamp((P2.y - py + 30) / 200, -1, 1) * 1.6 * Math.cos(ang), .15);
@@ -1889,6 +1916,7 @@ function drawMirza(dt, { mx, my, ang, gx, gy, first, op, low }) {
     lift = Math.max(0, O.own?.dy || 0, O.rave * 1.4 || 0) * k1 * 15 + (O.box ? k1 * 38 : 0);
   let qx, qy, tx, ty;
   if (first || Math.abs(up) < .7) {
+    const px = X(mx) + (first ? (O.dx || 0) * k1 * 15 : 0), hx = px + Math.sin(ang) * tall * .5; // his words walk with him
     const side = px + tall * .5 + w + 24 < W || Math.abs(up) < .7 && px < W * .6;
     qx = side ? (Math.abs(up) < .7 ? px + tall + 16 : px + tall * .5 + 14) : px - w / 2;
     qy = side ? hy - h / 2 - 4 : py + 18;
@@ -1906,23 +1934,23 @@ function drawMirza(dt, { mx, my, ang, gx, gy, first, op, low }) {
       peak = Math.max(
         peak,
         c > 8 && c < 40 ? 7.9 : c > AIRY + 26 && c < LONG ? 8 : 0,
-        k > 107 && k < 142
+        k > 107 + ROOM && k < 142 + ROOM
           ? 11.4
           : k >= BLOG_END
           ? mix(8.8, 5.4, smooth((k - BLOG_END - 3) / 7))
-          : k >= 142
+          : k >= 142 + NOTE
           ? 8.8
           : stop === "run"
           ? 9.6
           : k > 38 && k < 58
           ? 10.4
-          : k > 1 && k < 107
+          : k > 1 && k < 107 + ROOM
           ? 6.6
           : 0,
       );
     }
     clear += (Math.max(0, peak * z - tall) - clear) * (still ? 1 : 1 - Math.exp(-dt * 10));
-    const shelf = p.n === "D" ? 2 : M.s > 50 && M.s < P.C.a || p.n === "G" ? 1 : 0,
+    const shelf = p.n === "D" ? 2 : p.n === "A" || p.n === "G" ? 1 : 0,
       beside = shelf > 0,
       below = shelf ? shelf === 1 : up < 0,
       off = beside ? 14 : 12 + lift + clear;
@@ -1936,14 +1964,21 @@ function drawMirza(dt, { mx, my, ang, gx, gy, first, op, low }) {
     ty = below ? -5 : h - 7;
   }
   const qx2 = clamp(qx, 12, Math.max(12, W - w - 12)), qy2 = clamp(qy, headH + 8, H - h - 12);
-  el.style.translate = `${qx2.toFixed(1)}px ${qy2.toFixed(1)}px`; // not transform: the bubble also grows when it opens const tip = el.querySelector('i'); if (tip) { tip.style.left = (tx ?? clamp(px - qx2 - 6, 12, w - 26)).toFixed(1) + 'px'; tip.style.top = ty.toFixed(1) + 'px'; }
+  el.style.translate = `${qx2.toFixed(1)}px ${qy2.toFixed(1)}px`; // not transform: the bubble also grows when it opens
+  const tip = el.querySelector("i");
+  if (tip) {
+    tip.style.left = (tx ?? clamp(px - qx2 - 6, 12, w - 26)).toFixed(1) + "px";
+    tip.style.top = ty.toFixed(1) + "px";
+  }
   op.classList.toggle("off", M.s > 8);
   op.style.display = M.s > 24 ? "none" : "";
   op.classList.toggle("high", built);
-  op.style.bottom = built ? `${Math.round(H - low + 17.5 * z + 8)}px` : "";
+  op.style.bottom = built ? `${Math.round(H - low + 6.4 * z)}px` : "";
   {
     const c = M.s - P.C.a,
-      text = c > 6 && c < 44
+      text = c > 4 - BREATH && c < -4
+        ? "A cartoon of an infected airway. An illustration, not data."
+        : c > 6 && c < 44
         ? "A cartoon of a lymph node. An illustration, not data."
         : c >= 44 && c < 60
         ? "The way is shortened here: lymph vessels, the thoracic duct, blood, the lung."
@@ -1973,18 +2008,37 @@ addEventListener("pointerdown", (e) => {
   }
 }, true);
 addEventListener("pointerdown", (e) => {
+  if (onCourt(e) || stop === "dna") return;
   if (e.pointerType === "mouse" && e.button === 0 && !e.target.closest("a,button,.words,.site-menu")) {
     jump({ x: e.clientX, y: e.clientY });
   }
 });
+// On the court the hand moves Mirza and loads the shot
+const onCourt = (e) => stop === "ball" && ready && !e.target.closest?.("a,button");
+for (
+  const [name, type] of [["pointerdown", "down"], ["pointermove", "move"], ["pointerup", "up"], [
+    "pointercancel",
+    "cancel",
+  ]]
+) {
+  addEventListener(name, (e) => {
+    if (onCourt(e) && !e.button || type === "up" && stop === "ball") {
+      games.ball.input(type, e.clientX, e.pointerType !== "mouse");
+    }
+  });
+}
+addEventListener("contextmenu", (e) => {
+  if (onCourt(e)) e.preventDefault();
+});
 addEventListener("touchstart", (e) => {
-  if (stop && ready && !e.target.closest("a,button,.site-menu")) {
+  if (stop && stop !== "ball" && stop !== "dna" && ready && !e.target.closest("a,button,.site-menu")) {
     const t = e.changedTouches[0];
     tapped = e.timeStamp;
     jump({ x: t.clientX, y: t.clientY });
   }
 }, { passive: true }); // a finger plays at once, and may still scroll away
 addEventListener("click", (e) => {
+  if (stop === "ball" || stop === "dna") return;
   if (stop && tapped && e.timeStamp - tapped < 900) return;
   if (e.pointerType !== "mouse" && !e.target.closest("a,button,.words,.site-menu")) {
     jump({ x: e.clientX, y: e.clientY, touch: true });
@@ -1994,12 +2048,21 @@ $("#jumper").addEventListener("click", () => jump());
 addEventListener("keydown", (e) => { // Space scrolls as usual, except inside an open game
   if (!stop) return;
   if (e.key === "Escape") return closeGame();
-  if (e.key !== " " || e.target.closest?.("a,button,input")) return;
+  if (e.target.closest?.("a,button,input") || stop === "dna") return;
+  const g = games[stop];
+  if (stop === "ball" && !g.over && [" ", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+    e.preventDefault();
+    if (e.key !== " " || !e.repeat) g.key(e.key, true);
+    return;
+  }
+  if (e.key !== " ") return;
   e.preventDefault();
   if (e.repeat) return;
-  const g = games[stop];
   if (!g.over) jump();
   else if (g.since > .9) openGame(stop);
+});
+addEventListener("keyup", (e) => {
+  if (stop === "ball" && [" ", "ArrowLeft", "ArrowRight"].includes(e.key)) games.ball.key(e.key, false);
 });
 playB.addEventListener("click", () => {
   openGame(playB.dataset.game);
@@ -2011,7 +2074,7 @@ leaveB.addEventListener("click", () => {
 });
 const PLACES = {
   "#top": 1,
-  "#about": at("A", 45),
+  "#about": at("A", 61),
   "#practice": at("C", AIRY + 25),
   "#compute": at("C", 117),
   "#publications": at("D", 14),

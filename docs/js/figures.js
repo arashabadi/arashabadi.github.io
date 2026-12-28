@@ -79,6 +79,18 @@ function lens(x, C, cx, cy, r, breath) {
   x.restore();
 }
 
+const CURLS = [
+  [-7.6, -4.6, 2.5],
+  [-6.6, -8.4, 2.9],
+  [-3.6, -11.2, 3],
+  [.4, -12.4, 3.1],
+  [4.2, -11, 3],
+  [7, -8, 2.8],
+  [7.8, -4.4, 2.4],
+  [-3.8, -6.6, 2.3],
+  [-.4, -7.2, 2.5],
+  [3, -6.8, 2.4],
+];
 // A person, 100 units tall, feet at 0,0. Arms are [upper, lower] angles away from hanging straight down.
 export function drawPerson(x, C, px, py, k, o = {}) {
   const c = C.cast,
@@ -109,23 +121,25 @@ export function drawPerson(x, C, px, py, k, o = {}) {
   };
   const bob = walk * Math.abs(Math.sin(ph)) * 1.6;
   x.translate(0, -bob);
-  [1, -1].forEach((s, i) => {
-    const a = Math.sin(ph + i * PI) * .5 * walk,
-      b = a - (.5 + .5 * Math.cos(ph + i * PI)) * .75 * walk,
-      h = [s * 4.7, -48],
-      n = [h[0] + s * 1.1 * (1 - walk) + Math.sin(a) * 22, -48 + Math.cos(a) * 22],
-      f = [n[0] + s * .4 * (1 - walk) + Math.sin(b) * 21, n[1] + Math.cos(b) * 21];
-    limb([h, n, f], 9.4, i ? c.pants : c.leg);
-    x.fillStyle = c.shoe;
-    x.save();
-    x.translate(f[0], f[1] + 1.2);
-    x.rotate(-b * .5 * walk);
-    x.beginPath();
-    const d = walk || o.side ? 1 : s;
-    x.roundRect(d > 0 ? -4.6 : -7.4, -1.2, 12, 5.4, [4, 4, 1.6, 1.6]);
-    x.fill();
-    x.restore();
-  });
+  if (!o.desk) {
+    [1, -1].forEach((s, i) => {
+      const a = Math.sin(ph + i * PI) * .5 * walk,
+        b = a - (.5 + .5 * Math.cos(ph + i * PI)) * .75 * walk,
+        h = [s * 4.7, -48],
+        n = [h[0] + s * 1.1 * (1 - walk) + Math.sin(a) * 22, -48 + Math.cos(a) * 22],
+        f = [n[0] + s * .4 * (1 - walk) + Math.sin(b) * 21, n[1] + Math.cos(b) * 21];
+      limb([h, n, f], 9.4, i ? c.pants : c.leg);
+      x.fillStyle = c.shoe;
+      x.save();
+      x.translate(f[0], f[1] + 1.2);
+      x.rotate(-b * .5 * walk);
+      x.beginPath();
+      const d = walk || o.side ? 1 : s;
+      x.roundRect(d > 0 ? -4.6 : -7.4, -1.2, 12, 5.4, [4, 4, 1.6, 1.6]);
+      x.fill();
+      x.restore();
+    });
+  }
   x.rotate(lean);
   const arm = (s, [a, b], col) => {
     const p = [s * 12.6, -76],
@@ -144,6 +158,10 @@ export function drawPerson(x, C, px, py, k, o = {}) {
   x.beginPath();
   x.roundRect(-3.6, -87, 7.2, 10, 2);
   x.fill();
+  if (o.desk) { // the rest of him is behind the desk
+    x.fillStyle = c.shirt;
+    x.fillRect(-11.4, -48, 22.8, 40);
+  }
   x.fillStyle = c.shirt;
   x.beginPath();
   x.moveTo(-4.6, -81.6);
@@ -193,10 +211,26 @@ export function drawPerson(x, C, px, py, k, o = {}) {
   x.moveTo(-8, 1);
   x.bezierCurveTo(-10, -8, -5.4, -12.4, 1, -12);
   x.bezierCurveTo(8, -12, 9.6, -6, 8, 1);
-  x.bezierCurveTo(7.4, -1.4, 7, -3, 6, -4.2);
-  x.bezierCurveTo(2.4, -3.4, -2, -4, -4.6, -5.6);
+  x.bezierCurveTo(7.4, -1.4, 7, -3, 6, -4.6);
+  x.bezierCurveTo(2.4, -3.8, -2, -4.2, -4.6, -5.4);
   x.bezierCurveTo(-6.4, -4, -7.4, -2, -8, 1);
+  for (const [a, b, r] of CURLS) {
+    x.moveTo(a + r, b);
+    x.arc(a, b, r, 0, TAU);
+  }
   x.fill();
+  // Glasses
+  x.strokeStyle = c.ink;
+  x.lineWidth = .55;
+  x.beginPath();
+  for (const s of [-1, 1]) x.roundRect(s * 3.2 + t - 2.5, -1.7, 5, 4.4, 1.7);
+  x.moveTo(t - .7, .1);
+  x.quadraticCurveTo(t, -.5, t + .7, .1);
+  x.moveTo(-5.7 + t, 0);
+  x.lineTo(-7.4, -.6);
+  x.moveTo(5.7 + t, 0);
+  x.lineTo(7.4, -.6);
+  x.stroke();
   const blink = !o.still && (T + 1.3) % 3.7 < .12 ? .2 : 1;
   x.fillStyle = c.ink;
   for (const s of [-1, 1]) {

@@ -1,9 +1,11 @@
-// Three small games beside the story. Scrolling never starts one: the visitor opens it with a button and leaves by scrolling on.
+// Four small games beside the story. Scrolling never starts one: the visitor opens it with a button and leaves by scrolling on.
 // Each game has: enter, again, leave, step(dt), tap(point), draw(V). point is where the visitor tapped, in blocks, or null for the keyboard.
 // a goes from 0 to 1 while the game is open. One round takes less than a minute.
 // The first move teaches the game: time waits at cue, a place in blocks, until the visitor makes that move once.
 import { drawPerson } from "../figures.js";
 import { drawVirus } from "./scenes.js";
+import { makeCourt } from "./court.js";
+import { makeDna } from "./dna.js";
 const TAU = Math.PI * 2,
   R = Math.random,
   clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
@@ -41,9 +43,15 @@ export const GAMES = {
     from: 60,
     to: 88,
     call: "play pickleball",
-    first: ["The ring is closed. Click or press Space!", "The ring is closed. Tap anywhere!"],
-    how: ["Click or press Space when the ring closes.", "Tap when the ring closes."],
+    how: ["Move with the mouse. Hold to load, let go to hit.", "Slide to move. Hold to load, let go to hit."],
+    cues: {
+      hold: ["Hold the button down.", "Hold your finger down."],
+      more: ["Keep holding. More force!", "Keep holding. More force!"],
+      go: ["Now let go!", "Now let go!"],
+      less: ["Too much. Let go and try again.", "Too much. Let go and try again."],
+    },
   },
+  dna: { n: "D", k: 98, from: 88, to: 112, call: "read some DNA", how: ["", ""] },
 };
 
 export function makeGames({ still, say, won, height, shake }) {
@@ -488,325 +496,72 @@ export function makeGames({ still, say, won, height, shake }) {
     },
   };
 
-  /* ---------- Pickleball ----------
-     One thing to do: hit the ball when the closing ring meets it. Arash gets tired, so every rally ends, and never in a dignified way. */
-  const GAME = 3, HAND = [-8, 1.9], HOME = 8, OK = .2, EXACT = .08, REACH = [-3.7, 6.2]; // REACH: his racket, measured from his feet
-  const arc = (a, b, u, h) => [mix(a[0], b[0], u), mix(a[1], b[1], u) + 4 * h * u * (1 - u)];
-  games.ball = {
-    a: 0,
-    open: false,
-    live: false,
-    me: 0,
-    he: 0,
-    ax: HOME,
-    goal: HOME,
-    shot: null,
-    hits: 0,
-    tired: 0,
-    limit: 3,
-    learn: true,
-    cue: null,
-    rest: 1,
-    lock: 0,
-    swing: 9,
-    hit: 9,
-    gag: null,
-    gags: [],
-    level: 0,
-    over: "",
-    since: 0,
-    enter() {
-      this.open = this.live = true;
-      this.me = this.he = 0;
-      this.over = "";
-      this.shot = this.gag = null;
-      this.rest = .9;
-      this.ax = this.goal = HOME;
-    },
-    again() {
-      this.enter();
-    },
-    leave() {
-      this.cue = null;
-      this.open = this.live = false;
-      this.over = "";
-      this.shot = this.gag = null;
-      this.ax = this.goal = HOME;
-    },
-    // Where the ball is. A ball from Arash bounces once in front of Mirza
-    place(late = 0) {
-      const s = this.shot;
-      if (!s) return null;
-      const u = Math.max(0, s.t - late) / s.dur;
-      if (s.by === "he") {
-        return u < .66
-          ? arc(s.from, [-4.9, .42], u / .66, s.peak)
-          : [mix(-4.9, HAND[0], (u - .66) / .34), Math.max(.42, arc([0, .42], [0, HAND[1]], (u - .66) / .34, 1.5)[1])];
-      }
-      if (u <= 1) return arc(s.from, s.to, u, s.peak);
-      const v = s.t - late - s.dur; // after a point the ball bounces away
-      return s.gag === "bonk"
-        ? [s.to[0] - v * 3.5, Math.max(.42, s.to[1] + 9 * v - 15 * v * v)]
-        : [s.to[0] + v * 2.4, .42 + Math.abs(Math.sin(v * 7)) * 1.5 * Math.exp(-v * 2)];
-    },
-    serve() {
-      this.hits = this.tired = 0;
-      this.limit = 2 + Math.min(3, this.level) + Math.floor(R() * 2);
-      this.back();
-    },
-    back() {
-      const lob = R() < .35;
-      this.hit = 0;
-      this.shot = {
-        by: "he",
-        from: this.shot ? this.place() : [this.ax + REACH[0], REACH[1]],
-        t: 0,
-        dur: Math.max(.86, 1.6 - this.hits * .09 - this.level * .07) + (lob ? .3 : 0),
-        peak: lob ? 4.4 : 1.7,
-      };
-    },
-    tap() {
-      if (!this.live) return true;
-      if (this.lock > 0) return true;
-      const s = this.shot;
-      this.swing = 0;
-      if (!s || s.by !== "he") return true;
-      const e = s.t - s.dur;
-      if (Math.abs(e) > OK) {
-        if (e > -.6) this.lock = .3;
-        return true;
-      }
-      const exact = Math.abs(e) < EXACT, from = this.place();
-      if (this.learn) say("Just like that!", 1.4);
-      this.learn = false;
-      this.cue = null;
-      this.hits++;
-      this.tired += exact ? 2 : 1;
-      pop("F", NET + from[0], from[1], exact ? "mirza" : "text", exact ? 1.4 : .7);
-      if (exact) shake(4);
-      const shot = { by: "me", from, t: 0, dur: exact ? .72 : 1.05, peak: exact ? 1.6 : 3.4 };
-      if (this.tired >= this.limit) {
-        if (!this.gags.length) this.gags = ["bonk", "dive", "steal"].sort(() => R() - .5);
-        shot.gag = this.gags.pop();
-        this.goal = shot.gag === "steal" ? 7 : HOME;
-        shot.to = shot.gag === "bonk" ? [this.goal - .1, 8.3] : shot.gag === "dive" ? [3, .42] : [11.4, .42];
-        if (shot.gag === "steal") shot.peak = 7.5;
-        if (shot.gag === "dive") shot.peak = 3.4;
-      } else {
-        this.goal = this.ax > HOME ? 6.6 + R() : 8.8 + R();
-        shot.to = [this.goal + REACH[0], REACH[1]];
-      }
-      this.shot = shot;
-      return true;
-    },
-    point(mine) {
-      if (mine) this.me++;
-      else this.he++;
-      this.rest = mine ? 2 : 1.4;
-      if (!mine) this.shot = null;
-      const end = this.me >= GAME || this.he >= GAME;
-      if (!end) {
-        return say(
-          mine
-            ? { bonk: "Oops. Sorry!", dive: "Nice dive.", steal: "Hey! Our ball!" }[this.gag.kind]
-            : ["Almost.", "I blinked.", "The sun."][this.he % 3],
-          1.8,
-        );
-      }
-      this.live = false;
-      this.since = 0;
-      if (mine) {
-        this.over = "won";
-        this.level++;
-        say(`We won, ${this.me} to ${this.he}!`, 5);
-        won("ball");
-      } else {
-        this.over = "lost";
-        this.level = 0;
-        say(this.me === GAME - 1 ? "So close!" : "Arash won.", 5);
-      }
-    },
-    step(dt) {
-      if (still) return;
-      this.since += dt;
-      this.swing += dt;
-      this.hit += dt;
-      this.lock = Math.max(0, this.lock - dt);
-      if (this.gag) this.gag.t += dt;
-      if (!this.open) return;
-      this.ax = toward(this.ax, this.goal, dt * 5);
-      const s = this.shot;
-      if (this.over) {
-        if (s) s.t += dt;
-        return;
-      }
-      if (!s || this.gag) {
-        if (s) s.t += dt;
-        if ((this.rest -= dt) < 0) {
-          this.gag = this.shot = null;
-          this.goal = HOME;
-          if (Math.abs(this.ax - HOME) < .3) this.serve();
-        }
-        return;
-      }
-      this.cue = s.by === "he" && this.learn && s.t > s.dur - .05 ? HAND.map((v, i) => v + (i ? 0 : NET)) : null;
-      if (this.cue) return;
-      s.t += dt; // the very first ball waits for you
-      if (s.t < s.dur) return;
-      if (s.by === "he") { if (s.t > s.dur + OK + .22) this.point(false); }
-      else if (s.gag) {
-        this.gag = { kind: s.gag, t: 0 };
-        if (s.gag === "bonk") {
-          shake(5);
-          pop("F", NET + s.to[0], s.to[1], "fdc", 1.2);
-        }
-        this.point(true);
-      } else this.back();
-    },
-    // The court lies on both sides of the line, seen a little from above. The net stands across it
-    court({ x, C, z, at }, g) {
-      if (g <= 0) return;
-      const P = (k, y) => at(NET + k - y * .55, y),
-        path = (...p) => {
-          x.beginPath();
-          p.forEach((q, i) => (i ? x.lineTo(...P(...q)) : x.moveTo(...P(...q))));
-        },
-        A = 1.15,
-        B = -1.7,
-        E = 11.6;
-      x.save();
-      x.lineJoin = "round";
-      x.globalAlpha = g * .2;
-      x.fillStyle = C.tee;
-      path([-E, A], [E, A], [E, B], [-E, B]);
-      x.fill();
-      x.globalAlpha = g * .34;
-      path([-3.4, A], [3.4, A], [3.4, B], [-3.4, B]);
-      x.fill();
-      x.globalAlpha = g;
-      x.strokeStyle = C.stone;
-      x.lineWidth = Math.max(1.4, z * .1);
-      path([-E, A], [E, A], [E, B], [-E, B]);
-      x.closePath();
-      x.stroke();
-      for (const k of [-3.4, 3.4]) {
-        path([k, A], [k, B]);
-        x.stroke();
-      }
-      x.restore();
-    },
-    net({ x, C, z, at }, g) {
-      if (g <= 0) return;
-      const P = (d, y) => at(NET - d * .55, d + y), A = 1.35, B = -1.9, tall = 2.7;
-      x.save();
-      x.globalAlpha = g * .55;
-      x.strokeStyle = C.stone;
-      x.lineWidth = Math.max(1, z * .05);
-      x.beginPath();
-      for (let i = 0; i <= 7; i++) {
-        const d = mix(A, B, i / 7);
-        x.moveTo(...P(d, .25));
-        x.lineTo(...P(d, tall));
-      }
-      for (let i = 1; i < 5; i++) {
-        x.moveTo(...P(A, tall * i / 5));
-        x.lineTo(...P(B, tall * i / 5));
-      }
-      x.stroke();
-      x.globalAlpha = g;
-      x.lineCap = "round";
-      x.strokeStyle = C.text;
-      x.lineWidth = Math.max(2.4, z * .24);
-      x.beginPath();
-      x.moveTo(...P(A, 0));
-      x.lineTo(...P(A, tall));
-      x.lineTo(...P(B, tall));
-      x.lineTo(...P(B, 0));
-      x.stroke();
-      x.restore();
-    },
-    draw({ x, C, z, at, T, finger }) {
-      if (this.a < .02) return;
-      x.save();
-      const s = this.shot, p = this.place(), g = this.a;
-      if (s?.by === "he" && !this.over) { // the ring closes on the place where the ball will be
-        const e = s.t - s.dur, near = Math.abs(e) <= OK, [a, b] = at(NET + HAND[0], HAND[1]), far = clamp(-e / .95);
-        x.globalAlpha = g * clamp((s.t / s.dur - .2) * 4) * (e > OK ? 0 : 1);
-        x.strokeStyle = near ? C.mirza : C.stone;
-        x.lineWidth = Math.max(2, z * .14);
-        x.beginPath();
-        x.arc(a, b, z * .85, 0, TAU);
-        x.stroke();
-        x.strokeStyle = near ? C.mirza : C.text;
-        x.beginPath();
-        x.arc(a, b, z * (.85 + far * 3.6), 0, TAU);
-        x.stroke();
-      }
-      if (p && !(this.gag?.kind === "steal" && this.gag.t > .25)) { // a pickleball has holes
-        for (let i = 4; i >= 1; i--) {
-          const q = this.place(i * .03);
-          x.globalAlpha = g * (.26 - i * .05);
-          dot(x, C.fdc, at(NET + q[0], q[1]), z * .34);
-        }
-        const [a, b] = at(NET + p[0], p[1]), q = z * .5;
-        x.globalAlpha = g * .25;
-        x.fillStyle = C.stone;
-        x.beginPath();
-        x.ellipse(...at(NET + p[0], .02), q * clamp(1.3 - p[1] * .07, .5), q * .22, 0, 0, TAU);
-        x.fill();
-        x.globalAlpha = g;
-        dot(x, C.fdc, [a, b], q);
-        x.fillStyle = C.ground;
-        x.beginPath();
-        for (let i = 0; i < 5; i++) {
-          const t = i / 5 * TAU + s.t * 7, h = [a + Math.cos(t) * q * .55, b + Math.sin(t) * q * .55];
-          x.moveTo(h[0] + q * .13, h[1]);
-          x.arc(...h, q * .13, 0, TAU);
-        }
-        x.fill();
-      }
-      if (this.gag?.kind === "bonk" && this.gag.t < 1.7) {
-        x.globalAlpha = g;
-        for (let i = 0; i < 3; i++) {
-          const t = this.gag.t * 5 + i * 2.1, [a, b] = at(NET + this.ax + Math.cos(t) * 1.5, 9.4 + Math.sin(t) * .4);
-          x.fillStyle = C.fdc;
-          x.beginPath();
-          for (let j = 0; j < 10; j++) {
-            const q = j / 10 * TAU - TAU / 4, n = z * (j % 2 ? .16 : .42);
-            x[j ? "lineTo" : "moveTo"](a + Math.cos(q) * n, b + Math.sin(q) * n);
-          }
-          x.fill();
-        }
-      }
-      if (this.live && this.tired >= this.limit - 1 && this.tired > 0) {
-        for (let i = 0; i < 2; i++) {
-          const t = (this.since * 1.4 + i * .5) % 1;
-          x.globalAlpha = g * (1 - t);
-          dot(x, C.tee, at(NET + this.ax + (i ? 1.1 : -1.1) * (1 + t * .6), 8.8 - t * 1.6), z * .16);
-        } // he is getting tired
-      }
-      showMe({ x, C, z, T, at, finger }, this.cue, g);
-      // The score: three lights each
-      x.globalAlpha = g;
-      const size = Math.max(14, z * .8);
-      x.font = `600 ${size.toFixed(0)}px ${FONT}`;
-      x.textBaseline = "middle";
-      for (const [side, n, name, col] of [[-1, this.me, "Mirza", C.mirza], [1, this.he, "Arash", C.tee]]) {
-        const [a, y] = at(NET, 11), b = Math.max(y, 104);
-        x.textAlign = side < 0 ? "right" : "left";
-        x.fillStyle = C.text;
-        x.fillText(name, a + side * size * 4.4, b);
-        for (let i = 0; i < GAME; i++) {
-          x.fillStyle = i < n ? col : C.mass;
-          x.beginPath();
-          x.arc(a + side * size * (1 + i * 1.1), b, size * .38, 0, TAU);
-          x.fill();
-        }
-      }
-      x.restore();
-    },
-  };
+  games.ball = makeCourt({ still, say, won, shake });
+  games.dna = makeDna({ still, say, won });
   return games;
+}
+
+// The court lies on both sides of the line, seen a little from above. The net stands across it
+export function drawCourt({ x, C, z, at }, g) {
+  if (g <= 0) return;
+  const P = (k, y) => at(NET + k - y * .55, y),
+    path = (...p) => {
+      x.beginPath();
+      p.forEach((q, i) => (i ? x.lineTo(...P(...q)) : x.moveTo(...P(...q))));
+    },
+    A = 1.15,
+    B = -1.7,
+    E = 11.6;
+  x.save();
+  x.lineJoin = "round";
+  x.globalAlpha = g * .2;
+  x.fillStyle = C.tee;
+  path([-E, A], [E, A], [E, B], [-E, B]);
+  x.fill();
+  x.globalAlpha = g * .34;
+  path([-3.4, A], [3.4, A], [3.4, B], [-3.4, B]);
+  x.fill();
+  x.globalAlpha = g;
+  x.strokeStyle = C.stone;
+  x.lineWidth = Math.max(1.4, z * .1);
+  path([-E, A], [E, A], [E, B], [-E, B]);
+  x.closePath();
+  x.stroke();
+  for (const k of [-3.4, 3.4]) {
+    path([k, A], [k, B]);
+    x.stroke();
+  }
+  x.restore();
+}
+export function drawNet({ x, C, z, at }, g) {
+  if (g <= 0) return;
+  const P = (d, y) => at(NET - d * .55, d + y), A = 1.35, B = -1.9, tall = 2.7;
+  x.save();
+  x.globalAlpha = g * .55;
+  x.strokeStyle = C.stone;
+  x.lineWidth = Math.max(1, z * .05);
+  x.beginPath();
+  for (let i = 0; i <= 7; i++) {
+    const d = mix(A, B, i / 7);
+    x.moveTo(...P(d, .25));
+    x.lineTo(...P(d, tall));
+  }
+  for (let i = 1; i < 5; i++) {
+    x.moveTo(...P(A, tall * i / 5));
+    x.lineTo(...P(B, tall * i / 5));
+  }
+  x.stroke();
+  x.globalAlpha = g;
+  x.lineCap = "round";
+  x.strokeStyle = C.text;
+  x.lineWidth = Math.max(2.4, z * .24);
+  x.beginPath();
+  x.moveTo(...P(A, 0));
+  x.lineTo(...P(A, tall));
+  x.lineTo(...P(B, tall));
+  x.lineTo(...P(B, 0));
+  x.stroke();
+  x.restore();
 }
 
 export function drawTree(x, C, [px, py], g, h, sway) {

@@ -47,7 +47,7 @@ return {
       local home = page == 'index'
       meta['page-class'] = home and 'home-page' or in_lab and 'lesson-page' or page .. '-page'
       meta['page-css'] = home and '/styles/home.css' or in_lab and '/styles/lesson.css' or nil
-      meta['preload'] = home and { 'home/line.js', 'home/story.js', 'home/scenes.js', 'home/games.js', 'figures.js', 'helpers.js' } or in_lab and { 'helpers.js', 'lesson/pictures.js' } or { 'helpers.js' }
+      meta['preload'] = home and { 'home/line.js', 'home/story.js', 'home/scenes.js', 'home/games.js', 'home/opening.js', 'home/places.js', 'home/court.js', 'home/dna.js', 'figures.js', 'helpers.js' } or in_lab and { 'helpers.js', 'lesson/pictures.js' } or { 'helpers.js' }
       meta['page-js'] = in_lab and '/js/lesson/lesson.js' or nil
       meta['canonical'] = 'https://arashabadi.github.io/' .. (home and '' or (page:gsub('index$', '')) .. (page:match('index$') and '' or '.html'))
       meta['site-header'] = html(header())

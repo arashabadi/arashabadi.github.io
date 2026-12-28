@@ -12,7 +12,7 @@ The website of Arash Bagherabadi. Mirza, a small robot with a moustache, shows v
 | The menu, the footer, the frame of every page | `site/header.html`, `site/footer.html`, `site/template.html`, `site/page.lua` |
 | What Mirza carries | `site/mirza/` |
 | Colours, type, spacing | `styles/site.css`; the homepage and the protocols add `home.css` and `lesson.css` |
-| Scenes, games and movement of the homepage | `js/home/` |
+| The homepage: movement `line.js`, beginning `opening.js`, other scenes `scenes.js`, games `games.js`, `court.js`, `dna.js` | `js/home/` |
 | The pictures of the protocols | `js/lesson/pictures.js` |
 
 `docs/` is made by Quarto and is what GitHub Pages serves. Do not edit it by hand.

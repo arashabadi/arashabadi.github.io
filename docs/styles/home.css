@@ -17,6 +17,13 @@
 .source.on { opacity: 1; visibility: visible; }
 #jumper { background: none; border: 0; height: 60px; left: 0; padding: 0; pointer-events: none; position: fixed; top: 0; width: 50px; z-index: 4; }
 
+/* There is more below: a thin line, and a point that falls along it */
+.more { background: linear-gradient(transparent, var(--stone)); bottom: 0; height: 4.2rem; left: 50%; opacity: 1; overflow: hidden; pointer-events: none; position: fixed; transition: opacity 500ms ease; width: 2px; z-index: 3; }
+.more.off { opacity: 0; }
+.more i { animation: fall 2.4s cubic-bezier(0.6, 0, 0.4, 1) infinite; background: var(--mirza); border-radius: 2px; height: 1.1rem; left: 0; position: absolute; top: 0; width: 2px; }
+@keyframes fall { from { transform: translateY(-1.2rem); } to { transform: translateY(4.4rem); } }
+@media (prefers-reduced-motion: reduce) { .more i { top: 50%; } }
+
 /* The only way into a game: one button. It never covers the words or stops the scroll */
 .play { align-items: center; bottom: 3.6rem; display: flex; flex-wrap: wrap; gap: 0.6rem 0.8rem; justify-content: center; left: 50%; max-width: calc(100vw - 2 * var(--edge)); opacity: 0; position: fixed; transform: translateX(-50%); transition: opacity 200ms ease, visibility 200ms; visibility: hidden; width: max-content; z-index: 5; }
 .play.on { opacity: 1; visibility: visible; }
@@ -33,6 +40,26 @@
 .play button:hover { background: var(--mirza); color: #10171c; }
 .play button + button { border-color: var(--stone); }
 .play button[hidden] { display: none; }
+
+/* During a match a finger moves Mirza sideways; up and down still scrolls the page */
+.playing { -webkit-touch-callout: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.playing * { touch-action: pan-y; }
+
+/* The DNA game */
+.lab { background: var(--ground-soft); border-radius: 14px; left: 50%; max-height: 74vh; opacity: 0; overflow: auto; padding: 1.3rem clamp(0.6rem, 3vw, 1.8rem) 1rem; position: fixed; top: 50%; transition: opacity 220ms ease, visibility 220ms; translate: -50% -46%; visibility: hidden; width: min(46rem, calc(100vw - 1.5rem)); z-index: 4; }
+.lab.on { opacity: 1; visibility: visible; }
+.lab-rows { display: grid; gap: 0.7rem; }
+.row { display: grid; gap: 3px; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.row > * { align-items: center; background: var(--mass); border: 0; border-radius: 6px; display: flex; font-size: clamp(0.95rem, 3.6vw, 1.45rem); font-weight: 700; justify-content: center; min-height: 2.75rem; min-width: 0; padding: 0; }
+.row .good { background: var(--tee); color: #10171c; }
+.row .now { background: var(--text); color: var(--ground); }
+.row .bad { background: var(--mirza); color: #10171c; }
+.row .none { background: none; }
+.row.read { cursor: grab; }
+.keys { display: flex; gap: 0.6rem; justify-content: center; margin-top: 0.3rem; }
+.keys button { background: var(--surface); border: 0; border-radius: 8px; font-size: 1.3rem; font-weight: 700; min-height: 3.2rem; min-width: 3.4rem; }
+.lab button:hover { background: var(--mirza); color: #10171c; }
+.lab-hint { font-weight: 600; margin: 0.9rem 0 0; min-height: 3em; }
 
 /* The same story as plain text, for screen readers, search engines and browsers without scripts */
 .words { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; width: 1px; }
