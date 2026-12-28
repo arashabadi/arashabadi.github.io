@@ -1,55 +1,42 @@
 # arashabadi.github.io
 
+**Version 1.2.0**, 27 December 2026 · [what is new](CHANGELOG.md) · [the live site](https://arashabadi.github.io/)
+
 The website of Arash Bagherabadi. Mirza, a small robot with a moustache, shows visitors around.
 
-## Where things are
+## What is here
 
-| To change | Open |
+| | |
 | --- | --- |
-| Any sentence of the homepage | `js/home/story.js`, and the plain text in `index.qmd` |
-| A page | `projects.qmd`, `publications.qmd`, `blog.qmd`, `connect.qmd` |
-| A lab protocol | `lab/`, `comet/`; their order is in `site/lab.json` |
-| The menu, the footer, the frame of every page | `site/header.html`, `site/footer.html`, `site/template.html`, `site/page.lua` |
-| What Mirza carries | `site/mirza/` |
-| Colours, type, spacing | `styles/site.css`; the homepage and the protocols add `home.css` and `lesson.css` |
-| The homepage: movement `line.js`, beginning `opening.js`, other scenes `scenes.js`, games `games.js`, `court.js`, `dna.js` | `js/home/` |
-| The pictures of the protocols | `js/lesson/pictures.js` |
+| [`pages/`](pages/) | **What a visitor reads, in order.** One folder for each page: its text, its pictures and files |
+| [`site/`](site/) | How the site looks and moves |
+| [`tools/`](tools/) | What builds and checks it |
+| [`extras/`](extras/) | Older things we keep. Nothing here is published |
 
-`docs/` is made by Quarto and is what GitHub Pages serves. Do not edit it by hand.
+It is arranged like the book [PATOQ](https://github.com/arashabadi/patoq): words in one place, looks in another, tools in a third.
 
-## A page in short
+| You want to change | Open |
+| --- | --- |
+| a sentence that Mirza says on the homepage | [`pages/0-home/1-index/files/story.js`](pages/0-home/1-index/files/story.js) |
+| a page, a project, a paper | `text.qmd` in its folder, for example [`pages/1-main/2-projects/`](pages/1-main/2-projects/) |
+| a drawing of a project | [`site/figures/figures.js`](site/figures/figures.js) |
+| colours, type, spacing | [`site/styles/site.css`](site/styles/site.css) |
+| anything, with an AI agent | [AGENTS.md](AGENTS.md) |
 
-```markdown
----
-title: "Projects"
-description: "One sentence. It stands under the title and in search results."
-mirza: tools            # a file in site/mirza/
-says: "He builds. I wear the hat."
----
+## Build it
 
-## A part of the page {mirza="What he says when this part is on the screen."}
-```
-
-Blocks for the protocols:
-
-- `::: {.scene}` with `:::: {.step fig="qc" v="0.4"}`: text beside a picture from `js/lesson/pictures.js`
-- `::: {.plain}`: Mirza explains it with something from daily life
-- `::: {.check}`: a question; the right answer is `[...]{.yes}`, each reason is `[...]{.why}`
-- `[lung]{.art}`: a drawing from `js/figures.js`
-
-## Rules
-
-1. The story comes first. Scrolling never stops, and a game opens only with its own button.
-2. Nothing covers the text or runs while somebody reads.
-3. Short sentences. Mirza is warm and a little funny, never about the reader.
-4. A source for every scientific statement. Invented data is called invented.
-5. Look at every change on a phone and on a computer, dark and light.
-
-## Build
+You need [Quarto](https://quarto.org/docs/get-started/) 1.7.32 or newer and Python 3.
 
 ```bash
-quarto render
-python3 -m http.server 4180 -d docs
+tools/preview.sh     # a live copy in your browser, it follows your changes
+tools/build.sh       # the whole site, into .build/docs
+tools/check.sh       # must end with “All good”
 ```
 
-The typeface is Host Grotesk under the SIL Open Font License (`styles/fonts/`).
+After a push to `main`, GitHub does the same and publishes the result into the branch `gh-pages`. Nobody edits that branch.
+
+## Licence
+
+- **Text and drawings**: [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). Use them, change them, and say who made them: Arash Bagherabadi, arashabadi.github.io.
+- **Code**: [MIT](LICENSE).
+- **Not included**: photographs of Arash, the figures from papers (each keeps the licence of its paper), logos and names of others, and the typeface Host Grotesk, which has the [SIL Open Font License](site/fonts/hostgrotesk-OFL.txt).

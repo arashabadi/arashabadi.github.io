@@ -1,0 +1,80 @@
+---
+title: "Projects"
+description: "Books, apps, guides, and one robot. Most of them are free to use."
+mirza: tools
+says: "He builds. I wear the hat."
+---
+
+## To learn {mirza="He explains things until I understand them. It takes a while."}
+
+::: {.card}
+[book]{.art}
+
+### PATOQ
+
+A free book that teaches bioinformatics from zero, in English and Persian. Pictures you can move, a practice terminal, and real code.
+
+[Open the book](https://arashabadi.github.io/patoq/) [Source](https://github.com/arashabadi/patoq)
+:::
+
+::: {.card #lab-protocols}
+[tubes]{.art}
+
+### Lab protocols
+
+Step-by-step guides to reproducible computing, single-cell analysis, and COMET imaging. Try each step in a picture, then copy the command.
+
+[Open the protocols](lab/index.qmd)
+:::
+
+::: {.card}
+[tree]{.art}
+
+### CellRank 2 Learning Lab
+
+An app about the possible futures of a cell. It shows how CellRank 2 turns neighborhoods into directions, stable states, and fate probabilities, with a 3D explorer and notebooks.
+
+[Open the app](https://arashabadi.github.io/cellrank2-learning-lab/) [Source](https://github.com/arashabadi/cellrank2-learning-lab)
+:::
+
+## To look closer {mirza="Turn the lung. It does not bite."}
+
+::: {.card}
+[lung]{.art}
+
+### Mouse Lung Explorer
+
+A 3D mouse lung, built from lung and airway meshes. Turn it, and place an anatomical plane through it. The full viewer adds exact 2D sections and exports.
+
+[Open the lung](https://arashabadi.github.io/mlung3d/) [Source and full viewer](https://github.com/arashabadi/mlung3d)
+:::
+
+::: {.card}
+[embed]{.art}
+
+### CM4AI CodeFest 2025
+
+A team project from the hackathon at UAB: other ways to turn immunofluorescence images into embeddings, from cell segmentation to SubCell, compared with the CM4AI pipeline.
+
+[Source](https://github.com/arashabadi/cm4ai_codefest2025)
+:::
+
+## To build {mirza="This one is my cousin. He is not finished."}
+
+::: {.card}
+[reader]{.art}
+
+### ELISPOT plate reader [In progress]{.status}
+
+A small robot that moves a camera over an ELISPOT plate, one well after another. A vision language model will count the spots. I am building it now, and it is planned as open source.
+:::
+
+::: {.card}
+[waves]{.art}
+
+### Can waves find a TLS? [Concept]{.status}
+
+A tertiary lymphoid structure (TLS) is a nest of immune cells that grows in tissue where it was not before. Today it is usually found in a [stained slice of tissue](https://doi.org/10.1186/s12943-024-01980-6).
+
+My question is whether waves can show where it is, without the cut. I am working on the idea. There are no results yet.
+:::

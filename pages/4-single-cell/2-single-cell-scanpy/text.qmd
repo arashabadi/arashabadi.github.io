@@ -1,0 +1,156 @@
+---
+title: "RNA-seq QC and clustering with Scanpy"
+description: "A Python and Scanpy walkthrough from RNA count matrices to interpretable cell populations."
+mirza: flask
+says: "Throw out the broken ones. Carefully."
+short: "Clean and group"
+---
+
+You will go from a table of RNA counts to groups of cells with careful names. The code uses a public teaching set of human blood cells from 10x Genomics, called [PBMC 3k](https://scanpy.scverse.org/en/stable/api/generated/scanpy.datasets.pbmc3k.html). For your own data you need a count matrix and a table that says which specimen each cell came from.
+
+## 1. Set up Scanpy {mirza="A clean room for every project."}
+
+Make a separate Python environment, so this project does not disturb another one. In a notebook, choose the kernel of this environment. [Scanpy installation](https://scanpy.scverse.org/en/stable/installation.html)
+
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'scanpy[leiden]'
+~~~
+
+## 2. Read counts and inspect quality {mirza="Too strict is also a mistake."}
+
+~~~python
+import scanpy as sc
+
+adata = sc.datasets.pbmc3k()
+adata.var_names_make_unique()
+adata.var["mt"] = adata.var_names.str.startswith("MT-")
+sc.pp.calculate_qc_metrics(
+    adata, qc_vars=["mt"], percent_top=None, log1p=False, inplace=True
+)
+sc.pl.violin(adata, ["n_genes_by_counts", "total_counts", "pct_counts_mt"])
+~~~
+
+Three numbers describe each cell: how many genes were found, how many molecules were counted, and what share of them is mitochondrial. The prefix `MT-` fits human gene symbols. Mouse symbols begin with `mt-`.
+
+::::: {.scene}
+
+::: {.step fig="qc"}
+
+### Draw the limits yourself
+
+A broken cell often loses its RNA but keeps its mitochondria. It shows few genes and a high mitochondrial share: the orange points.
+
+But a high share is not always damage. The gold cells here are healthy and busy. A strict limit removes a real population, and you will never see that it was there.
+
+Drag the orange corner. Find limits that remove the orange points and keep the gold ones.
+
+:::
+
+::: {.step fig="unit"}
+
+### Look at each sample alone
+
+One bad sample can hide inside a good average. Draw the same plots for each specimen.
+
+Two cells can also share one droplet. They look like one cell with too many genes. Mark likely doublets before you believe a new group.
+
+:::
+
+:::::
+
+::: {.plain}
+
+Quality limits are the guard at the door of the party.
+
+Too kind, and trouble comes in. Too strict, and your best guests go home.
+
+:::
+
+## 3. Build a cell map {mirza="A map, not the country."}
+
+These limits fit the teaching data. For your own assay, look at the distributions first. The code keeps a copy of the raw counts before it changes them. [Scanpy PBMC walkthrough](https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html)
+
+~~~python
+keep = (
+    adata.obs["n_genes_by_counts"].between(200, 2500, inclusive="left")
+    & (adata.obs["pct_counts_mt"] < 5)
+)
+adata = adata[keep].copy()
+adata.layers["counts"] = adata.X.copy()
+
+sc.pp.normalize_total(adata, target_sum=10_000)
+sc.pp.log1p(adata)
+sc.pp.highly_variable_genes(adata, n_top_genes=2_000)
+sc.pp.pca(adata, n_comps=30, mask_var="highly_variable", random_state=0)
+sc.pp.neighbors(adata, n_neighbors=15, n_pcs=25, random_state=0)
+sc.tl.umap(adata, random_state=0)
+sc.tl.leiden(adata, flavor="igraph", n_iterations=2, random_state=0)
+sc.pl.umap(adata, color=["leiden", "MS4A1", "NKG7", "LST1"])
+~~~
+
+What each part does:
+
+| Step | Why |
+|---|---|
+| `normalize_total`, `log1p` | Cells were not counted equally deeply. This makes them comparable and calms the few very large numbers. |
+| `highly_variable_genes` | Keeps the genes that differ between cells. |
+| `pca` | Writes thousands of genes as a few main directions. |
+| `neighbors`, `umap` | Finds similar cells, then draws them close together. |
+| `leiden` | Cuts the network of similar cells into groups. |
+
+::::: {.scene}
+
+::: {.step fig="groups" v=".1"}
+
+### Choose how finely to cut
+
+`resolution` decides how many groups you get. No single value is true. Try a few, and ask whether a new group has its own marker genes in more than one sample.
+
+Do not read distances on a UMAP as measurements. Islands that are far apart are not twice as different.
+
+:::
+
+::: {.step fig="markers"}
+
+### Ask the genes
+
+Colour the map by a gene you know. A name needs several genes that agree, and also the absence of genes that should not be there.
+
+:::
+
+:::::
+
+::: {.plain}
+
+Resolution is how you cut a cake.
+
+Eight thin slices are not more cake than two thick ones.
+
+:::
+
+## 4. Review before naming a population {mirza="Names are easy. Being right is not."}
+
+- Use several markers, and look at the signals that disagree.
+- Check whether a group comes mostly from one sample or from cells of poor quality.
+- Keep an uncertain name uncertain: `T cell, unclear` is better than a wrong subtype.
+- To compare conditions, use the independent samples as replicates, and start from the raw counts.
+
+::: {.check}
+
+**A new group appears only in one of six donors. What now?**
+
+- Announce a new cell type [It may be real, or it may be one unusual sample. One donor cannot tell.]{.why}
+- [Check that donor for quality and doublets, and keep the name provisional]{.yes} [Yes. Report it as seen in one donor.]{.why}
+- Delete the group [Do not hide it. Explain it, or say that you cannot yet.]{.why}
+
+:::
+
+Save the annotated object, the quality decisions and the environment. [Run record and handoff](analysis-handoff.qmd)
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [PCA](https://arashabadi.github.io/patoq/en/mathematics_fundamentals.html#pca) · [Signal and noise](https://arashabadi.github.io/patoq/en/mathematics_fundamentals.html#signal-and-noise) · [Many tests](https://arashabadi.github.io/patoq/en/mathematics_fundamentals.html#many-tests) · [A flat picture of many dimensions](https://arashabadi.github.io/patoq/en/spatial-python.html#flat-pictures)
+
+:::

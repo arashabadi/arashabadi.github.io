@@ -1,5 +1,5 @@
 -- Builds the frame of every page: the menu, the head with Mirza, the way through a series, and the footer.
--- A page only says, in its header:   mirza: tools        what Mirza carries (a file in site/mirza/)
+-- A page only says, in its header:   mirza: tools        what Mirza carries (a file in site/pictures/mirza/)
 --                                    says: "One line."   what he says at the top
 -- and on a heading:                  ## Title {mirza="What he says when this part is on the screen."}
 local root = quarto.project.directory .. '/'
@@ -8,11 +8,12 @@ local function read(path) local f = assert(io.open(root .. path)); local t = f:r
 local function html(text) return pandoc.MetaBlocks { pandoc.RawBlock('html', text) } end
 local function plain(value) return (pandoc.utils.stringify(value):gsub('&', '&amp;'):gsub('<', '&lt;'):gsub('>', '&gt;')) end
 
-local robot = read('site/mirza/robot.svg')
-local function mirza(prop) return '<svg class="mirza" viewBox="0 0 70 50" aria-hidden="true">' .. robot .. (prop and read('site/mirza/' .. prop .. '.svg') or '') .. '</svg>' end
+local robot = read('frame/mirza/robot.svg')
+local function mirza(prop) return '<svg class="mirza" viewBox="0 0 70 50" aria-hidden="true">' .. robot .. (prop and read('frame/mirza/' .. prop .. '.svg') or '') .. '</svg>' end
 
--- Where this page stands in the lab protocols
-local lab, part, before, after = pandoc.json.decode(read('site/lab.json'), false), nil, nil, nil
+-- Where this page stands in the lab protocols. tools/assemble.py writes map.json from the folders of pages/
+local map = pandoc.json.decode(read('frame/map.json'), false)
+local lab, part, before, after = map.lab, nil, nil, nil
 do
   local all = {}
   for _, p in ipairs(lab.parts) do
@@ -33,7 +34,7 @@ local function path()
 end
 
 local tab = in_lab and 'projects' or page
-local function header() return (read('site/header.html'):gsub('<a href="/' .. tab:gsub('%p', '%%%0') .. '%.html">', '<a href="/' .. tab .. '.html" aria-current="page">', 1)) end
+local function header() return (read('frame/header.html'):gsub('<a href="/' .. tab:gsub('%p', '%%%0') .. '%.html">', '<a href="/' .. tab .. '.html" aria-current="page">', 1)) end
 
 local function next_page()
   if not part or not (before or after) then return '' end
@@ -47,12 +48,12 @@ return {
       local home = page == 'index'
       meta['page-class'] = home and 'home-page' or in_lab and 'lesson-page' or page .. '-page'
       meta['page-css'] = home and '/styles/home.css' or in_lab and '/styles/lesson.css' or nil
-      meta['preload'] = home and { 'home/line.js', 'home/story.js', 'home/scenes.js', 'home/games.js', 'home/opening.js', 'home/places.js', 'home/court.js', 'home/dna.js', 'figures.js', 'helpers.js' } or in_lab and { 'helpers.js', 'lesson/pictures.js' } or { 'helpers.js' }
-      meta['page-js'] = in_lab and '/js/lesson/lesson.js' or nil
+      meta['preload'] = map.scripts[home and 'home/line' or in_lab and 'lesson' or 'page'] -- what the script of this page will ask for
+      meta['page-js'] = in_lab and '/scripts/lesson.js' or nil
       meta['canonical'] = 'https://arashabadi.github.io/' .. (home and '' or (page:gsub('index$', '')) .. (page:match('index$') and '' or '.html'))
       meta['site-header'] = html(header())
       if home then return meta end
-      meta['site-footer'] = html(read('site/footer.html'))
+      meta['site-footer'] = html(read('frame/footer.html'))
       meta['page-end'] = html(next_page())
       local note = meta.note and '<p class="note-line">' .. plain(meta.note) .. '</p>' or ''
       meta['page-head'] = html('<header class="page-head quarto-title-block">' -- with this name Quarto leaves our heading where it is

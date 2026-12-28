@@ -1,0 +1,78 @@
+---
+title: "Image preparation for COMET"
+description: "Check the file, choose a piece of tissue, and write its settings."
+mirza: microscope
+says: "Start with one slice. Even pizza works that way."
+short: "Prepare"
+---
+
+Before a computer finds cells, you decide which image, which channels and which piece of tissue it will see. Most later surprises begin here.
+
+## Check the file {mirza="Four things, one minute."}
+
+Open the OME-TIFF in [QuPath](qupath.qmd) and write down four things:
+
+1. **Channel names**, exactly as they are stored. `DAPI` and `Dapi` are two different names to a program.
+2. **Pixel size**, in µm. Without it, an area has no unit.
+3. **Alignment.** Look at the same nuclei in an early and a late staining round. They should lie on top of each other.
+4. **Background.** Was it already subtracted? Doing it twice changes the measurements.
+
+## Choose a piece of tissue {mirza="Drag the frame. The glass is boring."}
+
+::::: {.scene}
+
+::: {.step fig="crop"}
+
+### Place the frame
+
+Start with one small region. It runs in minutes, and you can look at every cell.
+
+The four numbers under the picture are what the settings file needs: left, top, width and height, in full-resolution pixels. Each side must be between 128 and 1,536 pixels.
+
+:::
+
+::: {.step fig="display" v=".2"}
+
+### Do not measure with your eyes
+
+Brightness on the screen is a choice of display. It helps you look, and it changes nothing in the file. Decide a threshold from the measured values, not from what the screen shows.
+
+:::
+
+:::::
+
+## Fill in the settings {mirza="Spelling counts here. DAPI is not Dapi."}
+
+[Download the segmentation kit (.zip)](../files/comet-workshop/comet-segmentation-kit.zip){download="comet-segmentation-kit.zip"} and open `settings.json`. For this page you need these lines:
+
+~~~json
+{
+  "image": "/absolute/path/to/your_image.ome.tif",
+  "series": 0,
+  "output_dir": "output/pilot",
+  "roi_xywh_px": [2600, 700, 1024, 1024],
+  "read_channels": ["Nuclear stain", "Boundary stain", "Marker A"],
+  "nuclear_channel": "Nuclear stain",
+  "tissue_geojson": ""
+}
+~~~
+
+Then run `01-tissue-and-crop.ipynb`. It stops with a clear message if a channel name is wrong, the pixel size is missing, or the frame leaves the image. All settings are explained in [Set up the region notebook](segmentation.qmd#set-up-the-region-notebook).
+
+## Look at the result {mirza="If the mask looks wrong, it is."}
+
+The notebook shows the nuclear stain beside the tissue mask. If you gave no outline, it guesses the tissue from a blurred nuclear image. That guess can miss dim tissue and fill small holes. When they disagree, draw the tissue in QuPath, export it as GeoJSON, and set `tissue_geojson`.
+
+It saves `crop.npz`, the pixels and the mask, and `crop.json`, a record of where they came from.
+
+::: {.check}
+
+**You moved the frame to another place. What must you run again?**
+
+- Only the segmentation [It would read the old crop.]{.why}
+- [The crop notebook, then the segmentation]{.yes} [Yes. The crop and the settings must describe the same place.]{.why}
+- Nothing [The saved crop still shows the old place.]{.why}
+
+:::
+
+Next: [choose the segmentation channels](segmentation.qmd#choose-the-segmentation-channels).

@@ -1,2 +1,10 @@
+# What tools/build.sh makes. Nobody edits it
+/.build/
 /.quarto/
+# Things nobody keeps: test pages, screen pictures
+/tmp/
+__pycache__/
+*.local.md
+.env
+.env.*
 .DS_Store

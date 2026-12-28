@@ -1,0 +1,39 @@
+# The settings of Quarto. tools/assemble.py puts pages/ and site/ together in .build/, and Quarto reads that
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "**/*.qmd"
+  resources:
+    - robots.txt
+    - llms.txt
+    - scripts/
+    - figures/
+    - styles/
+    - fonts/
+    - pictures/
+    - assets/
+
+website:
+  title: "Arash Bagherabadi"
+  favicon: pictures/favicon.svg
+  site-url: "https://arashabadi.github.io"
+  description: "Arash Bagherabadi (Arash B. Abadi): spatial biology, computational immunology, single-cell bioinformatics, scientific machine learning, laboratory robotics, and educational making."
+  image: pictures/share.png
+  open-graph: true
+  twitter-card: true
+  search: false
+
+lang: en
+
+# The version of the site. tools/version.py changes it here and in README.md. Visitors see it only in the source of a page
+site-version: "1.2.0"
+
+# Our own frame, without Bootstrap: template.html is the frame, page.lua fills it
+format:
+  html:
+    minimal: true
+    template: frame/template.html
+    filters:
+      - frame/page.lua
+    link-external-newwindow: false

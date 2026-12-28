@@ -1,0 +1,8 @@
+{
+  "0-home": { "at": "", "name": "" },
+  "1-main": { "at": "", "name": "" },
+  "2-lab": { "at": "lab/", "name": "Lab protocols" },
+  "3-computing": { "at": "lab/", "name": "Computing" },
+  "4-single-cell": { "at": "lab/", "name": "Single cell" },
+  "5-comet": { "at": "comet/", "name": "COMET" }
+}

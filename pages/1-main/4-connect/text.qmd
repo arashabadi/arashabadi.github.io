@@ -1,0 +1,30 @@
+---
+title: "Connect"
+heading: "Arash Bagherabadi"
+note: "(Arash B. Abadi)"
+description: "Contact Arash Bagherabadi: email, ORCID, Google Scholar, GitHub, LinkedIn, X, and a contact card."
+lead: "PhD student at the University of Alabama at Birmingham. Questions, ideas, and corrections are welcome."
+mirza: letter
+says: "He shaved. I keep the moustache for both of us."
+---
+
+```{=html}
+<div class="connect">
+  <img class="portrait" src="files/arash.webp" width="640" height="640" alt="Arash Bagherabadi, smiling, with curly dark hair, glasses and a black sweater">
+  <div>
+    <p class="actions">
+      <a class="button" href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash"><svg><use href="#i-mail"/></svg>Write to Arash</a>
+      <a class="button" href="files/arash-bagherabadi.vcf"><svg><use href="#i-card"/></svg>Save contact</a>
+    </p>
+    <nav class="links" aria-label="Email and profiles">
+      <a href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash"><svg><use href="#i-mail"/></svg><span class="sr">Email: </span>arash.bagherabadi@gmail.com</a>
+      <a href="mailto:abaghera@uab.edu"><svg><use href="#i-mail"/></svg><span class="sr">UAB email: </span>abaghera@uab.edu</a>
+      <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me"><svg><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a href="https://github.com/arashabadi" rel="me"><svg><use href="#i-github"/></svg>GitHub</a>
+      <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me"><svg><use href="#i-scholar"/></svg>Google Scholar</a>
+      <a href="https://orcid.org/0000-0003-3036-5687" rel="me"><svg><use href="#i-orcid"/></svg>ORCID</a>
+      <a href="https://x.com/arash_b_abadi" rel="me"><svg><use href="#i-x"/></svg>X</a>
+    </nav>
+  </div>
+</div>
+```

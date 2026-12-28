@@ -1,0 +1,97 @@
+---
+title: "Reproducible computing"
+description: "Organize an analysis so a collaborator can repeat it on another machine."
+mirza: laptop
+says: "“It works on my machine” is not a method."
+short: "Repeat it"
+---
+
+An analysis is reproducible when another person can take your files, run them on another computer, and get the same answer. Four habits do most of the work.
+
+## Set up the project {mirza="Four habits. None of them hurts."}
+
+::::: {.scene}
+
+::: {.step fig="unit"}
+
+### Name what you sampled
+
+Write the biological question in one sentence. Then write the unit you sampled: a donor, an animal, or an independent culture.
+
+Give every specimen, image and run its own name, and keep a small table, called a manifest, that connects each name to its source file. If you change a name later, change it there.
+
+:::
+
+::: {.step fig="files"}
+
+### Give every file a place
+
+Keep code, settings, inputs and results in different folders. Put code, settings and environment files under Git, so every change has a date and a reason.
+
+Keep passwords, private inputs and large outputs out of public repositories. Deleting a file later does not remove it from the history.
+
+:::
+
+::: {.step fig="environment"}
+
+### Save the versions
+
+The same code can give another answer with another version of a package. Save the environment next to the code.
+
+~~~bash
+python -m pip freeze > requirements.txt   # with pip
+conda env export > environment.yml        # with conda
+~~~
+
+In Jupyter, check that the notebook really uses that environment:
+
+~~~python
+import sys
+print(sys.executable)
+~~~
+
+:::
+
+::: {.step fig="small" v=".7"}
+
+### Try a small piece first
+
+Choose an input that is small but still passes through every step. Write down one number you expect, such as how many samples come out, and check it.
+
+Then grow. Use a compute session, not a login node, for large files and GPU jobs.
+
+:::
+
+:::::
+
+::: {.plain}
+
+A project is a kitchen: label the jars, and write down the recipe.
+
+If the salt is in a jar called “new_final_2”, dinner is a lottery. The same is true for data.
+
+:::
+
+## Verify before scaling up {mirza="Small first. Then the big machine."}
+
+- The small run finished in the environment you will really use.
+- One count, size or figure matches what you expected, and you wrote down how you checked it.
+- The command, software versions, job status and output folder are written in one place.
+
+::: {.check}
+
+**A colleague gets a different number with your code. What do you compare first?**
+
+- The colour of the figure [Colours do not change the numbers. Start with what went in.]{.why}
+- [The input file, the settings and the package versions]{.yes} [Yes. If these three agree, the code has little room to differ.]{.why}
+- How fast the two computers are [Speed changes the waiting time, not the answer.]{.why}
+
+:::
+
+If you are reviewing completed results, ask for the run record and open the exported tables in Python. When you share a run, use the [analysis handoff](analysis-handoff.qmd).
+
+::: {.patoq}
+
+Learn the idea in the PATOQ book: [Git, step by step](https://arashabadi.github.io/patoq/en/computer_science_fundamentals.html#git) · [One pipeline, many places](https://arashabadi.github.io/patoq/en/nextflow-intro.html#one-pipeline-many-places) · [Why cells are not animals](https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals)
+
+:::

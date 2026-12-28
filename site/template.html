@@ -6,11 +6,12 @@
 <title>$pagetitle$$if(page-head)$ – Arash Bagherabadi$endif$</title>
 <meta name="description" content="$if(description)$$description$$else$Arash Bagherabadi: spatial biology, immunology, bioinformatics, and educational tools.$endif$">
 <meta name="author" content="Arash Bagherabadi">
-$if(canonical)$<link rel="canonical" href="$canonical$">$endif$
+$if(site-version)$<meta name="version" content="$site-version$">
+$endif$$if(canonical)$<link rel="canonical" href="$canonical$">$endif$
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch { /* storage is off */ }</script>
-<link rel="preload" href="/styles/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles/site.css">
-$for(preload)$<link rel="modulepreload" href="/js/$preload$">
+$for(preload)$<link rel="modulepreload" href="$preload$">
 $endfor$$if(page-css)$<link rel="stylesheet" href="$page-css$">$endif$
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary">
 $for(header-includes)$
@@ -25,7 +26,7 @@ $body$
 $page-end$
 </main>
 $site-footer$
-<script type="module" src="/js/page.js"></script>
+<script type="module" src="/scripts/page.js"></script>
 $if(page-js)$<script type="module" src="$page-js$"></script>$endif$
 </body>
 </html>
