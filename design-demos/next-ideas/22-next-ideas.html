@@ -1244,7 +1244,7 @@ var WIN = 3;
 var SPEED = 21;
 var REACH = 3.6;
 var FULL = 1.1;
-var g = { on: false, me: 0, he: 0, x: -16, want: -16, hold: 0, power: 0, swing: 0, sw: 0, ax: 16, aw: 16, ball: null, wait: 0, fall: 0, over: "", walk: 0, awalk: 0, t: 0 };
+var g = { on: false, me: 0, he: 0, x: -16, want: -16, hold: 0, power: 0, swing: 0, sw: 0, ax: 16, aw: 16, ball: null, wait: 0, fall: 0, over: "", rally: 0, walk: 0, awalk: 0, t: 0 };
 var says2 = $2("#calls");
 var start = $2("#serve");
 var call = (t) => {
@@ -1262,6 +1262,7 @@ var verdict = (power, x = g.x) => {
   return a.spot <= 0 || over(x + 1.5, 2.6, a) < NETH ? "net" : a.spot > BASE ? "out" : "in";
 };
 function serve() {
+  g.rally = 0;
   g.ball = shot(g.ax - 2, 3.6, -13 - Math.random() * 5, 1.35, "he");
   g.wait = 0;
 }
@@ -1319,7 +1320,7 @@ function step(dt) {
     g.aw = 16;
   } else if (b.by === "me" && !g.miss)
     g.aw = clamp2(b.spot + 2.2, 2.5, 27);
-  const e = clamp2(g.aw - g.ax, -11.5 * dt, 11.5 * dt);
+  const legs = Math.max(8, 19 - g.rally * 2.2), e = clamp2(g.aw - g.ax, -legs * dt, legs * dt);
   g.ax += e;
   g.awalk = Math.abs(e) > 0.01 ? g.awalk + Math.abs(e) * 1.4 : 0;
   if (!b) {
@@ -1354,8 +1355,10 @@ function step(dt) {
     b.vy = -b.vy * 0.7;
     b.vx *= 0.72;
   }
-  if (b.by === "me" && b.bounces === 1 && b.vy < 2 && Math.abs(b.x - g.ax) < 3.1)
+  if (b.by === "me" && b.bounces === 1 && b.vy < 2 && Math.abs(b.x - g.ax) < 3.1) {
+    g.rally++;
     g.ball = shot(g.ax - 1.5, Math.max(1.6, b.y), -[4.5, 9, 13, 17, 20][Math.floor(Math.random() * 5)], 1.12 + Math.random() * 0.25, "he");
+  }
 }
 var again2 = canvas($2("#court"), (w) => Math.max(w * 0.42, 230), (x, W, H) => {
   const z = W / 63, X = (f2) => W / 2 + (f2 + 0.5) * z, floor = H - Math.max(46, z * 4), Y = (f2) => floor - f2 * z, small = Math.max(12, z * 1.15);
@@ -1388,7 +1391,7 @@ var again2 = canvas($2("#court"), (w) => Math.max(w * 0.42, 230), (x, W, H) => {
   x.fillStyle = C.text;
   x.fillRect(X(-0.5), Y(NETH), z, z * 0.3);
   if (g.hold) {
-    const p = clamp2(g.hold / FULL), a = aim(p), v = verdict(p), col = v === "in" ? C.tee : C.mirza, vy = G * a.t / 2 - 2.6 / a.t;
+    const p = clamp2(g.hold / FULL), a = aim(p), v = verdict(p), col = v === "in" ? C.text : C.mirza, vy = G * a.t / 2 - 2.6 / a.t;
     x.fillStyle = col;
     for (let i = 1; i < 16; i++) {
       const s = a.t * i / 16;
