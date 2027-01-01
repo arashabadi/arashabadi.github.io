@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<link href="./pictures/favicon.svg" rel="icon" type="image/svg+xml"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications – Arash Bagherabadi</title>
+<meta name="description" content="Four papers: one on DNA and machine learning, one on the heart, two on prostate cancer.">
+<meta name="author" content="Arash Bagherabadi">
+<meta name="version" content="1.2.0">
+<link rel="canonical" href="https://arashabadi.github.io/publications.html">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch { /* storage is off */ }</script>
+<link rel="preload" href="./fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="./styles/site.css">
+<link rel="modulepreload" href="./scripts/page.js">
+<link rel="modulepreload" href="./scripts/helpers.js">
+
+<link rel="alternate" type="text/plain" href="./llms.txt" title="LLM site summary">
+<meta property="og:title" content="Publications – Arash Bagherabadi">
+<meta property="og:description" content="Four papers: one on DNA and machine learning, one on the heart, two on prostate cancer.">
+<meta property="og:image" content="https://arashabadi.github.io/files/dna-methylation-ml.webp">
+<meta property="og:site_name" content="Arash Bagherabadi">
+<meta name="twitter:title" content="Publications – Arash Bagherabadi">
+<meta name="twitter:description" content="Four papers: one on DNA and machine learning, one on the heart, two on prostate cancer.">
+<meta name="twitter:image" content="https://arashabadi.github.io/files/dna-methylation-ml.webp">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="publications-page">
+<a class="skip" href="#main">Skip to the text</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-scholar" viewbox="0 0 24 24"><path d="M5.2 13.8 0 9.5 12 0l12 9.5-5.2 4.3a7.5 7.5 0 0 0-13.6 0zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></symbol>
+  <symbol id="i-github" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></symbol>
+  <symbol id="i-linkedin" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></symbol>
+  <symbol id="i-orcid" viewbox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 4.4a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm-.8 3h1.5v10.1H6.6zm3.6 0h3.9c3.7 0 5.3 2.7 5.3 5 0 2.6-2 5.1-5.3 5.1h-3.9zm1.4 1.3v7.5H14c3.2 0 4-2.5 4-3.8 0-2-1.3-3.7-4.1-3.7z"></path></symbol>
+  <symbol id="i-x" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 15.5 6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.5 5.9zm-1.1 18.1h1.7L8.3 3.8H6.4z"></path></symbol>
+  <symbol id="i-mail" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"></path></symbol>
+  <symbol id="i-card" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20.5c0-3.6 3-5.5 7-5.5s7 1.9 7 5.5M19 8v6M16 11h6"></path></symbol>
+  <symbol id="i-sun" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
+  <symbol id="i-moon" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></symbol>
+</svg>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="./index.html">Home</a>
+    <a href="./index.html#about">About</a>
+    <a href="./publications.html" aria-current="page">Publications</a>
+    <a href="./projects.html">Projects</a>
+    <a href="./blog.html">Blog</a>
+    <a href="./connect.html">Connect</a>
+  </nav>
+  <div class="site-icons">
+    <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#i-scholar"></use></svg></a>
+    <a href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"></use></svg></a>
+    <button type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><svg class="sun"><use href="#i-sun"></use></svg><svg class="moon"><use href="#i-moon"></use></svg></button>
+  </div>
+</header>
+<main id="main">
+<header class="page-head quarto-title-block"><h1>Publications</h1><p class="lead">Four papers: one on DNA and machine learning, one on the heart, two on prostate cancer.</p><div class="page-line"><svg class="mirza" viewbox="0 0 70 50" aria-hidden="true"><g class="m-legs" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M16.5 34v13.4"></path><path d="M27.5 34v13.4"></path></g>
+<g class="m-top"><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="4.4" r="3" fill="currentColor"></circle><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"></rect><rect x="11.5" y="14.5" width="21" height="10.5" rx="5.25" fill="#10171c"></rect><g class="m-eyes" fill="#f4efe6"><rect x="16.6" y="17.2" width="2.9" height="5.2" rx="1.45"></rect><rect x="24.5" y="17.2" width="2.9" height="5.2" rx="1.45"></rect></g><path class="m-lip" d="M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z" fill="#f4efe6" stroke="#10171c" stroke-width=".8"></path></g>
+<g fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="17.6" cy="19.8" r="5"></circle><circle cx="26.4" cy="19.8" r="5"></circle></g><g transform="rotate(9 48 24)"><path d="M40 12h16v22H40z" fill="currentColor"></path><path d="M43 17h10M43 21h10M43 25h6" stroke="var(--ground)" stroke-width="1.5"></path></g>
+</svg><p class="bubble">I read them all. With my good glasses.</p></div></header>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Publications by Arash Bagherabadi",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "ScholarlyArticle",
+        "headline": "DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics",
+        "datePublished": "2025-10-10",
+        "url": "https://doi.org/10.1186/s13148-025-01967-0",
+        "image": "https://arashabadi.github.io/assets/dna-methylation-ml.webp",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "author": { "@id": "https://arashabadi.github.io/#person" },
+        "isPartOf": { "@type": "Periodical", "name": "Clinical Epigenetics" }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "ScholarlyArticle",
+        "headline": "CCND1 Overexpression in Idiopathic Dilated Cardiomyopathy: A Promising Biomarker?",
+        "datePublished": "2023-06-10",
+        "url": "https://doi.org/10.3390/genes14061243",
+        "image": "https://arashabadi.github.io/assets/ccnd1-idcm.webp",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "author": { "@id": "https://arashabadi.github.io/#person" },
+        "isPartOf": { "@type": "Periodical", "name": "Genes" }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "ScholarlyArticle",
+        "headline": "Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis",
+        "datePublished": "2022-05-08",
+        "url": "https://doi.org/10.3390/genes13050840",
+        "image": "https://arashabadi.github.io/assets/ntrk1-prostate.webp",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "author": { "@id": "https://arashabadi.github.io/#person" },
+        "isPartOf": { "@type": "Periodical", "name": "Genes" }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "ScholarlyArticle",
+        "headline": "Targeting Protein Kinases and Epigenetic Control as Combinatorial Therapy Options for Advanced Prostate Cancer Treatment",
+        "datePublished": "2022-02-25",
+        "url": "https://doi.org/10.3390/pharmaceutics14030515",
+        "image": "https://arashabadi.github.io/assets/kinase-epigenetic.webp",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "author": { "@id": "https://arashabadi.github.io/#person" },
+        "isPartOf": { "@type": "Periodical", "name": "Pharmaceutics" }
+      }
+    }
+  ]
+}
+</script>
+<h2 data-mirza="Machines that read DNA. I like this one." id="section">2025</h2>
+<div class="card">
+<p><img src="./assets/dna-methylation-ml.webp" loading="eager" alt="Circular machine-learning workflow from problem definition and data collection through clinical application" width="880" height="880"></p>
+<h3 id="dna-methylation-and-machine-learning-challenges-and-perspective-toward-enhanced-clinical-diagnostics">DNA methylation and machine learning: challenges and perspective toward enhanced clinical diagnostics</h3>
+<p>Clinical Epigenetics</p>
+<p><a href="https://link.springer.com/article/10.1186/s13148-025-01967-0" target="_blank" rel="noopener">Read the paper</a></p>
+</div>
+<h2 data-mirza="This one is about the heart." id="section-1">2023</h2>
+<div class="card">
+<p><img src="./assets/ccnd1-idcm.webp" loading="lazy" alt="Protein-protein interaction network showing CCND1 and other hub genes in idiopathic dilated cardiomyopathy" width="880" height="808"></p>
+<h3 id="ccnd1-overexpression-in-idiopathic-dilated-cardiomyopathy-a-promising-biomarker">CCND1 Overexpression in Idiopathic Dilated Cardiomyopathy: A Promising Biomarker?</h3>
+<p>Genes</p>
+<p><a href="https://www.mdpi.com/2073-4425/14/6/1243" target="_blank" rel="noopener">Read the paper</a></p>
+</div>
+<h2 data-mirza="Two in one year. My printer still remembers." id="section-2">2022</h2>
+<div class="card">
+<p><img src="./assets/ntrk1-prostate.webp" loading="lazy" alt="Graphical abstract showing the NTRK1 prostate cancer gene-network analysis workflow" width="880" height="660"></p>
+<h3 id="correlation-of-ntrk1-downregulation-with-low-levels-of-tumor-infiltrating-immune-cells-and-poor-prognosis-of-prostate-cancer-revealed-by-gene-network-analysis">Correlation of NTRK1 Downregulation with Low Levels of Tumor-Infiltrating Immune Cells and Poor Prognosis of Prostate Cancer Revealed by Gene Network Analysis</h3>
+<p>Genes</p>
+<p><a href="https://www.mdpi.com/2073-4425/13/5/840" target="_blank" rel="noopener">Read the paper</a></p>
+</div>
+<div class="card">
+<p><img src="./assets/kinase-epigenetic.webp" loading="lazy" alt="Diagram of DNA and histone modifications and microRNAs as epigenetic modulators" width="880" height="884"></p>
+<h3 id="targeting-protein-kinases-and-epigenetic-control-as-combinatorial-therapy-options-for-advanced-prostate-cancer-treatment">Targeting Protein Kinases and Epigenetic Control as Combinatorial Therapy Options for Advanced Prostate Cancer Treatment</h3>
+<p>Pharmaceutics</p>
+<p><a href="https://www.mdpi.com/1999-4923/14/3/515" target="_blank" rel="noopener">Read the paper</a></p>
+</div>
+
+
+</main>
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="./publications.html">Publications</a>
+    <a href="./projects.html">Projects</a>
+    <a href="./lab/index.html">Lab protocols</a>
+    <a href="./connect.html">Connect</a>
+  </nav>
+  <p>© 2026 Arash Bagherabadi. Text and drawings: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Code: <a href="https://github.com/arashabadi/arashabadi.github.io#licence">MIT</a>.</p>
+</footer>
+<script type="module" src="./scripts/page.js"></script>
+
+
+
+</body></html>

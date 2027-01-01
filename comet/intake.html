@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<link href="../pictures/favicon.svg" rel="icon" type="image/svg+xml"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image preparation for COMET – Arash Bagherabadi</title>
+<meta name="description" content="Check the file, choose a piece of tissue, and write its settings.">
+<meta name="author" content="Arash Bagherabadi">
+<meta name="version" content="1.2.0">
+<link rel="canonical" href="https://arashabadi.github.io/comet/intake.html">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch { /* storage is off */ }</script>
+<link rel="preload" href="../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="modulepreload" href="../scripts/lesson.js">
+<link rel="modulepreload" href="../figures/lesson-figures.js">
+<link rel="modulepreload" href="../figures/comet-figures.js">
+<link rel="modulepreload" href="../scripts/game.js">
+<link rel="modulepreload" href="../scripts/page.js">
+<link rel="modulepreload" href="../scripts/helpers.js">
+<link rel="stylesheet" href="../styles/lesson.css">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
+<meta property="og:title" content="Image preparation for COMET – Arash Bagherabadi">
+<meta property="og:description" content="Check the file, choose a piece of tissue, and write its settings.">
+<meta property="og:image" content="https://arashabadi.github.io/comet/pictures/share.png">
+<meta property="og:site_name" content="Arash Bagherabadi">
+<meta name="twitter:title" content="Image preparation for COMET – Arash Bagherabadi">
+<meta name="twitter:description" content="Check the file, choose a piece of tissue, and write its settings.">
+<meta name="twitter:image" content="https://arashabadi.github.io/comet/pictures/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson-page">
+<a class="skip" href="#main">Skip to the text</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-scholar" viewbox="0 0 24 24"><path d="M5.2 13.8 0 9.5 12 0l12 9.5-5.2 4.3a7.5 7.5 0 0 0-13.6 0zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></symbol>
+  <symbol id="i-github" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></symbol>
+  <symbol id="i-linkedin" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></symbol>
+  <symbol id="i-orcid" viewbox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 4.4a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm-.8 3h1.5v10.1H6.6zm3.6 0h3.9c3.7 0 5.3 2.7 5.3 5 0 2.6-2 5.1-5.3 5.1h-3.9zm1.4 1.3v7.5H14c3.2 0 4-2.5 4-3.8 0-2-1.3-3.7-4.1-3.7z"></path></symbol>
+  <symbol id="i-x" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 15.5 6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.5 5.9zm-1.1 18.1h1.7L8.3 3.8H6.4z"></path></symbol>
+  <symbol id="i-mail" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"></path></symbol>
+  <symbol id="i-card" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20.5c0-3.6 3-5.5 7-5.5s7 1.9 7 5.5M19 8v6M16 11h6"></path></symbol>
+  <symbol id="i-sun" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
+  <symbol id="i-moon" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></symbol>
+</svg>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#about">About</a>
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <div class="site-icons">
+    <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#i-scholar"></use></svg></a>
+    <a href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"></use></svg></a>
+    <button type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><svg class="sun"><use href="#i-sun"></use></svg><svg class="moon"><use href="#i-moon"></use></svg></button>
+  </div>
+</header>
+<main id="main">
+<header class="page-head quarto-title-block"><nav class="path" aria-label="Lab protocols"><a href="../projects.html">Projects</a><a href="../lab/index.html">Lab protocols</a><b>COMET</b><a href="../comet/index.html">Overview</a><a href="../comet/qupath.html">QuPath</a><a href="../comet/intake.html" aria-current="page">Prepare</a><a href="../comet/jobs.html">Slurm</a><a href="../comet/segmentation.html">Segment</a><a href="../comet/pilot.html">Pilot</a><a href="../comet/colocalization.html">Neighbors</a><a href="../comet/regional.html">Regions</a><a href="../comet/workflow.html">Workflow</a></nav><h1>Is this the image you think it is?</h1><p class="lead">Check the file, choose a piece of tissue, and write its settings.</p><div class="page-line"><svg class="mirza" viewbox="0 0 70 50" aria-hidden="true"><g class="m-legs" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M16.5 34v13.4"></path><path d="M27.5 34v13.4"></path></g>
+<g class="m-top"><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="4.4" r="3" fill="currentColor"></circle><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"></rect><rect x="11.5" y="14.5" width="21" height="10.5" rx="5.25" fill="#10171c"></rect><g class="m-eyes" fill="#f4efe6"><rect x="16.6" y="17.2" width="2.9" height="5.2" rx="1.45"></rect><rect x="24.5" y="17.2" width="2.9" height="5.2" rx="1.45"></rect></g><path class="m-lip" d="M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z" fill="#f4efe6" stroke="#10171c" stroke-width=".8"></path></g>
+<g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M45 46.5h20" stroke-width="2.8"></path><path d="M59 46a13 13 0 0 0 0-19" stroke-width="2.6"></path><path d="m53.5 14 6 14" stroke-width="6"></path></g><path d="M47 37.5h11" stroke="var(--tee)" stroke-width="2.6" stroke-linecap="round"></path><path d="m52 10.5 1.8 4" stroke="var(--gold)" stroke-width="7"></path>
+</svg><p class="bubble">Start with one slice. Even pizza works that way.</p></div></header>
+<p>Before a computer finds cells, you decide which image, which channels and which piece of tissue it will see. Most later surprises begin here.</p>
+<h2 data-mirza="My own slide. No mouse was needed." id="make-a-practice-slide">Make a practice slide</h2>
+<p>You can learn every step before your own slide is ready. This script draws an invented slide of 620 cells, with the same kind of file, names and mistakes as a real one. It also writes the tissue outline and the settings that the notebooks need. It is in the <a href="../assets/comet-workshop/comet-segmentation-kit.zip" download="comet-segmentation-kit.zip">kit</a> as <code>practice-slide.py</code>.</p>
+<div class="code-here" data-file="practice-slide.py">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Makes a small invented COMET slide, so that you can try every step before your own slide is ready."""</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tifffile</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> ndimage <span class="im">as</span> ndi</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">3</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>side, um <span class="op">=</span> <span class="dv">1024</span>, <span class="fl">0.5</span>                                        <span class="co"># pixels, and µm for one pixel</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>yy, xx <span class="op">=</span> np.mgrid[:side, :side]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>tissue <span class="op">=</span> ((xx <span class="op">-</span> <span class="dv">520</span>) <span class="op">/</span> <span class="dv">440</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> ((yy <span class="op">-</span> <span class="dv">500</span>) <span class="op">/</span> <span class="dv">400</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">&lt;</span> <span class="dv">1</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>centers <span class="op">=</span> []                                                <span class="co"># cells that do not lie on each other</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="bu">len</span>(centers) <span class="op">&lt;</span> <span class="dv">620</span>:</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> rng.uniform(<span class="dv">20</span>, side <span class="op">-</span> <span class="dv">20</span>, <span class="dv">2</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> tissue[<span class="bu">int</span>(p[<span class="dv">1</span>]), <span class="bu">int</span>(p[<span class="dv">0</span>])] <span class="kw">and</span> <span class="bu">all</span>(np.hypot(<span class="op">*</span>(p <span class="op">-</span> q)) <span class="op">&gt;</span> <span class="dv">24</span> <span class="cf">for</span> q <span class="kw">in</span> centers):</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        centers.append(p)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>centers <span class="op">=</span> np.array(centers)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>nest <span class="op">=</span> np.array([[<span class="dv">360</span>, <span class="dv">420</span>], [<span class="dv">690</span>, <span class="dv">600</span>]])                   <span class="co"># B cells fill two nests, A cells stand around them</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>far <span class="op">=</span> np.<span class="bu">min</span>(np.linalg.norm(centers[:, <span class="va">None</span>] <span class="op">-</span> nest, axis<span class="op">=</span><span class="dv">2</span>), axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>is_b <span class="op">=</span> rng.random(<span class="bu">len</span>(centers)) <span class="op">&lt;</span> np.where(far <span class="op">&lt;</span> <span class="dv">90</span>, <span class="fl">0.75</span>, <span class="fl">0.03</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>is_a <span class="op">=</span> <span class="op">~</span>is_b <span class="op">&amp;</span> (rng.random(<span class="bu">len</span>(centers)) <span class="op">&lt;</span> np.where(far <span class="op">&lt;</span> <span class="dv">150</span>, <span class="fl">0.35</span>, <span class="fl">0.08</span>))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>owner <span class="op">=</span> np.zeros((side, side), <span class="bu">int</span>)                         <span class="co"># which cell owns each pixel, 0 is nobody</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>nearest <span class="op">=</span> np.full((side, side), <span class="fl">13.0</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (x, y) <span class="kw">in</span> <span class="bu">enumerate</span>(centers, <span class="dv">1</span>):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> np.hypot(xx <span class="op">-</span> x, yy <span class="op">-</span> y)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    owner[d <span class="op">&lt;</span> nearest] <span class="op">=</span> i</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    nearest <span class="op">=</span> np.minimum(nearest, d)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>edge <span class="op">=</span> (owner <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (ndi.maximum_filter(owner, <span class="dv">3</span>) <span class="op">!=</span> ndi.minimum_filter(owner, <span class="dv">3</span>))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stain(shape, bright, blur, background):</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    image <span class="op">=</span> ndi.gaussian_filter(shape <span class="op">*</span> bright, blur) <span class="op">+</span> background <span class="op">*</span> tissue <span class="op">+</span> <span class="dv">40</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rng.poisson(image).astype(np.uint16)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>nucleus <span class="op">=</span> nearest <span class="op">&lt;</span> <span class="dv">6</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> np.append(<span class="va">False</span>, is_a)[owner], np.append(<span class="va">False</span>, is_b)[owner]</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>channels <span class="op">=</span> {<span class="st">"Nuclear stain"</span>: stain(nucleus, <span class="dv">2400</span>, <span class="fl">1.2</span>, <span class="dv">60</span>),</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Boundary stain"</span>: stain(edge, <span class="dv">2600</span>, <span class="fl">1.0</span>, <span class="dv">120</span>),</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Marker A"</span>: stain(a <span class="op">&amp;</span> <span class="op">~</span>nucleus, <span class="dv">1500</span>, <span class="fl">1.5</span>, <span class="dv">150</span>),</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Marker B"</span>: stain(b <span class="op">&amp;</span> <span class="op">~</span>nucleus, <span class="dv">1700</span>, <span class="fl">1.5</span>, <span class="dv">90</span>),</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Nuclear stain, last round"</span>: np.roll(stain(nucleus, <span class="dv">1700</span>, <span class="fl">1.2</span>, <span class="dv">80</span>), (<span class="dv">2</span>, <span class="dv">6</span>), axis<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>))}</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>tifffile.imwrite(<span class="st">"practice.ome.tif"</span>, np.stack(<span class="bu">list</span>(channels.values())), tile<span class="op">=</span>(<span class="dv">256</span>, <span class="dv">256</span>), photometric<span class="op">=</span><span class="st">"minisblack"</span>,</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>                 metadata<span class="op">=</span>{<span class="st">"axes"</span>: <span class="st">"CYX"</span>, <span class="st">"Channel"</span>: {<span class="st">"Name"</span>: <span class="bu">list</span>(channels)}, <span class="st">"PhysicalSizeX"</span>: um, <span class="st">"PhysicalSizeXUnit"</span>: <span class="st">"µm"</span>,</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"PhysicalSizeY"</span>: um, <span class="st">"PhysicalSizeYUnit"</span>: <span class="st">"µm"</span>})</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>turn <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">61</span>)                         <span class="co"># the outline that you would draw in QuPath</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>outline <span class="op">=</span> np.column_stack([<span class="dv">520</span> <span class="op">+</span> <span class="dv">436</span> <span class="op">*</span> np.cos(turn), <span class="dv">500</span> <span class="op">+</span> <span class="dv">396</span> <span class="op">*</span> np.sin(turn)]).<span class="bu">round</span>(<span class="dv">1</span>).tolist()</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"practice-tissue.geojson"</span>).write_text(json.dumps({<span class="st">"type"</span>: <span class="st">"FeatureCollection"</span>, <span class="st">"features"</span>: [</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"type"</span>: <span class="st">"Feature"</span>, <span class="st">"properties"</span>: {}, <span class="st">"geometry"</span>: {<span class="st">"type"</span>: <span class="st">"Polygon"</span>, <span class="st">"coordinates"</span>: [outline[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> outline[:<span class="dv">1</span>]]}}]}))</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"practice-settings.json"</span>).write_text(json.dumps({</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">"image"</span>: <span class="st">"practice.ome.tif"</span>, <span class="st">"series"</span>: <span class="dv">0</span>, <span class="st">"output_dir"</span>: <span class="st">"output/practice"</span>, <span class="st">"roi_xywh_px"</span>: [<span class="dv">128</span>, <span class="dv">128</span>, <span class="dv">768</span>, <span class="dv">768</span>],</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="st">"read_channels"</span>: <span class="bu">list</span>(channels)[:<span class="dv">4</span>], <span class="st">"nuclear_channel"</span>: <span class="st">"Nuclear stain"</span>, <span class="st">"tissue_geojson"</span>: <span class="st">"practice-tissue.geojson"</span>,</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    <span class="st">"segmentation_planes"</span>: [[<span class="st">"Nuclear stain"</span>], [<span class="st">"Boundary stain"</span>]], <span class="st">"cellpose_model"</span>: <span class="st">"cpsam_v2"</span>,</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="st">"nuclear_expansion_um"</span>: <span class="dv">0</span>, <span class="st">"use_gpu"</span>: <span class="va">False</span>, <span class="st">"batch_size"</span>: <span class="dv">4</span>,</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="st">"reference_gate"</span>: {<span class="st">"positive"</span>: {<span class="st">"Marker A"</span>: <span class="dv">700</span>}, <span class="st">"negative"</span>: {<span class="st">"Marker B"</span>: <span class="dv">600</span>}},</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="st">"target_gate"</span>: {<span class="st">"positive"</span>: {<span class="st">"Marker B"</span>: <span class="dv">600</span>}, <span class="st">"negative"</span>: {<span class="st">"Marker A"</span>: <span class="dv">700</span>}},</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    <span class="st">"radii_um"</span>: [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>], <span class="st">"anatomy_geojson"</span>: <span class="st">""</span>,</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="st">"regional_channels"</span>: [<span class="st">"Marker A"</span>, <span class="st">"Marker B"</span>], <span class="st">"bin_sizes_um"</span>: [<span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">32</span>]}, indent<span class="op">=</span><span class="dv">2</span>) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"practice.ome.tif: </span><span class="sc">{</span><span class="bu">len</span>(channels)<span class="sc">}</span><span class="ss"> channels, </span><span class="sc">{</span><span class="bu">len</span>(centers)<span class="sc">}</span><span class="ss"> cells, </span><span class="sc">{</span>is_a<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> with marker A, </span><span class="sc">{</span>is_b<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> with marker B"</span>)</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>practice.ome.tif: 5 channels, 620 cells, 74 with marker A, 56 with marker B</code></pre>
+</div>
+</div>
+<p>B cells fill two nests, and A cells stand in a ring around each of them. Remember this picture. Later, the <a href="../comet/colocalization.html">neighborhood</a> and the <a href="../comet/regional.html">regional</a> analysis look at it without knowing.</p>
+<h2 data-mirza="Four things, one minute." id="check-the-file">Check the file</h2>
+<p>Open the OME-TIFF in <a href="../comet/qupath.html">QuPath</a> and write down four things:</p>
+<ol type="1">
+<li><strong>Channel names</strong>, exactly as they are stored. <code>DAPI</code> and <code>Dapi</code> are two different names to a program. If you renamed a channel only in the viewer, the file still has the old name.</li>
+<li><strong>Pixel size</strong>, in µm. Without it, an area has no unit.</li>
+<li><strong>Alignment.</strong> Look at the same nuclei in an early and a late staining round, in several places.</li>
+<li><strong>Background.</strong> Was it already subtracted? Look at blank glass, and at the export history.</li>
+</ol>
+<div class="scene">
+<section id="do-the-rounds-fit" class="step" data-fig="rounds" data-v=".72">
+<h3>Do the rounds fit?</h3>
+<p>The slide moves a little between two rounds. The teal nuclei are from the first round, the gold rings from the last. If they do not fit, a marker is measured in the wrong cell.</p>
+<p>If you correct the alignment, save a new image, and draw every outline on that one.</p>
+</section>
+<section id="subtract-once" class="step" data-fig="background">
+<h3>Subtract once</h3>
+<p>Every image has some light that is not stain. Taking it away once is right. Doing it twice makes dim cells look empty.</p>
+<p>For a raw COMET export with matching background images, use <a href="https://github.com/WEHI-SODA-Hub/comet-background-subtraction" target="_blank" rel="noopener">WEHI background subtraction</a>, and save the corrected image as a new file.</p>
+</section>
+</div>
+<p>The same four questions, asked by a program:</p>
+<div class="code-here" data-file="check-the-file.py">
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> xml.etree.ElementTree <span class="im">as</span> ET</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tifffile</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> skimage.registration <span class="im">import</span> phase_cross_correlation</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> tifffile.TiffFile(<span class="st">"practice.ome.tif"</span>) <span class="im">as</span> tiff:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    pixels <span class="op">=</span> ET.fromstring(tiff.ome_metadata).find(<span class="st">".//{*}Pixels"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    names <span class="op">=</span> [c.get(<span class="st">"Name"</span>) <span class="cf">for</span> c <span class="kw">in</span> pixels.findall(<span class="st">"{*}Channel"</span>)]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    um <span class="op">=</span> <span class="bu">float</span>(pixels.get(<span class="st">"PhysicalSizeX"</span>))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    first <span class="op">=</span> tiff.series[<span class="dv">0</span>].pages[names.index(<span class="st">"Nuclear stain"</span>)].asarray()</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    last <span class="op">=</span> tiff.series[<span class="dv">0</span>].pages[names.index(<span class="st">"Nuclear stain, last round"</span>)].asarray()</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"channels:"</span>, names)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pixel size:"</span>, um, pixels.get(<span class="st">"PhysicalSizeXUnit"</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>shift <span class="op">=</span> phase_cross_correlation(first, last)[<span class="dv">0</span>]              <span class="co"># rows, columns</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the last round is off by"</span>, np.<span class="bu">abs</span>(shift <span class="op">*</span> um).tolist(), <span class="st">"µm (down, across)"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>glass <span class="op">=</span> first[:<span class="dv">80</span>, :<span class="dv">80</span>]</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"on empty glass:"</span>, <span class="bu">int</span>(np.median(glass)), <span class="st">"  brightest 1%:"</span>, <span class="bu">int</span>(np.percentile(first, <span class="dv">99</span>)))</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"saturated pixels:"</span>, <span class="bu">int</span>((first <span class="op">==</span> np.iinfo(first.dtype).<span class="bu">max</span>).<span class="bu">sum</span>()))</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>channels: ['Nuclear stain', 'Boundary stain', 'Marker A', 'Marker B', 'Nuclear stain, last round']
+pixel size: 0.5 µm
+the last round is off by [1.0, 3.0] µm (down, across)
+on empty glass: 40   brightest 1%: 2494
+saturated pixels: 0</code></pre>
+</div>
+</div>
+<p>The last round is off by 3 µm across. A nucleus here is 6 µm wide, so this is half a nucleus. The code found it by comparing the nuclear stain of both rounds. Do this in more than one place, because tissue can also stretch.</p>
+<h2 data-mirza="Drag the frame. The glass is boring." id="choose-a-piece-of-tissue">Choose a piece of tissue</h2>
+<div class="scene">
+<section id="place-the-frame" class="step" data-fig="crop">
+<h3>Place the frame</h3>
+<p>Start with one small region. It runs in minutes, and you can look at every cell.</p>
+<p>The four numbers under the picture are what the settings file needs: left, top, width and height, in full-resolution pixels. Each side must be between 128 and 1,536 pixels.</p>
+<p>In QuPath, <strong>Objects → Annotations → Specify annotation</strong> sets a rectangle by its numbers. <a href="https://qupath.readthedocs.io/en/stable/docs/starting/annotating.html" target="_blank" rel="noopener">Specify an annotation</a></p>
+</section>
+<section id="do-not-measure-with-your-eyes" class="step" data-fig="display" data-v=".2">
+<h3>Do not measure with your eyes</h3>
+<p>Brightness on the screen is a choice of display. It helps you look, and it changes nothing in the file. Decide a threshold from the measured values, not from what the screen shows.</p>
+</section>
+</div>
+<p>Draw the usable tissue too. Leave out glass, folds, holes and bright dirt, and export only these outlines as GeoJSON. Keep the frame of the crop separate. <a href="https://qupath.readthedocs.io/en/stable/docs/advanced/exporting_annotations.html" target="_blank" rel="noopener">Export annotations</a></p>
+<h2 data-mirza="Spelling counts here. DAPI is not Dapi." id="fill-in-the-settings">Fill in the settings</h2>
+<p>Open <code>settings.json</code> from the kit. For this page you need these lines:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"image"</span><span class="fu">:</span> <span class="st">"/absolute/path/to/your_image.ome.tif"</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"series"</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"output_dir"</span><span class="fu">:</span> <span class="st">"output/pilot"</span><span class="fu">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"roi_xywh_px"</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">2600</span><span class="ot">,</span> <span class="dv">700</span><span class="ot">,</span> <span class="dv">1024</span><span class="ot">,</span> <span class="dv">1024</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"read_channels"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"Nuclear stain"</span><span class="ot">,</span> <span class="st">"Boundary stain"</span><span class="ot">,</span> <span class="st">"Marker A"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"nuclear_channel"</span><span class="fu">:</span> <span class="st">"Nuclear stain"</span><span class="fu">,</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"tissue_geojson"</span><span class="fu">:</span> <span class="st">"tissue.geojson"</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Then run <code>01-tissue-and-crop.ipynb</code>. It stops with a clear message if a channel name is wrong, the pixel size is missing, or the frame leaves the image. To install its Python, see <a href="../comet/segmentation.html#set-up-the-region-notebook">Set up the region notebook</a>.</p>
+<h2 data-mirza="If the mask looks wrong, it is." id="look-at-the-result">Look at the result</h2>
+<p>The notebook shows the nuclear stain beside the tissue mask. If you gave no outline, it guesses the tissue from a blurred nuclear image. That guess can miss dim or loose tissue. We tried both on the practice slide:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th><code>tissue_geojson</code></th>
+<th>Tissue found in the crop</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the outline</td>
+<td>86.5%</td>
+</tr>
+<tr class="even">
+<td><code>""</code>, the guess</td>
+<td>19.1%: only the nuclei themselves</td>
+</tr>
+</tbody>
+</table>
+<p>So a guess is a proposal. When it disagrees with your eyes, draw the tissue, set <code>tissue_geojson</code>, and run again.</p>
+<p>The notebook saves <code>crop.npz</code>, the pixels and the mask, and <code>crop.json</code>, a record of where they came from. Keep them together. If you move the frame or change a channel, make the crop again before you segment.</p>
+<p>Next: <a href="../comet/segmentation.html#choose-the-segmentation-channels">choose the segmentation channels</a>.</p>
+<h2 data-mirza="Guess first. Then open it." id="change-one-line">Change one line</h2>
+<p>We ran each of these. Say what you expect before you open the answer.</p>
+<div class="try"><h3>Take the glass from the middle of the tissue</h3>
+<div class="swap"><div class="was">glass = first[:80, :80]</div><div class="is">glass = first[460:540, 480:560]</div></div>
+<details><summary>What happened, in check-the-file.py</summary><pre>channels: ['Nuclear stain', 'Boundary stain', 'Marker A', 'Marker B', 'Nuclear stain, last round']
+pixel size: 0.5 µm
+the last round is off by [1.0, 3.0] µm (down, across)
+on empty glass: 106   brightest 1%: 2494
+saturated pixels: 0</pre><p>The background now looks more than twice as high, because this is not glass. If you subtract this number, dim cells disappear. Always look at the place where you measure the background.</p></details></div>
+<div class="try"><h3>Compare the nuclei with a marker instead</h3>
+<div class="swap"><div class="was">names.index("Nuclear stain, last round")</div><div class="is">names.index("Marker A")</div></div>
+<details><summary>What happened, in check-the-file.py</summary><pre>channels: ['Nuclear stain', 'Boundary stain', 'Marker A', 'Marker B', 'Nuclear stain, last round']
+pixel size: 0.5 µm
+the last round is off by [0.0, 0.5] µm (down, across)
+on empty glass: 40   brightest 1%: 2494
+saturated pixels: 0</pre><p>Almost no shift, so you would go home happy. But the marker is from the first round, so nobody asked about the last one. A check is only as good as its question.</p></details></div>
+<p><a href="../assets/notebooks/intake.ipynb" download="intake.ipynb">Download all the code of this page as a notebook</a>. It needs tifffile, SciPy and scikit-image, and writes a file of about 10 MB.</p>
+<h2 data-mirza="No points. Only honour." id="check-yourself">Check yourself</h2>
+<div class="game" data-game=""></div>
+<noscript><p>The game needs JavaScript.</p></noscript>
+<script type="application/json" id="lesson-words">{"cards": {"make-a-practice-slide": {"life": "You learn to drive in an empty car park, not on the motorway.", "what": "You know what is in it, so you see at once when a step goes wrong.", "try": "Run the script. Open the file in QuPath.", "know": "It has five channels and 620 cells, and you find the two nests by eye."}, "check-the-file": {"life": "Before you cook, you read the label. Salt and sugar look the same.", "what": "It finds the mistakes that no later step can repair.", "try": "Drag the gold rings onto the nuclei. Then run the check on your own file.", "know": "Names, pixel size, shift and background are written down."}, "choose-a-piece-of-tissue": {"life": "One slice of pizza tells you whether the pizza is good. A slice of the box does not.", "what": "A small region runs in minutes, and you can check every cell.", "try": "Drag the frame onto the tissue, and read the four numbers.", "know": "The frame holds mostly tissue, and a dense and a loose place."}, "fill-in-the-settings": {"life": "The postman does not guess. One wrong letter, and the parcel goes to somebody else.", "what": "One file tells every notebook what to do, and stays as a record.", "try": "Copy the names from the file, not from memory.", "know": "The notebook starts without a message about names."}, "look-at-the-result": {"life": "The cookie cutter is fine, but look whether it hit the dough.", "what": "It decides which pixels count as tissue.", "try": "Compare the two pictures side by side.", "know": "The mask leaves out glass and folds, and keeps dim tissue."}}, "lines": {"\"\"\"Makes a small invented COMET slide, so that you can try every step before your own slide is ready.\"\"\"": "What this file is for, in one sentence.", "import json": "The tools: numbers, images, and files.", "rng = np.random.default_rng(3)": "The dice, with a seed. Your slide will be the same as ours.", "side, um = 1024, 0.5                                        # pixels, and µm for one pixel": "1,024 pixels of half a micrometer: about half a millimeter of tissue.", "tissue = ((xx - 520) / 440) ** 2 + ((yy - 500) / 400) ** 2 < 1": "The tissue is an oval. Outside of it is glass.", "centers = []                                                # cells that do not lie on each other": "First only the middle of each cell.", "while len(centers) < 620:": "Try random places until there are 620 cells.", "if tissue[int(p[1]), int(p[0])] and all(np.hypot(*(p - q)) > 24 for q in centers):": "Keep a place only if it lies in tissue, and 12 µm or more from every other cell.", "nest = np.array([[360, 420], [690, 600]])                   # B cells fill two nests, A cells stand around them": "The two places that you should find again later.", "far = np.min(np.linalg.norm(centers[:, None] - nest, axis=2), axis=1)": "How far is each cell from the closer nest?", "is_b = rng.random(len(centers)) < np.where(far < 90, 0.75, 0.03)": "Inside a nest, three of four cells are B. Elsewhere almost none.", "is_a = ~is_b & (rng.random(len(centers)) < np.where(far < 150, 0.35, 0.08))": "A cells are common a little further out, and never B at the same time.", "owner = np.zeros((side, side), int)                         # which cell owns each pixel, 0 is nobody": "From here on we draw. Each pixel belongs to the closest cell.", "for i, (x, y) in enumerate(centers, 1):": "One cell after another takes the pixels that are closer to it than to anybody else.", "edge = (owner > 0) & (ndi.maximum_filter(owner, 3) != ndi.minimum_filter(owner, 3))": "Where two owners meet, there is a border.", "def stain(shape, bright, blur, background):": "A real camera sees everything a little blurred, with background and noise. So does this one.", "nucleus = nearest < 6": "Pixels close to the middle of a cell are its nucleus.", "channels = {\"Nuclear stain\": stain(nucleus, 2400, 1.2, 60),": "Five channels with their names, as a COMET file has them.", "\"Nuclear stain, last round\": np.roll(stain(nucleus, 1700, 1.2, 80), (2, 6), axis=(0, 1))}": "The nuclei again, but the slide moved: 2 pixels down, 6 across.", "tifffile.imwrite(\"practice.ome.tif\", np.stack(list(channels.values())), tile=(256, 256), photometric=\"minisblack\",": "Save it as an OME-TIFF: the pixels, the channel names, and the size of a pixel.", "turn = np.linspace(0, 2 * np.pi, 61)                         # the outline that you would draw in QuPath": "The tissue outline, as QuPath would export it.", "Path(\"practice-tissue.geojson\").write_text(json.dumps({\"type\": \"FeatureCollection\", \"features\": [": "GeoJSON is a list of outlines, in pixels of the full image.", "Path(\"practice-settings.json\").write_text(json.dumps({": "All settings for the four notebooks, already filled in.", "\"reference_gate\": {\"positive\": {\"Marker A\": 700}, \"negative\": {\"Marker B\": 600}},": "An A cell: at least 700 of marker A, and less than 600 of marker B.", "import xml.etree.ElementTree as ET": "The names and sizes are stored as XML inside the image.", "with tifffile.TiffFile(\"practice.ome.tif\") as tiff:": "Open the file and read only its description and two channels.", "names = [c.get(\"Name\") for c in pixels.findall(\"{*}Channel\")]": "The stored names. Copy them from here into your settings.", "um = float(pixels.get(\"PhysicalSizeX\"))": "The width of one pixel. If this fails, the file has no size, and areas have no unit.", "print(\"channels:\", names)": "Check 1 and 2: names and pixel size.", "shift = phase_cross_correlation(first, last)[0]              # rows, columns": "Slides one image over the other and finds where they fit best.", "print(\"the last round is off by\", np.abs(shift * um).tolist(), \"µm (down, across)\")": "Check 3. Pixels times size gives µm. Under 1 µm is usually fine.", "glass = first[:80, :80]": "Check 4. The upper left corner is empty glass here. In your slide choose such a place yourself.", "print(\"saturated pixels:\", int((first == np.iinfo(first.dtype).max).sum()))": "Pixels at the very top of the scale have lost their true value. There should be almost none.", "{": "Settings are names and values between two braces. A comma stands after each one, except the last.", "\"image\": \"/absolute/path/to/your_image.ome.tif\",": "The full address of the slide, from the first slash.", "\"series\": 0,": "A file can hold several images. 0 is the first one.", "\"output_dir\": \"output/pilot\",": "Where the results go. A new folder for each crop.", "\"roi_xywh_px\": [2600, 700, 1024, 1024],": "The crop: left, top, width, height.", "\"read_channels\": [\"Nuclear stain\", \"Boundary stain\", \"Marker A\"],": "Only these are read. Forgot one? Then make the crop again.", "\"nuclear_channel\": \"Nuclear stain\",": "Which of them shows the nuclei.", "\"tissue_geojson\": \"tissue.geojson\"": "Your outline. Two quotes with nothing between them mean: please guess."}, "game": {"name": "Passport control", "start": "Five images want to enter your analysis. Check their papers. Two minutes.", "end": "Everybody inside has a name, a size and a clean background.", "rounds": [{"at": "check-the-file", "ask": "The file says Dapi, your settings say DAPI.", "options": ["Two different names. Copy it from the file", "The same stain, it will work", "Rename it in the viewer"], "why": "A program compares letter by letter."}, {"at": "check-the-file", "ask": "The export says “background subtracted”. You are asked to subtract it.", "options": ["Leave it. Once is enough", "Do it again, to be safe", "Subtract half"], "why": "The second time you take away signal."}, {"at": "check-the-file", "ask": "The rounds are 3 µm apart. The nuclei are 6 µm wide.", "options": ["Correct the alignment first", "Fine, it is a small number", "Use brighter colours"], "why": "Half a nucleus is enough to measure the neighbor."}, {"kind": "sort", "at": "choose-a-piece-of-tissue", "ask": "A good place for the first crop?", "baskets": ["Good", "Not now"], "items": [["dense tissue with a loose corner", 0], ["a fold", 1], ["the edge of the glass", 1], ["tissue with dim and bright cells", 0]], "why": "The pilot should meet the difficulties of the tissue, not those of the glass."}, {"at": "look-at-the-result", "ask": "You moved the frame. What must run again?", "options": ["The crop, then the segmentation", "Only the segmentation", "Nothing"], "why": "The crop and the settings must describe the same place."}, {"at": "fill-in-the-settings", "ask": "What does \"tissue_geojson\": \"\" do?", "options": ["The notebook guesses the tissue", "All pixels count as tissue", "It stops with an error"], "why": "On the practice slide the guess found 19% instead of 87%."}, {"at": "make-a-practice-slide", "ask": "Why practice with an invented slide?", "options": ["You know what the result must be", "It looks nicer", "It is larger"], "why": "If the answer is known, a wrong step shows itself."}]}}</script>
+<div class="patoq">
+<p>Learn the idea in the PATOQ book: <a href="https://arashabadi.github.io/patoq/en/spatial-intro.html#picture-to-cells" target="_blank" rel="noopener">From picture to cells</a> · <a href="https://arashabadi.github.io/patoq/en/spatial-intro.html#intensity-scale" target="_blank" rel="noopener">The scale of an intensity</a></p>
+</div>
+
+<nav class="onward" aria-label="Next protocol"><a class="before" href="../comet/qupath.html"><small>Before</small>QuPath</a><a class="after" href="../comet/jobs.html"><small>Next</small>Slurm</a></nav>
+</main>
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../lab/index.html">Lab protocols</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <p>© 2026 Arash Bagherabadi. Text and drawings: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Code: <a href="https://github.com/arashabadi/arashabadi.github.io#licence">MIT</a>.</p>
+</footer>
+<script type="module" src="../scripts/page.js"></script>
+<script type="module" src="../scripts/lesson.js"></script>
+
+
+</body></html>

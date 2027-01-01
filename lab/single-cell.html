@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<link href="../pictures/favicon.svg" rel="icon" type="image/svg+xml"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-cell analysis – Arash Bagherabadi</title>
+<meta name="description" content="Read a single-cell RNA-seq table with Python, and know your samples, before you use Scanpy.">
+<meta name="author" content="Arash Bagherabadi">
+<meta name="version" content="1.2.0">
+<link rel="canonical" href="https://arashabadi.github.io/lab/single-cell.html">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch { /* storage is off */ }</script>
+<link rel="preload" href="../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="modulepreload" href="../scripts/lesson.js">
+<link rel="modulepreload" href="../figures/lesson-figures.js">
+<link rel="modulepreload" href="../figures/comet-figures.js">
+<link rel="modulepreload" href="../scripts/game.js">
+<link rel="modulepreload" href="../scripts/page.js">
+<link rel="modulepreload" href="../scripts/helpers.js">
+<link rel="stylesheet" href="../styles/lesson.css">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
+<meta property="og:title" content="Single-cell analysis – Arash Bagherabadi">
+<meta property="og:description" content="Read a single-cell RNA-seq table with Python, and know your samples, before you use Scanpy.">
+<meta property="og:image" content="https://arashabadi.github.io/lab/pictures/share.png">
+<meta property="og:site_name" content="Arash Bagherabadi">
+<meta name="twitter:title" content="Single-cell analysis – Arash Bagherabadi">
+<meta name="twitter:description" content="Read a single-cell RNA-seq table with Python, and know your samples, before you use Scanpy.">
+<meta name="twitter:image" content="https://arashabadi.github.io/lab/pictures/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson-page">
+<a class="skip" href="#main">Skip to the text</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-scholar" viewbox="0 0 24 24"><path d="M5.2 13.8 0 9.5 12 0l12 9.5-5.2 4.3a7.5 7.5 0 0 0-13.6 0zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></symbol>
+  <symbol id="i-github" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></symbol>
+  <symbol id="i-linkedin" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></symbol>
+  <symbol id="i-orcid" viewbox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 4.4a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm-.8 3h1.5v10.1H6.6zm3.6 0h3.9c3.7 0 5.3 2.7 5.3 5 0 2.6-2 5.1-5.3 5.1h-3.9zm1.4 1.3v7.5H14c3.2 0 4-2.5 4-3.8 0-2-1.3-3.7-4.1-3.7z"></path></symbol>
+  <symbol id="i-x" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 15.5 6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.5 5.9zm-1.1 18.1h1.7L8.3 3.8H6.4z"></path></symbol>
+  <symbol id="i-mail" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"></path></symbol>
+  <symbol id="i-card" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20.5c0-3.6 3-5.5 7-5.5s7 1.9 7 5.5M19 8v6M16 11h6"></path></symbol>
+  <symbol id="i-sun" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
+  <symbol id="i-moon" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></symbol>
+</svg>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#about">About</a>
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <div class="site-icons">
+    <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#i-scholar"></use></svg></a>
+    <a href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"></use></svg></a>
+    <button type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><svg class="sun"><use href="#i-sun"></use></svg><svg class="moon"><use href="#i-moon"></use></svg></button>
+  </div>
+</header>
+<main id="main">
+<header class="page-head quarto-title-block"><nav class="path" aria-label="Lab protocols"><a href="../projects.html">Projects</a><a href="../lab/index.html">Lab protocols</a><b>Single cell</b><a href="../lab/single-cell.html" aria-current="page">Know the table</a><a href="../lab/single-cell-scanpy.html">Clean and group</a></nav><h1>What is in the table?</h1><p class="lead">Read a single-cell RNA-seq table with Python, and know your samples, before you use Scanpy.</p><div class="page-line"><svg class="mirza" viewbox="0 0 70 50" aria-hidden="true"><g class="m-legs" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M16.5 34v13.4"></path><path d="M27.5 34v13.4"></path></g>
+<g class="m-top"><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="4.4" r="3" fill="currentColor"></circle><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"></rect><rect x="11.5" y="14.5" width="21" height="10.5" rx="5.25" fill="#10171c"></rect><g class="m-eyes" fill="#f4efe6"><rect x="16.6" y="17.2" width="2.9" height="5.2" rx="1.45"></rect><rect x="24.5" y="17.2" width="2.9" height="5.2" rx="1.45"></rect></g><path class="m-lip" d="M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z" fill="#f4efe6" stroke="#10171c" stroke-width=".8"></path></g>
+<g transform="translate(40 12)"><path d="M3.2 23 6 16.5h8L16.8 23a1.5 1.5 0 0 1-1.4 2H4.6a1.5 1.5 0 0 1-1.4-2z" fill="var(--tee)"></path><path d="M6 0h8M7.5 0v9L1.6 23a2.5 2.5 0 0 0 2.3 3.5h12.2a2.5 2.5 0 0 0 2.3-3.5L12.5 9V0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9" cy="-5" r="1.6" fill="var(--tee)"></circle><circle cx="12.5" cy="-10" r="1.1" fill="var(--tee)"></circle></g>
+</svg><p class="bubble">Thousands of cells, and each has an opinion.</p></div></header>
+<p>Single-cell RNA-seq counts RNA molecules in one cell at a time. You start with two tables: the counts, and a description of each cell that says which specimen it came from. Ten minutes with these tables prevent most later surprises.</p>
+<h2 data-mirza="Rows are cells. Columns are genes." id="before-you-start">Read the table</h2>
+<div class="scene">
+<section id="one-row-one-cell" class="step" data-fig="matrix">
+<h3>One row, one cell</h3>
+<p>Each row is a cell and each column is a gene. Most entries of a real table are zero. A zero can mean that the gene was silent, or that its few molecules were missed.</p>
+<p>Keep the raw counts. Later steps change the numbers, and some comparisons need the originals.</p>
+</section>
+</div>
+<p>Here is the table of the picture as <a href="https://anndata.readthedocs.io/en/stable/" target="_blank" rel="noopener">AnnData</a>, the box that Scanpy uses: the numbers in the middle, a table about the cells on one side, a table about the genes on the other. Ask these four questions of every file you receive.</p>
+<div class="code-here" data-file="read-the-table.py">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> anndata <span class="im">as</span> ad</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>genes <span class="op">=</span> [<span class="st">"MS4A1"</span>, <span class="st">"NKG7"</span>, <span class="st">"LST1"</span>, <span class="st">"CD3D"</span>, <span class="st">"ACTB"</span>, <span class="st">"MT-CO1"</span>]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> np.array([[<span class="dv">6</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">9</span>, <span class="dv">3</span>],</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">0</span>, <span class="dv">7</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">2</span>],</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">9</span>, <span class="dv">3</span>],</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">2</span>],</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">8</span>, <span class="dv">2</span>],</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                   [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">9</span>]])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>adata <span class="op">=</span> ad.AnnData(counts,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>                   obs<span class="op">=</span>pd.DataFrame({<span class="st">"donor"</span>: [<span class="st">"d1"</span>, <span class="st">"d1"</span>, <span class="st">"d1"</span>, <span class="st">"d2"</span>, <span class="st">"d2"</span>, <span class="st">"d2"</span>]}, index<span class="op">=</span>[<span class="ss">f"cell</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">7</span>)]),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>                   var<span class="op">=</span>pd.DataFrame(index<span class="op">=</span>genes))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"cells, genes:"</span>, adata.shape)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"raw counts:"</span>, <span class="bu">bool</span>((adata.X <span class="op">&gt;=</span> <span class="dv">0</span>).<span class="bu">all</span>() <span class="kw">and</span> (adata.X <span class="op">==</span> adata.X.astype(<span class="bu">int</span>)).<span class="bu">all</span>()))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"zeros:"</span>, <span class="ss">f"</span><span class="sc">{</span>(adata.X <span class="op">==</span> <span class="dv">0</span>)<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"molecules in each cell:"</span>, adata.X.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>))</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>cells, genes: (6, 6)
+raw counts: True
+zeros: 50%
+molecules in each cell: [18 19 20 14 15 10]</code></pre>
+</div>
+</div>
+<p>Raw counts are whole numbers and never negative. If you see <code>2.31</code> or <code>-0.8</code>, somebody already changed the table. Find out what was done before you do it again.</p>
+<h2 data-mirza="One mouse is one mouse. Also with 1000 cells." id="know-your-samples">Know your samples</h2>
+<div class="scene">
+<section id="cells-are-not-samples" class="step" data-fig="unit">
+<h3>Cells are not samples</h3>
+<p>Record which cells came from each specimen. Look at quality for each specimen, not only for all cells together.</p>
+<p>When you compare conditions, the donors or animals are the samples. A thousand cells of one mouse are still one mouse.</p>
+</section>
+</div>
+<p>How bad is it to count cells instead of donors? Let us simulate a thousand studies in which <strong>nothing</strong> is different between two groups of three donors. An honest test should “find something” in about 5% of them.</p>
+<div class="code-here" data-file="one-donor.py">
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> study(donors<span class="op">=</span><span class="dv">3</span>, cells<span class="op">=</span><span class="dv">200</span>, between<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Two groups of donors. Nothing is different between the groups."""</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    donor_mean <span class="op">=</span> rng.normal(<span class="dv">5</span>, between, (<span class="dv">2</span>, donors, <span class="dv">1</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> donor_mean <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">2</span>, (<span class="dv">2</span>, donors, cells))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>wrong <span class="op">=</span> right <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> study()</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    wrong <span class="op">+=</span> stats.ttest_ind(a.ravel(), b.ravel()).pvalue <span class="op">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    right <span class="op">+=</span> stats.ttest_ind(a.mean(axis<span class="op">=</span><span class="dv">1</span>), b.mean(axis<span class="op">=</span><span class="dv">1</span>)).pvalue <span class="op">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1000 studies without any real difference"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"cells as samples:  </span><span class="sc">{</span>wrong <span class="op">/</span> <span class="dv">10</span><span class="sc">:.0f}</span><span class="ss">% say “found something”"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"donors as samples: </span><span class="sc">{</span>right <span class="op">/</span> <span class="dv">10</span><span class="sc">:.0f}</span><span class="ss">% say “found something”"</span>)</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>1000 studies without any real difference
+cells as samples:  76% say “found something”
+donors as samples: 5% say “found something”</code></pre>
+</div>
+</div>
+<p>With cells as samples, three of four empty studies announce a discovery. The code runs without any warning. Real data showed the same: methods that ignore the differences between replicates report genes that did not change. <a href="https://doi.org/10.1038/s41467-021-25960-2" target="_blank" rel="noopener">Squair and others, 2021</a></p>
+<h2 data-mirza="The boring part saves you later." id="before-and-after-the-analysis">Before and after the analysis</h2>
+<ul>
+<li>Before: <a href="../lab/reproducible-computing.html">reproducible computing</a>. Save the Python environment and record the input files.</li>
+<li>Now: <a href="../lab/single-cell-scanpy.html">clean and group the cells</a> with Scanpy.</li>
+<li>After: <a href="../lab/analysis-handoff.html">analysis handoff</a>. Share the annotated object, the quality decisions and a run record.</li>
+</ul>
+<h2 data-mirza="Guess first. Then open it." id="change-one-line">Change one line</h2>
+<p>We ran each of these. Say what you expect before you open the answer.</p>
+<div class="try"><h3>Take 30 donors instead of 3</h3>
+<div class="swap"><div class="was">donors=3</div><div class="is">donors=30</div></div>
+<details><summary>What happened, in one-donor.py</summary><pre>1000 studies without any real difference
+cells as samples:  77% say “found something”
+donors as samples: 5% say “found something”</pre><p>More donors do not repair the wrong test. It still counts cells. The honest one stays near 5%, and with 30 donors it would now also see a small real effect.</p></details></div>
+<div class="try"><h3>Make all donors exactly alike</h3>
+<div class="swap"><div class="was">between=1.0</div><div class="is">between=0.0</div></div>
+<details><summary>What happened, in one-donor.py</summary><pre>1000 studies without any real difference
+cells as samples:  6% say “found something”
+donors as samples: 5% say “found something”</pre><p>Now both tests are honest. The mistake comes from the differences between people, and in real life these are never zero.</p></details></div>
+<p><a href="../assets/notebooks/single-cell.ipynb" download="single-cell.ipynb">Download all the code of this page as a notebook</a>. It needs AnnData and SciPy.</p>
+<h2 data-mirza="No points. Only honour." id="check-yourself">Check yourself</h2>
+<div class="game" data-game=""></div>
+<noscript><p>The game needs JavaScript.</p></noscript>
+<script type="application/json" id="lesson-words">{"cards": {"before-you-start": {"life": "The table is a class photo. Before you compare faces, count the heads and look who is missing.", "what": "It tells you what you received, before you change it.", "try": "Print the shape, and check that the counts are whole numbers.", "know": "The number of cells is what the sequencing report says, and nothing is negative."}, "know-your-samples": {"life": "Ask one family ten thousand questions, and you still know one family. Cells of one mouse are that family.", "what": "It keeps you from discovering things that are not there.", "try": "Count your donors. Say that number aloud when somebody asks for n.", "know": "Every group has several donors, and the test compares donors."}, "before-and-after-the-analysis": {"life": "Cooking is the short part. Shopping before and labels after make it a kitchen.", "what": "It connects this page with the others.", "try": "Open the protocol you need next.", "know": "You know which file goes in and which one comes out."}}, "lines": {"import anndata as ad": "AnnData is the box. NumPy holds numbers and pandas holds tables.", "genes = [\"MS4A1\", \"NKG7\", \"LST1\", \"CD3D\", \"ACTB\", \"MT-CO1\"]": "Six real gene names. The counts under them are invented.", "counts = np.array([[6, 0, 0, 0, 9, 3],": "One line for each cell, one number for each gene. The first cell has 6 molecules of MS4A1.", "adata = ad.AnnData(counts,": "Put the numbers and their labels into one box, so they can never be mixed up.", "obs=pd.DataFrame({\"donor\": [\"d1\", \"d1\", \"d1\", \"d2\", \"d2\", \"d2\"]}, index=[f\"cell{i}\" for i in range(1, 7)]),": "obs describes the cells. The donor stands here from the first minute.", "var=pd.DataFrame(index=genes))": "var describes the genes.", "print(\"cells, genes:\", adata.shape)": "Cells first, then genes. If it is the other way round, the table lies on its side.", "print(\"raw counts:\", bool((adata.X >= 0).all() and (adata.X == adata.X.astype(int)).all()))": "Raw counts are whole and never negative. This asks both at once.", "print(\"zeros:\", f\"{(adata.X == 0).mean():.0%}\")": "The share of zeros. In a real table it is often above 90%.", "print(\"molecules in each cell:\", adata.X.sum(axis=1))": "axis=1 adds along the row: one sum for each cell.", "from scipy import stats": "SciPy has the t-test.", "rng = np.random.default_rng(0)": "The dice, with a seed, so that you get the same thousand studies as we did.", "def study(donors=3, cells=200, between=1.0):": "One invented study: two groups, three donors each, 200 cells for each donor.", "donor_mean = rng.normal(5, between, (2, donors, 1))": "Each donor is a little different, as people are. The groups are not.", "return donor_mean + rng.normal(0, 2, (2, donors, cells))": "The cells of a donor lie around the mean of that donor.", "wrong = right = 0": "Two counters for the false discoveries.", "for _ in range(1000):": "A thousand studies, all of them empty.", "wrong += stats.ttest_ind(a.ravel(), b.ravel()).pvalue < 0.05": "The mistake: 600 cells against 600 cells, as if each were its own person.", "right += stats.ttest_ind(a.mean(axis=1), b.mean(axis=1)).pvalue < 0.05": "The honest way: one mean for each donor, three against three.", "print(\"1000 studies without any real difference\")": "Remember this line when you read the next two."}, "game": {"name": "Read the table", "start": "A colleague sends you a file called final_v3. Is it what they say? Six questions, two minutes.", "end": "You may open the table now. It is afraid of you.", "rounds": [{"at": "before-you-start", "ask": "The table has the value −0.8. What happened?", "options": ["It was already changed", "A gene was switched off", "The cell died"], "why": "Counts cannot be negative. Scaling makes such numbers."}, {"at": "before-you-start", "ask": "shape says (32738, 2700). What is wrong?", "options": ["Genes lie in the rows. Turn the table", "Too many cells were kept", "Nothing, larger is better"], "why": "AnnData wants cells first. Here 32,738 is the number of genes."}, {"at": "before-you-start", "ask": "A gene is 0 in a cell. What do you know?", "options": ["It was not seen. It may still be there", "It is switched off", "The cell is broken"], "why": "With few molecules, a zero is weak evidence."}, {"kind": "guess", "at": "know-your-samples", "ask": "Three donors against three, and no real difference. You test all cells. In how many of 100 studies do you “find something”?", "from": 0, "to": 100, "answer": 76, "near": 15, "unit": " of 100", "why": "Cells of one donor are alike, so the test believes it has far more evidence than it has."}, {"at": "know-your-samples", "ask": "You have 2 mice and 40,000 cells. A reviewer asks for n.", "options": ["2", "40,000", "20,000 for each mouse"], "why": "The cells make each mouse precise. They do not make more mice."}, {"at": "before-and-after-the-analysis", "ask": "What do you keep before the first change?", "options": ["A copy of the raw counts", "The prettiest plot", "The normalized table"], "why": "Some later comparisons need the originals, and nobody can calculate them back."}]}}</script>
+<div class="patoq">
+<p>Learn the idea in the PATOQ book: <a href="https://arashabadi.github.io/patoq/en/data-structures.html" target="_blank" rel="noopener">Boxes for single-cell data</a> · <a href="https://arashabadi.github.io/patoq/en/omics-data.html#transcriptomics" target="_blank" rel="noopener">Transcriptomics</a> · <a href="https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals" target="_blank" rel="noopener">Cells or animals?</a></p>
+</div>
+
+<nav class="onward" aria-label="Next protocol"><a class="before" href="../lab/analysis-handoff.html"><small>Before</small>Hand it over</a><a class="after" href="../lab/single-cell-scanpy.html"><small>Next</small>Clean and group</a></nav>
+</main>
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../lab/index.html">Lab protocols</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <p>© 2026 Arash Bagherabadi. Text and drawings: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Code: <a href="https://github.com/arashabadi/arashabadi.github.io#licence">MIT</a>.</p>
+</footer>
+<script type="module" src="../scripts/page.js"></script>
+<script type="module" src="../scripts/lesson.js"></script>
+
+
+</body></html>

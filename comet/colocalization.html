@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<link href="../pictures/favicon.svg" rel="icon" type="image/svg+xml"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell neighborhoods and colocalization – Arash Bagherabadi</title>
+<meta name="description" content="Ask which cells sit side by side more often than chance explains.">
+<meta name="author" content="Arash Bagherabadi">
+<meta name="version" content="1.2.0">
+<link rel="canonical" href="https://arashabadi.github.io/comet/colocalization.html">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch { /* storage is off */ }</script>
+<link rel="preload" href="../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="modulepreload" href="../scripts/lesson.js">
+<link rel="modulepreload" href="../figures/lesson-figures.js">
+<link rel="modulepreload" href="../figures/comet-figures.js">
+<link rel="modulepreload" href="../scripts/game.js">
+<link rel="modulepreload" href="../scripts/page.js">
+<link rel="modulepreload" href="../scripts/helpers.js">
+<link rel="stylesheet" href="../styles/lesson.css">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
+<meta property="og:title" content="Cell neighborhoods and colocalization – Arash Bagherabadi">
+<meta property="og:description" content="Ask which cells sit side by side more often than chance explains.">
+<meta property="og:image" content="https://arashabadi.github.io/comet/pictures/share.png">
+<meta property="og:site_name" content="Arash Bagherabadi">
+<meta name="twitter:title" content="Cell neighborhoods and colocalization – Arash Bagherabadi">
+<meta name="twitter:description" content="Ask which cells sit side by side more often than chance explains.">
+<meta name="twitter:image" content="https://arashabadi.github.io/comet/pictures/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson-page">
+<a class="skip" href="#main">Skip to the text</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-scholar" viewbox="0 0 24 24"><path d="M5.2 13.8 0 9.5 12 0l12 9.5-5.2 4.3a7.5 7.5 0 0 0-13.6 0zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></symbol>
+  <symbol id="i-github" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></symbol>
+  <symbol id="i-linkedin" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></symbol>
+  <symbol id="i-orcid" viewbox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 4.4a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm-.8 3h1.5v10.1H6.6zm3.6 0h3.9c3.7 0 5.3 2.7 5.3 5 0 2.6-2 5.1-5.3 5.1h-3.9zm1.4 1.3v7.5H14c3.2 0 4-2.5 4-3.8 0-2-1.3-3.7-4.1-3.7z"></path></symbol>
+  <symbol id="i-x" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 15.5 6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.5 5.9zm-1.1 18.1h1.7L8.3 3.8H6.4z"></path></symbol>
+  <symbol id="i-mail" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"></path></symbol>
+  <symbol id="i-card" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20.5c0-3.6 3-5.5 7-5.5s7 1.9 7 5.5M19 8v6M16 11h6"></path></symbol>
+  <symbol id="i-sun" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
+  <symbol id="i-moon" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></symbol>
+</svg>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#about">About</a>
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <div class="site-icons">
+    <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#i-scholar"></use></svg></a>
+    <a href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"></use></svg></a>
+    <button type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><svg class="sun"><use href="#i-sun"></use></svg><svg class="moon"><use href="#i-moon"></use></svg></button>
+  </div>
+</header>
+<main id="main">
+<header class="page-head quarto-title-block"><nav class="path" aria-label="Lab protocols"><a href="../projects.html">Projects</a><a href="../lab/index.html">Lab protocols</a><b>COMET</b><a href="../comet/index.html">Overview</a><a href="../comet/qupath.html">QuPath</a><a href="../comet/intake.html">Prepare</a><a href="../comet/jobs.html">Slurm</a><a href="../comet/segmentation.html">Segment</a><a href="../comet/pilot.html">Pilot</a><a href="../comet/colocalization.html" aria-current="page">Neighbors</a><a href="../comet/regional.html">Regions</a><a href="../comet/workflow.html">Workflow</a></nav><h1>Neighbors, or just a crowded street?</h1><p class="lead">Ask which cells sit side by side more often than chance explains.</p><div class="page-line"><svg class="mirza" viewbox="0 0 70 50" aria-hidden="true"><g class="m-legs" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M16.5 34v13.4"></path><path d="M27.5 34v13.4"></path></g>
+<g class="m-top"><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="4.4" r="3" fill="currentColor"></circle><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"></rect><rect x="11.5" y="14.5" width="21" height="10.5" rx="5.25" fill="#10171c"></rect><g class="m-eyes" fill="#f4efe6"><rect x="16.6" y="17.2" width="2.9" height="5.2" rx="1.45"></rect><rect x="24.5" y="17.2" width="2.9" height="5.2" rx="1.45"></rect></g><path class="m-lip" d="M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z" fill="#f4efe6" stroke="#10171c" stroke-width=".8"></path></g>
+<g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M45 46.5h20" stroke-width="2.8"></path><path d="M59 46a13 13 0 0 0 0-19" stroke-width="2.6"></path><path d="m53.5 14 6 14" stroke-width="6"></path></g><path d="M47 37.5h11" stroke="var(--tee)" stroke-width="2.6" stroke-linecap="round"></path><path d="m52 10.5 1.8 4" stroke="var(--gold)" stroke-width="7"></path>
+</svg><p class="bubble">They stood close. It was a full bus.</p></div></header>
+<p>Do cells of kind A sit near cells of kind B? First measure how near they are. Then ask whether that is more than you would expect in the same tissue without any attraction. The first number is easy, and it is often reported alone. The second one is the answer.</p>
+<p>You need reviewed outlines. A merged mask can turn two neighbors into one cell that carries both markers. <a href="../comet/segmentation.html#review-the-masks-in-qupath">Review the masks</a></p>
+<h2 data-mirza="How near is near? You must say it first." id="define-a-neighborhood">Say who and how far</h2>
+<p>Three decisions come before the code:</p>
+<ol type="1">
+<li><strong>Who asks?</strong> The reference cells. <strong>Whom do they look for?</strong> The targets. A near B is not the same question as B near A.</li>
+<li><strong>How far?</strong> A distance in µm with a reason, such as one or two cell widths. Choose it before you see the result.</li>
+<li><strong>Who counts?</strong> Only reference cells whose whole circle lies in tissue that was imaged.</li>
+</ol>
+<div class="scene">
+<section id="many-targets-are-always-near" class="step" data-fig="radius" data-v=".55">
+<h3>Many targets are always near</h3>
+<p>Teal cells look for gold ones. The gold cells lie at random, so there is no attraction at all.</p>
+<p>Now add more of them. Suddenly most teal cells have a gold neighbor. The share grew only because gold became common.</p>
+</section>
+<section id="the-edge-hides-neighbors" class="step" data-fig="edge" data-v=".35">
+<h3>The edge hides neighbors</h3>
+<p>A cell at the edge may have a neighbor that nobody photographed. If you count it as lonely, the edge lowers your result.</p>
+<p>Leave such cells out as reference. They may still be targets of others. If you compare several distances, use the largest one for all, so that you always ask the same cells.</p>
+</section>
+</div>
+<h2 data-mirza="For each cell: how far to the nearest one?" id="read-one-result-in-python">Measure the closeness</h2>
+<p>Here is an invented tissue of 1,500 cells. Both kinds like the same two places, but <strong>no cell looks for another one</strong>. Keep this secret in mind.</p>
+<div class="code-here" data-file="nearest.py">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.spatial <span class="im">import</span> cKDTree</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>side <span class="op">=</span> <span class="dv">400</span>                                                   <span class="co"># µm</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>cells <span class="op">=</span> rng.uniform(<span class="dv">0</span>, side, (<span class="dv">1500</span>, <span class="dv">2</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>nests <span class="op">=</span> np.array([[<span class="dv">110</span>, <span class="dv">130</span>], [<span class="dv">280</span>, <span class="dv">270</span>]])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>far <span class="op">=</span> np.linalg.norm(cells[:, <span class="va">None</span>] <span class="op">-</span> nests, axis<span class="op">=</span><span class="dv">2</span>).<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> rng.random(<span class="bu">len</span>(cells)) <span class="op">&lt;</span> np.where(far <span class="op">&lt;</span> <span class="dv">45</span>, <span class="fl">0.6</span>, <span class="fl">0.02</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>reference <span class="op">=</span> <span class="op">~</span>target <span class="op">&amp;</span> (rng.random(<span class="bu">len</span>(cells)) <span class="op">&lt;</span> np.where(far <span class="op">&lt;</span> <span class="dv">60</span>, <span class="fl">0.5</span>, <span class="fl">0.03</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>radii <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>])</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>border <span class="op">=</span> np.minimum(cells, side <span class="op">-</span> cells).<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>eligible <span class="op">=</span> reference <span class="op">&amp;</span> (border <span class="op">&gt;=</span> radii.<span class="bu">max</span>())               <span class="co"># its whole neighborhood was seen</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>nearest <span class="op">=</span> cKDTree(cells[target]).query(cells[eligible])[<span class="dv">0</span>]</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> np.array([(nearest <span class="op">&lt;=</span> r).mean() <span class="cf">for</span> r <span class="kw">in</span> radii])</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"reference cells:"</span>, reference.<span class="bu">sum</span>(), <span class="st">" far enough from the border:"</span>, eligible.<span class="bu">sum</span>(), <span class="st">" targets:"</span>, target.<span class="bu">sum</span>())</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r, share <span class="kw">in</span> <span class="bu">zip</span>(radii, g):</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"within </span><span class="sc">{</span>r<span class="sc">}</span><span class="ss"> µm of a target: </span><span class="sc">{</span>share<span class="sc">:.0%}</span><span class="ss">"</span>)</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>reference cells: 97  far enough from the border: 87  targets: 100
+within 10 µm of a target: 37%
+within 20 µm of a target: 77%
+within 30 µm of a target: 84%</code></pre>
+</div>
+</div>
+<p>This share, for every distance, is called the cross-type nearest-neighbor curve, G(r). It describes this one tissue. Is 77% a lot? You cannot know yet.</p>
+<p>For your own slide, set <code>reference_gate</code>, <code>target_gate</code> and <code>radii_um</code>, and run <code>03-cell-neighborhoods.ipynb</code> from the <a href="../comet/pilot.html">kit</a>. It reads the reviewed <code>cells.csv</code> and writes <code>neighborhood.csv</code>. If you give it outlines of anatomy, it also measures how far each reference cell is from the border and the center of its region.</p>
+<h2 data-mirza="Shuffle the names. Leave the chairs." id="compare-with-chance">Compare with chance</h2>
+<div class="scene">
+<section id="give-the-names-to-other-cells" class="step" data-fig="chance">
+<h3>Give the names to other cells</h3>
+<p>Keep every cell in its place. Take the name “gold” away, and give it to the same number of other cells, by lot. Count again. After many rounds you know what chance alone gives.</p>
+<p>This respects the shape of the tissue and the number of targets, because both stay as they were.</p>
+</section>
+</div>
+<div class="code-here" data-file="chance.py">
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> closeness(target):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    nearest <span class="op">=</span> cKDTree(cells[target]).query(cells[eligible])[<span class="dv">0</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([(nearest <span class="op">&lt;=</span> r).mean() <span class="cf">for</span> r <span class="kw">in</span> radii])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Chance: the same cells in the same places, but the name "target" goes to other cells</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>others <span class="op">=</span> np.flatnonzero(<span class="op">~</span>reference)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>shuffled <span class="op">=</span> np.empty((<span class="dv">999</span>, <span class="bu">len</span>(radii)))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(shuffled)):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    fake <span class="op">=</span> np.zeros(<span class="bu">len</span>(cells), <span class="bu">bool</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    fake[rng.choice(others, target.<span class="bu">sum</span>(), replace<span class="op">=</span><span class="va">False</span>)] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    shuffled[i] <span class="op">=</span> closeness(fake)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>low, high <span class="op">=</span> np.percentile(shuffled, [<span class="fl">2.5</span>, <span class="fl">97.5</span>], axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> (shuffled <span class="op">&gt;=</span> g).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)) <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> <span class="bu">len</span>(shuffled))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, r <span class="kw">in</span> <span class="bu">enumerate</span>(radii):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>r<span class="sc">}</span><span class="ss"> µm: seen </span><span class="sc">{</span>g[i]<span class="sc">:.0%}</span><span class="ss">, by chance </span><span class="sc">{</span>low[i]<span class="sc">:.0%}</span><span class="ss"> to </span><span class="sc">{</span>high[i]<span class="sc">:.0%}</span><span class="ss">, p = </span><span class="sc">{</span>p[i]<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>10 µm: seen 37%, by chance 6% to 21%, p = 0.001
+20 µm: seen 77%, by chance 32% to 63%, p = 0.001
+30 µm: seen 84%, by chance 62% to 92%, p = 0.294</code></pre>
+</div>
+</div>
+<p>At 10 and 20 µm the closeness is above chance. With 999 rounds, 0.001 is the smallest p you can get. At 30 µm it is not: at that distance almost everybody has a neighbor.</p>
+<h2 data-mirza="Same café, not a couple." id="decide-what-the-result-supports">What may you say?</h2>
+<p>Remember the secret: these cells do not look for each other. They only like the same two places. The shuffle answered its question correctly, and still a sentence like “A is attracted to B” would be wrong.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>You saw</th>
+<th>You may write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a high share</td>
+<td>“A cells often lie within 20 µm of a B cell”</td>
+</tr>
+<tr class="even">
+<td>more than the shuffle gives</td>
+<td>“…more often than if B cells were placed among all cells by chance”</td>
+</tr>
+<tr class="odd">
+<td>the same in several animals</td>
+<td>“…in 5 of 6 mice”, with one number for each mouse</td>
+</tr>
+<tr class="even">
+<td>nothing about function</td>
+<td>not “A talks to B”. That needs another experiment</td>
+</tr>
+</tbody>
+</table>
+<p>In this invented tissue, the chance of a gold label depends only on whether a cell lies in a nest. Shuffle separately inside and outside under <a href="#change-one-line">Change one line</a>. The first result is compatible with a shared preference for the nests.</p>
+<p>On a real slide, keep each anatomical region separate. A local shuffle can still break clusters. Check that the proposed null model preserves the spatial structure you need before using its p-values. <a href="../comet/workflow.html#compare">Compare two states in the same region</a>.</p>
+<p>One more rule. If you try many cell pairs and many distances, something will look special by accident. Say how many you tried, and correct for it. Packages such as <a href="https://doi.org/10.1038/s41592-021-01358-2" target="_blank" rel="noopener">Squidpy</a> do the same shuffle for all pairs of cell types at once.</p>
+<h2 data-mirza="Guess first. Then open it." id="change-one-line">Change one line</h2>
+<p>We ran each of these. Say what you expect before you open the answer.</p>
+<div class="try"><h3>Shuffle inside the nests and outside of them, separately</h3>
+<div class="swap"><div class="was">    fake[rng.choice(others, target.sum(), replace=False)] = True</div><div class="is">    for zone in (far &lt; 45, far &gt;= 45):                       # inside the nests, and outside
+        pool = np.flatnonzero(zone &amp; ~reference)
+        fake[rng.choice(pool, (target &amp; zone).sum(), replace=False)] = True</div></div>
+<details><summary>What happened, in chance.py</summary><pre>10 µm: seen 37%, by chance 29% to 40%, p = 0.263
+20 µm: seen 77%, by chance 66% to 79%, p = 0.106
+30 µm: seen 84%, by chance 80% to 92%, p = 0.828</pre><p>Now chance knows the nests, and nothing is special at any distance. The two kinds of cells share an address. They do not look for each other. That was the whole secret.</p></details></div>
+<div class="try"><h3>Make targets common everywhere</h3>
+<div class="swap"><div class="was">np.where(far &lt; 45, 0.6, 0.02)</div><div class="is">np.where(far &lt; 45, 0.6, 0.15)</div></div>
+<details><summary>What happened, in nearest.py</summary><pre>reference cells: 85  far enough from the border: 76  targets: 283
+within 10 µm of a target: 57%
+within 20 µm of a target: 97%
+within 30 µm of a target: 100%</pre><p>More reference cells have a target nearby, and still nobody looks for anybody. A high share alone is not a discovery.</p></details></div>
+<p><a href="../assets/notebooks/colocalization.ipynb" download="colocalization.ipynb">Download all the code of this page as a notebook</a>. It needs NumPy and SciPy.</p>
+<h2 data-mirza="No points. Only honour." id="check-yourself">Check yourself</h2>
+<div class="game" data-game=""></div>
+<noscript><p>The game needs JavaScript.</p></noscript>
+<script type="application/json" id="lesson-words">{"cards": {"define-a-neighborhood": {"life": "Many people on your street own a phone. That does not mean they moved here for your phone.", "what": "It fixes the question before the data can tempt you.", "try": "Drag the distance, then press “Few targets”.", "know": "Reference, targets, distance and border rule are written down."}, "read-one-result-in-python": {"life": "Ask each house: how far is the nearest bakery? Then count the houses with one around the corner.", "what": "It gives one honest number for each distance.", "try": "Read the output, and guess whether 77% is a lot.", "know": "You can name how many reference cells were left out at the border."}, "compare-with-chance": {"life": "At a wedding, let everybody change seats by lot. Do the cousins still sit together?", "what": "It tells you what closeness you get for free.", "try": "Press “50 times” in the picture.", "know": "You report the seen value together with the range of chance."}, "decide-what-the-result-supports": {"life": "Two people in the same café every morning. A couple? Or just good coffee?", "what": "It keeps the sentence as strong as the evidence, and not stronger.", "try": "Read your own sentence and remove every word that needs another experiment.", "know": "A critic could repeat your sentence without a smile."}}, "lines": {"import numpy as np": "NumPy for the numbers, SciPy for the search.", "from scipy.spatial import cKDTree": "A tree that finds the nearest point quickly, also among a million cells.", "rng = np.random.default_rng(1)": "The dice, with a seed.", "side = 400                                                   # µm": "Our tissue is a square of 0.4 millimeters.", "cells = rng.uniform(0, side, (1500, 2))": "1,500 cells, each with an x and a y in µm. With your data: pixels times the pixel size.", "nests = np.array([[110, 130], [280, 270]])": "Two places that both kinds of cells like.", "far = np.linalg.norm(cells[:, None] - nests, axis=2).min(axis=1)": "How far is each cell from the closer place?", "target = rng.random(len(cells)) < np.where(far < 45, 0.6, 0.02)": "Targets live in the nests.", "reference = ~target & (rng.random(len(cells)) < np.where(far < 60, 0.5, 0.03))": "Reference cells like the same places. They never look at a target.", "radii = np.array([10, 20, 30])": "The distances, chosen before the result.", "border = np.minimum(cells, side - cells).min(axis=1)": "How far is each cell from the closest border?", "eligible = reference & (border >= radii.max())               # its whole neighborhood was seen": "Only these may answer. The same cells for all three distances.", "nearest = cKDTree(cells[target]).query(cells[eligible])[0]": "For each reference cell: the distance to its nearest target.", "g = np.array([(nearest <= r).mean() for r in radii])": "The share of reference cells with a target inside the distance.", "print(\"reference cells:\", reference.sum(), \" far enough from the border:\", eligible.sum(), \" targets:\", target.sum())": "Always print how many cells stand behind a percentage.", "def closeness(target):": "The same measurement as before, now as a recipe that we can repeat.", "return np.array([(nearest <= r).mean() for r in radii])": "The share that is close enough, for each distance.", "# Chance: the same cells in the same places, but the name \"target\" goes to other cells": "The idea of the whole page in one line.", "others = np.flatnonzero(~reference)": "Who may get the name? Every cell that is not a reference cell.", "for i in range(len(shuffled)):": "999 lotteries.", "fake[rng.choice(others, target.sum(), replace=False)] = True": "As many fake targets as there are real ones.", "low, high = np.percentile(shuffled, [2.5, 97.5], axis=0)": "The range in which chance usually lies.", "p = (1 + (shuffled >= g).sum(axis=0)) / (1 + len(shuffled))": "How often was chance as good as reality? The real picture counts as one round, so p is never zero.", "for i, r in enumerate(radii):": "One line for each distance: seen, and what chance gives."}, "game": {"name": "A couple, or good coffee?", "start": "Two cells were seen together. Is it love? Six rounds, three minutes.", "end": "They only liked the same café. You were the one who asked.", "rounds": [{"at": "define-a-neighborhood", "ask": "90% of A cells have a B cell within 30 µm. What do you ask first?", "options": ["How common are B cells?", "Which receptor do they use?", "Where can I publish it?"], "why": "If B is everywhere, everybody has one nearby."}, {"at": "define-a-neighborhood", "ask": "A reference cell lies 5 µm from the border of the picture. The distance is 20 µm.", "options": ["Leave it out as a reference", "Count it as lonely", "Count it twice"], "why": "Its neighbor may stand outside of the picture."}, {"kind": "guess", "at": "compare-with-chance", "ask": "With 999 shuffles, what is the smallest p you can get, in thousandths?", "from": 0, "to": 50, "answer": 1, "near": 2, "unit": " / 1000", "why": "The real picture counts as one round of a thousand. More shuffles, smaller p, same biology."}, {"at": "compare-with-chance", "ask": "What stays the same when you shuffle the names?", "options": ["The place of every cell, and the number of targets", "The neighbors", "The result"], "why": "Only the names change. So the shape of the tissue cannot fool you."}, {"kind": "sort", "at": "decide-what-the-result-supports", "ask": "May you write it?", "baskets": ["Yes", "No"], "items": [["A cells often lie within 20 µm of B cells", 0], ["A cells recruit B cells", 1], ["closer than a random placement among all cells", 0], ["A cells signal to B cells", 1]], "why": "Place is what you measured. Recruiting and signaling need another experiment."}, {"at": "read-one-result-in-python", "ask": "Six mice, 40,000 cells. How many numbers go into the comparison of the groups?", "options": ["6", "40,000", "One for each radius and cell"], "why": "One closeness for each mouse."}]}}</script>
+<div class="patoq">
+<p>Learn the idea in the PATOQ book: <a href="https://arashabadi.github.io/patoq/en/spatial-python.html#near-is-not-contact" target="_blank" rel="noopener">Near is not contact</a> · <a href="https://arashabadi.github.io/patoq/en/mathematics_fundamentals.html#many-tests" target="_blank" rel="noopener">Many tests</a> · <a href="https://arashabadi.github.io/patoq/en/spatial-python.html#cells-or-animals" target="_blank" rel="noopener">Cells or animals?</a></p>
+</div>
+
+<nav class="onward" aria-label="Next protocol"><a class="before" href="../comet/pilot.html"><small>Before</small>Pilot</a><a class="after" href="../comet/regional.html"><small>Next</small>Regions</a></nav>
+</main>
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../lab/index.html">Lab protocols</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <p>© 2026 Arash Bagherabadi. Text and drawings: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Code: <a href="https://github.com/arashabadi/arashabadi.github.io#licence">MIT</a>.</p>
+</footer>
+<script type="module" src="../scripts/page.js"></script>
+<script type="module" src="../scripts/lesson.js"></script>
+
+
+</body></html>

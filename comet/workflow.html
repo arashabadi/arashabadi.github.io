@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<link href="../pictures/favicon.svg" rel="icon" type="image/svg+xml"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting a COMET comparison with Nextflow – Arash Bagherabadi</title>
+<meta name="description" content="Follow eight cells through a comparison in Python. Run the same code in two Nextflow steps.">
+<meta name="author" content="Arash Bagherabadi">
+<meta name="version" content="1.2.0">
+<link rel="canonical" href="https://arashabadi.github.io/comet/workflow.html">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch { /* storage is off */ }</script>
+<link rel="preload" href="../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="modulepreload" href="../scripts/lesson.js">
+<link rel="modulepreload" href="../figures/lesson-figures.js">
+<link rel="modulepreload" href="../figures/comet-figures.js">
+<link rel="modulepreload" href="../scripts/game.js">
+<link rel="modulepreload" href="../scripts/page.js">
+<link rel="modulepreload" href="../scripts/helpers.js">
+<link rel="stylesheet" href="../styles/lesson.css">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
+<meta property="og:title" content="Troubleshooting a COMET comparison with Nextflow – Arash Bagherabadi">
+<meta property="og:description" content="Follow eight cells through a comparison in Python. Run the same code in two Nextflow steps.">
+<meta property="og:image" content="https://arashabadi.github.io/comet/pictures/share.png">
+<meta property="og:site_name" content="Arash Bagherabadi">
+<meta name="twitter:title" content="Troubleshooting a COMET comparison with Nextflow – Arash Bagherabadi">
+<meta name="twitter:description" content="Follow eight cells through a comparison in Python. Run the same code in two Nextflow steps.">
+<meta name="twitter:image" content="https://arashabadi.github.io/comet/pictures/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson-page">
+<a class="skip" href="#main">Skip to the text</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-scholar" viewbox="0 0 24 24"><path d="M5.2 13.8 0 9.5 12 0l12 9.5-5.2 4.3a7.5 7.5 0 0 0-13.6 0zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></symbol>
+  <symbol id="i-github" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></symbol>
+  <symbol id="i-linkedin" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></symbol>
+  <symbol id="i-orcid" viewbox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 4.4a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm-.8 3h1.5v10.1H6.6zm3.6 0h3.9c3.7 0 5.3 2.7 5.3 5 0 2.6-2 5.1-5.3 5.1h-3.9zm1.4 1.3v7.5H14c3.2 0 4-2.5 4-3.8 0-2-1.3-3.7-4.1-3.7z"></path></symbol>
+  <symbol id="i-x" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 15.5 6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.5 5.9zm-1.1 18.1h1.7L8.3 3.8H6.4z"></path></symbol>
+  <symbol id="i-mail" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"></path></symbol>
+  <symbol id="i-card" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20.5c0-3.6 3-5.5 7-5.5s7 1.9 7 5.5M19 8v6M16 11h6"></path></symbol>
+  <symbol id="i-sun" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
+  <symbol id="i-moon" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></symbol>
+</svg>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#about">About</a>
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <div class="site-icons">
+    <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#i-scholar"></use></svg></a>
+    <a href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"></use></svg></a>
+    <button type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><svg class="sun"><use href="#i-sun"></use></svg><svg class="moon"><use href="#i-moon"></use></svg></button>
+  </div>
+</header>
+<main id="main">
+<header class="page-head quarto-title-block"><nav class="path" aria-label="Lab protocols"><a href="../projects.html">Projects</a><a href="../lab/index.html">Lab protocols</a><b>COMET</b><a href="../comet/index.html">Overview</a><a href="../comet/qupath.html">QuPath</a><a href="../comet/intake.html">Prepare</a><a href="../comet/jobs.html">Slurm</a><a href="../comet/segmentation.html">Segment</a><a href="../comet/pilot.html">Pilot</a><a href="../comet/colocalization.html">Neighbors</a><a href="../comet/regional.html">Regions</a><a href="../comet/workflow.html" aria-current="page">Workflow</a></nav><h1>What changes when we pool regions?</h1><p class="lead">Follow eight cells through a comparison in Python. Run the same code in two Nextflow steps.</p><div class="page-line"><svg class="mirza" viewbox="0 0 70 50" aria-hidden="true"><g class="m-legs" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M16.5 34v13.4"></path><path d="M27.5 34v13.4"></path></g>
+<g class="m-top"><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="4.4" r="3" fill="currentColor"></circle><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"></rect><rect x="11.5" y="14.5" width="21" height="10.5" rx="5.25" fill="#10171c"></rect><g class="m-eyes" fill="#f4efe6"><rect x="16.6" y="17.2" width="2.9" height="5.2" rx="1.45"></rect><rect x="24.5" y="17.2" width="2.9" height="5.2" rx="1.45"></rect></g><path class="m-lip" d="M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z" fill="#f4efe6" stroke="#10171c" stroke-width=".8"></path></g>
+<g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M45 46.5h20" stroke-width="2.8"></path><path d="M59 46a13 13 0 0 0 0-19" stroke-width="2.6"></path><path d="m53.5 14 6 14" stroke-width="6"></path></g><path d="M47 37.5h11" stroke="var(--tee)" stroke-width="2.6" stroke-linecap="round"></path><path d="m52 10.5 1.8 4" stroke="var(--gold)" stroke-width="7"></path>
+</svg><p class="bubble">I counted twice. Both answers were right.</p></div></header>
+<p>Three out of four marker-positive B cells have a CD4 T cell nearby. Only one of four marker-negative B cells does. Did the marker tell us anything beyond where the cells live?</p>
+<p>This exercise uses <strong>one invented mouse</strong>. You can do it here without installing anything. For your own image, start with <a href="../comet/qupath.html">QuPath on Cheaha</a>, then run <a href="../comet/pilot.html">one region through the pilot</a>.</p>
+<h2 data-mirza="One outline. How many cells?" id="review">Before counting</h2>
+<p>Open a dense field and a sparse field. Save the source image ID, pixel size, channel map and field coordinates. Check the original tissue outline against landmarks in each image.</p>
+<ol type="1">
+<li><strong>Check the mask.</strong> Toggle the outline over the nuclear and lineage stains. Flag a split cell, a missed cell or two cells inside one mask.</li>
+<li><strong>Check the label.</strong> Judge B and T evidence before looking at the state marker. Keep conflicts separate. A label borrowed from neighbors can bias a later test of those neighbors.</li>
+<li><strong>Check the signal.</strong> Compare the whole mask with its interior and the next cell. Leave doubtful ownership unresolved. If many values are exactly zero, ask how the image was processed before changing a cutoff.</li>
+</ol>
+<p>Choose a threshold using controls or independent review. Test it on fields you held out. For each eligible B cell, record one hit if at least one CD4 T cell lies within 20 µm. We chose this distance for practice. <a href="../comet/colocalization.html#define-a-neighborhood">Check the edges first</a>.</p>
+<h2 data-mirza="Same eight cells. Two ways to count." id="compare">Compare like with like</h2>
+<div class="scene">
+<section id="where-were-the-positive-cells" class="step" data-fig="regions">
+<h3>Where were the positive cells?</h3>
+<p>A gold dot is a B cell with a neighbor. A gray dot has none within the chosen distance. Press <strong>Split by region</strong>. Watch what happens to the gap.</p>
+</section>
+</div>
+<p>In each row the first list holds the positive cells and the second holds the negative cells. Each 1 means a hit. Each 0 means we saw the whole neighborhood and found no target.</p>
+<div class="code-here" data-file="regions.py">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One invented mouse. Each list holds hits (1) and misses (0) within 20 µm.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>regions <span class="op">=</span> {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Dense"</span>: ([<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], [<span class="dv">1</span>]),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Sparse"</span>: ([<span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>]),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (positive, negative) <span class="kw">in</span> regions.items():</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> group <span class="kw">in</span> (positive, negative):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">any</span>(hit <span class="kw">not</span> <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>) <span class="cf">for</span> hit <span class="kw">in</span> group):</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Use one 0 or 1 per reviewed B cell"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, <span class="st">"positive"</span>, <span class="bu">sum</span>(positive), <span class="st">"/"</span>, <span class="bu">len</span>(positive),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>          <span class="st">"negative"</span>, <span class="bu">sum</span>(negative), <span class="st">"/"</span>, <span class="bu">len</span>(negative))</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>Dense positive 3 / 3 negative 1 / 1
+Sparse positive 0 / 1 negative 0 / 3</code></pre>
+</div>
+</div>
+<p>Subtract the negative group’s share from the positive group’s share. A missing group leaves the question open.</p>
+<div class="code-here" data-file="compare.py">
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> difference(positive, negative):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> positive <span class="kw">or</span> <span class="kw">not</span> negative:</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"unestimable"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    gap <span class="op">=</span> <span class="bu">sum</span>(positive) <span class="op">/</span> <span class="bu">len</span>(positive) <span class="op">-</span> <span class="bu">sum</span>(negative) <span class="op">/</span> <span class="bu">len</span>(negative)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> gap<span class="sc">:g}</span><span class="ss"> percentage points"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>all_pos, all_neg <span class="op">=</span> [], []</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (positive, negative) <span class="kw">in</span> regions.items():</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, difference(positive, negative))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    all_pos.extend(positive)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    all_neg.extend(negative)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Pooled"</span>, difference(all_pos, all_neg))</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>Dense 0 percentage points
+Sparse 0 percentage points
+Pooled 50 percentage points</code></pre>
+</div>
+</div>
+<p>The pooled gap is 50 percentage points. Within each region the gap is zero. Three of the four positive cells happened to live in the dense region.</p>
+<p>For real tissue, compare cells within each mouse and each registered region. Keep the two sides of a boundary separate. Match local density and distance to the boundary. Report missed matches and unknown locations. This is a descriptive comparison. A test of enrichment also needs a <a href="../comet/colocalization.html#decide-what-the-result-supports">suitable model of chance</a>.</p>
+<h2 data-mirza="I kept the first receipt." id="run">Run the two steps</h2>
+<p><a href="../assets/regions.nf" download="regions.nf">Download regions.nf</a> into your Downloads folder. It contains the same Python as this page. It uses invented lists and never opens a slide. You need <a href="https://docs.seqera.io/nextflow/install" target="_blank" rel="noopener">Nextflow</a> and Python 3 on your path.</p>
+<p>Open a terminal on a computer with those tools. Run the first step by itself. Then ask for the comparison in the same folder.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$HOME</span><span class="st">/comet-practice"</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$HOME</span><span class="st">/comet-practice"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run <span class="st">"</span><span class="va">$HOME</span><span class="st">/Downloads/regions.nf"</span> <span class="at">--mode</span> count</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run <span class="st">"</span><span class="va">$HOME</span><span class="st">/Downloads/regions.nf"</span> <span class="at">--mode</span> compare <span class="at">-resume</span></span></code></pre></div>
+<p><strong>COUNT</strong> checks the hits and writes <code>regions.json</code>. <strong>COMPARE</strong> reads it and prints the three differences. Check the values against the output above. Keep both <code>.nextflow/cache</code> and <code>work</code> for <a href="https://docs.seqera.io/nextflow/cache-and-resume" target="_blank" rel="noopener">resume</a>. A cached task means Nextflow could reuse its files. It says nothing about the quality of the masks.</p>
+<h2 data-mirza="What would you hand to the next person?" id="handoff">From practice to a lab workflow</h2>
+<p><strong>In progress.</strong> The download runs locally. The proposed Cheaha workflow would use a sample sheet and a choice of steps, following the example of <a href="https://github.com/U-BDS/nf_xpatial" target="_blank" rel="noopener">U-BDS nf_xpatial</a>. That workflow takes Xenium data. COMET needs its own channel map and intensity checks.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>If you have</th>
+<th>Start with</th>
+<th>Keep for the next person</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A new OME-TIFF</td>
+<td><a href="../comet/intake.html">Image checks</a></td>
+<td>Sample ID, series, channels, units and source checksum</td>
+</tr>
+<tr class="even">
+<td>A checked crop</td>
+<td><a href="../comet/segmentation.html">Cell masks</a> or <a href="../comet/regional.html">regional signals</a></td>
+<td>Coordinates, method, settings and review record</td>
+</tr>
+<tr class="odd">
+<td>Reviewed cells</td>
+<td><a href="../comet/colocalization.html">Neighborhoods</a></td>
+<td>Cell IDs, region IDs, eligible counts and exclusions per mouse</td>
+</tr>
+</tbody>
+</table>
+<p>Python handles measurements. Nextflow can submit separate tasks through <a href="https://docs.seqera.io/nextflow/executor#slurm" target="_blank" rel="noopener">Slurm</a>. Before scaling up, <a href="../comet/jobs.html">run a small job</a> and compare its output with the notebook. An optional <a href="https://doi.org/10.1038/s41592-026-03155-1" target="_blank" rel="noopener">spatialproteomics</a> export is worth testing if another tool needs AnnData or SpatialData. Check that cell IDs, coordinates, units and raw values survive a round trip.</p>
+<p>For one repeated action in QuPath, try a <a href="https://qupath.readthedocs.io/en/latest/docs/scripting/overview.html" target="_blank" rel="noopener">Groovy script</a>. For a shared review window, the <a href="https://github.com/qupath/qupath-extension-template" target="_blank" rel="noopener">extension template</a> is a starting point. Plan for Java, JavaFX, Gradle and tests against the QuPath version in the lab. A good first test is reopening the same field without losing an unsaved outline.</p>
+<h2 data-mirza="Guess first. Then open it." id="change-one-line">Change one line</h2>
+<p>We ran each of these. Say what you expect before you open the answer.</p>
+<div class="try"><h3>Exclude the only negative cell in the dense region</h3>
+<div class="swap"><div class="was">all_pos, all_neg = [], []</div><div class="is">regions["Dense"] = ([1, 1, 1], [])
+all_pos, all_neg = [], []</div></div>
+<details><summary>What happened, in compare.py</summary><pre>Dense unestimable
+Sparse 0 percentage points
+Pooled 75 percentage points</pre><p>The pooled gap grows, but the dense region has lost its comparison. Zero would mean a tie.</p></details></div>
+<div class="try"><h3>Give both regions the same mix of positive and negative cells</h3>
+<div class="swap"><div class="was">all_pos, all_neg = [], []</div><div class="is">regions["Sparse"] = ([0, 0, 0], [0])
+all_pos, all_neg = [], []</div></div>
+<details><summary>What happened, in compare.py</summary><pre>Dense 0 percentage points
+Sparse 0 percentage points
+Pooled 0 percentage points</pre><p>Each group now has half its cells in each region. The pooled gap disappears.</p></details></div>
+<p><a href="../assets/notebooks/workflow.ipynb" download="workflow.ipynb">Download all the code of this page as a notebook</a>. The notebook uses only Python 3.</p>
+<h2 data-mirza="No points. Only honour." id="check-yourself">Check yourself</h2>
+<div class="game" data-game=""></div>
+<noscript><p>The game needs JavaScript.</p></noscript>
+<script type="application/json" id="lesson-words">{"cards": {"review": {"life": "A porch light can shine through the window next door.", "what": "Keep the cell outline, its identity and its state as separate decisions.", "try": "Hide the state stain and decide which lineage the cell belongs to.", "know": "Each decision has a record, including any uncertainty."}, "compare": {"life": "A shop beside a station sees more customers just because of its address.", "what": "Check whether both groups had the same opportunity to see a neighbor.", "try": "Split the regions. Read across one row at a time.", "know": "You can explain why the pooled gap vanishes."}, "run": {"life": "You can cook a second dish with the rice you already made.", "what": "Pass one file from a counting step to a comparison step.", "try": "Run count first. Then resume with compare.", "know": "The second run gives the same three differences as Python."}, "handoff": {"life": "A key helps only if someone knows which door it opens.", "what": "Name the inputs and outputs of each step.", "try": "Ask someone to reopen a field using only your saved record.", "know": "They find the same cells in the right place."}}, "lines": {"regions = {": "Each key names one place in a single invented mouse.", "\"Dense\": ([1, 1, 1], [1]),": "Three positive and one negative cell. All four have a neighbor.", "\"Sparse\": ([0], [0, 0, 0]),": "One positive and three negative cells. None has a neighbor.", "for name, (positive, negative) in regions.items():": "Read both groups in one region before moving to the next.", "for group in (positive, negative):": "Check the two lists separately.", "if any(hit not in (0, 1) for hit in group):": "This question takes yes or no. A count of two neighbors still earns one hit.", "raise ValueError(\"Use one 0 or 1 per reviewed B cell\")": "Stop if a value has the wrong meaning.", "print(name, \"positive\", sum(positive), \"/\", len(positive),": "The sum counts the hits. The length counts all eligible cells.", "def difference(positive, negative):": "Use the same subtraction in every region.", "if not positive or not negative:": "An empty list means there is nobody to compare on that side.", "return \"unestimable\"": "A missing comparison is different from an observed tie.", "gap = sum(positive) / len(positive) - sum(negative) / len(negative)": "Subtract the two fractions in a fixed order.", "return f\"{100 * gap:g} percentage points\"": "A difference of 0.5 is 50 percentage points.", "all_pos, all_neg = [], []": "Start two empty lists for the pooled calculation.", "print(name, difference(positive, negative))": "The comparison for this place alone.", "all_pos.extend(positive)": "Add every positive cell to the same list, forgetting where it lived.", "all_neg.extend(negative)": "Pool the negative cells too.", "print(\"Pooled\", difference(all_pos, all_neg))": "Now the two lists represent different mixtures of places.", "mkdir -p \"$HOME/comet-practice\"": "Make a place for the practice run.", "cd \"$HOME/comet-practice\"": "Run both commands from the same folder.", "nextflow run \"$HOME/Downloads/regions.nf\" --mode count": "Check the invented lists and stop after counting.", "nextflow run \"$HOME/Downloads/regions.nf\" --mode compare -resume": "Reuse an unchanged count when its files are available, then calculate the differences."}, "game": {"name": "Eight cells", "start": "A colleague asks what the numbers mean.", "end": "Now hand over the field and the comparison.", "rounds": [{"at": "review", "ask": "Two nuclei share one outline. What comes first?", "options": ["Flag a possible merge", "Raise the threshold", "Count two positive cells"], "why": "Check the boundary before assigning the signal."}, {"at": "compare", "ask": "No negative cells remain in a region. What is the gap there?", "options": ["Unestimable", "Zero", "100 points"], "why": "One denominator is missing."}, {"at": "run", "ask": "COUNT was cached. What did that tell you?", "options": ["Nextflow reused its output", "A reviewer checked the cells", "The marker was calibrated"], "why": "A cache records computational work."}, {"at": "handoff", "ask": "Which check would catch a change from pixels to micrometers?", "options": ["Reopen a known field and verify the scale", "Count output files", "Check the job time"], "why": "Coordinates need a unit and a frame of reference."}]}}</script>
+
+<nav class="onward" aria-label="Next protocol"><a class="before" href="../comet/regional.html"><small>Before</small>Regions</a></nav>
+</main>
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../lab/index.html">Lab protocols</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <p>© 2026 Arash Bagherabadi. Text and drawings: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Code: <a href="https://github.com/arashabadi/arashabadi.github.io#licence">MIT</a>.</p>
+</footer>
+<script type="module" src="../scripts/page.js"></script>
+<script type="module" src="../scripts/lesson.js"></script>
+
+
+</body></html>

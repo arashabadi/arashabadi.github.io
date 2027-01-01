@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<link href="../pictures/favicon.svg" rel="icon" type="image/svg+xml"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reproducible computing – Arash Bagherabadi</title>
+<meta name="description" content="Organize an analysis so a collaborator can repeat it on another machine.">
+<meta name="author" content="Arash Bagherabadi">
+<meta name="version" content="1.2.0">
+<link rel="canonical" href="https://arashabadi.github.io/lab/reproducible-computing.html">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch { /* storage is off */ }</script>
+<link rel="preload" href="../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="modulepreload" href="../scripts/lesson.js">
+<link rel="modulepreload" href="../figures/lesson-figures.js">
+<link rel="modulepreload" href="../figures/comet-figures.js">
+<link rel="modulepreload" href="../scripts/game.js">
+<link rel="modulepreload" href="../scripts/page.js">
+<link rel="modulepreload" href="../scripts/helpers.js">
+<link rel="stylesheet" href="../styles/lesson.css">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
+<meta property="og:title" content="Reproducible computing – Arash Bagherabadi">
+<meta property="og:description" content="Organize an analysis so a collaborator can repeat it on another machine.">
+<meta property="og:image" content="https://arashabadi.github.io/lab/pictures/share.png">
+<meta property="og:site_name" content="Arash Bagherabadi">
+<meta name="twitter:title" content="Reproducible computing – Arash Bagherabadi">
+<meta name="twitter:description" content="Organize an analysis so a collaborator can repeat it on another machine.">
+<meta name="twitter:image" content="https://arashabadi.github.io/lab/pictures/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson-page">
+<a class="skip" href="#main">Skip to the text</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-scholar" viewbox="0 0 24 24"><path d="M5.2 13.8 0 9.5 12 0l12 9.5-5.2 4.3a7.5 7.5 0 0 0-13.6 0zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></symbol>
+  <symbol id="i-github" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></symbol>
+  <symbol id="i-linkedin" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></symbol>
+  <symbol id="i-orcid" viewbox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 4.4a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm-.8 3h1.5v10.1H6.6zm3.6 0h3.9c3.7 0 5.3 2.7 5.3 5 0 2.6-2 5.1-5.3 5.1h-3.9zm1.4 1.3v7.5H14c3.2 0 4-2.5 4-3.8 0-2-1.3-3.7-4.1-3.7z"></path></symbol>
+  <symbol id="i-x" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 15.5 6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.5 5.9zm-1.1 18.1h1.7L8.3 3.8H6.4z"></path></symbol>
+  <symbol id="i-mail" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"></path></symbol>
+  <symbol id="i-card" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20.5c0-3.6 3-5.5 7-5.5s7 1.9 7 5.5M19 8v6M16 11h6"></path></symbol>
+  <symbol id="i-sun" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
+  <symbol id="i-moon" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></symbol>
+</svg>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#about">About</a>
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <div class="site-icons">
+    <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#i-scholar"></use></svg></a>
+    <a href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"></use></svg></a>
+    <button type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><svg class="sun"><use href="#i-sun"></use></svg><svg class="moon"><use href="#i-moon"></use></svg></button>
+  </div>
+</header>
+<main id="main">
+<header class="page-head quarto-title-block"><nav class="path" aria-label="Lab protocols"><a href="../projects.html">Projects</a><a href="../lab/index.html">Lab protocols</a><b>Computing</b><a href="../lab/reproducible-computing.html" aria-current="page">Repeat it</a><a href="../lab/analysis-handoff.html">Hand it over</a></nav><h1>Will it run again in a year?</h1><p class="lead">Organize an analysis so a collaborator can repeat it on another machine.</p><div class="page-line"><svg class="mirza" viewbox="0 0 70 50" aria-hidden="true"><g class="m-legs" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M16.5 34v13.4"></path><path d="M27.5 34v13.4"></path></g>
+<g class="m-top"><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="4.4" r="3" fill="currentColor"></circle><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"></rect><rect x="11.5" y="14.5" width="21" height="10.5" rx="5.25" fill="#10171c"></rect><g class="m-eyes" fill="#f4efe6"><rect x="16.6" y="17.2" width="2.9" height="5.2" rx="1.45"></rect><rect x="24.5" y="17.2" width="2.9" height="5.2" rx="1.45"></rect></g><path class="m-lip" d="M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z" fill="#f4efe6" stroke="#10171c" stroke-width=".8"></path></g>
+<path d="M44 29h20v14H44z" fill="var(--mass)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M41 46.5h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path><path d="m47.5 33 3 2.8-3 2.8M53 39h5" fill="none" stroke="var(--tee)" stroke-width="1.7" stroke-linecap="round"></path>
+</svg><p class="bubble">“It works on my machine” is not a method.</p></div></header>
+<p>An analysis is reproducible when another person can take your files, run them on another computer, and get the same answer. Four habits do most of the work. They cost an afternoon now and save a month later. <a href="https://doi.org/10.1371/journal.pcbi.1003285" target="_blank" rel="noopener">Ten simple rules for reproducible research</a></p>
+<h2 data-mirza="Four habits. None of them hurts." id="set-up-the-project">Name what you sampled</h2>
+<div class="scene">
+<section id="count-the-right-thing" class="step" data-fig="unit">
+<h3>Count the right thing</h3>
+<p>Write the biological question in one sentence. Then write the unit you sampled: a donor, an animal, or an independent culture. That unit is your n.&nbsp;<a href="https://doi.org/10.1371/journal.pbio.2005282" target="_blank" rel="noopener">What exactly is n?</a></p>
+<p>Give every specimen, image and run its own name. Keep a small table, called a <strong>manifest</strong>, that connects each name to its file. If a name changes, change it there first.</p>
+</section>
+</div>
+<p>A manifest is only useful if it is true. This code compares the table with the folder. It is the first thing to run, before any analysis.</p>
+<div class="code-here" data-file="manifest.py">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Four invented images, and the table that should describe them</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> Path(<span class="st">"images"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>images.mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"s1.tif"</span>, <span class="st">"s2.tif"</span>, <span class="st">"s3.tif"</span>, <span class="st">"s4_new.tif"</span>]:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    (images <span class="op">/</span> name).write_text(<span class="st">"pixels of "</span> <span class="op">+</span> name)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"manifest.csv"</span>).write_text(<span class="st">"specimen,mouse,treatment,file</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"s1,m1,control,s1.tif</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"s2,m1,control,s2.tif</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"s3,m2,treated,s3.tif</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"s4,m3,treated,s4.tif</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> <span class="bu">list</span>(csv.DictReader(<span class="bu">open</span>(<span class="st">"manifest.csv"</span>)))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>listed <span class="op">=</span> [row[<span class="st">"file"</span>] <span class="cf">for</span> row <span class="kw">in</span> rows]</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>found <span class="op">=</span> {path.name <span class="cf">for</span> path <span class="kw">in</span> images.iterdir()}</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rows:"</span>, <span class="bu">len</span>(rows), <span class="st">" mice:"</span>, <span class="bu">len</span>({row[<span class="st">"mouse"</span>] <span class="cf">for</span> row <span class="kw">in</span> rows}))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a name stands twice:"</span>, <span class="bu">len</span>(listed) <span class="op">!=</span> <span class="bu">len</span>(<span class="bu">set</span>(listed)))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"in the table, not in the folder:"</span>, <span class="bu">sorted</span>(<span class="bu">set</span>(listed) <span class="op">-</span> found))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"in the folder, not in the table:"</span>, <span class="bu">sorted</span>(found <span class="op">-</span> <span class="bu">set</span>(listed)))</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>rows: 4  mice: 3
+a name stands twice: False
+in the table, not in the folder: ['s4.tif']
+in the folder, not in the table: ['s4_new.tif']</code></pre>
+</div>
+</div>
+<p>Four rows, but only three mice. And one image was renamed without telling the table: <code>s4.tif</code> is missing, <code>s4_new.tif</code> belongs to nobody. No program would have warned you.</p>
+<h2 data-mirza="Everything has a drawer. Even the password." id="give-every-file-a-place">Give every file a place</h2>
+<div class="scene">
+<section id="four-folders-are-enough" class="step" data-fig="files">
+<h3>Four folders are enough</h3>
+<p>Keep code, settings, inputs and results apart. Put code, settings and environment files under Git, so every change has a date and a reason.</p>
+<p>Never edit an input. If it must change, write a new file and keep the code that made it.</p>
+<p>Keep passwords, private inputs and large outputs out of public repositories. Deleting a file later does not remove it from the history.</p>
+</section>
+</div>
+<h2 data-mirza="Same recipe, other oven, other cake." id="save-the-versions">Save the versions</h2>
+<div class="scene">
+<section id="write-down-the-kitchen-too" class="step" data-fig="environment">
+<h3>Write down the kitchen too</h3>
+<p>The same code can give another answer with another version of a package. Save the environment next to the code.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip freeze <span class="op">&gt;</span> requirements.txt   <span class="co"># with pip</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env export <span class="op">&gt;</span> environment.yml        <span class="co"># with conda</span></span></code></pre></div>
+<p>In Jupyter, check that the notebook really uses that environment:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sys.executable)</span></code></pre></div>
+</section>
+</div>
+<p>Chance is a hidden setting too. Many methods draw random numbers: a UMAP, a clustering, a bootstrap. Give them a <strong>seed</strong>, and compare two runs by their fingerprint instead of by eye.</p>
+<div class="code-here" data-file="same-answer.py">
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> analysis(seed<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A small bootstrap: how sure are we of the mean of five animals?"""</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    animals <span class="op">=</span> np.array([<span class="fl">4.1</span>, <span class="fl">5.0</span>, <span class="fl">3.6</span>, <span class="fl">4.8</span>, <span class="fl">4.4</span>])</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    means <span class="op">=</span> rng.choice(animals, size<span class="op">=</span>(<span class="dv">1000</span>, <span class="dv">5</span>)).mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.percentile(means, [<span class="fl">2.5</span>, <span class="fl">97.5</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fingerprint(result):</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hashlib.sha256(result.tobytes()).hexdigest()[:<span class="dv">8</span>]</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>first, second <span class="op">=</span> analysis(seed<span class="op">=</span><span class="dv">0</span>), analysis(seed<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"interval:"</span>, first)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"run 1:"</span>, fingerprint(first))</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"run 2:"</span>, fingerprint(second))</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the same:"</span>, fingerprint(first) <span class="op">==</span> fingerprint(second))</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>interval: [3.94 4.78]
+run 1: 87bbcd8b
+run 2: 87bbcd8b
+the same: True</code></pre>
+</div>
+</div>
+<p>The fingerprint is short, and it changes completely if one digit of the result changes. Put it into the log of every run.</p>
+<h2 data-mirza="Small first. Then the big machine." id="verify-before-scaling-up">Try a small piece first</h2>
+<div class="scene">
+<section id="fail-early-fail-cheaply" class="step" data-fig="small" data-v=".7">
+<h3>Fail early, fail cheaply</h3>
+<p>Choose an input that is small but still passes through every step. Write down one number you expect, such as how many samples come out, and check it. Then grow.</p>
+<p>Use a compute session, not a login node, for large files and GPU jobs.</p>
+</section>
+</div>
+<p>Before the full run, all three must be true:</p>
+<ul>
+<li>The small run finished in the environment you will really use.</li>
+<li>One count, size or figure matches what you expected, and you wrote down how you checked it.</li>
+<li>The command, software versions, job status and output folder are written in one place. The <a href="../lab/analysis-handoff.html">analysis handoff</a> has a form for it.</li>
+</ul>
+<h2 data-mirza="Guess first. Then open it." id="change-one-line">Change one line</h2>
+<p>We ran each of these. Say what you expect before you open the answer.</p>
+<div class="try"><h3>Take the seed away</h3>
+<div class="swap"><div class="was">analysis(seed=0), analysis(seed=0)</div><div class="is">analysis(), analysis()</div></div>
+<details><summary>What happened, in same-answer.py</summary><pre>interval: [3.94 4.8 ]
+run 1: 478065ac
+run 2: 0c18b770
+the same: False</pre><p>The code did not change, and the fingerprint did. Somebody who repeats your work sees another number and does not know why. One word would have told them.</p></details></div>
+<div class="try"><h3>Give the fourth image its old name back</h3>
+<div class="swap"><div class="was">"s4_new.tif"]</div><div class="is">"s4.tif"]</div></div>
+<details><summary>What happened, in manifest.py</summary><pre>rows: 4  mice: 3
+a name stands twice: False
+in the table, not in the folder: []
+in the folder, not in the table: []</pre><p>Both lists are empty. This is what a healthy manifest prints, and it is worth printing at the top of every run.</p></details></div>
+<p><a href="../assets/notebooks/reproducible-computing.ipynb" download="reproducible-computing.ipynb">Download all the code of this page as a notebook</a>. It needs NumPy and makes its own small files.</p>
+<h2 data-mirza="No points. Only honour." id="check-yourself">Check yourself</h2>
+<div class="game" data-game=""></div>
+<noscript><p>The game needs JavaScript.</p></noscript>
+<script type="application/json" id="lesson-words">{"cards": {"set-up-the-project": {"life": "A manifest is the guest list at the door. Without it, everybody at the party says they were invited.", "what": "It ties every name to one file and one animal.", "try": "Compare the table with the folder before you analyze anything.", "know": "Nothing is missing, nothing is left over, and you can say your n without counting cells."}, "give-every-file-a-place": {"life": "Keys, bills and bread have their own place at home. In one big bag, you find only the bread.", "what": "Anybody can guess where a thing is, also you in a year.", "try": "Sort the five files in the picture.", "know": "You could delete the results folder and make it again from the other three."}, "save-the-versions": {"life": "Grandmother’s recipe fails in your oven. She never wrote down which oven.", "what": "It keeps the tools of today for the reader of tomorrow.", "try": "Save the environment, set a seed, run twice.", "know": "Both runs give the same fingerprint."}, "verify-before-scaling-up": {"life": "You taste one spoon before you serve soup to a hundred people.", "what": "It finds the mistake in minutes instead of days.", "try": "Run 1% of the data through every step.", "know": "One number that you wrote down before the run comes out right."}}, "lines": {"import csv": "csv reads tables that a spreadsheet can save. It comes with Python.", "# Four invented images, and the table that should describe them": "This part only builds an example. With your own data you skip it.", "images = Path(\"images\")": "A Path is an address on the disk that Python can work with.", "images.mkdir(exist_ok=True)": "Make the folder. If it is already there, do not complain.", "for name in [\"s1.tif\", \"s2.tif\", \"s3.tif\", \"s4_new.tif\"]:": "Somebody renamed the fourth file and told nobody.", "Path(\"manifest.csv\").write_text(\"specimen,mouse,treatment,file\\n\"": "The manifest: one line for each image, with the mouse it came from.", "rows = list(csv.DictReader(open(\"manifest.csv\")))": "Each row becomes a small dictionary, so we can ask for row[\"mouse\"] by name.", "listed = [row[\"file\"] for row in rows]": "The files that the table promises.", "found = {path.name for path in images.iterdir()}": "The files that are really there. A set, so comparing is one minus sign.", "print(\"rows:\", len(rows), \" mice:\", len({row[\"mouse\"] for row in rows}))": "Rows are images. Mice are your samples. The two numbers should make you think.", "print(\"a name stands twice:\", len(listed) != len(set(listed)))": "A set drops repeats. If it is shorter than the list, a name stands twice.", "print(\"in the table, not in the folder:\", sorted(set(listed) - found))": "Promised, but missing. This list must be empty.", "print(\"in the folder, not in the table:\", sorted(found - set(listed)))": "There, but unknown. This one must be empty too.", "import hashlib": "hashlib makes fingerprints of data.", "def analysis(seed=None):": "One analysis as one function. Without a seed, chance is different each time.", "animals = np.array([4.1, 5.0, 3.6, 4.8, 4.4])": "Five invented animals, one number each.", "rng = np.random.default_rng(seed)": "The dice. The same seed gives the same throws, in the same order.", "means = rng.choice(animals, size=(1000, 5)).mean(axis=1)": "Draw five animals again, with repeats, a thousand times, and take each mean.", "return np.percentile(means, [2.5, 97.5]).round(3)": "The middle 95% of those means.", "def fingerprint(result):": "A long result becomes eight letters that are easy to compare.", "first, second = analysis(seed=0), analysis(seed=0)": "Two complete runs with the same seed.", "print(\"interval:\", first)": "First look at the result itself.", "print(\"the same:\", fingerprint(first) == fingerprint(second))": "True means equal to the last digit, not only on the screen.", "python -m pip freeze > requirements.txt   # with pip": "Writes every installed package with its version into a file.", "conda env export > environment.yml        # with conda": "The same for a conda environment, with the packages that are not Python.", "import sys": "sys knows things about the Python that is running now.", "print(sys.executable)": "The address of this Python. It must lie inside your environment."}, "game": {"name": "Will it run again?", "start": "Your colleague opens your folder in one year. Can they repeat it? Six small decisions, about two minutes.", "end": "A year from now, somebody will thank you. It may be you.", "rounds": [{"at": "set-up-the-project", "ask": "Six slides from three mice, 90 cells. What is n?", "options": ["3", "6", "90"], "why": "The mice were sampled independently. The slides and cells only describe them better."}, {"kind": "sort", "at": "give-every-file-a-place", "ask": "Git, or not?", "baskets": ["Under Git", "Never in Git"], "items": [["run.py", 0], ["settings.json", 0], ["password.txt", 1], ["slide_40GB.ome.tif", 1], ["environment.yml", 0]], "why": "Small texts that decide the result go in. Secrets and giants stay out."}, {"at": "save-the-versions", "ask": "A colleague gets a different number with your code. What do you compare first?", "options": ["The input, the settings and the package versions", "The colours of the figure", "The speed of the two computers"], "why": "If input, settings and versions agree, the code has little room to differ."}, {"at": "save-the-versions", "ask": "Two runs show 0.42 and 0.42 on the screen. Are they the same?", "options": ["Perhaps. Compare the fingerprints", "Yes, both say 0.42", "No, computers are never the same"], "why": "The screen rounds. A fingerprint does not."}, {"kind": "order", "at": "verify-before-scaling-up", "ask": "In which order?", "steps": ["Write down the number you expect", "Run 1% of the data", "Compare it with your note", "Run everything"], "why": "The expectation comes first. Afterwards every number looks reasonable."}, {"at": "set-up-the-project", "ask": "The folder has a file that the manifest does not know. What now?", "options": ["Stop, and find out where it came from", "Analyze it, more data is better", "Delete it, it is in the way"], "why": "It may be a renamed file or a new sample. The table is where you find out."}]}}</script>
+<div class="patoq">
+<p>Learn the idea in the PATOQ book: <a href="https://arashabadi.github.io/patoq/en/git-github.html" target="_blank" rel="noopener">Git, step by step</a> · <a href="https://arashabadi.github.io/patoq/en/conda-docker.html" target="_blank" rel="noopener">Conda and Docker</a> · <a href="https://arashabadi.github.io/patoq/en/nextflow-intro.html#one-pipeline-many-places" target="_blank" rel="noopener">One pipeline, many places</a></p>
+</div>
+
+<nav class="onward" aria-label="Next protocol"><a class="after" href="../lab/analysis-handoff.html"><small>Next</small>Hand it over</a></nav>
+</main>
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../lab/index.html">Lab protocols</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <p>© 2026 Arash Bagherabadi. Text and drawings: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Code: <a href="https://github.com/arashabadi/arashabadi.github.io#licence">MIT</a>.</p>
+</footer>
+<script type="module" src="../scripts/page.js"></script>
+<script type="module" src="../scripts/lesson.js"></script>
+
+
+</body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<link href="../pictures/favicon.svg" rel="icon" type="image/svg+xml"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis handoff – Arash Bagherabadi</title>
+<meta name="description" content="Record inputs, software, job status, and QC so another lab member can verify the result.">
+<meta name="author" content="Arash Bagherabadi">
+<meta name="version" content="1.2.0">
+<link rel="canonical" href="https://arashabadi.github.io/lab/analysis-handoff.html">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch { /* storage is off */ }</script>
+<link rel="preload" href="../fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="modulepreload" href="../scripts/lesson.js">
+<link rel="modulepreload" href="../figures/lesson-figures.js">
+<link rel="modulepreload" href="../figures/comet-figures.js">
+<link rel="modulepreload" href="../scripts/game.js">
+<link rel="modulepreload" href="../scripts/page.js">
+<link rel="modulepreload" href="../scripts/helpers.js">
+<link rel="stylesheet" href="../styles/lesson.css">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="LLM site summary">
+<meta property="og:title" content="Analysis handoff – Arash Bagherabadi">
+<meta property="og:description" content="Record inputs, software, job status, and QC so another lab member can verify the result.">
+<meta property="og:image" content="https://arashabadi.github.io/lab/pictures/share.png">
+<meta property="og:site_name" content="Arash Bagherabadi">
+<meta name="twitter:title" content="Analysis handoff – Arash Bagherabadi">
+<meta name="twitter:description" content="Record inputs, software, job status, and QC so another lab member can verify the result.">
+<meta name="twitter:image" content="https://arashabadi.github.io/lab/pictures/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="lesson-page">
+<a class="skip" href="#main">Skip to the text</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-scholar" viewbox="0 0 24 24"><path d="M5.2 13.8 0 9.5 12 0l12 9.5-5.2 4.3a7.5 7.5 0 0 0-13.6 0zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></symbol>
+  <symbol id="i-github" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></symbol>
+  <symbol id="i-linkedin" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></symbol>
+  <symbol id="i-orcid" viewbox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.4 4.4a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm-.8 3h1.5v10.1H6.6zm3.6 0h3.9c3.7 0 5.3 2.7 5.3 5 0 2.6-2 5.1-5.3 5.1h-3.9zm1.4 1.3v7.5H14c3.2 0 4-2.5 4-3.8 0-2-1.3-3.7-4.1-3.7z"></path></symbol>
+  <symbol id="i-x" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 15.5 6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.5 5.9zm-1.1 18.1h1.7L8.3 3.8H6.4z"></path></symbol>
+  <symbol id="i-mail" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 5h19v14h-19zM3 5.5l9 7.5 9-7.5"></path></symbol>
+  <symbol id="i-card" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20.5c0-3.6 3-5.5 7-5.5s7 1.9 7 5.5M19 8v6M16 11h6"></path></symbol>
+  <symbol id="i-sun" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
+  <symbol id="i-moon" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></symbol>
+</svg>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#about">About</a>
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <div class="site-icons">
+    <a href="https://scholar.google.com/citations?user=Jk-OzNQAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#i-scholar"></use></svg></a>
+    <a href="https://github.com/arashabadi" rel="me noopener" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"></use></svg></a>
+    <a href="https://www.linkedin.com/in/arashbagherabadi" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"></use></svg></a>
+    <button type="button" data-theme-switch="" aria-label="Switch between dark and light" title="Dark or light"><svg class="sun"><use href="#i-sun"></use></svg><svg class="moon"><use href="#i-moon"></use></svg></button>
+  </div>
+</header>
+<main id="main">
+<header class="page-head quarto-title-block"><nav class="path" aria-label="Lab protocols"><a href="../projects.html">Projects</a><a href="../lab/index.html">Lab protocols</a><b>Computing</b><a href="../lab/reproducible-computing.html">Repeat it</a><a href="../lab/analysis-handoff.html" aria-current="page">Hand it over</a></nav><h1>Where does this number come from?</h1><p class="lead">Record inputs, software, job status, and QC so another lab member can verify the result.</p><div class="page-line"><svg class="mirza" viewbox="0 0 70 50" aria-hidden="true"><g class="m-legs" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M16.5 34v13.4"></path><path d="M27.5 34v13.4"></path></g>
+<g class="m-top"><path d="M22 12V6" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="4.4" r="3" fill="currentColor"></circle><rect x="7" y="11" width="30" height="26" rx="7" fill="var(--mirza)"></rect><rect x="11.5" y="14.5" width="21" height="10.5" rx="5.25" fill="#10171c"></rect><g class="m-eyes" fill="#f4efe6"><rect x="16.6" y="17.2" width="2.9" height="5.2" rx="1.45"></rect><rect x="24.5" y="17.2" width="2.9" height="5.2" rx="1.45"></rect></g><path class="m-lip" d="M22 27.2C18.5 24.6 13.5 26.4 11 29.6 9 32.2 5.4 32.4 3 30.4 4.4 35.6 9.6 37.2 14 35.8 17.4 34.8 20.4 33 22 31 23.6 33 26.6 34.8 30 35.8 34.4 37.2 39.6 35.6 41 30.4 38.6 32.4 35 32.2 33 29.6 30.5 26.4 25.5 24.6 22 27.2Z" fill="#f4efe6" stroke="#10171c" stroke-width=".8"></path></g>
+<path d="M41 12h18v24H41z" fill="currentColor"></path><path d="M46.5 9.5h7v5h-7z" fill="var(--gold)"></path><g fill="none" stroke-width="1.7"><path d="m43.5 20 1.5 1.5 2.5-3M43.5 27l1.5 1.5 2.5-3" stroke="var(--mirza)"></path><path d="M50 20h6M50 27h6M44 32h12" stroke="var(--ground)"></path></g>
+</svg><p class="bubble">Leave a note. Future you forgets everything.</p></div></header>
+<p>A good handoff answers questions before anyone asks them. The next person should be able to pick one number in a figure and walk back to the file it came from.</p>
+<h2 data-mirza="Every number needs a way home." id="what-to-hand-off">Keep the whole chain</h2>
+<div class="scene">
+<section id="remove-a-link-and-see-what-is-lost" class="step" data-fig="chain">
+<h3>Remove a link and see what is lost</h3>
+<ol type="1">
+<li><strong>Inputs.</strong> The manifest, the approved storage place, fixed specimen names, and the smallest example that tests the workflow.</li>
+<li><strong>Execution.</strong> The commit, environment file, settings, exact command and job numbers. Point to the executed notebook and its log.</li>
+<li><strong>Results.</strong> The quality decision, the source of each figure, and the output folder.</li>
+</ol>
+<p>Say what you left out and why. An honest gap is easier to repair than a hidden one.</p>
+</section>
+</div>
+<h2 data-mirza="A receipt. Like a shop, but for truth." id="leave-a-receipt">Leave a receipt</h2>
+<p>A list of file names is not enough, because a file can change and keep its name. So the run writes a <strong>receipt</strong>: the result, and a fingerprint of every file that made it. Here the settings are changed three days after the run.</p>
+<div class="code-here" data-file="walk-back.py">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fingerprint(<span class="bu">file</span>):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hashlib.sha256(Path(<span class="bu">file</span>).read_bytes()).hexdigest()[:<span class="dv">12</span>]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Monday: the analysis runs and leaves a receipt</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"cells.csv"</span>).write_text(<span class="st">"cell,mouse,area</span><span class="ch">\n</span><span class="st">1,m1,80</span><span class="ch">\n</span><span class="st">2,m1,120</span><span class="ch">\n</span><span class="st">3,m2,95</span><span class="ch">\n</span><span class="st">4,m2,105</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"settings.json"</span>).write_text(json.dumps({<span class="st">"min_area"</span>: <span class="dv">90</span>}))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> <span class="bu">list</span>(csv.DictReader(<span class="bu">open</span>(<span class="st">"cells.csv"</span>)))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>kept <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> rows <span class="cf">if</span> <span class="bu">float</span>(r[<span class="st">"area"</span>]) <span class="op">&gt;=</span> json.loads(Path(<span class="st">"settings.json"</span>).read_text())[<span class="st">"min_area"</span>]]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>receipt <span class="op">=</span> {<span class="st">"cells kept"</span>: <span class="bu">len</span>(kept),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>           <span class="st">"cells.csv"</span>: fingerprint(<span class="st">"cells.csv"</span>),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>           <span class="st">"settings.json"</span>: fingerprint(<span class="st">"settings.json"</span>)}</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"receipt.json"</span>).write_text(json.dumps(receipt, indent<span class="op">=</span><span class="dv">2</span>))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Thursday: somebody tidies the settings</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"settings.json"</span>).write_text(json.dumps({<span class="st">"min_area"</span>: <span class="dv">100</span>}))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># In a year: you hold the number and walk back</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>old <span class="op">=</span> json.loads(Path(<span class="st">"receipt.json"</span>).read_text())</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the figure says:"</span>, old[<span class="st">"cells kept"</span>], <span class="st">"cells"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="bu">file</span> <span class="kw">in</span> [<span class="st">"cells.csv"</span>, <span class="st">"settings.json"</span>]:</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">file</span><span class="sc">:14}</span><span class="ss">"</span>, <span class="st">"the same file"</span> <span class="cf">if</span> fingerprint(<span class="bu">file</span>) <span class="op">==</span> old[<span class="bu">file</span>] <span class="cf">else</span> <span class="st">"CHANGED since the run"</span>)</span></code></pre></div>
+<div class="printed">
+<p>What it printed</p>
+<pre class="text"><code>the figure says: 3 cells
+cells.csv      the same file
+settings.json  CHANGED since the run</code></pre>
+</div>
+</div>
+<p>The figure says 3 cells. The settings that made it are gone, and the receipt noticed. Without it, you would repeat the analysis, get another number, and doubt everything except the settings.</p>
+<p>The <a href="../comet/pilot.html">COMET notebooks</a> write such receipts by themselves, and stop when two files do not belong together.</p>
+<h2 data-mirza="Fill it in. I will not read it. Promise." id="copy-a-run-record">Fill in the run record</h2>
+<p>Write down what you know. The text is made in your browser and is not sent anywhere.</p>
+<div class="run-record" data-run-record="">
+<div class="run-fields">
+<label>Run name<input name="run_id" placeholder="lung-pilot-03" autocomplete="off" spellcheck="false"></label>
+<label>Who ran it<input name="operator" placeholder="initials" autocomplete="off" spellcheck="false"></label>
+<label>Date<input name="run_date" placeholder="2026-12-26" autocomplete="off" spellcheck="false"></label>
+<label>Unit you sampled<input name="biological_unit" placeholder="mouse" autocomplete="off" spellcheck="false"></label>
+<label>Input manifest<input name="input_manifest" placeholder="manifest.csv" autocomplete="off" spellcheck="false"></label>
+<label>Code commit<input name="code_commit" placeholder="git rev-parse HEAD" autocomplete="off" spellcheck="false"></label>
+<label>Environment file<input name="environment_manifest" placeholder="environment.yml" autocomplete="off" spellcheck="false"></label>
+<label>Settings file<input name="parameter_file" placeholder="settings.json" autocomplete="off" spellcheck="false"></label>
+<label>Exact command<input name="command" placeholder="sbatch ..." autocomplete="off" spellcheck="false"></label>
+<label>Slurm job numbers<input name="slurm_job_ids" placeholder="1234567" autocomplete="off" spellcheck="false"></label>
+<label>Job status<input name="job_status" placeholder="COMPLETED" autocomplete="off" spellcheck="false"></label>
+<label>Executed notebook<input name="executed_notebook" placeholder="executed.ipynb" autocomplete="off" spellcheck="false"></label>
+<label>Output folder<input name="output_directory" placeholder="output/pilot" autocomplete="off" spellcheck="false"></label>
+<label>Quality decision<input name="qc_decision" placeholder="kept 5 of 6 slides" autocomplete="off" spellcheck="false"></label>
+<label>Still open<input name="unresolved_items" placeholder="slide 4 is blurred" autocomplete="off" spellcheck="false"></label>
+<label>Figure sources<input name="figure_sources" placeholder="fig2.py, cells.csv" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="run-text"><pre tabindex="0" aria-label="Run record"></pre><p role="status"></p><button type="button">Copy the record</button></div>
+</div>
+<p>Save it as <code>run-record.yml</code> beside the results.</p>
+<h2 data-mirza="Pick one number and walk back with it." id="verify-the-handoff">Test the handoff</h2>
+<p>A handoff is ready when a person who was not there can do this:</p>
+<ol type="1">
+<li>Open the summary, pick one value, and trace it back to its input table and settings.</li>
+<li>Ask the scheduler whether the job really finished, and see that the expected files exist. If a job failed, keep the error and the partial output. They help the next person to continue.</li>
+<li>Repeat one small check on their own computer before the full run.</li>
+</ol>
+<p>For a figure in a paper, check too that the sample count uses the biological unit, that exclusions are written down, and that data and code agree with the figure. For a public tutorial, use an example you may share, and look at the metadata, captions and thumbnails of the exported files as well.</p>
+<h2 data-mirza="Guess first. Then open it." id="change-one-line">Change one line</h2>
+<p>We ran each of these. Say what you expect before you open the answer.</p>
+<div class="try"><h3>Let Thursday’s edit write the same value</h3>
+<div class="swap"><div class="was">{"min_area": 100}</div><div class="is">{"min_area": 90}</div></div>
+<details><summary>What happened, in walk-back.py</summary><pre>the figure says: 3 cells
+cells.csv      the same file
+settings.json  the same file</pre><p>The file was written again, and the fingerprint is the same: it looks at the content, not at the date. A changed date alone proves nothing.</p></details></div>
+<div class="try"><h3>Write the same value without the space</h3>
+<div class="swap"><div class="was">json.dumps({"min_area": 100})</div><div class="is">'{"min_area":90}'</div></div>
+<details><summary>What happened, in walk-back.py</summary><pre>the figure says: 3 cells
+cells.csv      the same file
+settings.json  CHANGED since the run</pre><p>One space is gone. The meaning is the same, and the fingerprint is not. A fingerprint says that something changed. Whether it matters, you decide by looking.</p></details></div>
+<p><a href="../assets/notebooks/analysis-handoff.ipynb" download="analysis-handoff.ipynb">Download all the code of this page as a notebook</a>. It needs only Python itself.</p>
+<h2 data-mirza="No points. Only honour." id="check-yourself">Check yourself</h2>
+<div class="game" data-game=""></div>
+<noscript><p>The game needs JavaScript.</p></noscript>
+<script type="application/json" id="lesson-words">{"cards": {"what-to-hand-off": {"life": "A result without its record is a photo without a name on the back. In ten years somebody holds it up and asks: who is this?", "what": "It lets somebody check you without asking you.", "try": "Press a link in the picture and see what is lost.", "know": "No link is missing between the figure and the raw file."}, "leave-a-receipt": {"life": "The shop does not remember you. The receipt does.", "what": "It notices a file that changed but kept its name.", "try": "Write a fingerprint of each input beside the result.", "know": "Today’s fingerprint equals the one on the receipt."}, "copy-a-run-record": {"life": "A label on the jar in the freezer. You are sure that you will remember. You will not.", "what": "It keeps the facts that no file name can hold.", "try": "Fill in the form for your last run.", "know": "No line is empty, or the empty line has a reason."}, "verify-the-handoff": {"life": "Give somebody your directions and watch them walk. If they stop at a corner, the directions are wrong, not the person.", "what": "It tests the record before you need it.", "try": "Ask a colleague to trace one number.", "know": "They arrive without asking you anything."}}, "lines": {"import csv": "csv, hashlib and json come with Python. Nothing to install.", "def fingerprint(file):": "Reads a file and makes twelve letters from its content. The name does not matter.", "# Monday: the analysis runs and leaves a receipt": "The example begins: four invented cells and one limit.", "Path(\"cells.csv\").write_text(\"cell,mouse,area\\n1,m1,80\\n2,m1,120\\n3,m2,95\\n4,m2,105\\n\")": "The input: four cells with an area.", "Path(\"settings.json\").write_text(json.dumps({\"min_area\": 90}))": "The setting: keep cells of 90 and more.", "rows = list(csv.DictReader(open(\"cells.csv\")))": "Read the table, one dictionary for each cell.", "kept = [r for r in rows if float(r[\"area\"]) >= json.loads(Path(\"settings.json\").read_text())[\"min_area\"]]": "The whole analysis: keep the cells that are large enough.", "receipt = {\"cells kept\": len(kept),": "The receipt holds the result and the fingerprints of both files.", "Path(\"receipt.json\").write_text(json.dumps(receipt, indent=2))": "Save it beside the result, not in your head.", "# Thursday: somebody tidies the settings": "Nobody means harm. It happens in every lab.", "Path(\"settings.json\").write_text(json.dumps({\"min_area\": 100}))": "The same file name, another content.", "# In a year: you hold the number and walk back": "Now you have only the figure and the receipt.", "old = json.loads(Path(\"receipt.json\").read_text())": "Open the receipt.", "print(\"the figure says:\", old[\"cells kept\"], \"cells\")": "The number in the figure.", "for file in [\"cells.csv\", \"settings.json\"]:": "Take the fingerprint of each file again, and compare."}, "game": {"name": "The detective", "start": "You find a figure in an old folder. Can you find out where it came from? Five cases, two minutes.", "end": "Case closed. The settings did it.", "rounds": [{"kind": "order", "at": "what-to-hand-off", "ask": "Walk back from the figure", "steps": ["Figure", "Table", "Settings and code", "Input file"], "why": "Each one was made from the next. If a link is missing, the walk ends there."}, {"at": "leave-a-receipt", "ask": "settings.json has the same name and another fingerprint. What do you know?", "options": ["Its content changed after the run", "Somebody only opened it", "The result is wrong"], "why": "The content is different. Only a look inside says whether it matters."}, {"at": "verify-the-handoff", "ask": "The job failed after nine hours. What do you hand off?", "options": ["The record, the error message and the partial output", "Nothing, until it works", "The figure from the last good run"], "why": "The error is a result too. It saves the next person nine hours."}, {"kind": "sort", "at": "copy-a-run-record", "ask": "Does this belong in the run record?", "baskets": ["Yes", "No"], "items": [["the exact command", 0], ["the commit", 0], ["your password", 1], ["“slide 4 is blurred”", 0], ["the job number", 0]], "why": "Everything that decided the result, and every open question. Never a secret."}, {"at": "verify-the-handoff", "ask": "Who should test your handoff?", "options": ["Somebody who was not there", "You, right after writing it", "Nobody, it is complete"], "why": "You fill the gaps from memory and do not notice them."}]}}</script>
+<div class="patoq">
+<p>Learn the idea in the PATOQ book: <a href="https://arashabadi.github.io/patoq/en/nextflow-run.html#history" target="_blank" rel="noopener">A history of every run</a> · <a href="https://arashabadi.github.io/patoq/en/nextflow-run.html#pin-a-version" target="_blank" rel="noopener">Pin a version</a> · <a href="https://arashabadi.github.io/patoq/en/nextflow-run.html#rehearse" target="_blank" rel="noopener">Rehearse before the real run</a></p>
+</div>
+
+<nav class="onward" aria-label="Next protocol"><a class="before" href="../lab/reproducible-computing.html"><small>Before</small>Repeat it</a><a class="after" href="../lab/single-cell.html"><small>Next</small>Know the table</a></nav>
+</main>
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="../publications.html">Publications</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../lab/index.html">Lab protocols</a>
+    <a href="../connect.html">Connect</a>
+  </nav>
+  <p>© 2026 Arash Bagherabadi. Text and drawings: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Code: <a href="https://github.com/arashabadi/arashabadi.github.io#licence">MIT</a>.</p>
+</footer>
+<script type="module" src="../scripts/page.js"></script>
+<script type="module" src="../scripts/lesson.js"></script>
+
+
+</body></html>
