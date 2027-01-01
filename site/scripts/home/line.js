@@ -7,7 +7,6 @@ import {
   drawBeams,
   drawFate,
   drawGuests,
-  drawHouse,
   drawNode,
   drawPairs,
   drawParty,
@@ -53,8 +52,8 @@ import {
   PERSIA,
   pose,
   RIGHT,
-  ROOM,
   S,
+  SCENES,
   SCOPE,
   UNDER,
   WEST,
@@ -62,6 +61,9 @@ import {
 import { AIR, air, BW, BX, cells, CLUSTERS, fdcs, net, rims } from "./lung.js";
 import { key, slim, wide } from "./camera.js";
 import { drawBirmingham, drawPersepolis } from "./places.js";
+import { drawHands } from "./compute.js";
+import { drawBench } from "./bench.js";
+import { drawMiniature } from "./mini.js";
 import { banner, drawCourt, drawNet, GAMES, makeGames, makePaper, NET } from "./games.js";
 const $ = (q) => document.querySelector(q),
   cv = $("#world"),
@@ -129,6 +131,12 @@ const CARD = [11.6, 9.4], LIFT = 4.6;
 
 /* ---------- What he says ---------- */
 const LINES = SAYS.map(([n, from, to, text]) => [at(n, from), at(n, to), text]);
+// A sign of a scene stands on the part of its scene
+const MARKS = SIGNS.map(([n, k, text]) => SCENES[n] ? [SCENES[n][0], SCENES[n][1] + k, text] : [n, k, text]);
+const BODY_SIGNS = MARKS.filter(([n]) => n !== "A"),
+  DESK_SIGNS = [[PERSIA - 9.2, "Iran"], [BHAM - 12.6, "Birmingham"]].concat(
+    MARKS.filter(([n]) => n === "A").map(([, k, text]) => [k, text]),
+  );
 const MENU = TABS.map(([n, k, name]) => [at(n, k), name]);
 const SOURCE = $(".source").textContent;
 const finishing = () => M.s >= at("F", BLOG_END);
@@ -248,6 +256,7 @@ const colors = () => {
   const c = getComputedStyle(document.documentElement);
   for (const k of ["ground", "mass", "stone", "tee", "text", "mirza"]) C[k] = c.getPropertyValue("--" + k).trim();
   C.soft = c.getPropertyValue("--ground-soft").trim();
+  C.pale = c.getPropertyValue("--soft").trim();
   C.cast = palette(document.documentElement.dataset.theme === "light");
   C.fdc = document.documentElement.dataset.theme === "light" ? "#9a6a12" : "#e3b65f";
 };
@@ -879,7 +888,7 @@ const roomy = (y, up) =>
 function draw(dt) {
   const first = M.s < 17,
     [ax, ay, near3] = key(narrow ? slim : wide, M.s),
-    az = near3 * (H < 480 ? mix(1, .84, smooth((M.s - SCOPE + 24) / 12) * (1 - smooth((M.s - P.L.a) / 8))) : 1); // a low screen has less room for Arash
+    az = near3 * (H < 480 ? mix(1, .84, smooth((M.s - at("code", 0)) / 8) * (1 - smooth((M.s - P.L.a) / 8))) : 1); // a low screen has less room for Arash
   const [mx, my, ang] = pose(M.s, M.y), [gx, gy] = pose(M.s, ground(M.s));
   const k = still ? 1 : 1 - Math.exp(-dt * 7);
   cam.x += (gx - cam.x) * (still ? 1 : 1 - Math.exp(-dt * 14));
@@ -997,7 +1006,15 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
     };
 
   const breath = (v) => still ? 0 : Math.sin(T * v);
-  // The desk: a printer, a flight, and Arash at his microscope
+  // The computer, the bench and the miniature: each one is drawn from its own beginning
+  const made = (V, list) => {
+    for (const [name, len, show] of list) {
+      const from = SCENES[name][1], V2 = { ...V, at: (a, b) => V.at(from + a, b) };
+      if (V2.at(len + 6, 0)[0] < 0 || V2.at(0, 0)[0] > W) continue;
+      show(V2, M.s - at(name, 0), (k) => rise(at(name, k)));
+    }
+  };
+  // The desk: a printer, a flight, his computer and his bench, and Arash at his microscope
   if (outside) {
     const D0 = { x, C, T, z, still, at: (k, y) => [X(k), Y(y)] }, s = M.s;
     if (seen(PRINTER.k - 9, PRINTER.k + 10, 0, 18)) {
@@ -1011,7 +1028,8 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
     if (seen(PERSIA - 9, PERSIA + 10, 0, 15)) drawPersepolis(D0, PERSIA, rise(PERSIA + 6));
     if (seen(FLY[0], FLY[1] + 3, 0, 16)) drawJourney(D0, ...FLY, still ? 1 : clamp((s - 73) / 30), rise(FLY[0] + 9));
     if (seen(BHAM - 11, BHAM + 16, 0, 17)) drawBirmingham(D0, BHAM, rise(BHAM - 1), hello[2]);
-    for (const [k, name] of [[PERSIA - 9.2, "Iran"], [BHAM - 12.6, "Birmingham"]]) {
+    made(D0, [["code", 70, drawHands], ["bench", 92, drawBench]]);
+    for (const [k, name] of DESK_SIGNS) {
       if (seen(k - 2, k + 9, 0, 6)) drawSign(D0, X(k), Y(0), name, rise(k + 12));
     }
     if (seen(SCOPE - 6, SCOPE + 24, 0, 22)) {
@@ -1300,7 +1318,7 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
       drawPairs(D, still ? 1 : clamp((M.s - at("D", 91)) / 11), rise(at("D", 90)));
     }
     if (seen(HOLE + 38, HOLE + 62, LOW, LOW + 16)) drawFate(G0, rise(at("G", 42)));
-    for (const [n, k, text] of SIGNS) {
+    for (const [n, k, text] of BODY_SIGNS) {
       const [a, b] = P[n].at(k, 0);
       if (seen(a - 2, a + 12, b - 5, b + 5)) {
         drawSign(
@@ -1419,55 +1437,8 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
         x.restore();
       }
     }
-    const G2 = (k) => G(k + 57 + ROOM), G3 = (k) => G(k + 78 + NOTE);
-    // A tiny room. The lamp comes on when he walks in
-    if (f(109 + ROOM) > 0) {
-      const lit = still ? 1 : clamp(1 - (Math.abs(M.s - at("F", 116 + ROOM)) - 7) / 2), a = f(112 + ROOM);
-      x.globalAlpha = a;
-      x.strokeStyle = C.stone;
-      x.lineWidth = lw * .9;
-      x.beginPath();
-      x.moveTo(G2(53), lv(4.2));
-      x.lineTo(G2(53), lv(7.4));
-      x.lineTo(G2(59), lv(10.8));
-      x.lineTo(G2(65), lv(7.4));
-      x.lineTo(G2(65), lv(4.2));
-      x.moveTo(G2(53), lv(7.4));
-      x.lineTo(G2(65), lv(7.4));
-      x.moveTo(G2(59), lv(7.4));
-      x.lineTo(G2(59), lv(6.4));
-      x.stroke();
-      x.globalAlpha = a * .16 * lit;
-      fill(C.text, () => {
-        x.moveTo(G2(58.4), lv(6));
-        x.lineTo(G2(55.4), lv(0));
-        x.lineTo(G2(62.6), lv(0));
-        x.lineTo(G2(59.6), lv(6));
-      });
-      x.globalAlpha = a;
-      fill(lit > .5 ? C.text : C.stone, () => {
-        x.moveTo(G2(58.6), lv(6.6));
-        x.lineTo(G2(59.4), lv(6.6));
-        x.lineTo(G2(60), lv(5.8));
-        x.lineTo(G2(58), lv(5.8));
-      });
-      fill(C.stone, () => {
-        x.rect(G2(61.2), lv(1.8), z * 3, z * .3);
-        x.rect(G2(61.4), lv(1.5), z * .25, z * 1.5);
-        x.rect(G2(63.7), lv(1.5), z * .25, z * 1.5);
-        x.rect(G2(54.2), lv(5.9), z * 1.8, z * .14);
-        x.rect(G2(54.2), lv(4.3), z * 1.8, z * .14);
-        x.rect(G2(54.2), lv(5.9), z * .14, z * 1.7);
-        x.rect(G2(55.9), lv(5.9), z * .14, z * 1.7);
-      });
-      fill(C.text, () => {
-        for (const [p, q] of [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [2, 2]]) {
-          x.rect(G2(61.9 + p * .5), lv(2.3 + q * .5), z * .44, z * .44);
-        }
-      });
-      x.globalAlpha = 1;
-    }
-    if (f(126 + ROOM) > 0) drawHouse(F, 134 + ROOM, still ? 1 : clamp((kk - 119 - ROOM) / 11), f(127 + ROOM));
+    const G3 = (k) => G(k + 78 + NOTE);
+    made(F, [["mini", 84, drawMiniature]]);
     // A notebook, a line at a time
     if (f(149 + NOTE) > 0) {
       x.globalAlpha = f(150 + NOTE);
@@ -1528,7 +1499,7 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
   x.beginPath();
   if (outside) {
     x.moveTo(X(WEST), Y(0));
-    x.lineTo(X(Math.min(front, 240)), Y(0));
+    x.lineTo(X(Math.min(front, RIGHT + 89)), Y(0));
   }
   const trail = (p, x0) => {
     const len = Math.min(front - p.a, p.len);
@@ -1686,9 +1657,7 @@ function drawMirza(dt, { mx, my, ang, gy, first, op, low }) {
       peak = Math.max(
         peak,
         c > 8 && c < 40 ? 7.9 : c > AIRY + 26 && c < LONG ? 8 : 0,
-        k > 107 + ROOM && k < 142 + ROOM
-          ? 11.4
-          : k >= BLOG_END
+        k >= BLOG_END
           ? mix(8.8, 5.4, smooth((k - BLOG_END - 3) / 7))
           : k >= 142 + NOTE
           ? 8.8
@@ -1696,13 +1665,13 @@ function drawMirza(dt, { mx, my, ang, gy, first, op, low }) {
           ? 9.6
           : k > 38 && k < 58
           ? 10.4
-          : k > 1 && k < 107 + ROOM
+          : k > 1 && k < SCENES.mini[1]
           ? 6.6
           : 0,
       );
     }
     clear += (Math.max(0, peak * z - tall) - clear) * (still ? 1 : 1 - Math.exp(-dt * 10));
-    const shelf = p.n === "D" ? 2 : p.n === "A" || p.n === "G" ? 1 : 0,
+    const shelf = p.n === "D" ? 2 : p.n === "A" || p.n === "G" || M.s >= at("mini", 0) && M.s < at("blog", 0) ? 1 : 0,
       beside = shelf > 0,
       below = shelf ? shelf === 1 : up < 0,
       off = beside ? 14 : 12 + lift + clear;
@@ -1830,7 +1799,7 @@ const PLACES = {
   "#top": 1,
   "#about": at("A", 61),
   "#practice": at("C", AIRY + 25),
-  "#compute": at("C", 117),
+  "#compute": at("code", 7),
   "#publications": at("D", 14),
   "#build": at("G", 10),
   "#projects": at("G", 10),

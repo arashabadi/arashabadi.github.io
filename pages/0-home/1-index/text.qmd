@@ -13,7 +13,7 @@ description: "Arash Bagherabadi (Arash B. Abadi) explores spatial biology, immun
   "name": "Arash Bagherabadi (Arash B. Abadi)",
   "description": "Spatial biology, computational immunology, scientific machine learning, laboratory robotics, and educational making.",
   "inLanguage": "en",
-  "dateModified": "2026-12-27",
+  "dateModified": "2027-01-01",
   "isPartOf": { "@id": "https://arashabadi.github.io/#website" },
   "mainEntity": { "@id": "https://arashabadi.github.io/#person" }
 }
@@ -35,6 +35,7 @@ description: "Arash Bagherabadi (Arash B. Abadi) explores spatial biology, immun
 <h2>Small Worlds, Large Systems</h2>
 <p>I am Arash. I studied molecular and cellular biology at the University of Mohaghegh Ardabili in Iran, and I am now a PhD student at the University of Alabama at Birmingham. One question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?</p>
 <h2>What I do</h2>
+<p>I work with two hands. One writes code: I read biological data with programs and run large jobs on a supercomputer. The other works in the lab: flow cytometry, immunofluorescence, and imaging of the mouse lung in 2D and 3D.</p>
 <p>Influenza begins in the lung. There, dendritic cells pick up pieces of the virus and carry them to the lymph node, where other immune cells learn about it.</p>
 <p>A lymph node is like a wedding. It is planned and clean, and every immune cell has a seat. After influenza, the lung holds something closer to a party. Nobody planned it and it is messier, but it can do the job.</p>
 <p>It begins when some B cells enter the lung. They form clusters, with follicular dendritic cells (FDCs) inside and T cells close by. Such a cluster is a tertiary lymphoid structure (TLS). In the lung it is called iBALT. I study how they are organized, and how regulatory T cells use energy in cancer and obesity.</p>
@@ -55,7 +56,7 @@ description: "Arash Bagherabadi (Arash B. Abadi) explores spatial biology, immun
 <p>In progress: a small robot that reads ELISPOT plates, and a question. Can waves find a tertiary lymphoid structure without cutting the tissue?</p>
 <p><a href="projects.html">All projects</a></p>
 <h2>Life beyond the lab</h2>
-<p>I run, spend time in nature, play pickleball, and make miniature worlds by hand. I write about biology and computing in <a href="blog.html">Small Worlds, Large Systems</a>.</p>
+<p>I run, spend time in nature, and play pickleball. I also make dioramas and miniatures by hand, such as tiny rooms. I write about biology and computing in <a href="blog.html">Small Worlds, Large Systems</a>.</p>
 <p><a href="mailto:arash.bagherabadi@gmail.com?subject=Hello%20Arash">Write to me</a> or <a href="connect.html">find me elsewhere</a>.</p>
 <p>© 2026 Arash Bagherabadi. Text and drawings: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Code: <a href="https://github.com/arashabadi/arashabadi.github.io#licence">MIT</a>.</p>
 </section>

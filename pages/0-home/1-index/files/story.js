@@ -1,5 +1,6 @@
 // Every word of the homepage. Change a sentence here and nowhere else.
 // Each line is: part of the way, from, to (in blocks), what Mirza says there.
+// Scenes with a name: code his computer, bench his lab bench, scope the microscope, mini the tiny room, blog the notebook.
 // Parts: A the desk, L the way through the lung, C the lymph node and the lung again, W the way down, D the papers, G the projects, F after work.
 const link = (href, text) => `<a href="${href}" tabindex="-1">${text}</a>`;
 
@@ -16,8 +17,23 @@ export const SAYS = [
   ["A", 74, 101, "Then he took a very long flight."],
   ["A", 106, 118, "Birmingham, Alabama. Vulcan says hello."],
   ["A", 118, 129, "Now Arash is a PhD student at UAB."],
-  ["A", 136, 144, "He studies the immune system."],
-  ["A", 144, 153, "What does he see in there? Come!"],
+  // Two hands: computing beside the lab
+  ["code", 2, 11, "Arash works with two hands."],
+  ["code", 11, 20, "This hand writes code."],
+  ["code", 20, 29, "Big data? A supercomputer helps."],
+  ["code", 30, 41, "That hand works with real cells."],
+  ["code", 41, 50, "Cells become data. Each dot is a cell."],
+  ["code", 50, 60, "Data brings a new question. And again!"],
+  // The lab bench
+  ["bench", 2, 12, "Now the other lab. Real cells, real ice."],
+  ["bench", 12, 23, "Cells pass a laser, one by one."],
+  ["bench", 23, 33, "Each one gives a signal. He counts them all."],
+  ["bench", 41, 54, "Then thin slices of mouse lung."],
+  ["bench", 54, 62, "Antibodies make the cells glow."],
+  ["bench", 65, 76, "Slice on slice, flat becomes 3D."],
+  ["bench", 76, 86, "So he sees who lives where."],
+  ["scope", 4, 12, "He studies the immune system."],
+  ["scope", 12, 21, "What does he see in there? Come!"],
   // Inside the lung
   ["L", 0, 9, "A slice of lung. It is mostly air."],
   ["L", 10, 20, "This is an airway. Mind the hairs."],
@@ -40,7 +56,7 @@ export const SAYS = [
   ["C", 96, 102, "No plan. No seats. This is a party!"],
   ["C", 102, 108, "Messy, but it can do the job."],
   ["C", 109, 115, "It is called a TLS. In the lung, iBALT."],
-  ["C", 115.5, 122, "Arash maps who stands next to whom."],
+  ["C", 115.5, 122, "His code shows who stands next to whom."],
   // The papers
   ["W", 3, 24, "He asked other questions before this one."],
   ["D", 6, 41, "Two papers on prostate cancer."],
@@ -60,9 +76,13 @@ export const SAYS = [
   ["F", 19, 30, "So do I. With shorter legs."],
   ["F", 46, 57, "We made it!"],
   ["F", 62, 76, "Pickleball. He says he lets me win."],
-  ["F", 118, 135, "He builds tiny rooms by hand."],
-  ["F", 136, 146, "Finally, something in my size."],
-  ["F", 168, 183, "He writes about biology and computing. " + link("blog.html", "Blog")],
+  // Dioramas and miniatures
+  ["mini", 4, 14, "Oh, a nice room. Just my size."],
+  ["mini", 14, 23, "I could live here. Good light, books."],
+  ["mini", 23, 32, "Wait. Whose hand is that?"],
+  ["mini", 34, 46, "It is Arash! He makes dioramas."],
+  ["mini", 46, 57, "Tiny rooms, tiny chairs. All by hand."],
+  ["blog", 10, 25, "He writes about biology and computing. " + link("blog.html", "Blog")],
 ];
 
 // While nobody scrolls yet, he invites
@@ -82,15 +102,26 @@ export const WOW = {
 };
 
 // Signs where a new part begins
-export const SIGNS = [["L", 1.5, "Lung"], ["C", 1.5, "Lymph node"], ["C", 61.5, "Lung again"], ["D", 4, "Papers"], [
-  "G",
-  2,
-  "Projects",
-], [
-  "F",
-  3,
-  "After work",
-], ["F", 167, "Blog"]];
+export const SIGNS = [
+  ["L", 1.5, "Lung"],
+  ["C", 1.5, "Lymph node"],
+  ["C", 61.5, "Lung again"],
+  ["D", 4, "Papers"],
+  [
+    "G",
+    2,
+    "Projects",
+  ],
+  [
+    "F",
+    3,
+    "After work",
+  ],
+  ["code", -6, "Computing"],
+  ["bench", -6, "Lab bench"],
+  ["mini", -6, "Miniatures"],
+  ["blog", 9, "Blog"],
+];
 
 // Which tab of the menu is underlined from here on
 export const MENU = [
@@ -99,6 +130,6 @@ export const MENU = [
   ["W", 3, "Publications"],
   ["q", 6, "Projects"],
   ["F", 3, "About"],
-  ["F", 167, "Blog"],
-  ["F", 187, "Connect"],
+  ["blog", 9, "Blog"],
+  ["blog", 29, "Connect"],
 ];

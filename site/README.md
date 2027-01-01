@@ -19,11 +19,13 @@ No library, no Bootstrap, nothing from another server.
 The page is one long line, and Mirza walks on it as you scroll. Everything is measured in **blocks**, one block is about
 as wide as he is. `s` is how far he has come.
 
-The line is made of parts. Every place in the code is a part and the blocks into it: `at("F", 70)`.
+The line is made of parts. Every place in the code is a part and the blocks into it: `at("F", 70)`. Some scenes have a
+name of their own, in `SCENES` of `world.js`, and are counted from their own beginning: `at("code", 20)`. When such a scene
+moves, its view, its words and its sign move with it.
 
 | Part          | What happens there                                                                   |
 | ------------- | ------------------------------------------------------------------------------------ |
-| `A`           | the opening: 3D printer, Persepolis, the flight, Birmingham, Arash at the microscope |
+| `A`           | the opening: 3D printer, Persepolis, the flight, Birmingham, Arash between his computer and his tubes (`code`), the lab bench (`bench`), Arash at the microscope (`scope`) |
 | `p`           | through the eyepiece, into the lung                                                  |
 | `L`           | the airway, the virus, the dendritic cell on its way                                 |
 | `C`           | the lymph node (wedding), the way back, the lung again (party)                       |
@@ -31,7 +33,7 @@ The line is made of parts. Every place in the code is a part and the blocks into
 | `D`           | the papers. Here the line runs upside down                                           |
 | `q`           | a slide down                                                                         |
 | `G`           | the projects                                                                         |
-| `F`           | after work: run, pickleball, tiny room, house, blog, the flag                        |
+| `F`           | after work: run, pickleball, the tiny room he builds (`mini`), the notebook (`blog`), the flag |
 
 | File in `scripts/home/`               | What it does                                                                           |
 | ------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -40,7 +42,9 @@ The line is made of parts. Every place in the code is a part and the blocks into
 | `line.js`                             | everything together: scrolling, Mirza, his moves, input, the picture of each moment    |
 | `opening.js`, `places.js`             | the scenes of `A` and `L`; Persepolis and Birmingham                                   |
 | `lung.js`                             | the tissue of the iBALT, placed after a published figure                               |
-| `scenes.js`                           | wedding, party, vessel, house and other scenes                                         |
+| `scenes.js`                           | wedding, party, vessel and other scenes                                                |
+| `compute.js`, `bench.js`, `mini.js`   | the scenes `code`, `bench` and `mini`                                                  |
+| `kit.js`                              | pens, arms and hands for these three, and the outline of a lung                        |
 | `games.js`, `court.js`, `dna.js`      | the games: party and run, pickleball, DNA                                              |
 | `pages/0-home/1-index/files/story.js` | what he says, from which block to which, the signs, and what the menu underlines       |
 

@@ -3,8 +3,10 @@
 import { mix, PI, smooth } from "../helpers.js";
 import { BREATH } from "./opening.js";
 
+// Scenes with a name of their own: on which part they stand, and where they begin
+const SCENES = { code: ["A", 138], bench: ["A", 208], scope: ["A", 300], mini: ["F", 114], blog: ["F", 198] };
 // The levels, from the top: the desk where Arash works, inside the body (lung, lymph node, lung again), papers under it, projects and life at the bottom.
-const RIGHT = 151,
+const RIGHT = SCENES.scope[1] + 19,
   LUNG = -60,
   DEEP = 26,
   UNDER = LUNG - DEEP,
@@ -17,9 +19,9 @@ const RIGHT = 151,
   LIFE = HOLE + LONG,
   WEST = -16;
 // Every part gets room: the next one appears only after the last one has left the middle of the screen
-const ROOM = 14, NOTE = 22; // how far the tiny room and the notebook moved away from what stands before them
+const NOTE = SCENES.blog[1] - 136; // how far the notebook moved away from what stands before it
 const BLOG_END = 161 + NOTE, FINISH = BLOG_END + 14, LENS = 6, LS = HOLE - BREATH; // the lung begins at LS and ends at the lymph node
-const SCOPE = 158, PERSIA = 62, BHAM = 119, FLY = [71, 108]; // where the microscope stands, his two homes, and the flight between them
+const SCOPE = RIGHT + 7, PERSIA = 62, BHAM = 119, FLY = [71, 108]; // where the microscope stands, his two homes, and the flight between them
 const left = new Map(), paint = new Set(); // what the visitor left behind
 const more = (n, c) => left.get(n + c) || 0;
 const slide = (from, to) => (k, y, n) => {
@@ -62,7 +64,7 @@ const pose = (s, y) => {
   return p.at(s - p.a, y, p.len);
 };
 
-const at = (n, k) => P[n].a + k; // a place: part and blocks into it
+const at = (n, k) => SCENES[n] ? P[SCENES[n][0]].a + SCENES[n][1] + k : P[n].a + k; // a place: a part or a scene, and blocks into it
 
 export {
   AIRY,
@@ -91,8 +93,8 @@ export {
   PERSIA,
   pose,
   RIGHT,
-  ROOM,
   S,
+  SCENES,
   SCOPE,
   UNDER,
   WEST,

@@ -532,38 +532,6 @@ export function drawFate({ x, C, T, z, still, at }, shown) {
   x.restore();
 }
 
-// A tiny house grows floor by floor. u goes from 0 to 1
-export function drawHouse({ x, C, z, at }, o, u, shown) {
-  if (shown <= 0) return;
-  const n = 5, h = 1.45, w = 5.4, now = u * (n + 1);
-  x.save();
-  x.globalAlpha = shown;
-  x.fillStyle = C.stone;
-  x.fillRect(...at(o - 3.4, .2), z * 6.8, z * .2);
-  for (let i = 0; i <= n; i++) {
-    const t = Math.min(1, now - i);
-    if (t <= 0) break;
-    x.globalAlpha = shown * Math.min(1, t * 3);
-    const y = i * h + (1 - t) ** 2 * 5, [a, b] = at(o - w / 2, y + h);
-    if (i === n) {
-      x.fillStyle = C.mirza;
-      x.beginPath();
-      x.moveTo(...at(o - w / 2 - .5, y));
-      x.lineTo(...at(o, y + 2.2));
-      x.lineTo(...at(o + w / 2 + .5, y));
-      x.fill();
-      break;
-    }
-    x.fillStyle = i % 2 ? C.tee : C.text;
-    x.fillRect(a, b + 1, w * z, h * z - 2);
-    for (let j = 0; j < 3; j++) {
-      x.fillStyle = (i * 2 + j) % 3 && u > .4 ? C.fdc : C.ground;
-      x.fillRect(...at(o - 1.75 + j * 1.5, y + 1.08), z * .55, z * .7);
-    }
-  }
-  x.restore();
-}
-
 /* ---------- Small things ---------- */
 export function drawVirus(x, C, px, py, r, turn = 0) {
   x.save();
