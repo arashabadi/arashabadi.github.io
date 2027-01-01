@@ -109,8 +109,9 @@ export const COMET = {
           const x = 240 + 214 * group;
           const hits = i === 0 ? cells[0][group] : 0;
           const n = s.split ? cells[i][group] : cells[0][group] + cells[1][group];
-          return Array.from({ length: n }, (_, k) =>
-            dot(x + (k - (n - 1) / 2) * 37, y, 13, k < hits ? "gold" : "stone")
+          return Array.from(
+            { length: n },
+            (_, k) => dot(x + (k - (n - 1) / 2) * 37, y, 13, k < hits ? "gold" : "stone"),
           ).join("") + text(x, y + 43, hits + " of " + n, "ink", mid);
         }).join("");
       }).join("");
