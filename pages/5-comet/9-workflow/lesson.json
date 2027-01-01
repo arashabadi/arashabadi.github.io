@@ -1,0 +1,80 @@
+{
+  "needs": "The notebook uses only Python 3.",
+  "cards": {
+    "review": {
+      "life": "A porch light can shine through the window next door.",
+      "what": "Keep the cell outline, its identity and its state as separate decisions.",
+      "try": "Hide the state stain and decide which lineage the cell belongs to.",
+      "know": "Each decision has a record, including any uncertainty."
+    },
+    "compare": {
+      "life": "A shop beside a station sees more customers just because of its address.",
+      "what": "Check whether both groups had the same opportunity to see a neighbor.",
+      "try": "Split the regions. Read across one row at a time.",
+      "know": "You can explain why the pooled gap vanishes."
+    },
+    "run": {
+      "life": "You can cook a second dish with the rice you already made.",
+      "what": "Pass one file from a counting step to a comparison step.",
+      "try": "Run count first. Then resume with compare.",
+      "know": "The second run gives the same three differences as Python."
+    },
+    "handoff": {
+      "life": "A key helps only if someone knows which door it opens.",
+      "what": "Name the inputs and outputs of each step.",
+      "try": "Ask someone to reopen a field using only your saved record.",
+      "know": "They find the same cells in the right place."
+    }
+  },
+  "lines": {
+    "regions = {": "Each key names one place in a single invented mouse.",
+    "\"Dense\": ([1, 1, 1], [1]),": "Three positive and one negative cell. All four have a neighbor.",
+    "\"Sparse\": ([0], [0, 0, 0]),": "One positive and three negative cells. None has a neighbor.",
+    "for name, (positive, negative) in regions.items():": "Read both groups in one region before moving to the next.",
+    "for group in (positive, negative):": "Check the two lists separately.",
+    "if any(hit not in (0, 1) for hit in group):": "This question takes yes or no. A count of two neighbors still earns one hit.",
+    "raise ValueError(\"Use one 0 or 1 per reviewed B cell\")": "Stop if a value has the wrong meaning.",
+    "print(name, \"positive\", sum(positive), \"/\", len(positive),": "The sum counts the hits. The length counts all eligible cells.",
+    "def difference(positive, negative):": "Use the same subtraction in every region.",
+    "if not positive or not negative:": "An empty list means there is nobody to compare on that side.",
+    "return \"unestimable\"": "A missing comparison is different from an observed tie.",
+    "gap = sum(positive) / len(positive) - sum(negative) / len(negative)": "Subtract the two fractions in a fixed order.",
+    "return f\"{100 * gap:g} percentage points\"": "A difference of 0.5 is 50 percentage points.",
+    "all_pos, all_neg = [], []": "Start two empty lists for the pooled calculation.",
+    "print(name, difference(positive, negative))": "The comparison for this place alone.",
+    "all_pos.extend(positive)": "Add every positive cell to the same list, forgetting where it lived.",
+    "all_neg.extend(negative)": "Pool the negative cells too.",
+    "print(\"Pooled\", difference(all_pos, all_neg))": "Now the two lists represent different mixtures of places.",
+    "mkdir -p \"$HOME/comet-practice\"": "Make a place for the practice run.",
+    "cd \"$HOME/comet-practice\"": "Run both commands from the same folder.",
+    "nextflow run \"$HOME/Downloads/regions.nf\" --mode count": "Check the invented lists and stop after counting.",
+    "nextflow run \"$HOME/Downloads/regions.nf\" --mode compare -resume": "Reuse an unchanged count when its files are available, then calculate the differences."
+  },
+  "tries": [
+    {
+      "file": "compare.py",
+      "swap": ["all_pos, all_neg = [], []", "regions[\"Dense\"] = ([1, 1, 1], [])\nall_pos, all_neg = [], []"],
+      "do": "Exclude the only negative cell in the dense region",
+      "expect": "Dense unestimable",
+      "see": "The pooled gap grows, but the dense region has lost its comparison. Zero would mean a tie."
+    },
+    {
+      "file": "compare.py",
+      "swap": ["all_pos, all_neg = [], []", "regions[\"Sparse\"] = ([0, 0, 0], [0])\nall_pos, all_neg = [], []"],
+      "do": "Give both regions the same mix of positive and negative cells",
+      "expect": "Pooled 0 percentage points",
+      "see": "Each group now has half its cells in each region. The pooled gap disappears."
+    }
+  ],
+  "game": {
+    "name": "Eight cells",
+    "start": "A colleague asks what the numbers mean.",
+    "end": "Now hand over the field and the comparison.",
+    "rounds": [
+      {"at":"review","ask":"Two nuclei share one outline. What comes first?","options":["Flag a possible merge","Raise the threshold","Count two positive cells"],"why":"Check the boundary before assigning the signal."},
+      {"at":"compare","ask":"No negative cells remain in a region. What is the gap there?","options":["Unestimable","Zero","100 points"],"why":"One denominator is missing."},
+      {"at":"run","ask":"COUNT was cached. What did that tell you?","options":["Nextflow reused its output","A reviewer checked the cells","The marker was calibrated"],"why":"A cache records computational work."},
+      {"at":"handoff","ask":"Which check would catch a change from pixels to micrometers?","options":["Reopen a known field and verify the scale","Count output files","Check the job time"],"why":"Coordinates need a unit and a frame of reference."}
+    ]
+  }
+}

@@ -55,6 +55,7 @@ Only now the cells may answer a question.
 
 - [The pilot kit](pilot.qmd) Four notebooks, from the raw image to a checked table
 - [Cell neighborhoods](colocalization.qmd) Does one kind of cell sit near another, more than chance explains?
+- [Troubleshoot a comparison](workflow.qmd) Try the same example in Python and Nextflow
 - [Regional signals](regional.qmd) Do two stains share the same parts of the tissue?
 
 ::::

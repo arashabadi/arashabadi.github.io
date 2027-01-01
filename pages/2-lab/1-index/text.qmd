@@ -44,6 +44,7 @@ From a multiplex fluorescence slide to an answer you can defend, on UAB’s Chea
 - [Where does a cell end?](../comet/segmentation.qmd) Segmentation with Cellpose
 - [One small region, all the way](../comet/pilot.qmd) The kit with four notebooks
 - [Neighbors, or just a crowded street?](../comet/colocalization.qmd) Closeness, compared with chance
+- [What changes when we pool regions?](../comet/workflow.qmd) Troubleshooting with Python and Nextflow
 - [Do two stains share a place?](../comet/regional.qmd) Regional signals at several scales
 
 ::::

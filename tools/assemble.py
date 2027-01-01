@@ -105,6 +105,16 @@ def wanted():
     out |= {f'assets/{name}': file for name, file in P.files().items()}
     out |= {f'assets/notebooks/{p.folder.name.split("-", 1)[1]}.ipynb': notebook(p) for p in P.ALL if p.order}
     out['assets/comet-workshop/comet-segmentation-kit.zip'] = kit()
+    # Deliver one self-contained workflow with the exact Python examples tested on the page.
+    page = next(p for p in P.ALL if p.id == 'comet/workflow')
+    target = 'assets/regions.nf'
+    flow = out[target].read_text()
+    for cell in page.order:
+        marker = '# INSERT ' + cell
+        if flow.count(marker) != 1:
+            raise ValueError(f'Expected one {marker} in {target}')
+        flow = flow.replace(marker, P.code(page, cell).rstrip())
+    out[target] = flow
     for file in P.SITE.rglob('*'):
         inside = file.relative_to(P.SITE).as_posix()
         if file.is_file() and file.name not in ('README.md', '.DS_Store'):
