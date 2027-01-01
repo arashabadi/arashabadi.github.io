@@ -84,7 +84,9 @@ Remember the secret: these cells do not look for each other. They only like the 
 | the same in several animals | “…in 5 of 6 mice”, with one number for each mouse |
 | nothing about function | not “A talks to B”. That needs another experiment |
 
-To test for more than a shared place, shuffle separately within each kind of region: inside the nests, and outside of them. If the closeness is no longer special, the place explained it. Here it does, and you can see it under [Change one line](#change-one-line).
+In this invented tissue, the chance of a gold label depends only on whether a cell lies in a nest. Shuffle separately inside and outside under [Change one line](#change-one-line). The first result is compatible with a shared preference for the nests.
+
+On a real slide, keep each anatomical region separate. A local shuffle can still break clusters. Check that the proposed null model preserves the spatial structure you need before using its p-values. [Compare two states in the same region](workflow.qmd#compare).
 
 One more rule. If you try many cell pairs and many distances, something will look special by accident. Say how many you tried, and correct for it. Packages such as [Squidpy](https://doi.org/10.1038/s41592-021-01358-2) do the same shuffle for all pairs of cell types at once.
 

@@ -97,6 +97,35 @@ const grid = (s) => {
 };
 
 export const COMET = {
+  regions: {
+    name: "Eight B cells grouped by marker or by region",
+    start: { split: false },
+    draw: (s) => {
+      const labels = s.split ? ["Dense", "Sparse"] : ["Pooled"];
+      const cells = [[3, 1], [1, 3]];
+      const lines = labels.map((label, i) => {
+        const y = s.split ? 144 + 142 * i : 202;
+        return text(26, y + 5, label, "ink") + [0, 1].map((group) => {
+          const x = 240 + 214 * group;
+          const hits = i === 0 ? cells[0][group] : 0;
+          const n = s.split ? cells[i][group] : cells[0][group] + cells[1][group];
+          return Array.from(
+            { length: n },
+            (_, k) => dot(x + (k - (n - 1) / 2) * 37, y, 13, k < hits ? "gold" : "stone"),
+          ).join("") + text(x, y + 43, hits + " of " + n, "ink", mid);
+        }).join("");
+      }).join("");
+      return text(240, 72, "Positive", "ink", mid) + text(454, 72, "Negative", "ink", mid) + lines +
+        chip("split", 164, 363, 272, s.split ? "Pool the regions" : "Split by region", s.split);
+    },
+    says: (s) =>
+      s.split
+        ? "All four cells in the dense region have a neighbor. None in the sparse region do."
+        : "Gold means a neighbor within 20 µm. The two groups differ by 50 percentage points.",
+    act: (s) => {
+      s.split = !s.split;
+    },
+  },
   rounds: {
     name: "Two staining rounds on top of each other",
     start: {},

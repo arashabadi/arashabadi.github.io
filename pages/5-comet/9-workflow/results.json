@@ -1,0 +1,11 @@
+{
+ "code": "82ae23da1d02",
+ "printed": {
+  "regions.py": "Dense positive 3 / 3 negative 1 / 1\nSparse positive 0 / 1 negative 0 / 3\n",
+  "compare.py": "Dense 0 percentage points\nSparse 0 percentage points\nPooled 50 percentage points\n"
+ },
+ "tries": [
+  "Dense unestimable\nSparse 0 percentage points\nPooled 75 percentage points\n",
+  "Dense 0 percentage points\nSparse 0 percentage points\nPooled 0 percentage points\n"
+ ]
+}

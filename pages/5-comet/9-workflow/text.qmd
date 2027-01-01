@@ -1,0 +1,77 @@
+---
+title: "Troubleshooting a COMET comparison with Nextflow"
+heading: "What changes when we pool regions?"
+description: "Follow eight cells through a comparison in Python. Run the same code in two Nextflow steps."
+mirza: microscope
+says: "I counted twice. Both answers were right."
+short: "Workflow"
+---
+
+Three out of four marker-positive B cells have a CD4 T cell nearby. Only one of four marker-negative B cells does. Did the marker tell us anything beyond where the cells live?
+
+This exercise uses **one invented mouse**. You can do it here without installing anything. For your own image, start with [QuPath on Cheaha](qupath.qmd), then run [one region through the pilot](pilot.qmd).
+
+## Before counting {#review mirza="One outline. How many cells?"}
+
+Open a dense field and a sparse field. Save the source image ID, pixel size, channel map and field coordinates. Check the original tissue outline against landmarks in each image.
+
+1. **Check the mask.** Toggle the outline over the nuclear and lineage stains. Flag a split cell, a missed cell or two cells inside one mask.
+2. **Check the label.** Judge B and T evidence before looking at the state marker. Keep conflicts separate. A label borrowed from neighbors can bias a later test of those neighbors.
+3. **Check the signal.** Compare the whole mask with its interior and the next cell. Leave doubtful ownership unresolved. If many values are exactly zero, ask how the image was processed before changing a cutoff.
+
+Choose a threshold using controls or independent review. Test it on fields you held out. For each eligible B cell, record one hit if at least one CD4 T cell lies within 20 µm. We chose this distance for practice. [Check the edges first](colocalization.qmd#define-a-neighborhood).
+
+## Compare like with like {#compare mirza="Same eight cells. Two ways to count."}
+
+::::: {.scene}
+
+::: {.step fig="regions"}
+
+### Where were the positive cells?
+
+A gold dot is a B cell with a neighbor. A gray dot has none within the chosen distance. Press **Split by region**. Watch what happens to the gap.
+
+:::
+
+:::::
+
+In each row the first list holds the positive cells and the second holds the negative cells. Each 1 means a hit. Each 0 means we saw the whole neighborhood and found no target.
+
+<!-- code: regions.py -->
+
+Subtract the negative group’s share from the positive group’s share. A missing group leaves the question open.
+
+<!-- code: compare.py -->
+
+The pooled gap is 50 percentage points. Within each region the gap is zero. Three of the four positive cells happened to live in the dense region.
+
+For real tissue, compare cells within each mouse and each registered region. Keep the two sides of a boundary separate. Match local density and distance to the boundary. Report missed matches and unknown locations. This is a descriptive comparison. A test of enrichment also needs a [suitable model of chance](colocalization.qmd#decide-what-the-result-supports).
+
+## Run the two steps {#run mirza="I kept the first receipt."}
+
+[Download regions.nf](files/regions.nf){download="regions.nf"} into your Downloads folder. It contains the same Python as this page. It uses invented lists and never opens a slide. You need [Nextflow](https://docs.seqera.io/nextflow/install) and Python 3 on your path.
+
+Open a terminal on a computer with those tools. Run the first step by itself. Then ask for the comparison in the same folder.
+
+~~~bash
+mkdir -p "$HOME/comet-practice"
+cd "$HOME/comet-practice"
+nextflow run "$HOME/Downloads/regions.nf" --mode count
+nextflow run "$HOME/Downloads/regions.nf" --mode compare -resume
+~~~
+
+**COUNT** checks the hits and writes `regions.json`. **COMPARE** reads it and prints the three differences. Check the values against the output above. Keep both `.nextflow/cache` and `work` for [resume](https://docs.seqera.io/nextflow/cache-and-resume). A cached task means Nextflow could reuse its files. It says nothing about the quality of the masks.
+
+## From practice to a lab workflow {#handoff mirza="What would you hand to the next person?"}
+
+**In progress.** The download runs locally. The proposed Cheaha workflow would use a sample sheet and a choice of steps, following the example of [U-BDS nf_xpatial](https://github.com/U-BDS/nf_xpatial). That workflow takes Xenium data. COMET needs its own channel map and intensity checks.
+
+| If you have | Start with | Keep for the next person |
+|---|---|---|
+| A new OME-TIFF | [Image checks](intake.qmd) | Sample ID, series, channels, units and source checksum |
+| A checked crop | [Cell masks](segmentation.qmd) or [regional signals](regional.qmd) | Coordinates, method, settings and review record |
+| Reviewed cells | [Neighborhoods](colocalization.qmd) | Cell IDs, region IDs, eligible counts and exclusions per mouse |
+
+Python handles measurements. Nextflow can submit separate tasks through [Slurm](https://docs.seqera.io/nextflow/executor#slurm). Before scaling up, [run a small job](jobs.qmd) and compare its output with the notebook. An optional [spatialproteomics](https://doi.org/10.1038/s41592-026-03155-1) export is worth testing if another tool needs AnnData or SpatialData. Check that cell IDs, coordinates, units and raw values survive a round trip.
+
+For one repeated action in QuPath, try a [Groovy script](https://qupath.readthedocs.io/en/latest/docs/scripting/overview.html). For a shared review window, the [extension template](https://github.com/qupath/qupath-extension-template) is a starting point. Plan for Java, JavaFX, Gradle and tests against the QuPath version in the lab. A good first test is reopening the same field without losing an unsaved outline.
