@@ -1,4 +1,4 @@
-// Arash makes dioramas and miniatures with his own hands. What makes it clear: his hand, his tweezers,
+// Arash makes dioramas and miniatures with his own hands. What makes it clear: his hands, his tweezers,
 // and a room that is smaller than he is. s is how far Mirza has walked into the scene.
 import { clamp, mix, smooth } from "../helpers.js";
 import { drawCypress } from "./places.js";
@@ -126,61 +126,57 @@ function pots(V, k) {
   box(SCREEN.text, k + 6.8, .1, 1.5, 2.8, .25); // glue
   shape(C.fdc, [k + 7.1, 2.9], [k + 8, 2.9], [k + 7.65, 4.3], [k + 7.45, 4.3]);
 }
+function ruler(V, k, h) {
+  const { C } = V, { box } = pen(V);
+  box(C.fdc, k, 0, 1.25, h, .12);
+  for (let i = 1; i < h * 2; i++) box(C.ground, k, i / 2 - .04, i % 2 ? .4 : .75, .09);
+}
 const MAT = (V, k, w) => {
   const { C } = V, { box } = pen(V);
   box(C.cast.sleeve, k, -.02, w, .34, .12);
   for (let i = 1; i < w; i++) box(C.tee, k + i, .2, .1, .12);
 };
 
-/* ---------- Whose hand is that? ---------- first we are inside the room. Then we see who builds it */
-const GIANT = { k: 27, foot: 28.4, size: .56, face: -1 };
+/* ---------- The worktable ---------- a half-finished room, his tools, and the next small thing in his tweezers */
+const MAKER = { k: 41, foot: 20, size: .4, face: -1 };
 export function drawMiniature(V, s, come) {
-  const g = come(14);
+  const g = come(13);
   if (g <= 0) return;
-  const { x, C, T, still } = V, F = 1.42, K = 14, Y = 1.42, { dot, glow, line } = pen(V);
-  if (still) s = s < 23 ? 18 : s < 33 ? 27.5 : 50; // without motion: the room, the hand, and then Arash
-  const step = (a, b) => clamp((s - a) / (b - a)), who = smooth(step(30.5, 34.5)), hang = step(21, 31);
+  const { C, T, still } = V, { glow } = pen(V), F = 1.08, K = 11, Y = 1.1;
+  const step = (a, b) => still ? 1 : clamp((s - a) / (b - a));
+  // One thing after the other. The last ones we see coming
+  const t = {
+    window: 1,
+    shelf: 1,
+    desk: step(8, 14),
+    picture: step(14, 20),
+    lamp: step(20, 26),
+    chair: step(26, 34),
+  };
+  const now = ["desk", "picture", "lamp", "chair"].find((n) => t[n] < 1), lit = step(36, 38);
   faded(V, g, () => {
-    // He is behind the room, much larger than all of it
-    faded(V, who, () =>
-      person(V, GIANT, {
-        L: reach(GIANT, -1, [K + 18.5 * F, Y + 11.3 * F]).arm,
-        R: [.1, .02],
-        look: 1.2,
-        happy: s > 40,
-      }));
-    room(inside(V, K, Y, F), { chair: s < 22 ? 0 : clamp(hang) }, 1);
-    glow(C.fdc, K + 12 * F, Y + 5 * F, 11, .1);
-    if (who > .02) dot(C.cast.skin, K + 18.3 * F, Y + 10.6 * F, 2.1 * who);
-    // The arm comes over the wall. Before he is there, only the hand is seen, and it comes from above
-    const [a, b] = TOP.chair, p = smooth(hang), up = smooth((s - 31) / 4);
-    const tip = [
-      mix(K + a * F, 23.6, up),
-      Y + (b + (1 - p) * 8.5) * F + up * 3.4 + (still ? 0 : Math.sin(T * 1.4) * .2 * up),
-    ];
-    const come2 = smooth((s - 20) / 3), high = (1 - come2) * 16;
-    if (come2 > 0) {
-      const hand = [tip[0] + 2.2, tip[1] + mix(5.6, 4.2, up) + high],
-        shoulder = [GIANT.k - 7.1, mix(44, 14, smooth((s - 27) / 4))];
-      const elbow = [mix(hand[0] - 9, 16.6, up), mix(hand[1] + 6, 19.2, up)];
-      x.lineCap = x.lineJoin = "round";
-      x.save();
-      x.beginPath(); // the shoulder stays behind the wall
-      x.rect(-1e4, -1e5, 1e5, 1e5 + V.at(0, Y + 10.5 * F)[1]);
-      x.clip();
-      line(C.cast.sleeve, 8 * GIANT.size, shoulder, elbow);
-      x.restore();
-      line(C.cast.skin, 5.6 * GIANT.size, elbow, hand);
-      line(C.cast.sleeve, 7.4 * GIANT.size, elbow, [mix(elbow[0], hand[0], .3), mix(elbow[1], hand[1], .3)]);
-      tweezers(inside(V, 0, 0, 1), hand, [tip[0], tip[1] + high], up);
-      dot(C.cast.skin, ...hand, 3.7 * GIANT.size);
-      line(C.cast.skin, 1.05, [hand[0] - 1, hand[1] - .8], [hand[0] - 1.3, hand[1] - 2.6]);
-      line(C.cast.shade, .9, [hand[0] + .5, hand[1] - 1.2], [hand[0] - .5, hand[1] - 2.9]);
+    MAT(V, 1, 50);
+    const R = inside(V, K, Y, F);
+    // Where the tweezers go: to the thing that is on its way, or up and away
+    let tip = [27.6, 15 + (still ? 0 : Math.sin(T * 1.2) * .3)], open = 1;
+    if (now && t[now] > 0) {
+      const [a, b] = TOP[now], p = smooth(t[now]);
+      tip = [K + a * F, Y + (b + (1 - p) * 8.5) * F];
+      open = 0;
     }
-    faded(V, who, () => {
-      MAT(V, 2, 50);
-      jar(V, 5.4);
-      pots(V, 45);
+    const arm = reach(MAKER, 1, [tip[0] + 3.4, tip[1] + (open ? 0 : 3)]);
+    room(R, t, lit);
+    if (lit > 0) glow(C.fdc, K + 10, Y + 5, 13, .12 * lit);
+    ruler(V, K + 21.6 * F - .8, 11.4);
+    person(V, MAKER, {
+      R: arm.arm,
+      L: reach(MAKER, -1, [47.4, 1.6]).arm,
+      happy: lit > 0,
+      look: 1.9,
     });
+    tweezers(V, arm.hand, open ? [arm.hand[0] - 3.9, arm.hand[1] + 1.2] : tip, open);
+    pen(V).dot(C.cast.skin, ...arm.hand, 1.42);
+    jar(V, 3.2);
+    pots(V, 50);
   });
 }

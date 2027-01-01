@@ -35,7 +35,7 @@ description: "Arash Bagherabadi (Arash B. Abadi) explores spatial biology, immun
 <h2>Small Worlds, Large Systems</h2>
 <p>I am Arash. I studied molecular and cellular biology at the University of Mohaghegh Ardabili in Iran, and I am now a PhD student at the University of Alabama at Birmingham. One question keeps following me. How do many small parts, each with a simple rule, become something none of them planned?</p>
 <h2>What I do</h2>
-<p>I work with two hands. One writes code: I read biological data with programs and run large jobs on a supercomputer. The other works in the lab: flow cytometry, immunofluorescence, and imaging of the mouse lung in 2D and 3D.</p>
+<p>I work in two labs. One is a computer: I write code to read biological data, and run large jobs on a supercomputer. The other is a real lab: flow cytometry, immunofluorescence, and imaging of the mouse lung in 2D and 3D.</p>
 <p>Influenza begins in the lung. There, dendritic cells pick up pieces of the virus and carry them to the lymph node, where other immune cells learn about it.</p>
 <p>A lymph node is like a wedding. It is planned and clean, and every immune cell has a seat. After influenza, the lung holds something closer to a party. Nobody planned it and it is messier, but it can do the job.</p>
 <p>It begins when some B cells enter the lung. They form clusters, with follicular dendritic cells (FDCs) inside and T cells close by. Such a cluster is a tertiary lymphoid structure (TLS). In the lung it is called iBALT. I study how they are organized, and how regulatory T cells use energy in cancer and obesity.</p>

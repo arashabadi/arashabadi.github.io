@@ -17,13 +17,12 @@ export const SAYS = [
   ["A", 74, 101, "Then he took a very long flight."],
   ["A", 106, 118, "Birmingham, Alabama. Vulcan says hello."],
   ["A", 118, 129, "Now Arash is a PhD student at UAB."],
-  // Two hands: computing beside the lab
-  ["code", 2, 11, "Arash works with two hands."],
-  ["code", 11, 20, "This hand writes code."],
-  ["code", 20, 29, "Big data? A supercomputer helps."],
-  ["code", 30, 41, "That hand works with real cells."],
-  ["code", 41, 50, "Cells become data. Each dot is a cell."],
-  ["code", 50, 60, "Data brings a new question. And again!"],
+  // The way of the data
+  ["code", 3, 13, "A big part of his work is code."],
+  ["code", 13, 26, "He writes programs that read biology."],
+  ["code", 34, 48, "Too much data? He sends it to a supercomputer."],
+  ["code", 50, 59, "Each dot is a cell. Each color is a kind."],
+  ["code", 59, 71, "And where were they? Inside a lung!"],
   // The lab bench
   ["bench", 2, 12, "Now the other lab. Real cells, real ice."],
   ["bench", 12, 23, "Cells pass a laser, one by one."],
@@ -77,11 +76,11 @@ export const SAYS = [
   ["F", 46, 57, "We made it!"],
   ["F", 62, 76, "Pickleball. He says he lets me win."],
   // Dioramas and miniatures
-  ["mini", 4, 14, "Oh, a nice room. Just my size."],
-  ["mini", 14, 23, "I could live here. Good light, books."],
-  ["mini", 23, 32, "Wait. Whose hand is that?"],
-  ["mini", 34, 46, "It is Arash! He makes dioramas."],
-  ["mini", 46, 57, "Tiny rooms, tiny chairs. All by hand."],
+  ["mini", 2, 13, "This table is for tiny things."],
+  ["mini", 13, 25, "Arash makes dioramas. By hand."],
+  ["mini", 25, 36, "A tiny chair. Big hands. No coffee."],
+  ["mini", 36, 46, "Light on! A room you can hold."],
+  ["mini", 46, 58, "Finally, something in my size."],
   ["blog", 10, 25, "He writes about biology and computing. " + link("blog.html", "Blog")],
 ];
 

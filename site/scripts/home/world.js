@@ -4,7 +4,7 @@ import { mix, PI, smooth } from "../helpers.js";
 import { BREATH } from "./opening.js";
 
 // Scenes with a name of their own: on which part they stand, and where they begin
-const SCENES = { code: ["A", 138], bench: ["A", 208], scope: ["A", 300], mini: ["F", 114], blog: ["F", 198] };
+const SCENES = { code: ["A", 138], bench: ["A", 220], scope: ["A", 312], mini: ["F", 114], blog: ["F", 188] };
 // The levels, from the top: the desk where Arash works, inside the body (lung, lymph node, lung again), papers under it, projects and life at the bottom.
 const RIGHT = SCENES.scope[1] + 19,
   LUNG = -60,

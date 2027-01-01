@@ -25,7 +25,7 @@ moves, its view, its words and its sign move with it.
 
 | Part          | What happens there                                                                   |
 | ------------- | ------------------------------------------------------------------------------------ |
-| `A`           | the opening: 3D printer, Persepolis, the flight, Birmingham, Arash between his computer and his tubes (`code`), the lab bench (`bench`), Arash at the microscope (`scope`) |
+| `A`           | the opening: 3D printer, Persepolis, the flight, Birmingham, code and a supercomputer (`code`), the lab bench (`bench`), Arash at the microscope (`scope`) |
 | `p`           | through the eyepiece, into the lung                                                  |
 | `L`           | the airway, the virus, the dendritic cell on its way                                 |
 | `C`           | the lymph node (wedding), the way back, the lung again (party)                       |

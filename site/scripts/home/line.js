@@ -61,7 +61,7 @@ import {
 import { AIR, air, BW, BX, cells, CLUSTERS, fdcs, net, rims } from "./lung.js";
 import { key, slim, wide } from "./camera.js";
 import { drawBirmingham, drawPersepolis } from "./places.js";
-import { drawHands } from "./compute.js";
+import { drawData } from "./compute.js";
 import { drawBench } from "./bench.js";
 import { drawMiniature } from "./mini.js";
 import { banner, drawCourt, drawNet, GAMES, makeGames, makePaper, NET } from "./games.js";
@@ -1028,7 +1028,7 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
     if (seen(PERSIA - 9, PERSIA + 10, 0, 15)) drawPersepolis(D0, PERSIA, rise(PERSIA + 6));
     if (seen(FLY[0], FLY[1] + 3, 0, 16)) drawJourney(D0, ...FLY, still ? 1 : clamp((s - 73) / 30), rise(FLY[0] + 9));
     if (seen(BHAM - 11, BHAM + 16, 0, 17)) drawBirmingham(D0, BHAM, rise(BHAM - 1), hello[2]);
-    made(D0, [["code", 70, drawHands], ["bench", 92, drawBench]]);
+    made(D0, [["code", 82, drawData], ["bench", 92, drawBench]]);
     for (const [k, name] of DESK_SIGNS) {
       if (seen(k - 2, k + 9, 0, 6)) drawSign(D0, X(k), Y(0), name, rise(k + 12));
     }
@@ -1438,7 +1438,7 @@ function paintWorld({ cx, cy, sx, sy, z }, outside, approach) {
       }
     }
     const G3 = (k) => G(k + 78 + NOTE);
-    made(F, [["mini", 84, drawMiniature]]);
+    made(F, [["mini", 74, drawMiniature]]);
     // A notebook, a line at a time
     if (f(149 + NOTE) > 0) {
       x.globalAlpha = f(150 + NOTE);

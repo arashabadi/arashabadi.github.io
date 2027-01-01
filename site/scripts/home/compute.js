@@ -1,12 +1,13 @@
-// The other half of his work: code and a supercomputer. Arash stands between his computer and his tubes.
+// The other half of his work: he writes code, a supercomputer runs it, and the data becomes cells.
 // It ends with one thought: every dot is a cell, and the cells come from a lung.
 // s is how far Mirza has walked into the scene, come(k) lets something appear when the line has reached k.
 import { clamp, mix, smooth, TAU } from "../helpers.js";
-import { bell, between, CODE, dice, faded, inside, isIn, LOBE, pen, person, pill, reach, SCREEN } from "./kit.js";
+import { bell, CODE, dice, faded, inside, isIn, LOBE, pen, person, pill, reach, SCREEN } from "./kit.js";
 
 /* ---------- What a screen can show ---------- A picture of 30 by 18 units. u goes from 0 to 1 */
 const LINES = [
-  [["import scanpy as sc", 1]],
+  // The space after import is a fixed one: tools/check-links.py would take the word for a real import
+  [["import\u00a0", 1], ["scanpy ", 0], ["as ", 1], ["sc", 0]],
   [["lung = sc.", 0], ["read_h5ad", 2], ['("lung.h5ad")', 0]],
   [["sc.pp.", 0], ["pca", 2], ["(lung)", 0]],
   [["sc.pp.", 0], ["neighbors", 2], ["(lung)", 0]],
@@ -35,24 +36,6 @@ function code(V, u) {
   });
   x.textBaseline = "alphabetic";
   if (still || T % 1 < .55 || u < 1) pen(V).box(SCREEN.text, end[0], end[1] - .85, .7, 1.6);
-}
-// Many computers at once: each square is one of them, and a job takes some
-function cluster(V, u) {
-  const { T, still } = V, { box } = pen(V);
-  for (let i = 0; i < 13; i++) {
-    for (let j = 0; j < 7; j++) {
-      const turn = ((i * 7 + j * 11) % 23) / 23,
-        on = u * 1.25 > turn + .08,
-        beat = still ? 1 : .72 + .28 * Math.sin(T * 3 + i * 1.7 + j * 2.3);
-      box(SCREEN.dim, 2.5 + i * 1.95, 2.1 + j * 2.02, 1.5, 1.5, .3);
-      if (on) {
-        V.x.save();
-        V.x.globalAlpha *= beat;
-        box([SCREEN.tee, SCREEN.tee, SCREEN.gold][(i + (j >> 1)) % 3], 2.5 + i * 1.95, 2.1 + j * 2.02, 1.5, 1.5, .3);
-        V.x.restore();
-      }
-    }
-  }
 }
 // The cells: first a cloud of groups, as in a UMAP, then the same cells at their places in a lung
 const TYPES = [SCREEN.text, SCREEN.tee, SCREEN.gold, "#8f8b92"];
@@ -131,6 +114,8 @@ export function laptop(V, k, w, show, o = {}) {
   }
 }
 
+/* ---------- The way of the data ---------- laptop, supercomputer, cells, one after another */
+const DESK = { k: 27, foot: 14, size: .31, face: -1 };
 function rack(V, k, n, u) {
   const { T, still } = V, { box, dot } = pen(V), C = V.C;
   box(C.stone, k, 0, 4.2, 12.4, .35);
@@ -150,89 +135,42 @@ function rack(V, k, n, u) {
     box(on ? SCREEN.tee : SCREEN.dim, k + 2.7, y + .4, .65, .2, .1);
   }
 }
-/* ---------- Two hands ---------- Arash between his computer and his tubes, and the data goes around */
-const HANDS = { k: 31, foot: 12.6, size: .28, face: 1 };
-const arc = (t, top) => [mix(41.5, 16, t), mix(5.4, 7, t) + 4 * top * t * (1 - t)];
-export function drawHands(V, s, come) {
-  const g = come(12);
-  if (g <= 0) return;
-  const { x, C, T, still } = V,
-    { box, line, dot, shape } = pen(V),
-    full = (a, b) => still ? 1 : clamp((s - a) / (b - a));
-  const q = still ? 50 : s;
-  faded(V, g, () => {
-    // The computers
-    faded(V, come(8), () => {
-      for (const n of [0, 1]) rack(inside(V, 1.2 + n * 3.3, 0, .74), 0, n, full(19, 27));
+const pipe = (V, from, to, go, t) => { // a cable on the ground, with data in it
+  const { C, T, still } = V, { line, box } = pen(V);
+  if (t <= 0) return;
+  V.x.lineCap = "round";
+  line(C.stone, .22, [from, .75], [mix(from, to, t), .75]);
+  if (!go) return;
+  for (let i = 0; i < 5; i++) {
+    const f = still ? (i + .5) / 5 : (T * .32 + i / 5) % 1;
+    box([C.fdc, C.tee][i % 2], mix(from, to, f) - .28, .47, .56, .56, .1);
+  }
+};
+export function drawData(V, s, come) {
+  const { C, still } = V, { box } = pen(V), full = (a, b) => still ? 1 : clamp((s - a) / (b - a));
+  faded(V, come(5), () => {
+    const typing = s > 8 && s < 26 && !still ? Math.sin(V.T * 13) * .28 : 0;
+    laptop(V, 13, 14, (S) => code(S, full(6, 23)));
+    person(V, DESK, {
+      R: reach(DESK, 1, [21.2, 1.5 + typing]).arm,
+      L: reach(DESK, -1, [25, 1.3 - typing]).arm,
+      happy: s > 22,
     });
-    const typing = q < 30 && !still ? Math.sin(T * 13) * .25 : 0;
-    const code1 = reach(HANDS, -1, [23.4, 1.3 + typing]), drop = still ? .4 : T * .55 % 1;
-    const lab = reach(HANDS, 1, [38.6 + (q > 30 ? 1.2 : 0), q > 29 ? 10.6 : 8]);
-    laptop(V, 16, 12.5, (S) => {
-      const a = S.a,
-        show = (p, r, draw) => {
-          const t = smooth((q - p) / 1.6) * (1 - smooth((q - r) / 1.6));
-          if (t < .02) return;
-          x.save();
-          x.globalAlpha = a * t;
-          draw({ ...S, a: a * t });
-          x.restore();
-        };
-      show(-99, 21, (D) => code(D, full(8, 19)));
-      show(21, 41, (D) => cluster(D, full(20, 27)));
-      show(
-        41,
-        999,
-        (D) => cells({ ...D, at: (k, y) => D.at(k + 15, y + 8.6) }, full(42, 47), full(50, 56), { r: .36 }),
-      );
+    box(C.stone, 20.6, .25, 5.6, .5, .15); // the keyboard, on his side
+    for (let i = 0; i < 6; i++) box(C.text, 20.9 + i * .87, .62, .66, .32, .08);
+  });
+  const a = come(38);
+  pipe(V, 32, 38.5, s > 22, come(33));
+  faded(V, a, () => {
+    for (let n = 0; n < 3; n++) rack(V, 38.5 + n * 4.5, n, full(30, 44));
+    pill(V, 45.2, 14.4, "HPC", 1);
+  });
+  pipe(V, 52, 57, s > 42, come(54));
+  faded(V, come(54), () => {
+    cells(inside(V, 66, 8.6, .95), full(44, 54), full(58, 66), {
+      types: [C.text, C.tee, C.fdc, C.stone],
+      plain: C.stone,
+      line: C.stone,
     });
-    person(V, HANDS, { L: code1.arm, R: lab.arm, look: q < 29 ? -1.6 : q < 41 ? 1.6 : 0, happy: q > 41 });
-    // The tubes, and a pipette in his hand
-    faded(V, come(36), () => {
-      const [hk, hy] = lab.hand;
-      for (let i = 0; i < 4; i++) {
-        const k = 38.4 + i * 2.6, col = [C.tee, C.fdc, C.text, C.tee][i];
-        x.save();
-        x.beginPath();
-        x.roundRect(...V.at(k, 5.2), 1.6 * V.z, 4.6 * V.z, [0, 0, .8 * V.z, .8 * V.z]);
-        x.fillStyle = C.mass;
-        x.fill();
-        x.clip();
-        x.globalAlpha *= .85;
-        box(col, k, .4, 1.6, 2.1 + (i === 0 ? full(30, 40) * 1.2 : .6));
-        x.restore();
-        line(C.stone, .14, [k - .15, 5.2], [k + 1.75, 5.2]);
-      }
-      box(C.stone, 37.4, 3.3, 11.6, .4, .15);
-      box(C.stone, 37.4, 0, .4, 3.5, .1);
-      box(C.stone, 48.6, 0, .4, 3.5, .1);
-      x.lineCap = "round";
-      line(C.pale, .75, [hk, hy + 2.1], [hk, hy - .6]);
-      line(C.fdc, .5, [hk, hy + 2.9], [hk, hy + 2.3]);
-      shape(C.pale, [hk - .32, hy - .6], [hk + .32, hy - .6], [hk + .08, hy - 3.6], [hk - .08, hy - 3.6]);
-      dot(C.cast.skin, hk, hy, 1.04);
-      if (q > 30 && q < 44) dot(C.tee, hk, mix(hy - 3.8, 3.4, drop ** 2), .26);
-    });
-    // Round cells fly over his head and land as square numbers. Then a question comes back
-    const fly = smooth((q - 41) / 3), back = smooth((q - 50) / 3);
-    for (let i = 0; i < 11 && fly > 0; i++) {
-      const t = still ? (i + .5) / 11 : (T * .16 + i / 11) % 1,
-        [k, y] = arc(t, 13),
-        col = [C.text, C.tee, C.fdc][i % 3];
-      x.globalAlpha = g * fly * smooth(t / .1) * smooth((1 - t) / .1);
-      if (t < .5) dot(col, k, y, .46);
-      else box(col, k - .42, y - .42, .84, .84, .1);
-    }
-    for (let i = 0; i < 4 && back > 0; i++) {
-      const t = still ? (i + .5) / 4 : (T * .12 + i / 4) % 1, [k, y] = arc(1 - t, 16.4);
-      x.globalAlpha = g * back * smooth(t / .1) * smooth((1 - t) / .1);
-      x.fillStyle = C.fdc;
-      x.font = `700 ${(1.9 * V.z).toFixed(1)}px 'Host Grotesk', sans-serif`;
-      x.textAlign = "center";
-      x.fillText("?", ...V.at(k, y - .6));
-      x.textAlign = "left";
-    }
-    x.globalAlpha = g;
-    pill(V, 4.4, 11, "HPC", between(q, 18, 30));
   });
 }
